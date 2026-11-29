@@ -2,6 +2,7 @@ import { LoadingProgress } from "@/components/loading-progress";
 import { useEffect, useRef, useState } from "react";
 import { photoSrcSet } from "@/lib/responsive-image";
 import { useT } from "@/lib/i18n";
+import { usePhotoText } from "@/lib/photos-es";
 
 type View = { scale: number; x: number; y: number };
 const initial: View = { scale: 1, x: 0, y: 0 };
@@ -30,6 +31,7 @@ export function ZoomableImage({
   sizes?: string;
 }) {
   const t = useT();
+  const { photo, lang } = usePhotoText();
   const image = useRef<HTMLImageElement>(null),
     [imageState, setImageState] = useState<"loading" | "ready" | "error">("loading"),
     [attempt, setAttempt] = useState(0);
@@ -151,7 +153,8 @@ export function ZoomableImage({
         src={src}
         srcSet={view.scale > 1 ? undefined : photoSrcSet(src)}
         sizes={sizes}
-        alt={alt}
+        alt={photo(alt)}
+        lang={lang(alt)}
         className={className}
         loading="lazy"
         decoding="async"

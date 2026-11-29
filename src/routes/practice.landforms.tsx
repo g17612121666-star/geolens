@@ -10,6 +10,7 @@ import {
   type WorldFeature,
 } from "@/lib/world-features";
 import { headFor } from "@/lib/seo";
+import { msg, useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/practice/landforms")({
   component: LandformsPractice,
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/practice/landforms")({
 
 type Mode = "study" | "quiz" | "speed";
 const KINDS = Object.keys(KIND_LABEL) as FeatureKind[];
-const LEVELS = ["Easy", "Medium", "Hard"];
+const LEVELS = [msg("Easy"), msg("Medium"), msg("Hard")];
 /** Fisher–Yates: every order equally likely (sorting by a random comparison is biased). */
 function shuffle<T>(a: T[]) {
   const out = [...a];
@@ -36,6 +37,7 @@ function shuffle<T>(a: T[]) {
 }
 
 function LandformsPractice() {
+  const t = useT();
   const [mode, setMode] = useState<Mode>("study");
   const [kinds, setKinds] = useState<FeatureKind[]>(KINDS);
   const [maxLevel, setMaxLevel] = useState(3);
@@ -47,16 +49,16 @@ function LandformsPractice() {
     <main id="main" className="mx-auto max-w-[1440px] px-4 pb-16 pt-20 md:px-5">
       <div className="mb-3 flex flex-wrap items-baseline gap-3">
         <Link to="/practice" className="text-sm text-mist hover:text-chalk">
-          {"← Practice"}
+          {t("← Practice")}
         </Link>
-        <h1 className="font-display text-3xl text-chalk">{"World landforms"}</h1>
+        <h1 className="font-display text-3xl text-chalk">{t("World landforms")}</h1>
       </div>
-      <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Mode">
+      <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label={t("Mode")}>
         {(
           [
-            ["study", "Study"],
-            ["quiz", "Quiz"],
-            ["speed", "Speed round"],
+            ["study", msg("Study")],
+            ["quiz", msg("Quiz")],
+            ["speed", msg("Speed round")],
           ] as const
         ).map(([m, label]) => (
           <button
@@ -68,11 +70,11 @@ function LandformsPractice() {
               mode === m ? "border-glacier bg-glacier text-basalt" : "border-white/15 text-chalk"
             }`}
           >
-            {label}
+            {t(label)}
           </button>
         ))}
         <span className="mx-2 h-6 w-px bg-white/15" aria-hidden="true" />
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Feature types">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("Feature types")}>
           {KINDS.map((k) => (
             <button
               key={k}
@@ -89,12 +91,12 @@ function LandformsPractice() {
                   : "border-white/12 text-mist"
               }`}
             >
-              {KIND_LABEL[k]}
+              {t(KIND_LABEL[k])}
             </button>
           ))}
         </div>
         <label className="ml-auto flex items-center gap-2 text-sm text-mist">
-          {"Difficulty"}
+          {t("Difficulty")}
           <select
             value={maxLevel}
             onChange={(e) => setMaxLevel(Number(e.target.value))}
@@ -102,7 +104,7 @@ function LandformsPractice() {
           >
             {LEVELS.map((l, i) => (
               <option key={l} value={i + 1}>
-                {l}
+                {t(l)}
               </option>
             ))}
           </select>
@@ -134,6 +136,7 @@ const ring = (f: WorldFeature, color: string) => ({
 });
 
 function Study({ pool }: { pool: WorldFeature[] }) {
+  const t = useT();
   const [sel, setSel] = useState<WorldFeature | null>(null);
   const overlays = useMemo(
     () => [
@@ -145,13 +148,13 @@ function Study({ pool }: { pool: WorldFeature[] }) {
           type: "FeatureCollection",
           features: pool.map((f) => ({
             type: "Feature",
-            properties: { name: f.name },
+            properties: { name: t(f.name) },
             geometry: { type: "Point", coordinates: [f.lon, f.lat] },
           })),
         },
       },
     ],
-    [pool],
+    [pool, t],
   );
   return (
     <div className="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
@@ -161,23 +164,23 @@ function Study({ pool }: { pool: WorldFeature[] }) {
             className="mb-3 rounded-xl border border-glacier/40 bg-glacier/10 p-4"
             aria-live="polite"
           >
-            <p className="text-xs text-mist">{KIND_LABEL[sel.kind]}</p>
-            <h2 className="font-display text-2xl text-chalk">{sel.name}</h2>
-            <p className="mt-2 leading-6 text-mist">{sel.note}</p>
+            <p className="text-xs text-mist">{t(KIND_LABEL[sel.kind])}</p>
+            <h2 className="font-display text-2xl text-chalk">{t(sel.name)}</h2>
+            <p className="mt-2 leading-6 text-mist">{t(sel.note)}</p>
             {sel.lab && (
               <a
                 href={`/lab/${sel.lab}`}
                 className="mt-3 inline-flex items-center gap-2 text-sm text-glacier hover:underline"
               >
                 <FlaskConical className="size-4" aria-hidden="true" />
-                {"Open the related lab"}
+                {t("Open the related lab")}
               </a>
             )}
           </div>
         )}
         {KINDS.filter((k) => pool.some((f) => f.kind === k)).map((k) => (
           <div key={k} className="mb-3">
-            <p className="section-label px-2 pb-1">{KIND_LABEL[k]}</p>
+            <p className="section-label px-2 pb-1">{t(KIND_LABEL[k])}</p>
             <ul>
               {pool
                 .filter((f) => f.kind === k)
@@ -193,8 +196,8 @@ function Study({ pool }: { pool: WorldFeature[] }) {
                           : "text-mist hover:text-chalk"
                       }`}
                     >
-                      {f.name}
-                      <span className="text-mist">{` · ${f.region}`}</span>
+                      {t(f.name)}
+                      <span className="text-mist">{` · ${t(f.region)}`}</span>
                     </button>
                   </li>
                 ))}
@@ -205,10 +208,10 @@ function Study({ pool }: { pool: WorldFeature[] }) {
       <LibreMap
         center={sel ? [sel.lon, sel.lat] : [15, 20]}
         zoom={sel ? 3.2 : 1.2}
-        overlays={sel ? [...overlays, ring(sel, "#f2b84b")] : overlays}
+        overlays={sel ? [...overlays, ring({ ...sel, name: t(sel.name) }, "#f2b84b")] : overlays}
         baseMap="relief"
         inspectFeatures={false}
-        label="World map of physical features"
+        label={t("World map of physical features")}
         className="h-[52vh] w-full overflow-hidden rounded-2xl border border-white/10 bg-trench lg:h-[calc(100vh-13rem)]"
       />
     </div>
@@ -216,6 +219,7 @@ function Study({ pool }: { pool: WorldFeature[] }) {
 }
 
 function Quiz({ pool, speed }: { pool: WorldFeature[]; speed: boolean }) {
+  const t = useT();
   const [order, setOrder] = useState(() => shuffle(pool).slice(0, speed ? pool.length : 10));
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
@@ -226,7 +230,7 @@ function Quiz({ pool, speed }: { pool: WorldFeature[]; speed: boolean }) {
     f = order[Math.min(i, order.length - 1)];
   useEffect(() => {
     if (!speed || done) return;
-    const id = window.setInterval(() => setTimeLeft((t) => t - 1), 1000);
+    const id = window.setInterval(() => setTimeLeft((s) => s - 1), 1000);
     return () => window.clearInterval(id);
   }, [speed, done]);
   const km = guess && f ? haversineKm(guess[1], guess[0], f.lat, f.lon) : 0,
@@ -246,7 +250,7 @@ function Quiz({ pool, speed }: { pool: WorldFeature[]; speed: boolean }) {
     setGuess(null);
     setTimeLeft(60);
   };
-  if (!pool.length) return <p className="text-mist">{"No features match these filters."}</p>;
+  if (!pool.length) return <p className="text-mist">{t("No features match these filters.")}</p>;
   return (
     <div className="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
       <section
@@ -255,22 +259,30 @@ function Quiz({ pool, speed }: { pool: WorldFeature[]; speed: boolean }) {
       >
         {done ? (
           <>
-            <p className="section-label">{timeUp ? "Time's up" : "Finished"}</p>
+            <p className="section-label">{timeUp ? t("Time's up") : t("Finished")}</p>
             <p className="mt-2 font-display text-5xl text-chalk">{`${right} / ${speed ? i : order.length}`}</p>
-            <p className="mt-2 text-mist">{speed ? "found in 60 seconds" : "found on the map"}</p>
+            <p className="mt-2 text-mist">
+              {speed ? t("found in 60 seconds") : t("found on the map")}
+            </p>
             <button
               type="button"
               onClick={restart}
               className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-glacier px-5 font-semibold text-basalt"
             >
-              {"Play again"}
+              {t("Play again")}
             </button>
           </>
         ) : (
           <>
             <p className="flex items-center justify-between text-sm text-mist">
               <span>
-                {speed ? `${right} found` : `Question ${i + 1} of ${order.length} · ${right} right`}
+                {speed
+                  ? t("{count} found", { count: right })
+                  : t("Question {n} of {total} · {right} right", {
+                      n: i + 1,
+                      total: order.length,
+                      right,
+                    })}
               </span>
               {speed && (
                 <span className="inline-flex items-center gap-1 text-sandstone">
@@ -279,16 +291,20 @@ function Quiz({ pool, speed }: { pool: WorldFeature[]; speed: boolean }) {
                 </span>
               )}
             </p>
-            <p className="mt-4 text-sm text-mist">{`Click on the map: ${KIND_LABEL[f.kind].toLowerCase()}`}</p>
-            <h2 className="font-display text-3xl text-chalk">{f.name}</h2>
+            <p className="mt-4 text-sm text-mist">
+              {t("Click on the map: {kind}", { kind: t(KIND_LABEL[f.kind]).toLowerCase() })}
+            </p>
+            <h2 className="font-display text-3xl text-chalk">{t(f.name)}</h2>
             {guess && (
               <div className="mt-4">
                 <p className={`font-semibold ${ok ? "text-glacier" : "text-magma"}`}>
                   {ok
-                    ? "Correct!"
-                    : `Not quite: about ${Math.round(km).toLocaleString("en-US")} km from its center.`}
+                    ? t("Correct!")
+                    : t("Not quite: about {km} km from its center.", {
+                        km: Math.round(km).toLocaleString("en-US"),
+                      })}
                 </p>
-                {!speed && <p className="mt-2 leading-6 text-mist">{f.note}</p>}
+                {!speed && <p className="mt-2 leading-6 text-mist">{t(f.note)}</p>}
               </div>
             )}
             {guess && !speed && (
@@ -301,7 +317,7 @@ function Quiz({ pool, speed }: { pool: WorldFeature[]; speed: boolean }) {
                 className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-glacier px-5 font-semibold text-basalt"
                 autoFocus
               >
-                {i === order.length - 1 ? "See my score" : "Next"}
+                {i === order.length - 1 ? t("See my score") : t("Next")}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
             )}
@@ -312,12 +328,12 @@ function Quiz({ pool, speed }: { pool: WorldFeature[]; speed: boolean }) {
         center={[15, 20]}
         zoom={1.2}
         marker={guess}
-        overlays={guess && f ? [ring(f, ok ? "#3fb6a8" : "#e8613a")] : []}
+        overlays={guess && f ? [ring({ ...f, name: t(f.name) }, ok ? "#3fb6a8" : "#e8613a")] : []}
         onClick={(c) => answer([c.lon, c.lat])}
         // An unlabeled ocean-floor basemap, so place names do not give the answers away.
         baseMap="bathymetry"
         inspectFeatures={false}
-        label="World map: click where the named feature is"
+        label={t("World map: click where the named feature is")}
         className="h-[52vh] w-full overflow-hidden rounded-2xl border border-white/10 bg-trench lg:h-[calc(100vh-13rem)]"
       />
     </div>

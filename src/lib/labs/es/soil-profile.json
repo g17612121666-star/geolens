@@ -139,6 +139,14 @@
     "evidence": "El suelo pardo templado tiene horizontes O, A, Bw y C. El ejemplo de Mollisol tiene un horizonte A grueso y oscuro. El ejemplo de Oxisol tiene un subsuelo rojo intenso y muy meteorizado, con límites graduales.",
     "reasoning": "Bajo el pastizal, las raíces densas mueren y se descomponen a gran profundidad en el suelo, y forman un horizonte A grueso, oscuro y rico en materia orgánica. En los trópicos cálidos y húmedos, una meteorización química intensa durante mucho tiempo descompone la mayoría de los minerales y deja óxidos de hierro y aluminio que tiñen el suelo de rojo."
   },
+  "teacher": {
+    "script": "Elige Suelo pardo templado y lee la escala de profundidad. Nombra los horizontes O, A, Bw y C, y luego explica por qué un suelo no tiene por qué tener horizontes E o R.\n\nElige Ejemplo de Mollisol y compara su capa superior gruesa y oscura. Luego elige Ejemplo de Oxisol y comenta sus límites graduales y su meteorización intensa.",
+    "pitfalls": [
+      "Compara el perfil elegido con otros ambientes en lugar de presentarlo como una secuencia universal de horizontes.",
+      "Distingue la capa superficial del suelo de los horizontes que hay debajo y de la roca madre que representa el horizonte R.",
+      "Relaciona un suelo tropical muy meteorizado con sus condiciones de formación, en lugar de equipararlo con la turba."
+    ]
+  },
   "controls": {
     "profile": {
       "label": "Perfil",

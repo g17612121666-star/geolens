@@ -127,6 +127,22 @@
     "evidence": "La luz recorre la distancia entre la Tierra y la Luna (384,400 km) en unos 1.28 segundos y 1 UA en unos 499 segundos (8.3 minutos), pero tarda unos 4.24 años en llegar a Próxima Centauri.",
     "reasoning": "La luz viaja a una velocidad fija en el vacío, unos 300,000 km/s, así que su tiempo de viaje es una medida directa de la distancia. Un tiempo de años en lugar de minutos significa que la estrella más cercana está unas 270,000 veces más lejos que el Sol."
   },
+  "teacher": {
+    "script": "Lee la distancia media entre la Tierra y la Luna y luego pulsa Reproducir para enviar una señal de luz.\n\nCambia a la escala real y luego usa Comparación de distancias para saltar a la referencia Sol–Tierra y a la estrella vecina más cercana.",
+    "pitfalls": [
+      "Define el año luz como una distancia antes de usarlo para comparar objetos.",
+      "Usa las medidas indicadas, no el ancho de un símbolo de ubicación, para comparar el tamaño de las estrellas.",
+      "Explica que la secuencia compara escalas; no muestra cómo están dispuestos realmente los objetos en el cielo."
+    ]
+  },
+  "modelNotes": [
+    "Una unidad astronómica mide exactamente 149597870.7 km.",
+    "Un año luz es la distancia que recorre la luz en un año juliano de 365.25 días, a 299792.458 km/s en el vacío.",
+    "La primera vista usa la distancia media entre los centros de la Tierra y la Luna, de 384400 km; la separación real varía.",
+    "La segunda usa 1 ua como referencia Sol–Tierra.",
+    "La tercera usa 4.24 años luz, redondeados, hasta Próxima Centauri, la estrella más cercana al Sol.",
+    "A velocidad 1×, cada reproducción completa dura 24 segundos, mientras que la lectura da el tiempo de viaje físico correspondiente: unos 1.28 segundos, 499 segundos o 4.24 años."
+  ],
   "controls": {
     "zoom": {
       "label": "Comparación de distancias",

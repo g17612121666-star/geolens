@@ -1,0 +1,13 @@
+{
+  "title": "El meridiano de Greenwich",
+  "place": "Londres",
+  "lede": "Greenwich une la línea de longitud cero acordada con la relación entre la rotación de la Tierra y el tiempo. La Tierra gira unos 15 grados de longitud cada hora.",
+  "body": [
+    "Un primer meridiano es la línea desde la que se mide la longitud hacia el este o el oeste. Qué línea usar es una elección acordada; la relación entre la longitud y la hora solar local viene de la rotación de la Tierra.",
+    "Usa el modelo de la red geográfica para comparar las longitudes de dos lugares y calcular la diferencia de su hora solar local. Luego distingue la hora solar local de los husos horarios civiles, cuyos límites siguen decisiones políticas y prácticas."
+  ],
+  "exam": {
+    "prompt": "¿Por qué 15° de longitud equivalen a una hora, y por qué no hace falta el meridiano de Greenwich para ese cálculo?",
+    "hint": "Divide 360° entre 24 horas para obtener 15° por hora, y explica que esto funciona desde cualquier meridiano de partida."
+  }
+}

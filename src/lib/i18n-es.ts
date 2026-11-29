@@ -92,8 +92,6 @@ export const ES: Record<string, string> = {
   "For Live weather and earthquake depths. Labs stay metric, as in science class.":
     "Para El tiempo en vivo y la profundidad de los sismos. Los laboratorios usan el sistema métrico, como en la clase de ciencias.",
   Language: "Idioma",
-  "Spanish covers the labs translated so far; the rest stay in English.":
-    "El español cubre los laboratorios traducidos hasta ahora; los demás siguen en inglés.",
 
   // Lab page
   "Teacher notes and worksheets": "Notas para docentes y hojas de trabajo",
@@ -2732,10 +2730,2347 @@ export const ES: Record<string, string> = {
   // Films
   "The film is in English.": "El video está en inglés.",
 
-  // Case studies
-  "Case studies are in English.": "Los estudios de caso están en inglés.",
-
   // Footer: school pages
   "Student data": "Datos de estudiantes",
   Accessibility: "Accesibilidad",
+
+  // Home page
+  "3D labs for Earth science and geography": "Laboratorios 3D de ciencias de la Tierra y geografía",
+  "{count} models you can turn and change, from plate boundaries to hurricanes. Each lab has steps for students, five check questions, a printable worksheet and teacher notes aligned to NGSS, AP and GCSE. Free to use, with no accounts or ads.":
+    "{count} modelos que puedes girar y cambiar, desde los límites de placas hasta los huracanes. Cada laboratorio tiene pasos para estudiantes, cinco preguntas de comprobación, una hoja de trabajo para imprimir y notas para docentes alineadas con NGSS, AP y GCSE. Es gratis, sin cuentas ni anuncios.",
+  "Browse the labs": "Explora los laboratorios",
+  "Courses for teachers": "Cursos para docentes",
+  "Drag to turn the globe. The clouds are illustrative, not today’s weather.":
+    "Arrastra para girar el globo. Las nubes son ilustrativas, no el tiempo de hoy.",
+  "All {count} case studies": "Los {count} estudios de caso",
+  "Continue where you left off": "Continúa donde lo dejaste",
+  Clear: "Borrar",
+
+  // Home page: subjects
+  "Explore by subject": "Explora por tema",
+  "Search and filter all {count} labs": "Busca y filtra los {count} laboratorios",
+  "{count} labs": "{count} laboratorios",
+
+  // Home page: today
+  " · {count}-day streak": " · racha de {count} días",
+  "Place of the day": "Lugar del día",
+  "Field trip · continue at stop {stop} of {total}":
+    "Salida de campo · continúa en la parada {stop} de {total}",
+  "Field trip · {count} stops": "Salida de campo · {count} paradas",
+  "Daily practice": "Práctica diaria",
+  "Daily 5": "Las 5 del día",
+  "Done today": "Hecho hoy",
+  "Five questions from across the labs, new each day":
+    "Cinco preguntas de todos los laboratorios, nuevas cada día",
+  "Where on Earth?": "¿En qué parte del mundo?",
+  "Find five landscape photographs on a world map":
+    "Ubica cinco fotografías de paisajes en un mapamundi",
+  "World landforms": "Relieve del mundo",
+  "Mountain ranges, deserts, rivers and ocean features on the map":
+    "Cordilleras, desiertos, ríos y relieve oceánico en el mapa",
+  "All practice": "Toda la práctica",
+
+  // 3D views
+  "Checking 3D support": "Comprobando la compatibilidad con 3D",
+  "This browser cannot open a 3D view. The calculations, photographs and teaching notes remain available.":
+    "Este navegador no puede abrir una vista 3D. Los cálculos, las fotografías y las notas de enseñanza siguen disponibles.",
+  "The 3D scene could not load. Your teaching controls and notes are still available.":
+    "No se pudo cargar la escena 3D. Tus controles y notas de enseñanza siguen disponibles.",
+  "Retry 3D view": "Reintentar la vista 3D",
+  "Earth seen from space, as a globe you can drag to turn":
+    "La Tierra vista desde el espacio, como un globo que puedes arrastrar para girarlo",
+
+  // Home page: real places
+  Yosemite: "Yosemite",
+  "Lab model, built from USGS elevation data and aerial photographs":
+    "Modelo del laboratorio, hecho con datos de elevación del USGS y fotografías aéreas",
+  "Yosemite Valley's forested floor between steep granite walls, viewed from Tunnel View.":
+    "El fondo boscoso del valle de Yosemite entre empinadas paredes de granito, visto desde Tunnel View.",
+  "Glaciers deepened and widened a river valley cut in granite, leaving sheer walls and a flat floor. Turn the model to compare it with the photograph, then switch the lab to a valley glacier to watch ice at work.":
+    "Los glaciares ahondaron y ensancharon un valle fluvial excavado en granito, y dejaron paredes verticales y un fondo plano. Gira el modelo para compararlo con la fotografía y luego cambia el laboratorio a un glaciar de valle para ver el hielo en acción.",
+  "Grand Canyon": "Gran Cañón",
+  "Grand Canyon, Arizona": "Gran Cañón, Arizona",
+  "Layered cliffs, mesas and deeply incised valleys of the Grand Canyon in evening light.":
+    "Acantilados en capas, mesetas y valles profundamente encajados del Gran Cañón con la luz del atardecer.",
+  "The Colorado River cut down through layered rock as the land rose. Hard beds stand as cliffs and soft beds wear back into slopes.":
+    "El río Colorado se fue encajando en las rocas en capas a medida que el terreno se elevaba. Las capas duras forman acantilados y las blandas retroceden en laderas.",
+  "The Hawaiian Islands": "Las islas de Hawái",
+  "Lab model, schematic and not to scale": "Modelo del laboratorio, esquemático y sin escala",
+  "Hawaiian islands with greener windward slopes, drier leeward slopes and silvery sunglint on the Pacific.":
+    "Islas de Hawái con laderas de barlovento más verdes, laderas de sotavento más secas y el brillo plateado del sol sobre el Pacífico.",
+  "The Pacific Plate carries each volcano away from a plume of hot mantle, so the islands are older and more worn down toward the northwest.":
+    "La placa del Pacífico aleja cada volcán de una pluma de manto caliente, así que las islas son más antiguas y están más desgastadas hacia el noroeste.",
+  "Real places, rebuilt in 3D": "Lugares reales, reconstruidos en 3D",
+  "Several labs open on real landscapes in the United States. Compare the model with a photograph of the place, then change the model to see how the landscape formed.":
+    "Varios laboratorios se abren en paisajes reales de Estados Unidos. Compara el modelo con una fotografía del lugar y luego cambia el modelo para ver cómo se formó el paisaje.",
+  Places: "Lugares",
+  "3D model in the {lab} lab: {place}": "Modelo 3D del laboratorio {lab}: {place}",
+  Photograph: "Fotografía",
+  "Open {lab}": "Abrir {lab}",
+  "Read the case study": "Lee el estudio de caso",
+
+  // Home page: earthquakes and ENSO
+  "{n} hours ago": "hace {n} horas",
+  "{n} days ago": "hace {n} días",
+  "World map of {count} earthquakes of magnitude 4.5 or more in the past 7 days, with plate boundaries":
+    "Mapamundi con {count} sismos de magnitud 4.5 o más de los últimos 7 días y los límites de placas",
+  "World map of plate boundaries": "Mapamundi de los límites de placas",
+  "Earthquake, sized by magnitude": "Sismo, de tamaño según la magnitud",
+  "Plate boundary": "Límite de placa",
+  "Equal Earth projection": "Proyección Equal Earth",
+  "Earthquakes this week": "Sismos de esta semana",
+  "Every earthquake of magnitude 4.5 or more that the US Geological Survey recorded in the past 7 days. Most line up along plate boundaries, where plates pull apart, collide or slide past each other.":
+    "Todos los sismos de magnitud 4.5 o más que el Servicio Geológico de Estados Unidos registró en los últimos 7 días. La mayoría se alinean a lo largo de los límites de placas, donde las placas se separan, chocan o se deslizan una junto a otra.",
+  "earthquakes of M4.5 or more": "sismos de M4.5 o más",
+  "Strongest: M{mag}, {place}, {ago}.": "El más fuerte: M{mag}, {place}, {ago}.",
+  "The live earthquake feed didn’t load. The map still shows the plate boundaries.":
+    "No se cargó el registro de sismos en vivo. El mapa sigue mostrando los límites de placas.",
+  "Loading the past week’s earthquakes…": "Cargando los sismos de la última semana…",
+  "Live earthquakes on a 3D globe": "Sismos en vivo en un globo 3D",
+  "Plate boundaries lab": "Laboratorio de límites de placas",
+  "El Niño and La Niña now": "El Niño y La Niña ahora",
+  " The tropical Pacific was {value} °C warmer than normal from {season} (the Oceanic Niño Index).":
+    " El Pacífico tropical estuvo {value} °C más cálido de lo normal de {season} (Índice Oceánico de El Niño).",
+  " The tropical Pacific was {value} °C cooler than normal from {season} (the Oceanic Niño Index).":
+    " El Pacífico tropical estuvo {value} °C más frío de lo normal de {season} (Índice Oceánico de El Niño).",
+  "ENSO lab": "Laboratorio de ENOS",
+
+  // Home page: for teachers
+  "Courses by standard": "Cursos por estándar",
+  "Every lab by standard": "Todos los laboratorios por estándar",
+  "Check hand-in codes": "Revisa los códigos de entrega",
+  "Step {n} of {total}": "Paso {n} de {total}",
+  "Every lab can run in Guided mode: students predict, test the idea in the model, explain what happened and answer five questions, then hand in a short code. Here is the {lab} lab.":
+    "Cada laboratorio puede usarse en modo guiado: los estudiantes predicen, ponen a prueba la idea en el modelo, explican lo que pasó y responden cinco preguntas; luego entregan un código corto. Este es el laboratorio {lab}.",
+  "A Guided lab, step by step": "Un laboratorio guiado, paso a paso",
+  "Written before the model opens.": "Se escribe antes de abrir el modelo.",
+  Explore: "Explorar",
+  "The {lab} model": "El modelo de {lab}",
+  "Students change the model to test their prediction.":
+    "Los estudiantes cambian el modelo para poner a prueba su predicción.",
+  Explain: "Explicar",
+  "A claim, the evidence from the model and the reasoning.":
+    "Una afirmación, la evidencia del modelo y el razonamiento.",
+  "Hand in": "Entregar",
+  "Example code: {correct} of {total} correct, prediction and explanation written.":
+    "Código de ejemplo: {correct} de {total} correctas, con la predicción y la explicación escritas.",
+  "No accounts: the code carries the answers, and the checker decodes it.":
+    "Sin cuentas: el código lleva las respuestas y el verificador lo descifra.",
+
+  // Explore
+  "How landscapes change": "Cómo cambian los paisajes",
+  "Read the terrain, follow a river, then explore the work of waves and ice.":
+    "Lee el terreno, sigue un río y luego explora el trabajo de las olas y el hielo.",
+  "Why natural hazards happen": "Por qué ocurren los riesgos naturales",
+  "Start with moving plates, then investigate the processes behind earthquakes, volcanoes and other hazards.":
+    "Empieza con las placas en movimiento y luego investiga los procesos que hay detrás de los sismos, los volcanes y otros riesgos.",
+  "Follow water through a system": "Sigue el agua a través de un sistema",
+  "Connect the water cycle to catchments, river flow and groundwater.":
+    "Relaciona el ciclo del agua con las cuencas, el caudal de los ríos y el agua subterránea.",
+  "Earth, Sun and Moon": "La Tierra, el Sol y la Luna",
+  "Use rotation, tilt and orbital motion to explain patterns in the sky.":
+    "Usa la rotación, la inclinación y el movimiento orbital para explicar los patrones del cielo.",
+  "Labs and case studies": "Laboratorios y estudios de caso",
+  "Find a lab by subject, curriculum or topic, or switch to case studies of real places. Every lab is free to use in class or on your own.":
+    "Encuentra un laboratorio por tema, plan de estudios o asunto, o cambia a los estudios de caso de lugares reales. Todos los laboratorios son gratis, en clase o por tu cuenta.",
+  "Explore collection": "Colección para explorar",
+  "3D labs": "Laboratorios 3D",
+  "Suggested teaching sequence": "Secuencia de enseñanza sugerida",
+  "Browse all labs": "Ver todos los laboratorios",
+  "The labs below follow this teaching order.":
+    "Los laboratorios de abajo siguen este orden de enseñanza.",
+  "Search this collection": "Busca en esta colección",
+  "Search a topic or place": "Busca un tema o un lugar",
+  Subject: "Tema",
+  "All subjects": "Todos los temas",
+  Curriculum: "Plan de estudios",
+  "All curricula": "Todos los planes de estudio",
+  Region: "Región",
+  "All regions": "Todas las regiones",
+  UK: "Reino Unido",
+  Shared: "Otros lugares",
+  "East Asia": "Asia oriental",
+  "South Asia": "Asia meridional",
+  Pacific: "Pacífico",
+  "{count} lab": "{count} laboratorio",
+  "{count} case study": "{count} estudio de caso",
+  "{count} case studies": "{count} estudios de caso",
+  " matching “{query}”": " que coinciden con “{query}”",
+  "Your quiz score {correct}/{total}": "Tu puntuación en el cuestionario: {correct}/{total}",
+  "No matches for these filters.": "No hay resultados con estos filtros.",
+  "Clear filters": "Borrar filtros",
+
+  // Search page
+  seasons: "estaciones",
+  hurricanes: "huracanes",
+  "Search labs, case studies, places, glossary terms and teacher notes, or type a standard such as MS-ESS2-2 or APES 4.1 to find the labs for it. Press / to focus the search box.":
+    "Busca laboratorios, estudios de caso, lugares, términos del glosario y notas para docentes, o escribe un estándar como MS-ESS2-2 o APES 4.1 para encontrar sus laboratorios. Pulsa / para ir al cuadro de búsqueda.",
+  "Seasons, Grand Canyon, Coriolis, San Andreas…": "Estaciones, Gran Cañón, Coriolis, San Andrés…",
+  "No results found.": "No se encontraron resultados.",
+  "Try a subject, landform or place name.":
+    "Prueba con un tema, una forma del relieve o el nombre de un lugar.",
+  "Explore labs": "Explorar laboratorios",
+  "Capital {city}. ": "Capital: {city}. ",
+  Tools: "Herramientas",
+  "Full expectation on nextgenscience.org": "La expectativa completa en nextgenscience.org",
+
+  // Not found and subject pages
+  "Earth from space: the sunlit Blue Marble behind empty ocean.":
+    "La Tierra desde el espacio: la Canica Azul iluminada por el Sol detrás de un océano vacío.",
+  "This coordinate is empty ocean.": "En esta coordenada solo hay océano.",
+  "We couldn’t find that page. It may have moved, or the link may have a typo. Pick a lab or go back to the home page.":
+    "No encontramos esa página. Puede que se haya movido o que el enlace tenga un error. Elige un laboratorio o vuelve a la página de inicio.",
+  Home: "Inicio",
+  "Explore how Earth’s motion and its relationship with the Sun and Moon produce days, seasons, phases and eclipses.":
+    "Explora cómo el movimiento de la Tierra y su relación con el Sol y la Luna producen los días, las estaciones, las fases y los eclipses.",
+  "Look inside Earth and follow the movement of tectonic plates to understand how oceans open and mountain belts form.":
+    "Mira el interior de la Tierra y sigue el movimiento de las placas tectónicas para entender cómo se abren los océanos y se forman las cordilleras.",
+  "Investigate how sunlight, air pressure and circulation shape weather and the world’s broad climate patterns.":
+    "Investiga cómo la luz solar, la presión del aire y la circulación dan forma al tiempo y a los grandes patrones del clima mundial.",
+  "Trace water and carbon through connected stores, then compare the behavior of rivers, oceans and catchments.":
+    "Sigue el agua y el carbono a través de reservas conectadas y luego compara el comportamiento de ríos, océanos y cuencas.",
+  "Examine how rivers, waves, glaciers and rock deformation shape the land around us.":
+    "Examina cómo los ríos, las olas, los glaciares y la deformación de las rocas modelan el terreno que nos rodea.",
+  "Inspect rock textures and soil profiles, and compare the processes that break down, transport and transform their material.":
+    "Observa las texturas de las rocas y los perfiles de suelo, y compara los procesos que descomponen, transportan y transforman su material.",
+  "Explore what drives earthquakes, eruptions, tsunamis and storms, and separate the physical process from its local impacts.":
+    "Explora qué provoca los sismos, las erupciones, los tsunamis y las tormentas, y distingue el proceso físico de sus efectos locales.",
+  "Build confidence with contours, coordinates and projections by comparing each map with the terrain or globe it represents.":
+    "Gana confianza con las curvas de nivel, las coordenadas y las proyecciones al comparar cada mapa con el terreno o el globo que representa.",
+  "{count} interactive lab": "{count} laboratorio interactivo",
+  "{count} interactive labs": "{count} laboratorios interactivos",
+  "There are no labs in this subject yet. Try Explore to find another topic.":
+    "Todavía no hay laboratorios en este tema. Prueba Explorar para encontrar otro.",
+  "Labs in {subject}": "Laboratorios de {subject}",
+
+  // Page tips
+  "Field trip": "Salida de campo",
+  "Press Next or the → key to fly to the next stop; ← goes back.":
+    "Pulsa Siguiente o la tecla → para volar a la siguiente parada; ← regresa.",
+  "The colored box is the one fact to remember from each stop.":
+    "El recuadro de color es el dato que debes recordar de cada parada.",
+  "Open the lab to see the process at work, set up for that place.":
+    "Abre el laboratorio para ver el proceso en acción, preparado para ese lugar.",
+  "Your progress is kept on this device, so you can continue later.":
+    "Tu avance se guarda en este dispositivo, así que puedes continuar más tarde.",
+  "Pick a trip, or search for a place or word to jump straight to a stop.":
+    "Elige una salida, o busca un lugar o una palabra para ir directo a una parada.",
+  "The bar on each card shows how far along you are.":
+    "La barra de cada tarjeta muestra cuánto has avanzado.",
+  "Look for clues in the photo: rock, ice, plants, coast and sky.":
+    "Busca pistas en la foto: rocas, hielo, plantas, costa y cielo.",
+  "Click the map to place a guess; you can move it before locking it in.":
+    "Haz clic en el mapa para marcar tu respuesta; puedes moverla antes de confirmarla.",
+  "Only your first game each day counts toward your streak.":
+    "Solo tu primer juego de cada día cuenta para tu racha.",
+  "Study first: click a name to fly to it on the map.":
+    "Primero estudia: haz clic en un nombre para volar hasta él en el mapa.",
+  "In Quiz and Speed round, click where the named feature is. Large features accept a wide area.":
+    "En Cuestionario y Ronda rápida, haz clic donde está el elemento nombrado. Los elementos grandes aceptan un área amplia.",
+  "Use the filters to practice one type of feature or an easier level.":
+    "Usa los filtros para practicar un tipo de elemento o un nivel más fácil.",
+  "The Daily 5 and Where on Earth? are the same for everyone each day.":
+    "Las 5 del día y ¿En qué parte del mundo? son iguales para todos cada día.",
+  "Do either one each day to keep your streak going.":
+    "Haz cualquiera de los dos cada día para mantener tu racha.",
+  "Points, levels and streaks stay in this browser only.":
+    "Los puntos, niveles y rachas se quedan solo en este navegador.",
+  "Open ‘Basemap and optional teaching layers’ to add plates, rivers, currents or live day and night.":
+    "Abre «Mapa base y capas didácticas opcionales» para añadir placas, ríos, corrientes o el día y la noche en vivo.",
+  "Use Measure km or Measure km² and click points on the map.":
+    "Usa Medir km o Medir km² y haz clic en puntos del mapa.",
+  "Copy view link to share exactly what you see, including layers.":
+    "Copia el enlace de la vista para compartir exactamente lo que ves, con las capas.",
+  "Search for a place, then compare it with another side by side.":
+    "Busca un lugar y luego compáralo con otro lado a lado.",
+  "Open a lab from ‘Read the evidence’ to explain what the place shows.":
+    "Abre un laboratorio desde «Lee la evidencia» para explicar lo que muestra el lugar.",
+  "Filter the labs by subject or age, or search by topic.":
+    "Filtra los laboratorios por tema o edad, o busca por asunto.",
+  "New here? Start with a field trip, then open the labs it links to.":
+    "¿Eres nuevo? Empieza con una salida de campo y luego abre los laboratorios que enlaza.",
+  "Try today’s Daily 5 to keep a streak going.":
+    "Prueba Las 5 del día de hoy para mantener una racha.",
+  "Every lab has its own keyboard shortcuts: press ? inside a lab.":
+    "Cada laboratorio tiene sus propios atajos de teclado: pulsa ? dentro de un laboratorio.",
+  "Open or close this help": "Abrir o cerrar esta ayuda",
+  "Previous or next stop on a field trip": "Parada anterior o siguiente en una salida de campo",
+  "Close this panel": "Cerrar este panel",
+  "Tips for this page": "Consejos para esta página",
+  "Tips: {page}": "Consejos: {page}",
+  "Close tips": "Cerrar consejos",
+  "New to Geolens? ": "¿Eres nuevo en Geolens? ",
+  "Start with a field trip": "Empieza con una salida de campo",
+
+  // Page tips
+  "Keyboard shortcuts": "Atajos de teclado",
+
+  // Map skills page
+  "Map skills": "Destrezas cartográficas",
+  "Practice map skills in 3D: contours, latitude and longitude, map projections and grid references, then a hydrograph and a soil texture triangle. Many map questions in Earth-science and geography tests start with contours, so begin there. To browse with photos, open the ":
+    "Practica destrezas cartográficas en 3D: curvas de nivel, latitud y longitud, proyecciones y coordenadas de cuadrícula, y luego un hidrograma y un triángulo de textura del suelo. Muchas preguntas de mapas en los exámenes de ciencias de la Tierra y geografía empiezan con las curvas de nivel, así que comienza por ahí. Para explorar con fotos, abre la ",
+  "Skills subject page": "página del tema Destrezas",
+  "Skills labs in other subjects": "Laboratorios de destrezas en otros temas",
+
+  // About page
+  "About Geolens": "Acerca de Geolens",
+  "Geolens is a free collection of interactive 3D models for learning geography and Earth science. Students can examine a process from different angles, change its conditions and connect what they see to a real landscape.":
+    "Geolens es una colección gratuita de modelos 3D interactivos para aprender geografía y ciencias de la Tierra. Los estudiantes pueden observar un proceso desde distintos ángulos, cambiar sus condiciones y relacionar lo que ven con un paisaje real.",
+  "Teachers and school geography clubs can use the models with teaching notes, case studies and discussion questions. Everything is free, with no account, ads or paywall.":
+    "Los docentes y los clubes escolares de geografía pueden usar los modelos con notas de enseñanza, estudios de caso y preguntas para debatir. Todo es gratis, sin cuenta, anuncios ni pagos.",
+  "Li Zeyu examining a rock outcrop in the field.":
+    "Li Zeyu examina un afloramiento rocoso en el campo.",
+  "Creator and educator": "Creador y educador",
+  "Earth science educator and science communication enthusiast":
+    "Educador de ciencias de la Tierra y entusiasta de la divulgación científica",
+  "Li Zeyu is the founder and president of the geography club at Shanghai Pinghe School and a member of the IB Class of 2028. Through Geolens, he works to make Earth processes easier for students to investigate and explain.":
+    "Li Zeyu es el fundador y presidente del club de geografía de Shanghai Pinghe School y estudiante de la promoción IB de 2028. Con Geolens trabaja para que a los estudiantes les resulte más fácil investigar y explicar los procesos de la Tierra.",
+  "As a student docent at the Shanghai Natural History Museum, he also shares science with museum visitors. Geolens turns that interest in teaching and public science into something students, teachers and geography clubs can use together.":
+    "Como guía estudiantil del Museo de Historia Natural de Shanghái, también comparte la ciencia con los visitantes. Geolens convierte ese interés por la enseñanza y la divulgación en algo que estudiantes, docentes y clubes de geografía pueden usar juntos.",
+  "Each lab pairs an interactive model with explanations, photographs and teaching prompts, so an unfamiliar process becomes something a student can investigate and describe.":
+    "Cada laboratorio combina un modelo interactivo con explicaciones, fotografías y sugerencias para enseñar, para que un proceso desconocido se convierta en algo que un estudiante pueda investigar y describir.",
+  "Personal website": "Sitio web personal",
+  "Using Geolens in a lesson": "Geolens en una clase",
+  "Start with something students can see, then use a model to test their explanation. Curriculum filters help teachers find topics, and the teaching notes offer prompts to adapt for a class or a geography club meeting.":
+    "Empieza con algo que los estudiantes puedan ver y luego usa un modelo para poner a prueba su explicación. Los filtros por plan de estudios ayudan a encontrar temas, y las notas de enseñanza ofrecen sugerencias para adaptar a una clase o a una reunión del club de geografía.",
+  "Browse teaching resources →": "Ver recursos para enseñar →",
+  "Sources and reuse": "Fuentes y reutilización",
+  "The labs draw on resources from NASA, USGS, the British Geological Survey, NOAA and the Met Office. Original models, text and diagrams are shared under":
+    "Los laboratorios se basan en recursos de la NASA, el USGS, el Servicio Geológico Británico, la NOAA y la Met Office. Los modelos, textos y diagramas originales se comparten con la licencia",
+  ", so they can be used for non-commercial teaching with attribution.":
+    ", así que pueden usarse para enseñar sin fines comerciales, citando la fuente.",
+  "Photographs and datasets keep their own credits and licenses.":
+    "Las fotografías y los conjuntos de datos conservan sus propios créditos y licencias.",
+  "collects those details in one place. Read our": "reúne esos datos en un solo lugar. Lee nuestra",
+  "privacy information": "información de privacidad",
+  "for details about external maps, weather and video services.":
+    "para saber más sobre los servicios externos de mapas, tiempo y video.",
+
+  // Privacy page
+  "How Geolens handles your data": "Cómo trata Geolens tus datos",
+  "Geolens is free to use. There is no login, paywall, advertising or sponsorship. We do not keep student work, scores or class lists.":
+    "Geolens es gratis. No hay inicio de sesión, pagos, publicidad ni patrocinio. No guardamos trabajos de estudiantes, puntuaciones ni listas de clase.",
+  "Lab settings (such as tilt, date, viscosity or labels) are kept only in the page address and in your browser. Copy the link to share a setup. None of it is sent to a server.":
+    "Los ajustes de los laboratorios (como la inclinación, la fecha, la viscosidad o las etiquetas) se guardan solo en la dirección de la página y en tu navegador. Copia el enlace para compartir una configuración. Nada de eso se envía a un servidor.",
+  "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, glossary practice marks and the labs you opened recently are saved only in this browser, so a student can pick up where they left off on the same device. They are never sent to a server. Pages and files you open are also kept by your browser so they still work without a connection. Start again in a lab’s Check tab clears the visible answers but keeps the first answer to each question, which the hand-in code records; clearing the site’s data removes everything.":
+    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, el nombre que un estudiante escribe en una ficha de entrega, las marcas de práctica del glosario y los laboratorios que abriste hace poco se guardan solo en este navegador, para que un estudiante pueda continuar donde lo dejó en el mismo dispositivo. Nunca se envían a un servidor. Tu navegador también guarda las páginas y los archivos que abres para que funcionen sin conexión. «Empezar de nuevo» en la pestaña Comprobar de un laboratorio borra las respuestas visibles, pero conserva la primera respuesta de cada pregunta, que registra el código de entrega; al borrar los datos del sitio se elimina todo.",
+  "We do not track what students do. There is no analytics software recording clicks.":
+    "No rastreamos lo que hacen los estudiantes. No hay ningún programa de analítica que registre los clics.",
+  "A hand-in code is made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and explanation were written, but no name and no written text. It reaches a teacher only if the student hands it over, and the teacher’s checker decodes it in the teacher’s own browser.":
+    "El código de entrega se crea en el dispositivo del estudiante. Registra el laboratorio, la fecha, la primera respuesta a cada pregunta de Comprobar y si se escribieron una predicción y una explicación, pero ningún nombre ni texto escrito. Solo llega a un docente si el estudiante se lo entrega, y el verificador del docente lo descifra en el propio navegador del docente.",
+  "The site is hosted on Vercel, which handles each request and may keep short-lived server logs to run and protect the service. Geolens itself sets no tracking cookies.":
+    "El sitio está alojado en Vercel, que atiende cada solicitud y puede conservar registros breves del servidor para operar y proteger el servicio. Geolens no instala cookies de rastreo.",
+  "Maps load tiles from OpenFreeMap / OpenStreetMap, and relief and ocean-depth maps load elevation tiles from the Terrain Tiles open dataset on Amazon Web Services. The live-weather tool loads forecasts from the National Weather Service for places in the United States and from Open-Meteo elsewhere. When you open a live-data panel in a lab, tide predictions come from NOAA Tides & Currents and river readings from USGS Water Data; the ENSO update is fetched from NOAA by Geolens itself. Like any web request, these share your IP address with those services. If the map tiles fail to load, the atlas shows a simple Natural Earth coastline built into the site.":
+    "Los mapas cargan teselas de OpenFreeMap / OpenStreetMap, y los mapas de relieve y de profundidad del océano cargan teselas de elevación del conjunto de datos abiertos Terrain Tiles en Amazon Web Services. La herramienta de El tiempo en vivo carga pronósticos del Servicio Meteorológico Nacional para lugares de Estados Unidos y de Open-Meteo para el resto. Cuando abres un panel de datos en vivo en un laboratorio, las predicciones de mareas vienen de NOAA Tides & Currents y las lecturas de los ríos de USGS Water Data; la actualización de ENOS la obtiene de la NOAA el propio Geolens. Como cualquier solicitud web, estas comparten tu dirección IP con esos servicios. Si las teselas del mapa no cargan, el atlas muestra una costa sencilla de Natural Earth incluida en el sitio.",
+  "Fonts (Fraunces, Geist and Geist Mono) are served by Geolens itself, so they still load where Google Fonts is blocked.":
+    "Las fuentes tipográficas (Fraunces, Geist y Geist Mono) las sirve el propio Geolens, así que cargan aunque Google Fonts esté bloqueado.",
+  "Some labs include a film from youtube-nocookie.com, YouTube’s privacy-enhanced mode. Until you press play, a film is a plain panel: nothing is requested from YouTube or Google. Pressing play loads YouTube’s player, and Google’s privacy terms apply to it. You do not need a YouTube account.":
+    "Algunos laboratorios incluyen un video de youtube-nocookie.com, el modo de privacidad mejorada de YouTube. Hasta que pulsas reproducir, el video es un panel sencillo: no se pide nada a YouTube ni a Google. Al pulsar reproducir se carga el reproductor de YouTube, al que se aplican las condiciones de privacidad de Google. No necesitas una cuenta de YouTube.",
+  "“Share to Google Classroom” is an ordinary link to Google Classroom’s share page. Geolens loads no Google code for it, and nothing goes to Google unless you follow the link; Google then receives the address of the page you are sharing, and Google’s own privacy terms apply there.":
+    "«Compartir en Google Classroom» es un enlace normal a la página para compartir de Google Classroom. Geolens no carga ningún código de Google para ello, y nada llega a Google a menos que sigas el enlace; entonces Google recibe la dirección de la página que compartes y se aplican allí sus propias condiciones de privacidad.",
+  "Questions:": "Preguntas:",
+  "Write to": "Escribe a",
+  ", or": " o",
+  "See also": "Consulta también",
+  and: "y",
+
+  // Accessibility statement
+  "Accessibility statement": "Declaración de accesibilidad",
+  "Geolens aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, the standard most US school districts use when they review a website. This page says what works today, what does not work yet, and how to tell us about a problem.":
+    "Geolens busca cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 en el nivel AA, el estándar que usan la mayoría de los distritos escolares de Estados Unidos al revisar un sitio web. Esta página explica qué funciona hoy, qué todavía no y cómo avisarnos de un problema.",
+  "What works": "Qué funciona",
+  "Links, buttons and other controls can be reached and used with a keyboard, and a Skip to content link comes first on each page.":
+    "Los enlaces, botones y demás controles se pueden alcanzar y usar con el teclado, y cada página empieza con un enlace para saltar al contenido.",
+  "In every lab the 3D view takes keyboard focus. The arrow keys turn and tilt the model, + and − zoom, and 0 resets the view. Each model has a short text description that a screen reader reads when the view takes focus, and the numbers a lab calculates appear as text, not only in the picture.":
+    "En cada laboratorio, la vista 3D recibe el foco del teclado. Las flechas giran e inclinan el modelo, + y − acercan y alejan, y 0 restablece la vista. Cada modelo tiene una breve descripción en texto que el lector de pantalla lee cuando la vista recibe el foco, y los números que calcula un laboratorio aparecen como texto, no solo en la imagen.",
+  "Text and controls are checked against the AA color contrast levels in both the dark and the light theme.":
+    "El texto y los controles se comprueban con los niveles de contraste de color AA en el tema oscuro y en el claro.",
+  "Labs start paused. When a device asks for reduced motion, the site’s animations and transitions are cut back.":
+    "Los laboratorios empiezan en pausa. Cuando un dispositivo pide menos movimiento, el sitio reduce sus animaciones y transiciones.",
+  "Photographs have text descriptions. Pages mark their language, so a screen reader reads a lab in Spanish with a Spanish voice.":
+    "Las fotografías tienen descripciones en texto. Las páginas indican su idioma, así que un lector de pantalla lee un laboratorio en español con una voz en español.",
+  "Pages adapt to phone and tablet screens.":
+    "Las páginas se adaptan a las pantallas de teléfonos y tabletas.",
+  "Known limits": "Limitaciones conocidas",
+  "A 3D model is a picture. Its description and the numbers give the main points, but some patterns are easier to see than to read.":
+    "Un modelo 3D es una imagen. Su descripción y los números dan las ideas principales, pero algunos patrones son más fáciles de ver que de leer.",
+  "The interactive maps (the Atlas, the World map studio and the earthquake globe) are hard to use without a mouse or without sight. The earthquake tool also lists its events as text.":
+    "Los mapas interactivos (el Atlas, el Estudio de mapamundi y el globo de sismos) son difíciles de usar sin ratón o sin la vista. La herramienta de sismos también presenta sus eventos como texto.",
+  "Films are YouTube videos made by other producers. They are in English, and their captions are YouTube’s.":
+    "Los videos son de YouTube y los hicieron otros productores. Están en inglés, y sus subtítulos son los de YouTube.",
+  "How we check": "Cómo lo comprobamos",
+  "We run automated checks (axe-core, with the WCAG 2.1 A and AA rules) on the main pages in both themes, use the site with a keyboard alone, and check color contrast. We have not yet tested with a screen reader on a Chromebook (ChromeVox) or an iPad (VoiceOver), the devices most students use.":
+    "Hacemos pruebas automáticas (axe-core, con las reglas A y AA de WCAG 2.1) en las páginas principales con ambos temas, usamos el sitio solo con el teclado y comprobamos el contraste de color. Todavía no lo hemos probado con un lector de pantalla en una Chromebook (ChromeVox) ni en un iPad (VoiceOver), los dispositivos que usan la mayoría de los estudiantes.",
+  "Tell us about a problem": "Avísanos de un problema",
+  "If something does not work for you or your students, write to":
+    "Si algo no funciona para ti o para tus estudiantes, escribe a",
+  "with the page address and what happened.": "con la dirección de la página y lo que pasó.",
+  "Last reviewed November 28, 2026. See also":
+    "Última revisión: 28 de noviembre de 2026. Consulta también",
+  "Student data, COPPA and FERPA": "Datos de estudiantes, COPPA y FERPA",
+  "Geolens is built so that a school can use it without sharing student data. Students do not create accounts or log in, and Geolens has no database: nothing a student types or answers is sent to Geolens.":
+    "Geolens está hecho para que una escuela pueda usarlo sin compartir datos de estudiantes. Los estudiantes no crean cuentas ni inician sesión, y Geolens no tiene base de datos: nada de lo que un estudiante escribe o responde se envía a Geolens.",
+  "What stays on the student’s device": "Qué se queda en el dispositivo del estudiante",
+  "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, practice results, field-trip progress and recently opened labs are saved only in that browser, so the student can carry on later on the same device. Clearing the site’s data in the browser removes them.":
+    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, el nombre que un estudiante escribe en una ficha de entrega, los resultados de práctica, el avance en las salidas de campo y los laboratorios abiertos hace poco se guardan solo en ese navegador, para que el estudiante pueda seguir más tarde en el mismo dispositivo. Al borrar los datos del sitio en el navegador, se eliminan.",
+  "A hand-in code is also made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and an explanation were written. It contains no name and no written text. The student gives it to the teacher, and the teacher decodes it in the teacher’s own browser; Geolens never receives it.":
+    "El código de entrega también se crea en el dispositivo del estudiante. Registra el laboratorio, la fecha, la primera respuesta a cada pregunta de Comprobar y si se escribieron una predicción y una explicación. No contiene ningún nombre ni texto escrito. El estudiante se lo da al docente, y el docente lo descifra en su propio navegador; Geolens nunca lo recibe.",
+  "The Children’s Online Privacy Protection Act covers websites that collect personal information from children under 13. Geolens does not collect names, email addresses, photos, voice recordings or any other personal information from students; a name typed on a hand-in slip stays in that browser. Geolens uses no advertising, no analytics and no tracking cookies.":
+    "La Ley de Protección de la Privacidad Infantil en Internet (COPPA) se aplica a los sitios web que recopilan información personal de menores de 13 años. Geolens no recopila nombres, direcciones de correo, fotos, grabaciones de voz ni ninguna otra información personal de los estudiantes; un nombre escrito en una ficha de entrega se queda en ese navegador. Geolens no usa publicidad, analítica ni cookies de rastreo.",
+  "Like any website, a device’s IP address reaches the host (Vercel), and reaches an outside service such as a map or weather service when a page uses it. Geolens does not use IP addresses to identify or follow anyone. The":
+    "Como en cualquier sitio web, la dirección IP de un dispositivo llega al servicio de alojamiento (Vercel), y llega a un servicio externo, como uno de mapas o del tiempo, cuando una página lo usa. Geolens no usa las direcciones IP para identificar ni seguir a nadie. La",
+  "privacy page": "página de privacidad",
+  "lists every outside service. Films load nothing from YouTube until someone presses play.":
+    "enumera todos los servicios externos. Los videos no cargan nada de YouTube hasta que alguien pulsa reproducir.",
+  "The Family Educational Rights and Privacy Act protects students’ education records. Geolens does not receive, keep or have access to education records: it stores no grades, no names and no student work. Hand-in codes, worksheets or screenshots that a teacher collects stay in the school’s own systems, under the school’s own policies.":
+    "La Ley de Derechos Educativos y Privacidad Familiar (FERPA) protege los expedientes educativos de los estudiantes. Geolens no recibe ni guarda expedientes educativos, ni tiene acceso a ellos: no almacena calificaciones, nombres ni trabajos de estudiantes. Los códigos de entrega, las hojas de trabajo o las capturas de pantalla que reúne un docente se quedan en los sistemas de la escuela, bajo sus propias políticas.",
+  "For a district review": "Para una revisión del distrito",
+  "If your district needs this information in its own form or questionnaire, write to":
+    "Si tu distrito necesita esta información en su propio formulario o cuestionario, escribe a",
+  "This page describes how Geolens works; it is not legal advice. Last reviewed November 28, 2026. See also":
+    "Esta página describe cómo funciona Geolens; no es asesoría legal. Última revisión: 28 de noviembre de 2026. Consulta también",
+
+  // Image credits page
+  "These photographs and scientific images help connect the models to real places and observations. Their original authors, source pages and reuse terms are collected here. Cropping and resizing are recorded in each credit.":
+    "Estas fotografías e imágenes científicas ayudan a relacionar los modelos con lugares y observaciones reales. Aquí se reúnen sus autores originales, las páginas de origen y las condiciones de reutilización. Cada crédito indica si la imagen se recortó o se redimensionó.",
+  "The creator portrait is supplied by Li Zeyu. Earth surface textures use NASA Blue Marble imagery; other dataset and texture sources are included in the relevant lab references. Relief and ocean-depth maps use the":
+    "El retrato del creador lo proporciona Li Zeyu. Las texturas de la superficie terrestre usan imágenes Blue Marble de la NASA; las demás fuentes de datos y texturas aparecen en las referencias de cada laboratorio. Los mapas de relieve y de profundidad del océano usan los",
+  "elevation data listed below": "datos de elevación que se indican abajo",
+  "Find an image credit": "Busca un crédito de imagen",
+  "Find a subject, place or photographer": "Busca un tema, un lugar o un fotógrafo",
+  "{count} image records": "{count} registros de imágenes",
+  "View image": "Ver imagen",
+  "Original source": "Fuente original",
+  "Reuse terms": "Condiciones de reutilización",
+  "Map elevation data": "Datos de elevación de los mapas",
+  "The shaded relief and the ocean-depth colors on Geolens maps are drawn in the browser from the":
+    "El relieve sombreado y los colores de profundidad del océano de los mapas de Geolens se dibujan en el navegador a partir del conjunto de datos abiertos",
+  " open dataset, made by Mapzen’s Joerd project and hosted by the Amazon Web Services Open Data program. Ocean depths come mainly from ETOPO1, a global model with a point about every 2 km, so they show the main shapes of the sea floor but not the detail a navigation chart needs. The dataset’s sources ask for this":
+    ", creado por el proyecto Joerd de Mapzen y alojado por el programa de datos abiertos de Amazon Web Services. Las profundidades del océano vienen sobre todo de ETOPO1, un modelo global con un punto cada 2 km aproximadamente, así que muestran las formas principales del fondo marino, pero no el detalle que necesita una carta náutica. Las fuentes del conjunto de datos piden esta",
+  attribution: "atribución",
+
+  // Practice: Daily 5
+  "← Practice": "← Practicar",
+  "You scored {score} / 5 earlier today. Play again for fun: points only count once a day.":
+    "Hoy ya obtuviste {score} / 5. Juega otra vez por diversión: los puntos solo cuentan una vez al día.",
+  "Five questions from across the labs, the same for everyone today.":
+    "Cinco preguntas de todos los laboratorios, las mismas para todos hoy.",
+  Progress: "Avance",
+  "Question {n}": "Pregunta {n}",
+  "Question {n}: correct": "Pregunta {n}: correcta",
+  "Question {n}: incorrect": "Pregunta {n}: incorrecta",
+  "Today's result": "Resultado de hoy",
+  "A perfect score. Come back tomorrow for five more.":
+    "¡Puntuación perfecta! Vuelve mañana para cinco más.",
+  "Open a lab below to see why, then come back tomorrow for five new questions.":
+    "Abre un laboratorio de abajo para ver por qué y vuelve mañana para cinco preguntas nuevas.",
+  "Next: Where on Earth?": "Siguiente: ¿En qué parte del mundo?",
+  "Question {n} of {total} · from {lab}": "Pregunta {n} de {total} · de {lab}",
+  "Answer choices": "Opciones de respuesta",
+  "Correct. ": "Correcto. ",
+  "Not quite. ": "No exactamente. ",
+  "See my result": "Ver mi resultado",
+  "Next question": "Siguiente pregunta",
+
+  // Practice hub
+  "Everyone gets the same challenges each day. Your streak and points stay on this device: there is no account and nothing is sent anywhere.":
+    "Todos reciben los mismos retos cada día. Tu racha y tus puntos se quedan en este dispositivo: no hay cuenta y no se envía nada a ningún lado.",
+  "Your progress": "Tu avance",
+  "Level {n}": "Nivel {n}",
+  "Grain of sand": "Grano de arena",
+  Pebble: "Guijarro",
+  Cobble: "Canto rodado",
+  Boulder: "Bloque",
+  Outcrop: "Afloramiento",
+  Continent: "Continente",
+  "Points toward the next level": "Puntos para el siguiente nivel",
+  "{xp} / {next} points": "{xp} / {next} puntos",
+  "{xp} points": "{xp} puntos",
+  "day streak": "días de racha",
+  "of 2 done today": "de 2 hechos hoy",
+  "Five quick questions from across the labs, new every day.":
+    "Cinco preguntas rápidas de todos los laboratorios, nuevas cada día.",
+  "Done today: {score} / 5": "Hecho hoy: {score} / 5",
+  "New today": "Nuevo hoy",
+  "Five landscape photos. Pin each one on the map: the closer you are, the more points.":
+    "Cinco fotos de paisajes. Marca cada una en el mapa: cuanto más cerca, más puntos.",
+  "Done today: {points} points": "Hecho hoy: {points} puntos",
+  "Learn and test the world's great mountain ranges, deserts, rivers and ocean features on the map.":
+    "Aprende y pon a prueba en el mapa las grandes cordilleras, desiertos, ríos y formas del relieve oceánico del mundo.",
+  "Practice any time": "Practica cuando quieras",
+  "Visit it on its field trip": "Visítalo en su salida de campo",
+
+  // Field trips list
+  "Each stop flies you to a real place, shows it in a photograph and explains what you see. Then open the 3D lab, already set up for that place, to see the process at work.":
+    "Cada parada te lleva volando a un lugar real, te lo muestra en una fotografía y explica lo que ves. Luego abre el laboratorio 3D, ya preparado para ese lugar, para ver el proceso en acción.",
+  "Search field trips and stops": "Busca salidas de campo y paradas",
+  "Search trips and stops: a place, a landform or a word (e.g. delta, Iceland)":
+    "Busca salidas y paradas: un lugar, una forma del relieve o una palabra (p. ej., delta, Islandia)",
+  "{count} matching stops": "{count} paradas coinciden",
+  "No stops match that search.": "Ninguna parada coincide con esa búsqueda.",
+  "{place} · {trip}, stop {n}": "{place} · {trip}, parada {n}",
+  Completed: "Completada",
+  "+ {count} more stops": "+ {count} paradas más",
+  "{trip}: {seen} of {total} stops visited": "{trip}: {seen} de {total} paradas visitadas",
+  "{count} stops": "{count} paradas",
+  Continue: "Continuar",
+  Start: "Empezar",
+
+  // Field trip page
+  "← All field trips": "← Todas las salidas de campo",
+  "Check your understanding": "Comprueba lo que aprendiste",
+  "Stop {n} of {total}": "Parada {n} de {total}",
+  "Map of {trip}": "Mapa de {trip}",
+  "Open the lab: {lab}": "Abre el laboratorio: {lab}",
+  "Field trip stops": "Paradas de la salida de campo",
+  Back: "Atrás",
+  "← → keys": "teclas ← →",
+  Finish: "Terminar",
+  Next: "Siguiente",
+  "Look back at the stops and try again.": "Repasa las paradas e inténtalo de nuevo.",
+  "Back to the last stop": "Volver a la última parada",
+  "Choose another trip": "Elige otra salida",
+
+  // Practice: Where on Earth?
+  "Today's photos": "Fotos de hoy",
+  "Practice round": "Ronda de práctica",
+  "Photo {n} of {total} · {points} points": "Foto {n} de {total} · {points} puntos",
+  "Today's score": "Puntuación de hoy",
+  "Practice score": "Puntuación de práctica",
+  "Only your first score each day counts toward points and your streak.":
+    "Solo tu primera puntuación de cada día cuenta para los puntos y la racha.",
+  "See it on the field trip: {stop}": "Míralo en la salida de campo: {stop}",
+  "{points} pts": "{points} pts",
+  "Play five more (practice)": "Juega cinco más (práctica)",
+  "A landscape photograph to locate": "Una fotografía de paisaje para ubicar",
+  "{points} points": "{points} puntos",
+  "{km} km away. This is {place}.": "A {km} km. Este lugar es {place}.",
+  "See my score": "Ver mi puntuación",
+  "Next photo": "Siguiente foto",
+  "Look for clues: rock, ice, vegetation, coast or sky. Then click the map where you think the photo was taken.":
+    "Busca pistas: rocas, hielo, vegetación, costa o cielo. Luego haz clic en el mapa donde crees que se tomó la foto.",
+  "Lock in my guess": "Confirmar mi respuesta",
+  "Click the map to guess": "Haz clic en el mapa para responder",
+  "World map: click to place your guess": "Mapamundi: haz clic para marcar tu respuesta",
+
+  // Practice: World landforms
+  Easy: "Fácil",
+  Medium: "Media",
+  Hard: "Difícil",
+  Mode: "Modo",
+  Study: "Estudiar",
+  Quiz: "Cuestionario",
+  "Speed round": "Ronda rápida",
+  "Feature types": "Tipos de elementos",
+  Difficulty: "Dificultad",
+  "Open the related lab": "Abre el laboratorio relacionado",
+  "World map of physical features": "Mapamundi de elementos físicos",
+  "No features match these filters.": "Ningún elemento coincide con estos filtros.",
+  "Time's up": "Se acabó el tiempo",
+  Finished: "Terminado",
+  "found in 60 seconds": "encontrados en 60 segundos",
+  "found on the map": "encontrados en el mapa",
+  "Play again": "Jugar otra vez",
+  "{count} found": "{count} encontrados",
+  "Question {n} of {total} · {right} right": "Pregunta {n} de {total} · {right} correctas",
+  "Click on the map: {kind}": "Haz clic en el mapa: {kind}",
+  "Correct!": "¡Correcto!",
+  "Not quite: about {km} km from its center.": "No exactamente: a unos {km} km de su centro.",
+  "World map: click where the named feature is":
+    "Mapamundi: haz clic donde está el elemento nombrado",
+  "Mountain ranges": "Cordilleras",
+  Deserts: "Desiertos",
+  "Rivers and deltas": "Ríos y deltas",
+  "Ocean features": "Relieve oceánico",
+  Lakes: "Lagos",
+  "Plateaus and rifts": "Mesetas y rifts",
+  "Volcanoes and hotspots": "Volcanes y puntos calientes",
+  Asia: "Asia",
+  Europe: "Europa",
+  Oceania: "Oceanía",
+  Oceans: "Océanos",
+  "Raised by India's collision with Asia; home to Everest.":
+    "Levantado por el choque de la India con Asia; allí está el Everest.",
+  Andes: "Andes",
+  "The longest continental mountain range, above an ocean plate sinking beneath South America.":
+    "La cordillera continental más larga, sobre una placa oceánica que se hunde bajo Sudamérica.",
+  "Rocky Mountains": "Montañas Rocosas",
+  "A long chain running from Canada to New Mexico.":
+    "Una larga cadena que va de Canadá a Nuevo México.",
+  Alps: "Alpes",
+  "Folded and thrust as Africa pushed into Europe; carved by glaciers.":
+    "Plegados y cabalgados cuando África empujó contra Europa; tallados por los glaciares.",
+  "Ural Mountains": "Montes Urales",
+  "An old range, often taken as the boundary between Europe and Asia.":
+    "Una cordillera antigua que suele tomarse como límite entre Europa y Asia.",
+  "Atlas Mountains": "Cordillera del Atlas",
+  "Folded mountains across Morocco, Algeria and Tunisia.":
+    "Montañas de plegamiento que cruzan Marruecos, Argelia y Túnez.",
+  "Appalachian Mountains": "Montes Apalaches",
+  "Very old, worn-down fold mountains in the eastern USA.":
+    "Montañas de plegamiento muy antiguas y desgastadas en el este de Estados Unidos.",
+  "Great Dividing Range": "Gran Cordillera Divisoria",
+  "Runs down eastern Australia, separating coastal rivers from inland basins.":
+    "Recorre el este de Australia y separa los ríos costeros de las cuencas del interior.",
+  Drakensberg: "Drakensberg",
+  "The high eastern edge of the southern African plateau.":
+    "El alto borde oriental de la meseta del sur de África.",
+  "Scandinavian Mountains": "Alpes Escandinavos",
+  "Deeply carved by ice, leaving fjords along the Norwegian coast.":
+    "Tallados a fondo por el hielo, que dejó fiordos a lo largo de la costa noruega.",
+  Caucasus: "Cáucaso",
+  "Between the Black Sea and the Caspian Sea; Elbrus is its highest peak.":
+    "Entre el mar Negro y el mar Caspio; el Elbrús es su cumbre más alta.",
+  Sahara: "Sahara",
+  "The largest hot desert, under sinking subtropical air.":
+    "El desierto cálido más grande, bajo aire subtropical que desciende.",
+  "Arabian Desert": "Desierto de Arabia",
+  "Covers most of the Arabian Peninsula, including the vast sand sea of the Rub' al Khali.":
+    "Cubre casi toda la península arábiga, incluido el enorme mar de arena del Rub al-Jali.",
+  "Gobi Desert": "Desierto de Gobi",
+  "A cold desert far from the sea, in the rain shadow of the Himalaya and Tibetan Plateau.":
+    "Un desierto frío lejos del mar, en la sombra pluviométrica del Himalaya y la meseta del Tíbet.",
+  "Kalahari Desert": "Desierto de Kalahari",
+  "A semi-arid basin of red sand in southern Africa.":
+    "Una cuenca semiárida de arena roja en el sur de África.",
+  "Namib Desert": "Desierto del Namib",
+  "A coastal desert kept dry by the cold Benguela Current.":
+    "Un desierto costero que la fría corriente de Benguela mantiene seco.",
+  "Atacama Desert": "Desierto de Atacama",
+  "One of the driest places on Earth, between the cold Humboldt Current and the Andes.":
+    "Uno de los lugares más secos de la Tierra, entre la fría corriente de Humboldt y los Andes.",
+  "Great Victoria Desert": "Gran Desierto de Victoria",
+  "Australia's largest desert, of dunes and sandy plains.":
+    "El desierto más grande de Australia, de dunas y llanuras arenosas.",
+  "Patagonian Desert": "Desierto de la Patagonia",
+  "A cold desert in the rain shadow of the southern Andes.":
+    "Un desierto frío en la sombra pluviométrica de los Andes del sur.",
+  "Thar Desert": "Desierto de Thar",
+  "A hot desert on the border of India and Pakistan.":
+    "Un desierto cálido en la frontera entre la India y Pakistán.",
+  Amazon: "Amazonas",
+  "Carries more water than any other river.": "Lleva más agua que cualquier otro río.",
+  Nile: "Nilo",
+  "Flows north through the desert to a delta on the Mediterranean.":
+    "Fluye hacia el norte a través del desierto hasta un delta en el Mediterráneo.",
+  Yangtze: "Yangtsé",
+  "Asia's longest river, flowing from Tibet to Shanghai.":
+    "El río más largo de Asia, que va del Tíbet a Shanghái.",
+  Mississippi: "Misisipi",
+  "Drains much of the central USA into the Gulf of Mexico.":
+    "Drena buena parte del centro de Estados Unidos hacia el golfo de México.",
+  Congo: "Congo",
+  "Crosses the equator twice; one of the world's deepest rivers.":
+    "Cruza el ecuador dos veces; es uno de los ríos más profundos del mundo.",
+  Ganges: "Ganges",
+  "Joins the Brahmaputra to build the world's largest delta.":
+    "Se une al Brahmaputra para formar el delta más grande del mundo.",
+  Danube: "Danubio",
+  "Flows through ten countries to the Black Sea.": "Atraviesa diez países hasta el mar Negro.",
+  Mekong: "Mekong",
+  "Fed by monsoon rain and Tibetan snowmelt; ends in a large delta in Vietnam.":
+    "Lo alimentan la lluvia del monzón y el deshielo del Tíbet; termina en un gran delta en Vietnam.",
+  Murray: "Murray",
+  "Australia's longest river, heavily used for irrigation.":
+    "El río más largo de Australia, muy usado para el riego.",
+  Lena: "Lena",
+  "Flows north through Siberia to a vast Arctic delta.":
+    "Fluye hacia el norte por Siberia hasta un enorme delta en el Ártico.",
+  "A spreading ridge down the middle of the Atlantic, where new ocean floor forms.":
+    "Una dorsal de expansión que recorre el centro del Atlántico, donde se forma fondo oceánico nuevo.",
+  "Mariana Trench": "Fosa de las Marianas",
+  "The deepest part of the ocean, about 11 km down, where one plate sinks beneath another.":
+    "La parte más profunda del océano, a unos 11 km, donde una placa se hunde bajo otra.",
+  "Great Barrier Reef": "Gran Barrera de Coral",
+  "The largest coral reef system, off north-eastern Australia.":
+    "El mayor sistema de arrecifes de coral, frente al noreste de Australia.",
+  "A warm current that carries tropical heat up the US East Coast and, through the North Atlantic Current, toward Europe.":
+    "Una corriente cálida que lleva calor tropical a lo largo de la costa este de Estados Unidos y, por la corriente del Atlántico Norte, hacia Europa.",
+  "Where the Nazca Plate sinks beneath South America.":
+    "Donde la placa de Nazca se hunde bajo Sudamérica.",
+  "Caspian Sea": "Mar Caspio",
+  "The largest lake on Earth by area, with slightly salty water.":
+    "El lago más grande de la Tierra por superficie, de agua ligeramente salada.",
+  "Lake Baikal": "Lago Baikal",
+  "The deepest lake, in a continental rift in Siberia.":
+    "El lago más profundo, en un rift continental de Siberia.",
+  "Lake Victoria": "Lago Victoria",
+  "Africa's largest lake, a source of the White Nile.":
+    "El lago más grande de África, una de las fuentes del Nilo Blanco.",
+  "Great Lakes": "Grandes Lagos",
+  "Five linked lakes in basins deepened by ice sheets.":
+    "Cinco lagos conectados en cuencas que ahondaron los mantos de hielo.",
+  "Dead Sea": "Mar Muerto",
+  "The lowest land surface on Earth, in a valley along a plate boundary.":
+    "La superficie terrestre más baja de la Tierra, en un valle a lo largo de un límite de placas.",
+  "Greenland Ice Sheet": "Manto de hielo de Groenlandia",
+  "The largest ice mass in the Northern Hemisphere.":
+    "La mayor masa de hielo del hemisferio norte.",
+  "Antarctic Ice Sheet": "Manto de hielo de la Antártida",
+  "Holds most of the world's fresh water.": "Guarda la mayor parte del agua dulce del mundo.",
+  "Tibetan Plateau": "Meseta del Tíbet",
+  "The highest and largest plateau, lifted by the collision of India and Asia.":
+    "La meseta más alta y extensa, levantada por el choque de la India con Asia.",
+  "Great Rift Valley": "Gran Valle del Rift",
+  "Where East Africa is slowly being pulled apart.":
+    "Donde África oriental se está separando lentamente.",
+  Altiplano: "Altiplano",
+  "A high plateau in the Andes, with Lake Titicaca at its northern end.":
+    "Una meseta alta de los Andes, con el lago Titicaca en su extremo norte.",
+  Iceland: "Islandia",
+  "An island on the Mid-Atlantic Ridge, where a hotspot adds extra magma.":
+    "Una isla sobre la dorsal mesoatlántica, donde un punto caliente aporta magma adicional.",
+  "Hawaiian Islands": "Islas de Hawái",
+  "A chain of volcanoes built as the Pacific Plate moves over a hotspot.":
+    "Una cadena de volcanes formada a medida que la placa del Pacífico se mueve sobre un punto caliente.",
+  "A hotspot beneath North America, with geysers and hot springs.":
+    "Un punto caliente bajo Norteamérica, con géiseres y aguas termales.",
+  "Mount Kilimanjaro": "Monte Kilimanjaro",
+  "Africa's highest mountain, a volcano near the East African Rift.":
+    "La montaña más alta de África, un volcán cerca del rift de África oriental.",
+  "Mount Fuji": "Monte Fuji",
+  "A stratovolcano above Japan's subduction zones.":
+    "Un estratovolcán sobre las zonas de subducción de Japón.",
+
+  // Case study page
+  "Case study": "Estudio de caso",
+  "Location: ": "Ubicación: ",
+  " · second marker: ": " · segundo marcador: ",
+  " · outlined: {area}": " · área marcada: {area}",
+  "More from this case": "Más de este caso",
+  "Open this setup in the lab": "Abre esta configuración en el laboratorio",
+  "Exam-style question": "Pregunta tipo examen",
+  "Teacher hint: ": "Pista para docentes: ",
+  "Related labs": "Laboratorios relacionados",
+  Sources: "Fuentes",
+
+  // Locator map
+  "Locator map for {place} and {second}": "Mapa de ubicación de {place} y {second}",
+  "Locator map for {place}": "Mapa de ubicación de {place}",
+  "Locator map": "Mapa de ubicación",
+
+  // Glossary page
+  "Progress cannot be saved in this browser. Recall practice still works for this visit.":
+    "No se puede guardar el avance en este navegador. La práctica de memoria sigue funcionando durante esta visita.",
+  "Glossary link copied.": "Enlace del glosario copiado.",
+  "Copy the link from the address bar to share this view.":
+    "Copia el enlace de la barra de direcciones para compartir esta vista.",
+  "{count} terms used in the labs, each with a plain definition.":
+    "{count} términos que se usan en los laboratorios, cada uno con una definición sencilla.",
+  "Return to reading": "Volver a la lectura",
+  "Practice recall": "Practicar de memoria",
+  "Find a term from the labs, understand the process behind it, and see how it appears in the landscape. Each entry connects an explanation with a real observation and a model you can explore.":
+    "Encuentra un término de los laboratorios, entiende el proceso que hay detrás y mira cómo aparece en el paisaje. Cada entrada une una explicación con una observación real y un modelo que puedes explorar.",
+  "← Back to results": "← Volver a los resultados",
+  "Share this term": "Compartir este término",
+  Term: "Término",
+  "Read {term} and its definition aloud": "Leer en voz alta {term} y su definición",
+  "Also written: ": "También se escribe: ",
+  "Marked understood · practice again": "Marcado como entendido · practicar otra vez",
+  "Mark understood": "Marcar como entendido",
+  "That term link is not recognized. Search the glossary below.":
+    "No se reconoce el enlace de ese término. Busca en el glosario de abajo.",
+  "Find terms": "Buscar términos",
+  "Search terms and definitions": "Busca términos y definiciones",
+  "Cirque, arete, terminator…": "Circo, arista, terminador…",
+  "A to Z": "De la A a la Z",
+  All: "Todos",
+  "Needs practice": "Necesita práctica",
+  "{known} / {total} marked understood · saved on this device":
+    "{known} / {total} marcados como entendidos · guardado en este dispositivo",
+  "Glossary results": "Resultados del glosario",
+  "{count} matching terms": "{count} términos coinciden",
+  " · recall mode": " · modo de memoria",
+  "Share these results": "Compartir estos resultados",
+  "No terms in this selection.": "No hay términos en esta selección.",
+  "Try another spelling, choose All subjects or turn off “Needs practice”.":
+    "Prueba otra forma de escribirlo, elige Todos los temas o desactiva «Necesita práctica».",
+  "Recall card": "Tarjeta de memoria",
+  "Recall {n} / {total}": "Memoria {n} / {total}",
+  "Explain it out loud, and name one process or observation that sets it apart.":
+    "Explícalo en voz alta y nombra un proceso u observación que lo distinga.",
+  "Got it · next": "Lo sé · siguiente",
+  "Practice again · next": "Practicar otra vez · siguiente",
+  "Reveal definition and observation": "Mostrar la definición y la observación",
+  "A self-check for review, not a scored test. No account needed.":
+    "Una autoevaluación para repasar, no una prueba con nota. No necesitas cuenta.",
+  Understood: "Entendido",
+  "Read and share term →": "Leer y compartir el término →",
+  "Glossary pages": "Páginas del glosario",
+  Previous: "Anterior",
+  "Page {n} / {total}": "Página {n} / {total}",
+  "Explore further with ": "Explora más con ",
+  "USGS water glossary": "el glosario del agua del USGS",
+  "USGS volcano glossary": "el glosario de volcanes del USGS",
+  "NPS glacial geology": "la geología glaciar del NPS",
+  "NASA Earth facts": "los datos de la Tierra de la NASA",
+  ". Photograph acknowledgements are collected on the Image credits page.":
+    ". Los créditos de las fotografías están en la página de Créditos de imágenes.",
+  "What to look for": "Qué observar",
+
+  // Atlas
+  World: "Mundo",
+  "United Kingdom": "Reino Unido",
+  "US states": "Estados de EE. UU.",
+  "Look at the shape of the shoreline. Explore how waves and sediment transport build spits and cut back cliffs.":
+    "Fíjate en la forma de la costa. Explora cómo las olas y el transporte de sedimento forman flechas litorales y hacen retroceder los acantilados.",
+  "Look for broad valleys and deposits left by moving ice. Follow the erosion and deposition that create these landforms.":
+    "Busca valles amplios y depósitos que dejó el hielo en movimiento. Sigue la erosión y el depósito que crean estas formas del relieve.",
+  "Explore how warm and cold air meet, then connect their movement to cloud and rainfall patterns.":
+    "Explora cómo se encuentran el aire cálido y el frío, y luego relaciona su movimiento con los patrones de nubes y lluvia.",
+  "Follow a moving plate over a volcanic source and see how an island chain can record its motion.":
+    "Sigue una placa en movimiento sobre una fuente volcánica y mira cómo una cadena de islas puede registrar su desplazamiento.",
+  "See how new oceanic crust forms as plates separate, and how magnetic stripes preserve that history.":
+    "Mira cómo se forma la nueva corteza oceánica cuando las placas se separan, y cómo las franjas magnéticas conservan esa historia.",
+  "Compare plates moving apart, sliding past each other and converging. What landforms would each movement produce?":
+    "Compara placas que se separan, que se deslizan una junto a otra y que convergen. ¿Qué formas del relieve produciría cada movimiento?",
+  "Follow stress building along a fault, then examine how its release sends waves through the Earth.":
+    "Sigue la tensión que se acumula a lo largo de una falla y luego examina cómo su liberación envía ondas a través de la Tierra.",
+  "Compare magma and eruption styles to explain why volcanic landscapes take different forms.":
+    "Compara los magmas y los tipos de erupción para explicar por qué los paisajes volcánicos toman formas distintas.",
+  "Examine how compression folds rock and how fractures allow blocks of crust to move.":
+    "Examina cómo la compresión pliega la roca y cómo las fracturas permiten que se muevan bloques de corteza.",
+  "Explore the warm ocean, moisture and rotation that allow a tropical cyclone to develop.":
+    "Explora el océano cálido, la humedad y la rotación que permiten que se forme un ciclón tropical.",
+  "Follow slightly acidic water through limestone and see how it enlarges joints into caves and other karst features.":
+    "Sigue el agua ligeramente ácida a través de la caliza y mira cómo agranda las diaclasas hasta formar cuevas y otras formas kársticas.",
+  "Follow water and sediment downstream to connect channel shape with erosion and deposition.":
+    "Sigue el agua y el sedimento río abajo para relacionar la forma del cauce con la erosión y el depósito.",
+  "Compare where a river erodes and deposits sediment as its flow and channel shape change.":
+    "Compara dónde erosiona un río y dónde deposita sedimento a medida que cambian su caudal y la forma de su cauce.",
+  "Move moist air across a mountain and compare rainfall on the windward and leeward sides.":
+    "Mueve aire húmedo sobre una montaña y compara la lluvia en los lados de barlovento y sotavento.",
+  "Look beneath the surface to see how parent material, water and living organisms shape a soil profile.":
+    "Mira bajo la superficie para ver cómo el material de origen, el agua y los seres vivos dan forma a un perfil del suelo.",
+  "Use latitude and longitude to locate this reference point, then compare its position with another place.":
+    "Usa la latitud y la longitud para ubicar este punto de referencia y luego compara su posición con la de otro lugar.",
+  "The link includes your selected places and filters.":
+    "El enlace incluye los lugares y filtros que elegiste.",
+  "Copy the address in your browser to share these places.":
+    "Copia la dirección del navegador para compartir estos lugares.",
+  "Look closely at a landscape, find it on the map, and explore the processes that shaped it.":
+    "Observa de cerca un paisaje, encuéntralo en el mapa y explora los procesos que le dieron forma.",
+  "Share this view": "Compartir esta vista",
+  "Projector on": "Proyector activado",
+  "Projector off": "Proyector desactivado",
+  "Find and compare places": "Buscar y comparar lugares",
+  "Find a place": "Busca un lugar",
+  "Search a place or landscape": "Busca un lugar o un paisaje",
+  "Compare with": "Comparar con",
+  "Choose a second place": "Elige un segundo lugar",
+  Filters: "Filtros",
+  "Filters active": "Filtros activos",
+  "Climate at the reference point": "Clima en el punto de referencia",
+  "All climate families": "Todas las familias de clima",
+  Unclassified: "Sin clasificar",
+  "A tropical": "A tropical",
+  "B dry": "B seco",
+  "C temperate": "C templado",
+  "D continental": "D continental",
+  "E polar": "E polar",
+  "Regional tectonic setting": "Contexto tectónico regional",
+  "All settings": "Todos los contextos",
+  Hotspot: "Punto caliente",
+  Intraplate: "Intraplaca",
+  "Clear all filters": "Borrar todos los filtros",
+  "Matching places": "Lugares que coinciden",
+  "Place collection": "Colección de lugares",
+  "{count} place": "{count} lugar",
+  "{count} places": "{count} lugares",
+  " across all collections": " en todas las colecciones",
+  "No places match. Try another search or clear a filter.":
+    "Ningún lugar coincide. Prueba otra búsqueda o quita un filtro.",
+  "{place} remains open outside these results.": "{place} sigue abierto fuera de estos resultados.",
+  "Open the world map": "Abrir el mapamundi",
+  "Place observations": "Observaciones del lugar",
+  "Place not found": "Lugar no encontrado",
+  "This link asks for a place called “{place}”, which is not in the atlas. Search for a place or choose one from the list.":
+    "Este enlace pide un lugar llamado “{place}”, que no está en el atlas. Busca un lugar o elige uno de la lista.",
+  "Open {place}": "Abrir {place}",
+  "Compare landscapes": "Comparar paisajes",
+  "The reference points are {km} km apart.":
+    "Los puntos de referencia están a {km} km de distancia.",
+  "Swap places": "Intercambiar lugares",
+  "Show one place": "Mostrar un solo lugar",
+  "Compare two places to see what they share and how they differ.":
+    "Compara dos lugares para ver qué comparten y en qué se diferencian.",
+  "Compare with the United Kingdom": "Comparar con el Reino Unido",
+  "Compare with Iceland": "Comparar con Islandia",
+  "Maps share the same zoom and basemap.": "Los mapas comparten el mismo zoom y mapa base.",
+  "Showing one place. Pick a second place to compare.":
+    "Se muestra un lugar. Elige un segundo lugar para comparar.",
+  "Map view": "Vista del mapa",
+  Relief: "Relieve",
+  Scale: "Escala",
+  "Shared map scale": "Escala común de los mapas",
+  "Wider region": "Región amplia",
+  Local: "Local",
+  "Custom zoom": "Zoom personalizado",
+  "What explains the difference?": "¿Qué explica la diferencia?",
+  "Compare the climate labels first, then look for evidence of the processes below. Which differences could latitude explain, and which need geology or relief?":
+    "Compara primero las etiquetas de clima y luego busca evidencias de los procesos de abajo. ¿Qué diferencias podría explicar la latitud y cuáles necesitan la geología o el relieve?",
+  "About the climate and map data": "Sobre los datos de clima y de los mapas",
+  "Climate labels describe the marked reference point using the 1991–2020 Köppen–Geiger classification; climate can vary greatly within the surrounding country or region. Tectonic labels identify regional teaching examples.":
+    "Las etiquetas de clima describen el punto de referencia marcado según la clasificación de Köppen–Geiger de 1991–2020; el clima puede variar mucho dentro del país o la región que lo rodea. Las etiquetas tectónicas señalan ejemplos regionales para enseñar.",
+  "Beck et al. climate data (CC BY 4.0)": "Datos de clima de Beck et al. (CC BY 4.0)",
+  "Bird’s PB2002 plate model": "el modelo de placas PB2002 de Bird",
+  "provide the scientific context.": "aportan el contexto científico.",
+  "The marked location": "El lugar marcado",
+  "{place} is classified as {code} in the {family} climate family. See how temperature and rainfall set it apart.":
+    "{place} se clasifica como {code}, dentro de la familia de clima {family}. Mira cómo la temperatura y la lluvia lo distinguen.",
+  "Explore how long-term temperature and rainfall patterns distinguish climate families around the world.":
+    "Explora cómo los patrones de temperatura y lluvia a largo plazo distinguen las familias de clima del mundo.",
+  "Explore {lab} in 3D, then look back at the landscape for signs of it.":
+    "Explora {lab} en 3D y luego vuelve al paisaje para buscar señales de ello.",
+  Contours: "Curvas de nivel",
+  ENSO: "ENOS",
+  Periglacial: "Relieve periglaciar",
+  Rivers: "Ríos",
+  "Volcanoes: Giant’s Causeway basalt": "Volcanes: el basalto de la Calzada del Gigante",
+  country: "país",
+  city: "ciudad",
+  "UK nation": "nación del Reino Unido",
+  "UK county": "condado del Reino Unido",
+  "UK teaching place": "lugar de estudio del Reino Unido",
+  "US state": "estado de EE. UU.",
+  "Special administrative region of China": "Región administrativa especial de China",
+  "City in China": "Ciudad de China",
+  "Teaching location": "Lugar de estudio",
+  "{climate} climate": "Clima {climate}",
+  "{place} reference point map": "Mapa del punto de referencia de {place}",
+  "Read the evidence": "Lee la evidencia",
+  "Take an observation into a 3D lab.": "Lleva una observación a un laboratorio 3D.",
+  "Compare today’s weather": "Compara el tiempo de hoy",
+
+  // Map layers (src/lib/map-overlays.ts)
+  "Amazon basin divide (schematic)": "Divisoria de la cuenca del Amazonas (esquemática)",
+  "The Amazon basin collects tropical rainfall and contains major stores of water and carbon.":
+    "La cuenca del Amazonas recoge la lluvia tropical y guarda grandes reservas de agua y carbono.",
+  "Nile corridor": "Corredor del Nilo",
+  "Water from tropical headwaters supplies the Nile as it crosses arid regions to the Mediterranean.":
+    "El agua de las cabeceras tropicales alimenta el Nilo mientras cruza regiones áridas hasta el Mediterráneo.",
+  "Mississippi basin (schematic)": "Cuenca del Misisipi (esquemática)",
+  "The Mississippi connects a large continental drainage basin with a subsiding coastal delta.":
+    "El Misisipi une una gran cuenca continental con un delta costero que se hunde.",
+  "Yangtze corridor": "Corredor del Yangtsé",
+  "The Yangtze carries water and sediment from the Tibetan Plateau across monsoon-influenced regions to its coastal delta.":
+    "El Yangtsé lleva agua y sedimento desde la meseta del Tíbet, a través de regiones influidas por el monzón, hasta su delta en la costa.",
+  "Ganges–Brahmaputra": "Ganges–Brahmaputra",
+  "The Ganges and Brahmaputra carry sediment from the Himalaya to a large delta, with river flow strongly influenced by the monsoon.":
+    "El Ganges y el Brahmaputra llevan sedimento del Himalaya a un gran delta, con un caudal muy influido por el monzón.",
+  "Congo basin (schematic)": "Cuenca del Congo (esquemática)",
+  "The Congo basin contains equatorial rainforest that stores and exchanges water and carbon.":
+    "La cuenca del Congo tiene una selva ecuatorial que almacena e intercambia agua y carbono.",
+  "The Gulf Stream carries warm water northward along the western side of the North Atlantic.":
+    "La corriente del Golfo lleva agua cálida hacia el norte por el lado occidental del Atlántico Norte.",
+  "The Kuroshio carries warm water northward past Japan along the western side of the North Pacific.":
+    "La Kuroshio lleva agua cálida hacia el norte, frente a Japón, por el lado occidental del Pacífico Norte.",
+  Humboldt: "Humboldt",
+  "The cold Humboldt Current flows along western South America, beside the arid Atacama coast.":
+    "La fría corriente de Humboldt fluye a lo largo del oeste de Sudamérica, junto a la árida costa de Atacama.",
+  Canary: "Canarias",
+  "The Canary Current carries cool water southward along northwest Africa, where coastal upwelling is common.":
+    "La corriente de Canarias lleva agua fresca hacia el sur a lo largo del noroeste de África, donde el afloramiento costero es frecuente.",
+  Agulhas: "Agujas",
+  "The Agulhas Current carries warm water southward along Africa and turns back toward the Indian Ocean.":
+    "La corriente de las Agujas lleva agua cálida hacia el sur a lo largo de África y vuelve hacia el océano Índico.",
+  "Antarctic Circumpolar": "Circumpolar antártica",
+  "The Antarctic Circumpolar Current flows around Antarctica without being blocked by a continent.":
+    "La corriente circumpolar antártica rodea la Antártida sin que ningún continente la bloquee.",
+  "Af rainforest": "Af selva tropical",
+  "This Amazon example represents tropical rainforest climate, with warm conditions and rainfall throughout the year.":
+    "Este ejemplo del Amazonas representa el clima de selva tropical, cálido y con lluvia todo el año.",
+  "Aw savanna": "Aw sabana",
+  "The tropical savanna example near Abuja has a pronounced dry season.":
+    "El ejemplo de sabana tropical cerca de Abuya tiene una estación seca muy marcada.",
+  "BWh hot desert": "BWh desierto cálido",
+  "This Sahara example represents the hot-desert climate within the Köppen dry-climate family.":
+    "Este ejemplo del Sahara representa el clima de desierto cálido dentro de la familia de climas secos de Köppen.",
+  "BWk cold desert": "BWk desierto frío",
+  "This central Asian example represents a cold-desert climate, where low precipitation combines with substantial seasonal temperature changes.":
+    "Este ejemplo de Asia Central representa un clima de desierto frío, donde la poca precipitación se combina con grandes cambios de temperatura entre estaciones.",
+  "Cfb London": "Cfb Londres",
+  "London represents a temperate climate with no defined dry season and a warm rather than hot summer.":
+    "Londres representa un clima templado sin estación seca definida y con un verano templado más que caluroso.",
+  "Cfa humid subtropical": "Cfa subtropical húmedo",
+  "This southeastern United States example represents a humid subtropical climate with hot summers.":
+    "Este ejemplo del sureste de Estados Unidos representa un clima subtropical húmedo con veranos calurosos.",
+  "Csa Mediterranean": "Csa mediterráneo",
+  "This Mediterranean example has a dry summer and receives more of its rain in the cooler part of the year.":
+    "Este ejemplo mediterráneo tiene un verano seco y recibe la mayor parte de su lluvia en la parte más fresca del año.",
+  "Dfa continental": "Dfa continental",
+  "This continental-climate example combines hot summers with cold winters.":
+    "Este ejemplo de clima continental combina veranos calurosos con inviernos fríos.",
+  "Dfc subarctic": "Dfc subártico",
+  "This subarctic example has a long cold winter and a short cool summer.":
+    "Este ejemplo subártico tiene un invierno largo y frío y un verano corto y fresco.",
+  "ET tundra": "ET tundra",
+  "This coastal Greenland example represents tundra climate, with summers too cool to support typical forest growth.":
+    "Este ejemplo de la costa de Groenlandia representa el clima de tundra, con veranos demasiado frescos para que crezca un bosque típico.",
+  "EF ice cap": "EF casquete de hielo",
+  "This ice-cap example has monthly mean temperatures below freezing throughout the year.":
+    "Este ejemplo de casquete de hielo tiene temperaturas medias mensuales bajo cero todo el año.",
+  "Pacific → trench (Japan)": "Pacífico → fosa (Japón)",
+  "The Pacific plate moves toward the trench and subducts beneath the margin near Japan.":
+    "La placa del Pacífico avanza hacia la fosa y subduce bajo el margen cerca de Japón.",
+  "Nazca → Andes": "Nazca → Andes",
+  "The Nazca plate subducts beneath South America, contributing to the formation of the Andes.":
+    "La placa de Nazca subduce bajo Sudamérica y contribuye a la formación de los Andes.",
+  "Away from MAR": "Alejándose de la dorsal",
+  "New oceanic crust moves away from the spreading axis of the Mid-Atlantic Ridge.":
+    "La nueva corteza oceánica se aleja del eje de expansión de la dorsal mesoatlántica.",
+  "San Andreas slip": "Deslizamiento de San Andrés",
+  "Along the San Andreas system, the Pacific side moves northwest relative to the North American side.":
+    "A lo largo del sistema de San Andrés, el lado del Pacífico se mueve hacia el noroeste respecto al lado norteamericano.",
+  "India → Eurasia": "India → Eurasia",
+  "The Indian plate continues to move northward into Eurasia.":
+    "La placa india sigue moviéndose hacia el norte, contra Eurasia.",
+  "Plates move apart at ridges and rifts; seafloor spreading produces new oceanic crust.":
+    "Las placas se separan en dorsales y rifts; la expansión del fondo oceánico produce corteza oceánica nueva.",
+  "Plates converge, producing subduction zones or mountain belts where continents collide.":
+    "Las placas convergen y producen zonas de subducción o cordilleras donde chocan los continentes.",
+  "Plates slide past one another along transform boundaries, where fault movement can generate earthquakes.":
+    "Las placas se deslizan una junto a otra en los límites transformantes, donde el movimiento de las fallas puede generar sismos.",
+  "San Francisco 1906": "San Francisco 1906",
+  "The 1906 San Francisco earthquake involved horizontal movement along the San Andreas Fault.":
+    "El sismo de San Francisco de 1906 implicó un movimiento horizontal a lo largo de la falla de San Andrés.",
+  "Tohoku 2011": "Tōhoku 2011",
+  "The 2011 Tohoku earthquake ruptured the subduction boundary offshore Japan and generated a major tsunami.":
+    "El sismo de Tōhoku de 2011 rompió el límite de subducción frente a Japón y generó un gran tsunami.",
+  "Sumatra 2004": "Sumatra 2004",
+  "The 2004 Sumatra earthquake ruptured the Sunda megathrust and generated the Indian Ocean tsunami.":
+    "El sismo de Sumatra de 2004 rompió el megacabalgamiento de la Sonda y generó el tsunami del océano Índico.",
+  "Haiti 2010": "Haití 2010",
+  "The 2010 Haiti earthquake occurred on faults within the boundary region between the Caribbean and North American plates.":
+    "El sismo de Haití de 2010 ocurrió en fallas de la zona límite entre las placas del Caribe y de Norteamérica.",
+  "Christchurch 2011": "Christchurch 2011",
+  "Fault movement close to Christchurch caused damaging shaking in the city in 2011.":
+    "El movimiento de una falla cerca de Christchurch causó un temblor dañino en la ciudad en 2011.",
+  "Kashmir 2005": "Cachemira 2005",
+  "The 2005 Kashmir earthquake occurred within the mountain belt formed by the collision of India and Eurasia.":
+    "El sismo de Cachemira de 2005 ocurrió dentro de la cordillera formada por el choque de la India con Eurasia.",
+  "Michoacán 1985": "Michoacán 1985",
+  "The 1985 earthquake offshore Mexico caused strong shaking in Mexico City, where basin sediments amplified the motion.":
+    "El sismo de 1985 frente a la costa de México causó un fuerte temblor en la Ciudad de México, donde los sedimentos de la cuenca amplificaron el movimiento.",
+  "Lisbon 1755": "Lisboa 1755",
+  "The 1755 earthquake offshore Portugal generated a tsunami that affected Lisbon and other Atlantic coasts.":
+    "El sismo de 1755 frente a Portugal generó un tsunami que afectó a Lisboa y a otras costas del Atlántico.",
+  "Anchorage 1964": "Anchorage 1964",
+  "The 1964 Alaska earthquake ruptured a subduction boundary and is the largest instrumentally recorded earthquake in the United States.":
+    "El sismo de Alaska de 1964 rompió un límite de subducción y es el mayor sismo registrado con instrumentos en Estados Unidos.",
+  "İzmit 1999": "İzmit 1999",
+  "The 1999 İzmit earthquake ruptured part of the North Anatolian Fault in Türkiye.":
+    "El sismo de İzmit de 1999 rompió parte de la falla del Norte de Anatolia, en Turquía.",
+  "The Amazon carries the world’s largest river discharge and drains an extensive tropical basin.":
+    "El Amazonas tiene el mayor caudal fluvial del mundo y drena una extensa cuenca tropical.",
+  "Rainfall in tropical headwaters supplies the Nile as it flows north through arid regions.":
+    "La lluvia de las cabeceras tropicales alimenta el Nilo mientras fluye hacia el norte por regiones áridas.",
+  "The Mississippi drains much of the continental interior into a subsiding delta; levees influence how water and sediment reach the floodplain.":
+    "El Misisipi drena gran parte del interior del continente hacia un delta que se hunde; los diques influyen en cómo llegan el agua y el sedimento a la llanura de inundación.",
+  "The Congo drains an equatorial rainforest basin that stores and transfers large quantities of water and carbon.":
+    "El Congo drena una cuenca de selva ecuatorial que almacena y transfiere grandes cantidades de agua y carbono.",
+  "The Danube collects water from central and southeastern Europe before reaching its delta on the Black Sea.":
+    "El Danubio recoge agua del centro y el sureste de Europa antes de llegar a su delta en el mar Negro.",
+  "Murray–Darling": "Murray–Darling",
+  "The Murray–Darling river system crosses dry parts of Australia, where drought strongly affects discharge.":
+    "El sistema fluvial Murray–Darling cruza zonas secas de Australia, donde la sequía afecta mucho al caudal.",
+  Rhine: "Rin",
+  "The Rhine flows from the Alps toward the North Sea, linking mountain runoff with managed floodplains and delta channels.":
+    "El Rin fluye de los Alpes al mar del Norte y une la escorrentía de montaña con llanuras de inundación gestionadas y los canales de su delta.",
+  Colorado: "Colorado",
+  "The Colorado River crosses arid plateaus and has cut deep canyons through their rock layers.":
+    "El río Colorado cruza mesetas áridas y ha excavado cañones profundos en sus capas de roca.",
+  Thames: "Támesis",
+  "The Thames enters a tidal estuary, where rising sea level and tidal processes have shaped its mouth.":
+    "El Támesis desemboca en un estuario de marea, donde la subida del nivel del mar y las mareas han dado forma a su boca.",
+  "Seasonal monsoon rainfall drives a flood pulse that transports water and sediment through the Mekong delta.":
+    "La lluvia del monzón produce cada año una crecida que lleva agua y sedimento a través del delta del Mekong.",
+  Indus: "Indo",
+  "The Indus flows from high mountain headwaters into arid lowlands, where irrigation alters the downstream flow.":
+    "El Indo baja de cabeceras en altas montañas a tierras bajas áridas, donde el riego altera el caudal río abajo.",
+  Volga: "Volga",
+  "The Volga drains part of the continental interior into the Caspian Sea, which has no outlet to the ocean.":
+    "El Volga drena parte del interior del continente hacia el mar Caspio, que no tiene salida al océano.",
+  Mackenzie: "Mackenzie",
+  "The Mackenzie flows north toward the Arctic Ocean, and seasonal freezing and thawing influence its flow.":
+    "El Mackenzie fluye hacia el norte, hacia el océano Ártico, y la congelación y el deshielo de cada estación influyen en su caudal.",
+  Orinoco: "Orinoco",
+  "The Orinoco drains tropical landscapes east of the Andes before reaching the Atlantic Ocean.":
+    "El Orinoco drena paisajes tropicales al este de los Andes antes de llegar al océano Atlántico.",
+  "Yellow River": "Río Amarillo",
+  "The Yellow River carries sediment from the Loess Plateau; deposition has raised parts of its lower channel above the surrounding floodplain.":
+    "El río Amarillo lleva sedimento de la meseta de Loess; el depósito ha elevado partes de su cauce bajo por encima de la llanura de inundación que lo rodea.",
+  "The Himalaya rise where the Indian and Eurasian continental plates collide.":
+    "El Himalaya se eleva donde chocan las placas continentales india y euroasiática.",
+  "The Andes rise above a subduction zone, with an ocean trench offshore and volcanoes along the mountain belt.":
+    "Los Andes se elevan sobre una zona de subducción, con una fosa oceánica frente a la costa y volcanes a lo largo de la cordillera.",
+  "The Alps preserve evidence of continental collision and valleys later reshaped by glaciers.":
+    "Los Alpes conservan pruebas de un choque continental y valles que después remodelaron los glaciares.",
+  Rockies: "Rocosas",
+  "The Rocky Mountains form a high mountain belt in the continental interior of western North America.":
+    "Las Montañas Rocosas forman una alta cordillera en el interior continental del oeste de Norteamérica.",
+  "The Tibetan Plateau is a broad high region formed by crustal thickening during the collision of India and Eurasia.":
+    "La meseta del Tíbet es una amplia región alta formada por el engrosamiento de la corteza durante el choque de la India con Eurasia.",
+  "The Mariana Trench formed where one oceanic plate descends beneath another at a convergent boundary.":
+    "La fosa de las Marianas se formó donde una placa oceánica desciende bajo otra en un límite convergente.",
+  "New oceanic crust forms at the Mid-Atlantic Ridge as the plates move apart.":
+    "En la dorsal mesoatlántica se forma corteza oceánica nueva a medida que las placas se separan.",
+  "The East African Rift is a region where continental crust is being stretched and pulled apart.":
+    "El rift de África oriental es una región donde la corteza continental se estira y se separa.",
+  "The Nile supplies water to an otherwise arid landscape.":
+    "El Nilo aporta agua a un paisaje que sin él sería árido.",
+  "The San Andreas is a right-lateral transform fault system, with mainly horizontal movement between its two sides.":
+    "San Andrés es un sistema de fallas transformantes dextrales, con un movimiento sobre todo horizontal entre sus dos lados.",
+  "Iceland straddles the Mid-Atlantic Ridge, where the North American and Eurasian plates move apart.":
+    "Islandia está a caballo sobre la dorsal mesoatlántica, donde las placas norteamericana y euroasiática se separan.",
+  Holderness: "Holderness",
+  "Waves erode the soft till cliffs of Holderness, and sediment transport supplies the spit at Spurn Point.":
+    "Las olas erosionan los blandos acantilados de till de Holderness, y el transporte de sedimento alimenta la flecha de Spurn Point.",
+  London: "Londres",
+  "London stands beside the Thames estuary in southeast England, where maritime influences shape the climate.":
+    "Londres está junto al estuario del Támesis, en el sureste de Inglaterra, donde la influencia del mar marca el clima.",
+  Paris: "París",
+  "Paris lies inland within a temperate region influenced by weather systems arriving from the Atlantic.":
+    "París está tierra adentro, en una región templada influida por los sistemas meteorológicos que llegan del Atlántico.",
+  Berlin: "Berlín",
+  "Berlin lies on the North European Plain, where past ice sheets left deposits and shaped the terrain.":
+    "Berlín está en la llanura del norte de Europa, donde los antiguos mantos de hielo dejaron depósitos y dieron forma al terreno.",
+  Rome: "Roma",
+  "Rome lies on Italy’s western side, in a region with a history of volcanic and tectonic activity.":
+    "Roma está en el lado occidental de Italia, en una región con historia de actividad volcánica y tectónica.",
+  Nairobi: "Nairobi",
+  "Nairobi lies near the equator at high elevation, close to the East African Rift; shifting tropical circulation influences its rainfall seasons.":
+    "Nairobi está cerca del ecuador y a gran altitud, junto al rift de África oriental; los cambios de la circulación tropical influyen en sus estaciones de lluvia.",
+  "Cape Town": "Ciudad del Cabo",
+  "Cape Town receives much of its rainfall in winter and lies near the cold Benguela Current.":
+    "Ciudad del Cabo recibe gran parte de su lluvia en invierno y está cerca de la fría corriente de Benguela.",
+  Lagos: "Lagos",
+  "Lagos has a tropical coastal climate with rainfall influenced by the seasonal movement of tropical circulation.":
+    "Lagos tiene un clima costero tropical, con lluvias que dependen del desplazamiento estacional de la circulación tropical.",
+  "New York stands beside a harbor shaped by glaciation and rising sea level on North America’s Atlantic coast.":
+    "Nueva York está junto a un puerto modelado por la glaciación y la subida del nivel del mar, en la costa atlántica de Norteamérica.",
+  "Washington, D.C.": "Washington D. C.",
+  "Washington, D.C. lies near the transition from the Piedmont to the Atlantic Coastal Plain.":
+    "Washington D. C. está cerca del paso del Piedmont a la llanura costera del Atlántico.",
+  "Mexico City": "Ciudad de México",
+  "Mexico City occupies a high basin in a volcanic region, and its elevation affects local temperatures.":
+    "La Ciudad de México ocupa una cuenca alta en una región volcánica, y su altitud influye en las temperaturas locales.",
+  "São Paulo": "São Paulo",
+  "São Paulo lies on the Brazilian Highlands, well south of the Amazon basin.":
+    "São Paulo está en las tierras altas de Brasil, bastante al sur de la cuenca del Amazonas.",
+  "Buenos Aires": "Buenos Aires",
+  "Buenos Aires lies beside the Río de la Plata and the humid lowlands of the Pampas.":
+    "Buenos Aires está junto al Río de la Plata y las tierras bajas húmedas de la Pampa.",
+  Lima: "Lima",
+  "Lima occupies an arid coast beside the cold Humboldt Current.":
+    "Lima ocupa una costa árida junto a la fría corriente de Humboldt.",
+  Tokyo: "Tokio",
+  "Tokyo lies in Japan’s tectonically active region, where converging plates are associated with earthquakes and volcanic arcs.":
+    "Tokio está en la región tectónicamente activa de Japón, donde las placas que convergen se asocian con sismos y arcos volcánicos.",
+  Beijing: "Pekín",
+  "Beijing lies in northern China, where summer monsoon rainfall contrasts with a drier winter.":
+    "Pekín está en el norte de China, donde la lluvia del monzón de verano contrasta con un invierno más seco.",
+  "New Delhi": "Nueva Delhi",
+  "New Delhi lies south of the Himalaya, the mountain belt formed by the collision of India with Eurasia.":
+    "Nueva Delhi está al sur del Himalaya, la cordillera formada por el choque de la India con Eurasia.",
+  Jakarta: "Yakarta",
+  "Jakarta lies on Java within Indonesia’s warm tropical island region.":
+    "Yakarta está en Java, dentro de la cálida región de islas tropicales de Indonesia.",
+  Sydney: "Sídney",
+  "Sydney lies on Australia’s temperate east coast, where the ocean influences local weather.":
+    "Sídney está en la templada costa este de Australia, donde el océano influye en el tiempo local.",
+  Canberra: "Canberra",
+  "Canberra lies inland from Australia’s southeast coast, with a greater seasonal temperature range than nearby coastal locations.":
+    "Canberra está tierra adentro de la costa sureste de Australia, con más diferencia de temperatura entre estaciones que los lugares costeros cercanos.",
+  Wellington: "Wellington",
+  "Wellington lies near an active plate boundary and is exposed to strong winds around Cook Strait.":
+    "Wellington está cerca de un límite de placas activo y expuesta a los fuertes vientos del estrecho de Cook.",
+  Reykjavík: "Reikiavik",
+  Kathmandu: "Katmandú",
+  "Kathmandu lies within the Himalayan region shaped by the continuing collision of India and Eurasia.":
+    "Katmandú está en la región del Himalaya, modelada por el choque que continúa entre la India y Eurasia.",
+  "San Francisco": "San Francisco",
+  "San Francisco lies near the San Andreas transform system; its coastal setting also brings frequent fog.":
+    "San Francisco está cerca del sistema transformante de San Andrés; su ubicación costera también trae niebla frecuente.",
+  Honolulu: "Honolulú",
+  "Honolulu lies on Oʻahu in the Hawaiian hotspot chain, whose main islands generally become older toward the northwest.":
+    "Honolulú está en Oahu, en la cadena de punto caliente de Hawái, cuyas islas principales suelen ser más antiguas hacia el noroeste.",
+  Moscow: "Moscú",
+  "Moscow lies in the continental interior at a high latitude, where Mercator maps substantially enlarge apparent area.":
+    "Moscú está en el interior del continente y a una latitud alta, donde los mapas de Mercator agrandan mucho el área aparente.",
+  "Singapore lies close to the equator and has little variation in day length through the year.":
+    "Singapur está cerca del ecuador y la duración del día cambia poco a lo largo del año.",
+  Mumbai: "Bombay",
+  "Mumbai lies on India’s west coast, where the summer monsoon brings heavy seasonal rainfall.":
+    "Bombay está en la costa oeste de la India, donde el monzón de verano trae lluvias estacionales intensas.",
+  "Hawaiian shield volcanoes form a hotspot chain whose main islands generally become older toward the northwest.":
+    "Los volcanes en escudo de Hawái forman una cadena de punto caliente cuyas islas principales suelen ser más antiguas hacia el noroeste.",
+  "Yellowstone’s volcanism and geothermal activity are associated with a continental hotspot.":
+    "El vulcanismo y la actividad geotérmica de Yellowstone se asocian con un punto caliente continental.",
+  Thingvellir: "Thingvellir",
+  "Mississippi delta": "Delta del Misisipi",
+  "The Mississippi’s branching channels extend into a subsiding coastal delta.":
+    "Los canales ramificados del Misisipi se extienden por un delta costero que se hunde.",
+  "The Colorado River has cut through many layers of rock to form the Grand Canyon.":
+    "El río Colorado ha atravesado muchas capas de roca hasta formar el Gran Cañón.",
+  "Glaciers widened and deepened Yosemite Valley into a broad trough within granitic rock.":
+    "Los glaciares ensancharon y ahondaron el valle de Yosemite hasta formar una amplia artesa en roca granítica.",
+  Shanghai: "Shanghái",
+  "Shanghai lies on a low-lying delta, where tides influence the Huangpu River.":
+    "Shanghái está sobre un delta bajo, donde las mareas influyen en el río Huangpu.",
+  "Hong Kong": "Hong Kong",
+  "Hong Kong’s steep catchments include deeply weathered rock, which can become unstable during intense rainfall.":
+    "Las empinadas cuencas de Hong Kong tienen roca muy meteorizada, que puede volverse inestable con lluvias intensas.",
+  "Loess Plateau": "Meseta de Loess",
+  "Wind deposited the silt of the Loess Plateau, and flowing water later cut gullies into it.":
+    "El viento depositó el limo de la meseta de Loess, y después el agua corriente excavó cárcavas en él.",
+  "The Cascadia subduction zone lies offshore of the Cascade volcanic arc, which includes Mount St Helens.":
+    "La zona de subducción de Cascadia está frente a la costa del arco volcánico de las Cascadas, que incluye el monte Santa Helena.",
+  Greenwich: "Greenwich",
+  "The Greenwich meridian provides the conventional reference for zero degrees longitude.":
+    "El meridiano de Greenwich es la referencia convencional para los cero grados de longitud.",
+  "Outer Banks": "Outer Banks",
+  "The Outer Banks form sandy barrier islands that separate sheltered coastal waters from the Atlantic.":
+    "Los Outer Banks forman islas barrera de arena que separan aguas costeras resguardadas del Atlántico.",
+  "Jurassic Coast": "Costa Jurásica",
+  "The Jurassic Coast exposes varied sedimentary rocks and coastal landforms shaped by wave erosion.":
+    "La Costa Jurásica deja ver rocas sedimentarias variadas y formas costeras modeladas por la erosión de las olas.",
+  Fuji: "Fuji",
+  "Fuji is a steep-sided stratovolcano within Japan’s subduction-related volcanic region.":
+    "El Fuji es un estratovolcán de laderas empinadas en la región volcánica de Japón ligada a la subducción.",
+  "St Helens": "Santa Helena",
+  "Mount St Helens belongs to the Cascade volcanic arc above the Cascadia subduction zone.":
+    "El monte Santa Helena forma parte del arco volcánico de las Cascadas, sobre la zona de subducción de Cascadia.",
+  Vesuvius: "Vesubio",
+  "Vesuvius is a stratovolcano in the tectonically active region around the Mediterranean.":
+    "El Vesubio es un estratovolcán en la región tectónicamente activa del Mediterráneo.",
+  Etna: "Etna",
+  "Etna is a basaltic stratovolcano in a complex tectonic setting near the African–Eurasian plate margin.":
+    "El Etna es un estratovolcán basáltico en un contexto tectónico complejo, cerca del margen entre las placas africana y euroasiática.",
+  Kīlauea: "Kīlauea",
+  "Kīlauea is a Hawaiian shield volcano whose fluid basaltic lava builds broad volcanic landforms.":
+    "El Kīlauea es un volcán en escudo de Hawái cuya lava basáltica fluida forma relieves volcánicos amplios.",
+  "Mauna Loa": "Mauna Loa",
+  "Repeated basaltic lava flows have built the broad slopes of Mauna Loa’s shield volcano.":
+    "Las coladas repetidas de lava basáltica han formado las amplias laderas del volcán en escudo Mauna Loa.",
+  Eyjafjallajökull: "Eyjafjallajökull",
+  "Eyjafjallajökull is an ice-covered volcano in Iceland, where volcanism is associated with a spreading ridge and hotspot.":
+    "El Eyjafjallajökull es un volcán cubierto de hielo en Islandia, donde el vulcanismo se asocia con una dorsal de expansión y un punto caliente.",
+  Nyiragongo: "Nyiragongo",
+  "Nyiragongo lies in the East African Rift, where continental extension is associated with volcanic activity.":
+    "El Nyiragongo está en el rift de África oriental, donde el estiramiento del continente se asocia con actividad volcánica.",
+  Krakatau: "Krakatoa",
+  "Krakatau belongs to the Sunda volcanic arc, which formed above a subduction zone.":
+    "El Krakatoa forma parte del arco volcánico de la Sonda, que se formó sobre una zona de subducción.",
+  Pinatubo: "Pinatubo",
+  "Pinatubo’s 1991 eruption released material into the stratosphere and temporarily affected global climate.":
+    "La erupción del Pinatubo de 1991 lanzó material a la estratosfera y afectó temporalmente al clima mundial.",
+  Popocatépetl: "Popocatépetl",
+  "Popocatépetl belongs to the volcanic belt of central Mexico, where volcanism is associated with subduction.":
+    "El Popocatépetl forma parte del eje volcánico del centro de México, donde el vulcanismo se asocia con la subducción.",
+  Cotopaxi: "Cotopaxi",
+  "Cotopaxi is an Andean stratovolcano above the subduction zone along South America’s western margin.":
+    "El Cotopaxi es un estratovolcán andino sobre la zona de subducción del margen occidental de Sudamérica.",
+  Ruapehu: "Ruapehu",
+  "Ruapehu lies in New Zealand’s Taupō Volcanic Zone, where volcanism is associated with subduction.":
+    "El Ruapehu está en la zona volcánica de Taupō, en Nueva Zelanda, donde el vulcanismo se asocia con la subducción.",
+  Bezymianny: "Bezymianny",
+  "Bezymianny belongs to the Kamchatka volcanic arc above the subducting Pacific plate.":
+    "El Bezymianny forma parte del arco volcánico de Kamchatka, sobre la placa del Pacífico que subduce.",
+
+  // World map studio
+  "View link copied, including layers and both panes.":
+    "Enlace de la vista copiado, con las capas y los dos paneles.",
+  "Your view is saved in the address bar. Copy that link.":
+    "Tu vista está guardada en la barra de direcciones. Copia ese enlace.",
+  "Measured area": "Área medida",
+  "Measured path": "Recorrido medido",
+  "Classroom measure. Great-circle km.": "Medida para clase. Km de círculo máximo.",
+  "Dropped point": "Punto marcado",
+  "Use the layers to investigate the relief, climate and plate setting around {place}.":
+    "Usa las capas para investigar el relieve, el clima y el contexto de placas alrededor de {place}.",
+  "Click a location or a mapped feature to investigate its surroundings.":
+    "Haz clic en un lugar o en un elemento del mapa para investigar su entorno.",
+  Locator: "Localizador",
+  "Near {place} (reference point)": "Cerca de {place} (punto de referencia)",
+  "There is no Atlas reference point within about 400 km. Use the map layers to investigate this location.":
+    "No hay ningún punto de referencia del Atlas a menos de unos 400 km. Usa las capas del mapa para investigar este lugar.",
+  "Explore coastlines, relief and ocean depth, then compare them with plate boundaries or climate. Choose a teaching example, inspect a feature or measure between places. Earthquake markers show selected past events.":
+    "Explora las costas, el relieve y la profundidad del océano, y luego compáralos con los límites de placas o el clima. Elige un ejemplo para enseñar, examina un elemento o mide entre lugares. Los marcadores de sismos muestran eventos pasados seleccionados.",
+  "Also:": "También:",
+  "Classroom presets": "Ajustes para la clase",
+  "Plate margins": "Bordes de placas",
+  "Water and relief": "Agua y relieve",
+  "Climate examples": "Ejemplos de clima",
+  "Blank classroom map": "Mapa mudo para la clase",
+  "Basemap and optional teaching layers": "Mapa base y capas didácticas opcionales",
+  Basemap: "Mapa base",
+  "Vector coast": "Costa vectorial",
+  "Relief hillshade": "Relieve sombreado",
+  "Political outlines": "Límites políticos",
+  Bathymetry: "Batimetría",
+  Layers: "Capas",
+  "Basin sketches": "Esquemas de cuencas",
+  Settlements: "Ciudades",
+  Borders: "Fronteras",
+  "Plate boundaries": "Límites de placas",
+  "Plate polygons": "Polígonos de placas",
+  "Motion sketches": "Esquemas de movimiento",
+  "Day and night (now)": "Día y noche (ahora)",
+  Trenches: "Fosas",
+  Ridges: "Dorsales",
+  Volcanoes: "Volcanes",
+  "Historical earthquakes": "Sismos históricos",
+  "Current paths": "Trayectorias de corrientes",
+  "Köppen examples": "Ejemplos de Köppen",
+  Graticule: "Retícula",
+  "Overlay opacity": "Opacidad de las capas",
+  Classroom: "Clase",
+  "Measure km": "Medir km",
+  "Measure km²": "Medir km²",
+  "Split view": "Vista dividida",
+  "Copy view link": "Copiar enlace de la vista",
+  "Jump to a city or case-study place": "Ir a una ciudad o a un lugar de estudio de caso",
+  "Search places": "Buscar lugares",
+  "Holderness, Himalaya, San Andreas, Shanghai…": "Holderness, Himalaya, San Andrés, Shanghái…",
+  "No matching place. Try a country, city or landform name.":
+    "Ningún lugar coincide. Prueba con el nombre de un país, una ciudad o una forma del relieve.",
+  "Plate and border data could not load.": "No se pudieron cargar los datos de placas y fronteras.",
+  "Loading plate and border data": "Cargando los datos de placas y fronteras",
+  "Retry layers": "Reintentar las capas",
+  "Click or tap ": "Haz clic o toca ",
+  "at least three corners of a simple polygon": "al menos tres esquinas de un polígono simple",
+  "two or more points": "dos o más puntos",
+  ". Segments follow great circles. ": ". Los segmentos siguen círculos máximos. ",
+  "Undo point": "Deshacer punto",
+  Overlay: "Capa",
+  "World map studio A": "Estudio de mapamundi A",
+  "World map studio B": "Estudio de mapamundi B",
+  "Visible layer legend": "Leyenda de las capas visibles",
+  "Selected rivers": "Ríos seleccionados",
+  "Schematic basin/corridor": "Cuenca o corredor esquemático",
+  "Selected volcanoes": "Volcanes seleccionados",
+  "Historical epicenters": "Epicentros históricos",
+  "Schematic current paths": "Trayectorias esquemáticas de corrientes",
+  "Plate movement directions": "Direcciones del movimiento de las placas",
+  "PB2002 plate interiors": "Interior de las placas PB2002",
+  "Graticule at 30° longitude and 15° latitude": "Retícula cada 30° de longitud y 15° de latitud",
+  "Night side at {time} UTC · Sun overhead at {lat}, updated each minute; twilight not shown":
+    "Lado nocturno a las {time} UTC · Sol en el cenit a {lat}, se actualiza cada minuto; no se muestra el crepúsculo",
+  "Cursor ": "Cursor ",
+  "The left map shows place A. Click the right map to choose place B and compare the same layers in two locations.":
+    "El mapa de la izquierda muestra el lugar A. Haz clic en el de la derecha para elegir el lugar B y comparar las mismas capas en dos lugares.",
+  "Divergent boundary in Iceland": "Límite divergente en Islandia",
+  "Convergent boundary near Japan": "Límite convergente cerca de Japón",
+  "San Andreas transform boundary": "Límite transformante de San Andrés",
+  "Climate families": "Familias de clima",
+  "A: Tropical": "A: Tropical",
+  "Monthly mean temperatures remain warm throughout the year.":
+    "Las temperaturas medias mensuales se mantienen cálidas todo el año.",
+  "B: Dry": "B: Seco",
+  "Precipitation is below the classification’s dryness threshold.":
+    "La precipitación está por debajo del umbral de sequedad de la clasificación.",
+  "C: Temperate": "C: Templado",
+  "Winters are mild compared with continental climates.":
+    "Los inviernos son suaves en comparación con los climas continentales.",
+  "D: Continental": "D: Continental",
+  "Cold winters contrast with a warmer summer.":
+    "Los inviernos fríos contrastan con un verano más cálido.",
+  "E: Polar": "E: Polar",
+  "Even the warmest month remains cool.": "Incluso el mes más cálido sigue siendo fresco.",
+  "{count} point": "{count} punto",
+  "{count} points": "{count} puntos",
+  " · path {km} km": " · recorrido {km} km",
+  " · area ~{km2} km²": " · área ~{km2} km²",
+  " · last {point}": " · último {point}",
+  "Clear measure": "Borrar la medida",
+  "Drag to pan and use Ctrl + scroll, pinch or the map’s plus and minus controls to zoom. Click a location to read its coordinates.":
+    "Arrastra para desplazarte y usa Ctrl + rueda, pellizca o usa los controles de más y menos del mapa para acercar o alejar. Haz clic en un lugar para leer sus coordenadas.",
+  "Map sources and measurement method": "Fuentes del mapa y método de medición",
+  "Plate boundaries use": "Los límites de placas usan",
+  "Bird’s PB2002 model (2003), converted by Nordpil under ODC-BY 1.0":
+    "el modelo PB2002 de Bird (2003), convertido por Nordpil con licencia ODC-BY 1.0",
+  ". Borders come from Natural Earth’s public-domain dataset. Other overlays show selected teaching examples; ocean-current paths and motion arrows are simplified.":
+    ". Las fronteras vienen del conjunto de datos de dominio público de Natural Earth. Las demás capas muestran ejemplos didácticos seleccionados; las trayectorias de las corrientes y las flechas de movimiento están simplificadas.",
+  "Distance and area calculations use a sphere with a radius of 6,371 km. For area measurements, draw a polygon smaller than a hemisphere without crossing its own edges.":
+    "Los cálculos de distancia y área usan una esfera de 6,371 km de radio. Para medir áreas, dibuja un polígono más pequeño que un hemisferio y sin que sus lados se crucen.",
+  "Basemaps are supplied by OpenFreeMap and OpenStreetMap contributors. Relief shading and ocean depth are drawn by the map itself from the Terrain Tiles open dataset on AWS (USGS, NOAA ETOPO1 and others; see":
+    "Los mapas base los proporcionan OpenFreeMap y los colaboradores de OpenStreetMap. El relieve sombreado y la profundidad del océano los dibuja el propio mapa con el conjunto de datos abiertos Terrain Tiles en AWS (USGS, ETOPO1 de la NOAA y otros; consulta",
+  "). Attribution for the active basemap remains on each map.":
+    "). La atribución del mapa base activo sigue apareciendo en cada mapa.",
+  river: "río",
+  volcano: "volcán",
+  quake: "sismo",
+  current: "corriente",
+  arrow: "flecha",
+  basin: "cuenca",
+  koppen: "köppen",
+  capital: "capital",
+  measure: "medida",
+
+  // Maps
+  "OpenFreeMap vector · OpenStreetMap contributors":
+    "OpenFreeMap vectorial · colaboradores de OpenStreetMap",
+  "OpenStreetMap contributors · raster basemap":
+    "Colaboradores de OpenStreetMap · mapa base ráster",
+  "Natural Earth 110m land — offline fallback. Coastlines only.":
+    "Tierras de Natural Earth 110m: alternativa sin conexión. Solo costas.",
+  "OpenFreeMap with shaded relief · elevation: Terrain Tiles on AWS (USGS and others)":
+    "OpenFreeMap con relieve sombreado · elevación: Terrain Tiles en AWS (USGS y otros)",
+  "Ocean depth as color from ETOPO1 (NOAA) via Terrain Tiles on AWS. Not a navigation chart.":
+    "Profundidad del océano en colores, de ETOPO1 (NOAA) a través de Terrain Tiles en AWS. No es una carta de navegación.",
+  "Drag to pan · Ctrl + scroll to zoom · pinch on touch screens":
+    "Arrastra para desplazarte · Ctrl + rueda para acercar · pellizca en pantallas táctiles",
+  "Interactive map": "Mapa interactivo",
+  "Loading the basemap": "Cargando el mapa base",
+  "Preparing map style and visible tiles…": "Preparando el estilo del mapa y las teselas visibles…",
+  "Online tiles are unavailable. Local coastlines remain interactive; street detail is unavailable.":
+    "Las teselas en línea no están disponibles. Las costas locales siguen siendo interactivas; no hay detalle de calles.",
+  "Interactive mapping is unavailable in this browser. The world overview is static.":
+    "Los mapas interactivos no están disponibles en este navegador. La vista del mundo es estática.",
+  "The basemap didn’t load. Check your connection and try again.":
+    "No se cargó el mapa base. Revisa tu conexión e inténtalo de nuevo.",
+  "Retry map": "Reintentar el mapa",
+
+  // Maps
+  "Location A": "Lugar A",
+  "Location B": "Lugar B",
+
+  // Maps
+  "Toggle attribution": "Mostrar u ocultar los créditos",
+  Map: "Mapa",
+  "Map marker": "Marcador del mapa",
+  "Zoom in": "Acercar",
+  "Zoom out": "Alejar",
+  "Close popup": "Cerrar la ventana emergente",
+
+  // Tools page
+  "Maps and data": "Mapas y datos",
+  "Use these free tools to investigate a question about a place. Compare observations, adjust a calculation or add a map layer to see what changes.":
+    "Usa estas herramientas gratuitas para investigar una pregunta sobre un lugar. Compara observaciones, ajusta un cálculo o agrega una capa al mapa para ver qué cambia.",
+  "Choose a place and date to calculate daylight and the Sun’s height. Compare two locations on a 3D Earth, or change its tilt to investigate the seasons.":
+    "Elige un lugar y una fecha para calcular las horas de luz y la altura del Sol. Compara dos lugares en una Tierra 3D o cambia su inclinación para investigar las estaciones.",
+  "Compare current modeled weather in two places, then follow both forecasts along the same 72-hour timeline. Investigate differences in temperature, rain, wind and cloud cover.":
+    "Compara el tiempo actual modelado en dos lugares y sigue ambos pronósticos en la misma línea de tiempo de 72 horas. Investiga las diferencias de temperatura, lluvia, viento y nubosidad.",
+  "See the past day, week or month of earthquakes from the USGS on a 3D globe with plate boundaries. Compare depths and magnitudes, and test how closely earthquakes follow plate edges.":
+    "Mira los sismos del último día, semana o mes según el USGS en un globo 3D con los límites de placas. Compara profundidades y magnitudes, y comprueba qué tanto siguen los sismos los bordes de las placas.",
+  "Explore relief, rivers and plate boundaries on an interactive map. Add teaching layers, compare two views or measure distances between places.":
+    "Explora el relieve, los ríos y los límites de placas en un mapa interactivo. Agrega capas didácticas, compara dos vistas o mide distancias entre lugares.",
+  "Explore real landscapes and their climate and tectonic settings. Compare places side by side, then follow the evidence into a related 3D lab.":
+    "Explora paisajes reales con su clima y su contexto tectónico. Compara lugares lado a lado y luego sigue la evidencia hasta un laboratorio 3D relacionado.",
+
+  // Live earthquakes (tools.earthquakes.tsx, quakes.ts)
+  "M4.5+ · past day": "M4.5+ · último día",
+  "M4.5+ · past 7 days": "M4.5+ · últimos 7 días",
+  "M4.5+ · past 30 days": "M4.5+ · últimos 30 días",
+  "Significant · past 30 days": "Significativos · últimos 30 días",
+  "The earthquake feed returned unexpected data.":
+    "La fuente de sismos devolvió datos inesperados.",
+  "The USGS earthquake feed could not be reached. Check the connection and try again.":
+    "No se pudo conectar con la fuente de sismos del USGS. Revisa la conexión e inténtalo de nuevo.",
+  "The USGS earthquake feed is unavailable ({status}).":
+    "La fuente de sismos del USGS no está disponible ({status}).",
+  "The earthquake feed is unavailable.": "La fuente de sismos no está disponible.",
+  "Recent earthquakes recorded by the US Geological Survey, plotted on a 3D globe with today’s plate boundaries. Look for where they cluster, and how deep they are.":
+    "Sismos recientes registrados por el Servicio Geológico de los Estados Unidos (USGS), en un globo 3D con los límites de placas actuales. Observa dónde se agrupan y qué tan profundos son.",
+  "Earthquake globe": "Globo de sismos",
+  "Loading recent earthquakes…": "Cargando los sismos recientes…",
+  Key: "Leyenda",
+  "Shallow focus: under {depth}": "Foco somero: menos de {depth}",
+  "Intermediate: {top} to {bottom}": "Intermedio: de {top} a {bottom}",
+  "Deep: over {depth}": "Profundo: más de {depth}",
+  "Lines: plate boundaries · larger dot: higher magnitude":
+    "Líneas: límites de placas · punto más grande: mayor magnitud",
+  "Dots mark epicenters and are enlarged to be visible; they are not to scale. Drag to rotate the globe and select a dot or a row in the list to focus on it.":
+    "Los puntos marcan epicentros y están agrandados para que se vean; no están a escala. Arrastra para girar el globo y selecciona un punto o una fila de la lista para centrarte en él.",
+  "Earthquake data": "Datos de sismos",
+  Show: "Mostrar",
+  "{n} earthquake": "{n} sismo",
+  "{n} earthquakes": "{n} sismos",
+  "({near} of {total}) lie within {distance} of a plate boundary.":
+    "({near} de {total}) están a menos de {distance} de un límite de placas.",
+  "{shallow} shallow · {intermediate} intermediate · {deep} deep":
+    "{shallow} someros · {intermediate} intermedios · {deep} profundos",
+  "Deep earthquakes happen only where a cold oceanic plate sinks into the mantle at a subduction zone. Find them, then look at which side of the trench they lie.":
+    "Los sismos profundos solo ocurren donde una placa oceánica fría se hunde en el manto en una zona de subducción. Encuéntralos y fíjate de qué lado de la fosa están.",
+  "Strongest in this period": "Los más fuertes de este periodo",
+  "Unnamed location": "Lugar sin nombre",
+  "{time} · depth {depth}": "{time} · profundidad {depth}",
+  " · {distance} from a boundary": " · a {distance} de un límite",
+  " · tsunami alert issued": " · se emitió alerta de tsunami",
+  "USGS event page for the selected earthquake": "Página del USGS sobre el sismo seleccionado",
+  "Data: USGS Earthquake Hazards Program (public domain), refreshed by USGS every minute. Magnitudes and locations can be revised after an event.":
+    "Datos: Programa de Amenazas Sísmicas del USGS (dominio público), actualizados por el USGS cada minuto. Las magnitudes y ubicaciones pueden corregirse después de un evento.",
+  " Loaded {time}.": " Cargado: {time}.",
+  "Plate boundaries: Bird (2003) PB2002 model. Distances are measured to the nearest boundary line.":
+    "Límites de placas: modelo PB2002 de Bird (2003). Las distancias se miden hasta la línea de límite más cercana.",
+  "Explore the processes: ": "Explora los procesos: ",
+  "Earthquakes lab": "Laboratorio de terremotos",
+
+  // Earth-motion calculator (tools.earth-motion.tsx)
+  "No crossing": "Sin cruce",
+  "{clock} ({offset} day)": "{clock} ({offset} día)",
+  date: "fecha",
+  "place A": "lugar A",
+  "place B": "lugar B",
+  tilt: "inclinación",
+  "UTC time": "hora UTC",
+  "sunrise angle": "ángulo de salida del Sol",
+  "equation of time": "ecuación del tiempo",
+  "Invalid shared {fields}. Default values are shown for those fields.":
+    "Valores compartidos no válidos: {fields}. Esos campos muestran los valores predeterminados.",
+  "Classroom link copied.": "Se copió el enlace para la clase.",
+  "The address bar now contains your classroom link.":
+    "La barra de direcciones ya tiene tu enlace para la clase.",
+  "Calculations prepared for download, including the selected UTC time.":
+    "Cálculos listos para descargar, incluida la hora UTC seleccionada.",
+  "Move through the year, compare two latitudes, then change the time of day. The readings and the lit half of the globe come from the same solar geometry.":
+    "Recorre el año, compara dos latitudes y luego cambia la hora del día. Las lecturas y la mitad iluminada del globo salen de la misma geometría solar.",
+  "Share this setup": "Compartir esta configuración",
+  "Download calculations (CSV)": "Descargar los cálculos (CSV)",
+  "Open the seasons lab →": "Abrir el laboratorio de las estaciones →",
+  "Calculation parameters": "Parámetros del cálculo",
+  "Date (UTC)": "Fecha (UTC)",
+  "Choose a valid date between 1901 and 2099.": "Elige una fecha válida entre 1901 y 2099.",
+  "Day {day} of {days} · {year}": "Día {day} de {days} · {year}",
+  March: "Marzo",
+  June: "Junio",
+  September: "Septiembre",
+  December: "Diciembre",
+  "These dates provide seasonal reference points. The exact equinox and solstice times vary by year.":
+    "Estas fechas sirven de referencia para las estaciones. El momento exacto de los equinoccios y solsticios varía cada año.",
+  "Remove comparison": "Quitar la comparación",
+  "Compare a second place": "Comparar un segundo lugar",
+  "Axial tilt": "Inclinación del eje",
+  "0° (experiment)": "0° (experimento)",
+  "Include equation of time": "Incluir la ecuación del tiempo",
+  "Use the conventional sunrise angle (−0.833°)":
+    "Usar el ángulo convencional de salida del Sol (−0.833°)",
+  "By default, sunrise occurs when the Sun’s center crosses a level horizon. The −0.833° option accounts approximately for atmospheric refraction and the Sun’s visible disc; the globe still shows the geometric day–night boundary.":
+    "De forma predeterminada, el Sol sale cuando su centro cruza un horizonte plano. La opción de −0.833° toma en cuenta, de forma aproximada, la refracción atmosférica y el disco visible del Sol; el globo sigue mostrando el límite geométrico entre el día y la noche.",
+  "Earth illumination and readings": "Iluminación de la Tierra y lecturas",
+  "Subsolar latitude {lat}°": "Latitud subsolar {lat}°",
+  "Time of day: {clock} UTC": "Hora del día: {clock} UTC",
+  "Drag to rotate the globe. Use Ctrl + scroll or pinch to zoom, and click Earth to move place A.":
+    "Arrastra para girar el globo. Usa Ctrl + rueda o pellizca para acercar, y haz clic en la Tierra para mover el lugar A.",
+  "Globe legend": "Leyenda del globo",
+  "Place A": "Lugar A",
+  "Place B": "Lugar B",
+  "Day–night boundary": "Límite entre el día y la noche",
+  "Difference (A − B): daylight {daylight}; noon solar altitude {altitude}°. Longitude changes the UTC time of noon; latitude and declination control the daylight span.":
+    "Diferencia (A − B): horas de luz {daylight}; altura del Sol al mediodía {altitude}°. La longitud cambia la hora UTC del mediodía; la latitud y la declinación controlan la duración de la luz del día.",
+  undefined: "no definida",
+  "Choose a valid date to calculate illumination.":
+    "Elige una fecha válida para calcular la iluminación.",
+  "Read the geometry": "Lee la geometría",
+  "Noon altitude = 90° − |latitude − declination|.":
+    "Altura al mediodía = 90° − |latitud − declinación|.",
+  "Negative altitude means the Sun remains below the horizon at noon. At 0° tilt, almost every latitude gets twelve hours of geometric daylight; at the poles the Sun circles along the horizon.":
+    "Una altura negativa significa que el Sol sigue bajo el horizonte al mediodía. Con 0° de inclinación, casi todas las latitudes reciben doce horas de luz geométrica; en los polos el Sol da vueltas a lo largo del horizonte.",
+  "Solar noon in UTC = 12 h − longitude/15 − equation of time/60.":
+    "Mediodía solar en UTC = 12 h − longitud/15 − ecuación del tiempo/60.",
+  "Positive equation of time means the apparent Sun is ahead of mean solar time. All event times here are UTC, with day offsets shown; civil time zones and daylight saving are not applied.":
+    "Una ecuación del tiempo positiva significa que el Sol aparente va adelantado respecto a la hora solar media. Todas las horas de los eventos están en UTC, con el cambio de día indicado; no se aplican husos horarios civiles ni el horario de verano.",
+  "Calculations cover 1901–2099 and use daily declination at 12:00 UTC. Local hills, observer height and weather are not included. ":
+    "Los cálculos abarcan de 1901 a 2099 y usan la declinación diaria a las 12:00 UTC. No incluyen las colinas locales, la altura del observador ni el tiempo atmosférico. ",
+  "Read the NOAA / Meeus method": "Lee el método de la NOAA / Meeus",
+  "Explore solar altitude →": "Explorar la altura del Sol →",
+  Preset: "Lugar predefinido",
+  "Custom point": "Punto personalizado",
+  "Latitude °N": "Latitud °N",
+  "Longitude °E": "Longitud °E",
+  Daylight: "Horas de luz",
+  "Sun altitude now": "Altura del Sol ahora",
+  "Noon altitude": "Altura al mediodía",
+  "Solar noon (UTC)": "Mediodía solar (UTC)",
+  "Sunrise (UTC)": "Salida del Sol (UTC)",
+  "Sunset (UTC)": "Puesta del Sol (UTC)",
+  "Equation of time": "Ecuación del tiempo",
+  "Sun on the geometric horizon all day; no ordinary sunrise or sunset.":
+    "El Sol está en el horizonte geométrico todo el día; no hay salida ni puesta del Sol normales.",
+  "Polar day: no sunrise or sunset on this modeled day.":
+    "Día polar: no hay salida ni puesta del Sol en este día modelado.",
+  "Polar night: no sunrise or sunset on this modeled day.":
+    "Noche polar: no hay salida ni puesta del Sol en este día modelado.",
+  "Daylight during {year} (hours)": "Duración de la luz del día en {year} (horas)",
+  "Annual daylight curve for {a} and {b}; selected day {day}":
+    "Curva anual de horas de luz para {a} y {b}; día seleccionado {day}",
+  "Annual daylight curve for {a}; selected day {day}":
+    "Curva anual de horas de luz para {a}; día seleccionado {day}",
+  "Annual daylight chart legend": "Leyenda de la gráfica anual de horas de luz",
+  "Selected date": "Fecha seleccionada",
+  "At a pole with zero axial tilt, the Sun remains on the geometric horizon, so a daylight duration is undefined.":
+    "En un polo, sin inclinación del eje, el Sol se queda en el horizonte geométrico, así que la duración de la luz del día no está definida.",
+  Ushuaia: "Ushuaia",
+  Taipei: "Taipéi",
+  Macau: "Macao",
+  Miami: "Miami",
+
+  // Live weather (tools.live-weather.tsx)
+  "Air temperature is the model value 2 m (about 6 ft) above the ground.":
+    "La temperatura del aire es el valor del modelo a 2 m (unos 6 ft) sobre el suelo.",
+  "Precipitation is the water equivalent of rain or snow accumulated in the preceding hour.":
+    "La precipitación es el equivalente en agua de la lluvia o la nieve acumulada en la hora anterior.",
+  "Wind speed is the model value 10 m (about 33 ft) above the ground; the direction is where the wind comes from.":
+    "La velocidad del viento es el valor del modelo a 10 m (unos 33 ft) sobre el suelo; la dirección indica de dónde viene el viento.",
+  "Cloud cover": "Nubosidad",
+  "Cloud cover ranges from a clear sky at 0% to complete cover at 100%.":
+    "La nubosidad va de un cielo despejado (0%) a un cielo totalmente cubierto (100%).",
+  "Weather unavailable. Please try again.": "El tiempo no está disponible. Inténtalo de nuevo.",
+  "Map point": "Punto del mapa",
+  "Comparison link copied. Weather values refresh when it is opened.":
+    "Se copió el enlace de la comparación. Los valores del tiempo se actualizan al abrirlo.",
+  "Your browser could not copy the link. Select and copy it below.":
+    "Tu navegador no pudo copiar el enlace. Selecciónalo y cópialo abajo.",
+  "Compare the weather in two places, then follow the next three days together. Start with New York’s temperate setting and Singapore’s position near the equator.":
+    "Compara el tiempo en dos lugares y sigue juntos los próximos tres días. Empieza con el clima templado de Nueva York y la posición de Singapur cerca del ecuador.",
+  Units: "Unidades",
+  " and other US customary units": " y otras unidades usuales de EE. UU.",
+  " and other metric units": " y otras unidades métricas",
+  "Share comparison": "Compartir la comparación",
+  "Comparison link": "Enlace de la comparación",
+  "Choose two places": "Elige dos lugares",
+  "Swap the two places": "Intercambiar los dos lugares",
+  "Current model conditions": "Condiciones actuales del modelo",
+  "These are forecast-model estimates, not readings from a weather station: from the National Weather Service for places in the United States, and from Open-Meteo elsewhere.":
+    "Son estimaciones de un modelo de pronóstico, no lecturas de una estación meteorológica: del Servicio Nacional de Meteorología para lugares de los Estados Unidos y de Open-Meteo para el resto.",
+  "Compare the hourly forecast": "Compara el pronóstico por hora",
+  "The next 72 hours": "Las próximas 72 horas",
+  "Weather variable": "Variable meteorológica",
+  "Compare at": "Comparar en",
+  "the selected hour": "la hora seleccionada",
+  "Forecast hour": "Hora del pronóstico",
+  "Loading the shared forecast": "Cargando el pronóstico compartido",
+  "Both places will use the same UTC timeline.":
+    "Ambos lugares usarán la misma línea de tiempo UTC.",
+  "The forecast didn’t load. Try either place again above; the map and related labs still work.":
+    "El pronóstico no se cargó. Vuelve a intentarlo con cualquiera de los dos lugares de arriba; el mapa y los laboratorios relacionados siguen funcionando.",
+  "Both series use UTC, so the same hour can fall at different times of day locally.":
+    "Ambas series usan UTC, así que la misma hora puede caer en distintos momentos del día en cada lugar.",
+  "Read or download the hourly values": "Lee o descarga los valores por hora",
+  "{place} CSV": "CSV de {place}",
+  "{variable} in {unit}; a dash means the provider supplied no value. Downloads keep the provider’s metric units.":
+    "{variable} en {unit}; un guion significa que el proveedor no dio ningún valor. Las descargas conservan las unidades métricas del proveedor.",
+  "Time (UTC)": "Hora (UTC)",
+  "Locate the comparison": "Ubica la comparación",
+  "On the map": "En el mapa",
+  "Choose the place to move": "Elige el lugar que quieres mover",
+  "Move place {id}": "Mover el lugar {id}",
+  "Choose which place to move, then click the map. Pin readings follow the selected forecast hour above.":
+    "Elige qué lugar mover y luego haz clic en el mapa. Las lecturas de los marcadores siguen la hora del pronóstico seleccionada arriba.",
+  "Live weather comparison map": "Mapa de comparación del tiempo en vivo",
+  "Connect the observations": "Relaciona las observaciones",
+  "What would you investigate next?": "¿Qué investigarías ahora?",
+  "Choose a difference in the forecast and suggest a cause. Use a model to test your explanation, then decide what other evidence you would need.":
+    "Elige una diferencia en el pronóstico y propón una causa. Usa un modelo para poner a prueba tu explicación y luego decide qué otra evidencia necesitarías.",
+  "Why does the wind move?": "¿Por qué se mueve el viento?",
+  "Explore pressure gradients and Earth’s rotation.":
+    "Explora los gradientes de presión y la rotación de la Tierra.",
+  "What brings changing weather?": "¿Qué trae los cambios de tiempo?",
+  "Follow warm and cold air at a front.": "Sigue el aire cálido y el aire frío en un frente.",
+  "How is this different from climate?": "¿En qué se diferencia esto del clima?",
+  "Compare long-term temperature and rainfall patterns.":
+    "Compara los patrones de temperatura y lluvia a largo plazo.",
+  "About the forecast data": "Sobre los datos del pronóstico",
+  "For places in the United States, the forecast comes from the National Weather Service’s forecast grid, whose cells are about 2.5 km (1.5 mi) across. The NWS forecasts rain and snow as totals over several hours, so each hour shows an equal share of its total, and its grid has no air pressure. Everywhere else, and whenever the NWS does not answer, Open-Meteo supplies the forecast: it combines numerical weather models and chooses a suitable model grid cell near each pin.":
+    "Para lugares de los Estados Unidos, el pronóstico viene de la cuadrícula de pronóstico del Servicio Nacional de Meteorología, cuyas celdas miden unos 2.5 km (1.5 mi) de lado. El NWS pronostica la lluvia y la nieve como totales de varias horas, así que cada hora muestra una parte igual de su total, y su cuadrícula no incluye la presión del aire. En todos los demás lugares, y siempre que el NWS no responde, Open-Meteo da el pronóstico: combina modelos numéricos del tiempo y elige una celda adecuada del modelo cerca de cada marcador.",
+  "The terrain height and location of a grid cell can differ from your selected coordinates. A dash means no value was supplied. Requests are cached for ten minutes in this tab.":
+    "La altura del terreno y la ubicación de una celda pueden diferir de las coordenadas que elegiste. Un guion significa que no se dio ningún valor. Las solicitudes se guardan diez minutos en esta pestaña.",
+  "Use these forecasts to investigate patterns in class. For decisions about severe weather, consult the relevant local weather service.":
+    "Usa estos pronósticos para investigar patrones en clase. Para tomar decisiones ante el tiempo severo, consulta el servicio meteorológico local correspondiente.",
+  "Weather data by the ": "Datos del tiempo del ",
+  "National Weather Service": "Servicio Nacional de Meteorología",
+  " for US places and by ": " para lugares de EE. UU. y de ",
+  " elsewhere. ": " para el resto. ",
+  "Explore the Atlas": "Explora el Atlas",
+  " to connect today’s weather with longer-term climate and landscapes.":
+    " para relacionar el tiempo de hoy con el clima y los paisajes a largo plazo.",
+  "Map point ({point})": "Punto del mapa ({point})",
+  "Place {id} weather": "El tiempo en el lugar {id}",
+  "Loading weather for {place}": "Cargando el tiempo de {place}",
+  "Contacting the National Weather Service…":
+    "Conectando con el Servicio Nacional de Meteorología…",
+  "Contacting Open-Meteo…": "Conectando con Open-Meteo…",
+  "Retry in {seconds} seconds": "Reintentar en {seconds} segundos",
+  "Retry weather": "Volver a cargar el tiempo",
+  "Feels like {value}": "Sensación térmica: {value}",
+  "Model time: {time} · {source}": "Hora del modelo: {time} · {source}",
+  "Wind at 10 m": "Viento a 10 m",
+  "Rain / snow in {minutes} min": "Lluvia / nieve en {minutes} min",
+  "More readings and data source": "Más lecturas y fuente de los datos",
+  "Relative humidity": "Humedad relativa",
+  "Mean sea-level pressure": "Presión media al nivel del mar",
+  "Wind gust at 10 m": "Ráfaga de viento a 10 m",
+  Visibility: "Visibilidad",
+  "The wind is calm.": "No hay viento (calma).",
+  "The wind comes from {direction} ({degrees}°).": "El viento viene del {direction} ({degrees}°).",
+  "The NWS forecast grid cell is at {point}, with an elevation of {height}. Retrieved at {time} UTC.":
+    "La celda de la cuadrícula de pronóstico del NWS está en {point}, a una altitud de {height}. Consultado: {time} UTC.",
+  "The model grid cell is at {point}, with an elevation of {height}. Retrieved at {time} UTC.":
+    "La celda del modelo está en {point}, a una altitud de {height}. Consultado: {time} UTC.",
+  "Open the data request": "Abrir la solicitud de datos",
+  "Download CSV": "Descargar CSV",
+  "Compare the temperature, cloud cover and wind, then look for changes along the forecast.":
+    "Compara la temperatura, la nubosidad y el viento, y luego busca cambios a lo largo del pronóstico.",
+  "{a} and {b} have the same modeled temperature at this time.":
+    "{a} y {b} tienen la misma temperatura modelada en este momento.",
+  "{b} is {difference} warmer than {a} at the same model time.":
+    "En {b}, la temperatura es {difference} más alta que en {a} a la misma hora del modelo.",
+  "{b} is {difference} cooler than {a} at the same model time.":
+    "En {b}, la temperatura es {difference} más baja que en {a} a la misma hora del modelo.",
+  "Read the comparison": "Lee la comparación",
+  "Notice and explain": "Observa y explica",
+  "Both pins are at the same location. Choose a different second place to investigate a contrast.":
+    "Los dos marcadores están en el mismo lugar. Elige otro segundo lugar para investigar un contraste.",
+  "The current model times differ; use the shared forecast timeline for a comparison at the same UTC hour.":
+    "Las horas actuales de los modelos no coinciden; usa la línea de tiempo compartida del pronóstico para comparar a la misma hora UTC.",
+  "New York and Singapore differ in latitude and local time. Follow their daily temperature cycles before deciding how much a single reading can tell you about climate.":
+    "Nueva York y Singapur difieren en latitud y en hora local. Sigue sus ciclos diarios de temperatura antes de decidir cuánto puede decirte una sola lectura sobre el clima.",
+  "Consider latitude, elevation, distance from the sea and local time when proposing an explanation. One forecast does not establish a place’s climate.":
+    "Toma en cuenta la latitud, la altitud, la distancia al mar y la hora local al proponer una explicación. Un solo pronóstico no establece el clima de un lugar.",
+  "From {direction}": "Del {direction}",
+  "{variable} forecast for {a} and {b}. Both use the same UTC timeline. An accessible data table follows.":
+    "{variable}: pronóstico para {a} y {b}. Ambos usan la misma línea de tiempo UTC. A continuación hay una tabla de datos accesible.",
+
+  // Weather words and messages (src/lib/weather.ts)
+  "Choose a valid latitude and longitude.": "Elige una latitud y una longitud válidas.",
+  "The weather response was incomplete. Please try again.":
+    "La respuesta del servicio meteorológico llegó incompleta. Inténtalo de nuevo.",
+  "The weather response used unexpected units.":
+    "La respuesta del servicio meteorológico usó unidades inesperadas.",
+  "The forecast contained an invalid timestamp.":
+    "El pronóstico tenía una marca de tiempo no válida.",
+  "The model grid location was missing.": "Faltaba la ubicación de la celda del modelo.",
+  "The National Weather Service has no forecast grid for this place.":
+    "El Servicio Nacional de Meteorología no tiene una cuadrícula de pronóstico para este lugar.",
+  "The National Weather Service forecast does not cover this hour.":
+    "El pronóstico del Servicio Nacional de Meteorología no cubre esta hora.",
+  "The weather service is rate-limited. Please wait before retrying.":
+    "El servicio meteorológico está limitando las solicitudes. Espera un poco antes de volver a intentarlo.",
+  "The weather request timed out. Please try again.":
+    "La solicitud al servicio meteorológico tardó demasiado. Inténtalo de nuevo.",
+  "The weather service could not be reached. Check the connection and try again.":
+    "No se pudo conectar con el servicio meteorológico. Revisa la conexión e inténtalo de nuevo.",
+  "The weather service could not complete this request ({status}). The map is still available.":
+    "El servicio meteorológico no pudo completar esta solicitud ({status}). El mapa sigue disponible.",
+  "Sky cover unavailable": "Nubosidad no disponible",
+  "Clear sky": "Cielo despejado",
+  "Mostly clear": "Mayormente despejado",
+  "Partly cloudy": "Parcialmente nublado",
+  "Mostly cloudy": "Mayormente nublado",
+  Overcast: "Cielo cubierto",
+  "blowing dust": "polvo levantado por el viento",
+  "blowing sand": "arena levantada por el viento",
+  "blowing snow": "nieve levantada por el viento",
+  drizzle: "llovizna",
+  fog: "niebla",
+  "freezing drizzle": "llovizna helada",
+  "freezing fog": "niebla helada",
+  "freezing rain": "lluvia helada",
+  "freezing spray": "rocío marino helado",
+  frost: "escarcha",
+  hail: "granizo",
+  haze: "bruma",
+  "ice crystals": "cristales de hielo",
+  "ice fog": "niebla de hielo",
+  rain: "lluvia",
+  "rain showers": "chubascos",
+  sleet: "aguanieve",
+  smoke: "humo",
+  snow: "nieve",
+  "snow showers": "chubascos de nieve",
+  thunderstorms: "tormentas eléctricas",
+  "volcanic ash": "ceniza volcánica",
+  "water spouts": "trombas marinas",
+  "very light {weather}": "{weather} de intensidad muy ligera",
+  "light {weather}": "{weather} de intensidad ligera",
+  "heavy {weather}": "{weather} de intensidad fuerte",
+  "areas of {weather}": "{weather} en algunas áreas",
+  "brief {weather}": "{weather} de corta duración",
+  "chance of {weather}": "posibilidad de {weather}",
+  "few {weather}": "{weather} en pocos lugares",
+  "frequent {weather}": "{weather} con frecuencia",
+  "intermittent {weather}": "{weather} a ratos",
+  "isolated {weather}": "{weather} en puntos aislados",
+  "{weather} likely": "alta probabilidad de {weather}",
+  "numerous {weather}": "{weather} en muchos lugares",
+  "occasional {weather}": "{weather} de vez en cuando",
+  "patchy {weather}": "{weather} en algunos puntos",
+  "periods of {weather}": "{weather} por momentos",
+  "scattered {weather}": "{weather} en algunas zonas",
+  "slight chance of {weather}": "ligera posibilidad de {weather}",
+  "widespread {weather}": "{weather} en gran parte de la zona",
+  "{first} and {second}": "{first} y {second}",
+  "Mainly clear": "Mayormente despejado",
+  Fog: "Niebla",
+  "Depositing rime fog": "Niebla con depósito de escarcha",
+  "Light drizzle": "Llovizna ligera",
+  Drizzle: "Llovizna",
+  "Dense drizzle": "Llovizna densa",
+  "Light freezing drizzle": "Llovizna helada ligera",
+  "Dense freezing drizzle": "Llovizna helada densa",
+  "Light rain": "Lluvia ligera",
+  Rain: "Lluvia",
+  "Heavy rain": "Lluvia fuerte",
+  "Light freezing rain": "Lluvia helada ligera",
+  "Heavy freezing rain": "Lluvia helada fuerte",
+  "Light snow": "Nevada ligera",
+  Snow: "Nevada",
+  "Heavy snow": "Nevada fuerte",
+  "Snow grains": "Granos de nieve",
+  "Rain showers": "Chubascos",
+  "Violent rain showers": "Chubascos violentos",
+  "Snow showers": "Chubascos de nieve",
+  "Heavy snow showers": "Chubascos de nieve fuertes",
+  Thunderstorm: "Tormenta eléctrica",
+  "Thunderstorm with hail": "Tormenta eléctrica con granizo",
+  "Weather code unavailable": "Código meteorológico no disponible",
+  "Weather code {code}": "Código meteorológico {code}",
+
+  // Loading bar
+  "Loading…": "Cargando…",
+
+  // Curriculum standards: short titles (src/lib/labs/standards.ts)
+  "Earth–Sun–Moon model: lunar phases, eclipses and seasons":
+    "Modelo Tierra–Sol–Luna: fases lunares, eclipses y estaciones",
+  "Gravity and the motions within the solar system and galaxies":
+    "La gravedad y los movimientos dentro del sistema solar y las galaxias",
+  "Scale properties of objects in the solar system":
+    "Propiedades de escala de los objetos del sistema solar",
+  "Rock strata and the geologic time scale":
+    "Los estratos de roca y la escala del tiempo geológico",
+  "Cycling of Earth's materials and the energy that drives it":
+    "El ciclo de los materiales de la Tierra y la energía que lo impulsa",
+  "Geoscience processes change Earth's surface at many scales":
+    "Los procesos geocientíficos cambian la superficie terrestre a muchas escalas",
+  "Fossils, rocks, coastlines and seafloor as evidence of plate motion":
+    "Fósiles, rocas, costas y fondo oceánico como evidencia del movimiento de las placas",
+  "Water cycling driven by sunlight and gravity":
+    "El ciclo del agua impulsado por la luz solar y la gravedad",
+  "Air masses and changes in weather": "Las masas de aire y los cambios del tiempo",
+  "Unequal heating and rotation: circulation and regional climates":
+    "Calentamiento desigual y rotación: circulación y climas regionales",
+  "Uneven distribution of mineral, energy and groundwater resources":
+    "Distribución desigual de los recursos minerales, energéticos y de agua subterránea",
+  "Natural hazard data, forecasts and mitigation":
+    "Datos, pronósticos y mitigación de amenazas naturales",
+  "Monitoring and reducing a human impact on the environment":
+    "Vigilar y reducir un impacto humano en el ambiente",
+  "Population, consumption and Earth's systems": "Población, consumo y los sistemas de la Tierra",
+  "Causes of the rise in global temperatures": "Causas del aumento de las temperaturas globales",
+  "The Sun's life span and the energy that reaches Earth":
+    "La vida del Sol y la energía que llega a la Tierra",
+  "Astronomical evidence for the Big Bang": "Evidencia astronómica del Big Bang",
+  "How stars produce elements": "Cómo producen elementos las estrellas",
+  "Predicting the motion of orbiting objects": "Predecir el movimiento de los objetos en órbita",
+  "Plate tectonics and the ages of crustal rocks":
+    "La tectónica de placas y la edad de las rocas de la corteza",
+  "Earth's formation and early history": "La formación de la Tierra y su historia temprana",
+  "Internal and surface processes build continents and ocean floors":
+    "Los procesos internos y superficiales forman los continentes y los fondos oceánicos",
+  "Feedbacks between Earth's systems": "Retroalimentaciones entre los sistemas de la Tierra",
+  "Earth's interior and the cycling of matter by convection":
+    "El interior de la Tierra y el ciclo de la materia por convección",
+  "Changes in energy flow and changes in climate":
+    "Cambios en el flujo de energía y cambios en el clima",
+  "Water's properties and its effects on rock and landscapes":
+    "Las propiedades del agua y sus efectos en las rocas y los paisajes",
+  "Carbon cycling among Earth's spheres": "El ciclo del carbono entre las esferas de la Tierra",
+  "Coevolution of Earth's systems and life":
+    "La coevolución de los sistemas de la Tierra y la vida",
+  "Resources, natural hazards and climate shape human activity":
+    "Los recursos, las amenazas naturales y el clima moldean la actividad humana",
+  "Design solutions for energy and mineral resources":
+    "Diseñar soluciones para los recursos energéticos y minerales",
+  "Resource management, sustainability and biodiversity":
+    "Gestión de recursos, sostenibilidad y biodiversidad",
+  "Reducing human impacts on natural systems":
+    "Reducir los impactos humanos en los sistemas naturales",
+  "Climate data, models and forecasts": "Datos, modelos y pronósticos del clima",
+  "Earth systems changed by human activity":
+    "Los sistemas de la Tierra cambiados por la actividad humana",
+  "The carbon cycle": "El ciclo del carbono",
+  "The hydrologic (water) cycle": "El ciclo hidrológico (del agua)",
+  "Plate tectonics": "Tectónica de placas",
+  "Soil formation and erosion": "Formación y erosión del suelo",
+  "Soil composition and properties": "Composición y propiedades del suelo",
+  "Earth's atmosphere": "La atmósfera de la Tierra",
+  "Global wind patterns": "Patrones globales de viento",
+  Watersheds: "Cuencas hidrográficas",
+  "Solar radiation and Earth's seasons": "La radiación solar y las estaciones de la Tierra",
+  "Earth's geography and climate": "La geografía y el clima de la Tierra",
+  "El Niño and La Niña": "El Niño y La Niña",
+  "Methods to reduce urban runoff": "Métodos para reducir la escorrentía urbana",
+  "The greenhouse effect": "El efecto invernadero",
+  "Increases in greenhouse gases": "El aumento de los gases de efecto invernadero",
+  "Introduction to maps: map types, elevation and map projections":
+    "Introducción a los mapas: tipos de mapas, elevación y proyecciones cartográficas",
+  "Spatial concepts, including absolute and relative location":
+    "Conceptos espaciales, incluidas la ubicación absoluta y la relativa",
+  "Construct maps that show spatial patterns": "Construir mapas que muestren patrones espaciales",
+  "Use mapping techniques to analyze spatial patterns":
+    "Usar técnicas cartográficas para analizar patrones espaciales",
+  "How Earth's tilt and orbit cause the seasons":
+    "Cómo la inclinación y la órbita de la Tierra causan las estaciones",
+  "Sun, Earth and Moon positions and daily, spring and neap tides":
+    "Las posiciones del Sol, la Tierra y la Luna y las mareas diarias, vivas y muertas",
+  "Biosphere, hydrosphere, atmosphere and geosphere": "Biosfera, hidrosfera, atmósfera y geosfera",
+  "Earth's layers: crust, mantle, outer core and inner core":
+    "Las capas de la Tierra: corteza, manto, núcleo externo y núcleo interno",
+  "How rocks form and change in the rock cycle":
+    "Cómo se forman y cambian las rocas en el ciclo de las rocas",
+  "Why managing resources matters": "Por qué importa gestionar los recursos",
+  "Conserving air, water, soil and energy resources":
+    "Conservar el aire, el agua, el suelo y los recursos energéticos",
+  "The Sun, planets, moons and small bodies of the solar system":
+    "El Sol, los planetas, las lunas y los cuerpos menores del sistema solar",
+  "Gravity governs motion in the solar system":
+    "La gravedad rige el movimiento en el sistema solar",
+  "Characteristics of Earth that allow life": "Características de la Tierra que permiten la vida",
+  "Evidence that Earth has changed: fossils, plates and superposition":
+    "Evidencia de que la Tierra ha cambiado: fósiles, placas y superposición",
+  "Plate tectonics: ocean basins, earthquakes, mountains, volcanoes and hot spots":
+    "Tectónica de placas: cuencas oceánicas, terremotos, montañas, volcanes y puntos calientes",
+  "Human influences on groundwater and surface water in a watershed":
+    "Influencias humanas en el agua subterránea y superficial de una cuenca",
+  "Human dependence on, and impacts on, ocean systems":
+    "La dependencia humana de los sistemas oceánicos y los impactos humanos en ellos",
+  "The life cycle of stars and the Hertzsprung–Russell diagram":
+    "El ciclo de vida de las estrellas y el diagrama de Hertzsprung–Russell",
+  "Types of galaxy and the solar system's place in the Milky Way":
+    "Tipos de galaxias y el lugar del sistema solar en la Vía Láctea",
+  "Evidence for theories of the origin of the universe":
+    "Evidencia de las teorías sobre el origen del universo",
+  "How the Sun, oceans and atmosphere interact in weather and climate":
+    "Cómo interactúan el Sol, los océanos y la atmósfera en el tiempo y el clima",
+  "Global patterns of atmospheric movement and local weather":
+    "Patrones globales del movimiento atmosférico y el tiempo local",
+  "Ocean currents, air masses and tropical cyclones":
+    "Corrientes oceánicas, masas de aire y ciclones tropicales",
+  "Natural causes of climate change, including greenhouse gases":
+    "Causas naturales del cambio climático, incluidos los gases de efecto invernadero",
+  "Human influences on climate: greenhouse gases, deforestation and cities":
+    "Influencias humanas en el clima: gases de efecto invernadero, deforestación y ciudades",
+  "Accretion of planetesimals from the solar nebula":
+    "Acreción de planetesimales a partir de la nebulosa solar",
+  "Comets, asteroids, meteoroids and planets, and their effects on Earth":
+    "Cometas, asteroides, meteoroides y planetas, y sus efectos en la Tierra",
+  "Hypotheses for the origin of the Moon": "Hipótesis sobre el origen de la Luna",
+  "How the young Earth separated into layers": "Cómo la Tierra joven se separó en capas",
+  "Volcanic outgassing, comets and the first atmosphere and oceans":
+    "La desgasificación volcánica, los cometas y la primera atmósfera y los primeros océanos",
+  "Earth's atmosphere before oxygen": "La atmósfera de la Tierra antes del oxígeno",
+  "Hypotheses for the origin of life": "Hipótesis sobre el origen de la vida",
+  "Photosynthesis, oxygen and Earth's systems":
+    "La fotosíntesis, el oxígeno y los sistemas de la Tierra",
+  "Radiometric dating and its limits": "La datación radiométrica y sus límites",
+  "Relative dating and the order of rock layers":
+    "La datación relativa y el orden de las capas de roca",
+  "A model of the geologic time scale": "Un modelo de la escala del tiempo geológico",
+  "How complete the fossil record is": "Qué tan completo es el registro fósil",
+  "Biozones, faunal succession and past environments":
+    "Biozonas, sucesión faunística y ambientes del pasado",
+  "Rock and fossil evidence of extinctions, climate change and tectonic events":
+    "Evidencia en rocas y fósiles de extinciones, cambios climáticos y eventos tectónicos",
+  "Convection, conduction, plate tectonics and volcanism":
+    "Convección, conducción, tectónica de placas y vulcanismo",
+  "Evidence for Earth's layers from magnetism, meteorites and seismic waves":
+    "Evidencia de las capas de la Tierra a partir del magnetismo, los meteoritos y las ondas sísmicas",
+  "How new data and technology led to the theory of plate tectonics":
+    "Cómo los nuevos datos y la tecnología llevaron a la teoría de la tectónica de placas",
+  "Density in Earth's interior and the motion of plates":
+    "La densidad en el interior de la Tierra y el movimiento de las placas",
+  "Plate tectonics explains ridges, rifts, subduction, earthquakes, volcanoes and hot spots":
+    "La tectónica de placas explica dorsales, rifts, subducción, terremotos, volcanes y puntos calientes",
+  "Calculating plate motion from rate, time and distance":
+    "Calcular el movimiento de las placas a partir de la velocidad, el tiempo y la distancia",
+  "Plate boundary types from the pattern of earthquakes and volcanoes":
+    "Tipos de límites de placas según el patrón de terremotos y volcanes",
+  "Plate tectonics and long-term global change":
+    "La tectónica de placas y el cambio global a largo plazo",
+  "Interpreting surface features from imagery and maps":
+    "Interpretar rasgos de la superficie a partir de imágenes y mapas",
+  "Weathering by surface water and groundwater, and water as a resource":
+    "La meteorización por el agua superficial y subterránea, y el agua como recurso",
+  "Mass wasting, erosion and deposition reshape Earth's surface":
+    "Los movimientos en masa, la erosión y el depósito remodelan la superficie de la Tierra",
+  "How weather and people affect freshwater resources":
+    "Cómo el tiempo y las personas afectan los recursos de agua dulce",
+  "How the ocean's composition and structure drive thermohaline circulation":
+    "Cómo la composición y la estructura del océano impulsan la circulación termohalina",
+  "How changes in the deep ocean and polar ice affect thermohaline circulation":
+    "Cómo los cambios en el océano profundo y el hielo polar afectan la circulación termohalina",
+  "What drives surface ocean circulation": "Qué impulsa la circulación oceánica superficial",
+  "Milankovitch cycles, albedo and absorption as climate mechanisms":
+    "Los ciclos de Milankovitch, el albedo y la absorción como mecanismos del clima",
+  "The layered atmosphere, the jet stream and the Hadley and Ferrel cells":
+    "La atmósfera en capas, la corriente en chorro y las celdas de Hadley y de Ferrel",
+  "How greenhouse gases trap thermal energy":
+    "Cómo los gases de efecto invernadero retienen la energía térmica",
+  "Feedback loops and global climate": "Los ciclos de retroalimentación y el clima global",
+  "Evidence for climate change over Earth's history":
+    "Evidencia del cambio climático a lo largo de la historia de la Tierra",
+  "Thermal energy moving between Earth's spheres, and weather":
+    "La energía térmica que se mueve entre las esferas de la Tierra, y el tiempo",
+  "El Niño–Southern Oscillation and global weather and climate":
+    "El Niño–Oscilación del Sur y el tiempo y el clima globales",
+  "How earthquakes, tsunamis and eruptions affect people":
+    "Cómo afectan a las personas los terremotos, los tsunamis y las erupciones",
+  "How floods, hurricanes, tornadoes and thunderstorms affect people":
+    "Cómo afectan a las personas las inundaciones, los huracanes, los tornados y las tormentas eléctricas",
+  "Natural and human factors in extreme weather":
+    "Factores naturales y humanos en el tiempo extremo",
+  "Consequences of changing ocean temperatures":
+    "Consecuencias de los cambios en la temperatura del océano",
+  "How using Texas's resources changes the cycling of matter and energy":
+    "Cómo el uso de los recursos de Texas cambia el ciclo de la materia y la energía",
+  "Carbon cycling among Earth's systems over Earth's history":
+    "El ciclo del carbono entre los sistemas de la Tierra a lo largo de su historia",
+  "Weather, climate and Earth–Sun relationships": "El tiempo, el clima y las relaciones Tierra–Sol",
+  "Physical processes: weather, tectonic forces, erosion and soil building":
+    "Procesos físicos: el tiempo, las fuerzas tectónicas, la erosión y la formación del suelo",
+  "How hurricanes, El Niño, earthquakes and volcanoes affect Earth's spheres":
+    "Cómo afectan a las esferas de la Tierra los huracanes, El Niño, los terremotos y los volcanes",
+  "What controls temperature, precipitation and climate regions":
+    "Qué controla la temperatura, la precipitación y las regiones climáticas",
+  "Landforms and the processes that make them":
+    "Las formas del relieve y los procesos que las crean",
+  "Consequences of floods, tsunamis, eruptions and El Niño for people":
+    "Consecuencias de las inundaciones, los tsunamis, las erupciones y El Niño para las personas",
+  "Creating and interpreting maps": "Crear e interpretar mapas",
+  "Science: the Sun, seasons, day length, gravity and light-years":
+    "Ciencias: el Sol, las estaciones, la duración del día, la gravedad y los años luz",
+  "Science: Earth's structure, rock cycle, carbon and climate":
+    "Ciencias: la estructura de la Tierra, el ciclo de las rocas, el carbono y el clima",
+  "Geography: plate tectonics, rocks, weather, rivers, coasts, ice":
+    "Geografía: tectónica de placas, rocas, tiempo, ríos, costas, hielo",
+  "Geography: maps, grid references, scale and fieldwork":
+    "Geografía: mapas, referencias de cuadrícula, escala y trabajo de campo",
+  "Tectonic hazards": "Amenazas tectónicas",
+  "Weather hazards": "Amenazas meteorológicas",
+  "Climate change": "Cambio climático",
+  "Cold environments": "Ambientes fríos",
+  "Coastal landscapes in the UK": "Paisajes costeros del Reino Unido",
+  "River landscapes in the UK": "Paisajes fluviales del Reino Unido",
+  "Glacial landscapes in the UK": "Paisajes glaciares del Reino Unido",
+  "Geographical skills": "Habilidades geográficas",
+  "Changing landscapes of the UK": "Paisajes cambiantes del Reino Unido",
+  "Weather hazards and climate change": "Amenazas meteorológicas y cambio climático",
+  "Hazardous Earth": "Una Tierra peligrosa",
+  "The UK's evolving physical landscape": "El paisaje físico cambiante del Reino Unido",
+  "Water and carbon cycles": "Los ciclos del agua y del carbono",
+  "Hot desert systems and landscapes": "Sistemas y paisajes de los desiertos cálidos",
+  "Coastal systems and landscapes": "Sistemas y paisajes costeros",
+  "Glacial systems and landscapes": "Sistemas y paisajes glaciares",
+
+  // Curriculum frameworks
+  "Next Generation Science Standards (Earth and space science)":
+    "Estándares de Ciencias de la Próxima Generación (ciencias de la Tierra y el espacio)",
+  "AP Environmental Science": "AP Environmental Science",
+  "AP Human Geography": "AP Human Geography",
+  "C3 Framework for Social Studies (geography)": "Marco C3 para Estudios Sociales (geografía)",
+  "Texas Essential Knowledge and Skills (science grades 6 to 8, Earth Systems Science, World Geography Studies)":
+    "Conocimientos y Destrezas Esenciales de Texas (ciencias de 6.º a 8.º grado, Ciencias de los Sistemas de la Tierra, Estudios de Geografía Mundial)",
+  "England national curriculum, key stage 3": "Currículo nacional de Inglaterra, etapa clave 3",
+  "AQA GCSE Geography (8035)": "AQA GCSE Geography (8035)",
+  "Pearson Edexcel GCSE Geography A (1GA0)": "Pearson Edexcel GCSE Geography A (1GA0)",
+  "Pearson Edexcel GCSE Geography B (1GB0)": "Pearson Edexcel GCSE Geography B (1GB0)",
+  "OCR GCSE Geography A (J383)": "OCR GCSE Geography A (J383)",
+  "OCR GCSE Geography B (J384)": "OCR GCSE Geography B (J384)",
+  "AQA A-level Geography (7037)": "AQA A-level Geography (7037)",
+  NGSS: "NGSS",
+  "C3 Framework (geography)": "Marco C3 (geografía)",
+  "Texas TEKS": "TEKS de Texas",
+  "KS3 (England)": "KS3 (Inglaterra)",
+  "AQA GCSE": "AQA GCSE",
+  "Edexcel GCSE A": "Edexcel GCSE A",
+  "Edexcel GCSE B": "Edexcel GCSE B",
+  "OCR GCSE A": "OCR GCSE A",
+  "OCR GCSE B": "OCR GCSE B",
+  "AQA A-level": "AQA A-level",
+
+  // NGSS practices, crosscutting concepts and core ideas (src/lib/labs/ngss.ts)
+  "Asking Questions and Defining Problems": "Hacer preguntas y definir problemas",
+  "Developing and Using Models": "Desarrollar y usar modelos",
+  "Planning and Carrying Out Investigations": "Planificar y llevar a cabo investigaciones",
+  "Analyzing and Interpreting Data": "Analizar e interpretar datos",
+  "Using Mathematics and Computational Thinking":
+    "Usar las matemáticas y el pensamiento computacional",
+  "Constructing Explanations and Designing Solutions":
+    "Construir explicaciones y diseñar soluciones",
+  "Engaging in Argument from Evidence": "Argumentar a partir de evidencia",
+  "Obtaining, Evaluating, and Communicating Information":
+    "Obtener, evaluar y comunicar información",
+  Patterns: "Patrones",
+  "Cause and Effect": "Causa y efecto",
+  "Scale, Proportion, and Quantity": "Escala, proporción y cantidad",
+  "Systems and System Models": "Sistemas y modelos de sistemas",
+  "Energy and Matter": "Energía y materia",
+  "Structure and Function": "Estructura y función",
+  "Stability and Change": "Estabilidad y cambio",
+  "The Universe and Its Stars": "El universo y sus estrellas",
+  "Earth and the Solar System": "La Tierra y el sistema solar",
+  "The History of Planet Earth": "La historia del planeta Tierra",
+  "Earth’s Materials and Systems": "Los materiales y sistemas de la Tierra",
+  "Plate Tectonics and Large-Scale System Interactions":
+    "La tectónica de placas y las interacciones de sistemas a gran escala",
+  "The Roles of Water in Earth’s Surface Processes":
+    "El papel del agua en los procesos de la superficie terrestre",
+  "Weather and Climate": "El tiempo y el clima",
+  "Natural Resources": "Recursos naturales",
+  "Natural Hazards": "Amenazas naturales",
+  "Human Impacts on Earth Systems": "Impactos humanos en los sistemas de la Tierra",
+  "Global Climate Change": "Cambio climático global",
+  "Nuclear Processes": "Procesos nucleares",
+  "Energy in Chemical Processes and Everyday Life":
+    "La energía en los procesos químicos y la vida cotidiana",
+  "Wave Properties": "Propiedades de las ondas",
+  "Electromagnetic Radiation": "Radiación electromagnética",
+  "Developing Possible Solutions": "Desarrollo de posibles soluciones",
+
+  // Teacher courses (src/lib/labs/courses.ts)
+  "Middle school Earth & space": "Tierra y espacio, escuela intermedia",
+  "Middle school Earth and space science": "Ciencias de la Tierra y el espacio, escuela intermedia",
+  "NGSS performance expectations for grades 6 to 8, grouped by disciplinary core idea.":
+    "Expectativas de desempeño de los NGSS para 6.º a 8.º grado, agrupadas por idea disciplinaria central.",
+  "High school Earth & space": "Tierra y espacio, escuela secundaria",
+  "High school Earth and space science": "Ciencias de la Tierra y el espacio, escuela secundaria",
+  "NGSS performance expectations for high school Earth and space science, grouped by disciplinary core idea.":
+    "Expectativas de desempeño de los NGSS para ciencias de la Tierra y el espacio en la escuela secundaria, agrupadas por idea disciplinaria central.",
+  "Topics from the College Board course framework, by unit.":
+    "Temas del marco del curso del College Board, por unidad.",
+  "Geolens is mainly physical geography and Earth science, so for AP Human Geography it covers the map skills of Unit 1. The same labs suit middle school geography under the C3 Framework.":
+    "Geolens es sobre todo geografía física y ciencias de la Tierra, así que para AP Human Geography cubre las habilidades cartográficas de la Unidad 1. Los mismos laboratorios sirven para la geografía de la escuela intermedia según el Marco C3.",
+  "Texas (TEKS)": "Texas (TEKS)",
+  "Texas Essential Knowledge and Skills": "Conocimientos y Destrezas Esenciales de Texas",
+  "The Earth and space strand of grades 6 to 8 science, the high school Earth Systems Science course, and the physical geography and map skills of World Geography Studies.":
+    "La línea de Tierra y espacio de ciencias de 6.º a 8.º grado, el curso de Ciencias de los Sistemas de la Tierra de la escuela secundaria, y la geografía física y las habilidades cartográficas de Estudios de Geografía Mundial.",
+  "England: KS3 to A level": "Inglaterra: de KS3 a A level",
+  "England: KS3, GCSE and A level": "Inglaterra: KS3, GCSE y A level",
+  "The national curriculum at key stage 3, then each GCSE specification and AQA A level. Pick your exam board.":
+    "El currículo nacional en la etapa clave 3, luego cada especificación de GCSE y el A level de AQA. Elige tu junta examinadora.",
+  "ESS1: Earth’s place in the universe": "ESS1: El lugar de la Tierra en el universo",
+  "ESS2: Earth’s systems": "ESS2: Los sistemas de la Tierra",
+  "ESS3: Earth and human activity": "ESS3: La Tierra y la actividad humana",
+  "Unit 1: The Living World: Ecosystems": "Unidad 1: El mundo vivo: ecosistemas",
+  "Unit 4: Earth Systems and Resources": "Unidad 4: Sistemas y recursos de la Tierra",
+  "Unit 5: Land and Water Use": "Unidad 5: Uso de la tierra y del agua",
+  "Unit 9: Global Change": "Unidad 9: Cambio global",
+  "Unit 1: Thinking Geographically": "Unidad 1: Pensar geográficamente",
+  "C3 Framework: geography, grades 6 to 8": "Marco C3: geografía, 6.º a 8.º grado",
+  "Grade 6 science": "Ciencias de 6.º grado",
+  "Grade 7 science": "Ciencias de 7.º grado",
+  "Grade 8 science": "Ciencias de 8.º grado",
+  "Earth Systems Science": "Ciencias de los Sistemas de la Tierra",
+  "World Geography Studies": "Estudios de Geografía Mundial",
+  "Key stage 3": "Etapa clave 3",
+  "GCSE: AQA (8035)": "GCSE: AQA (8035)",
+  "GCSE: Edexcel A (1GA0)": "GCSE: Edexcel A (1GA0)",
+  "GCSE: Edexcel B (1GB0)": "GCSE: Edexcel B (1GB0)",
+  "GCSE: OCR A (J383)": "GCSE: OCR A (J383)",
+  "GCSE: OCR B (J384)": "GCSE: OCR B (J384)",
+  "A level: AQA (7037)": "A level: AQA (7037)",
+
+  // Teacher pages: notes, index, standards, courses, code check, worksheet and slip
+  "Clipboard access is unavailable. Select and copy the text below.":
+    "No se puede usar el portapapeles. Selecciona y copia el texto de abajo.",
+  "Lesson outline prepared for download.": "El esquema de la clase está listo para descargar.",
+  "All teacher notes": "Todas las notas para docentes",
+  "Open the lab": "Abrir el laboratorio",
+  "Open in projector view": "Abrir en vista de proyector",
+  "Lesson outline copied.": "Se copió el esquema de la clase.",
+  "Copy outline": "Copiar el esquema",
+  "Download outline": "Descargar el esquema",
+  "Print lesson": "Imprimir la clase",
+  "Student worksheet": "Hoja de trabajo para estudiantes",
+  "Guided link copied. Students predict, explore, explain and get a hand-in code.":
+    "Se copió el enlace guiado. Los estudiantes predicen, exploran, explican y obtienen un código de entrega.",
+  "Copy Guided student link": "Copiar el enlace guiado para estudiantes",
+  "Share Guided lab to Google Classroom": "Compartir el laboratorio guiado en Google Classroom",
+  "Large text": "Texto grande",
+  "Text to copy": "Texto para copiar",
+  "Guided activity and model answer": "Actividad guiada y respuesta modelo",
+  "The Guided link asks students to predict before the model opens, explore, then explain with claim, evidence and reasoning. Their hand-in code shows whether each part was written; the slip carries the writing.":
+    "El enlace guiado pide a los estudiantes que predigan antes de que se abra el modelo, que exploren y luego que expliquen con afirmación, evidencia y razonamiento. Su código de entrega muestra si escribieron cada parte; la hoja de entrega lleva lo que escribieron.",
+  "Prediction prompt: ": "Pregunta para predecir: ",
+  "Lesson plan": "Plan de clase",
+  "A suggested lesson sequence": "Una secuencia de clase sugerida",
+  "Use these stages at your own pace. Pause for students to sketch, compare observations or lead part of the demonstration.":
+    "Usa estas etapas a tu propio ritmo. Haz pausas para que los estudiantes dibujen, comparen observaciones o dirijan parte de la demostración.",
+  "Open {phase}": "Abrir {phase}",
+  "{phase} link copied.": "Se copió el enlace de {phase}.",
+  "Copy {phase} link": "Copiar el enlace de {phase}",
+  "Rehearse with the model": "Ensaya con el modelo",
+  "The same scene and controls as the lab. Load it when you are ready; use Open in projector view for the full classroom view.":
+    "La misma escena y los mismos controles que el laboratorio. Cárgalo cuando estés listo; usa Abrir en vista de proyector para la vista completa en el salón.",
+  "Close model": "Cerrar el modelo",
+  "Load interactive model": "Cargar el modelo interactivo",
+  "{lab} interactive rehearsal": "Ensayo interactivo: {lab}",
+  "Loading interactive model": "Cargando el modelo interactivo",
+  "Preparing the model and its controls for your lesson.":
+    "Preparando el modelo y sus controles para tu clase.",
+  "Look more closely": "Mira más de cerca",
+  "Use these observations to connect the vocabulary to features students can identify.":
+    "Usa estas observaciones para relacionar el vocabulario con rasgos que los estudiantes puedan identificar.",
+  "Read the definition": "Leer la definición",
+  "Sources for the lesson": "Fuentes para la clase",
+  "Watch an explanation": "Mira una explicación",
+  "More in this subject": "Más de este tema",
+  "England: KS3, GCSE and A-level": "Inglaterra: KS3, GCSE y A-level",
+  "Selection link copied.": "Se copió el enlace de la selección.",
+  "Copy the address-bar link to share this selection.":
+    "Copia el enlace de la barra de direcciones para compartir esta selección.",
+  "Lesson notes for every lab: how to run it, discussion prompts, common misconceptions and answers, each with a printable worksheet and a Guided link for students. Everything works without an account.":
+    "Notas de clase para cada laboratorio: cómo llevarlo a cabo, preguntas para la discusión, ideas erróneas comunes y respuestas, cada una con una hoja de trabajo para imprimir y un enlace guiado para los estudiantes. Todo funciona sin cuenta.",
+  "Collect work without accounts: every lab ends with a hand-in code, and a Guided link turns a lab into a 15-minute predict, explore and explain activity.":
+    "Recoge el trabajo sin cuentas: cada laboratorio termina con un código de entrega, y un enlace guiado convierte un laboratorio en una actividad de 15 minutos para predecir, explorar y explicar.",
+  "Planning a unit? ": "¿Estás planificando una unidad? ",
+  " arranges the labs by NGSS middle and high school, AP Environmental Science, AP Human Geography, and England from KS3 to A level.":
+    " ordena los laboratorios según los NGSS de escuela intermedia y secundaria, AP Environmental Science, AP Human Geography e Inglaterra, de KS3 a A level.",
+  "A lesson in four stages": "Una clase en cuatro etapas",
+  "Notice a feature and ask a question.": "Observa un rasgo y haz una pregunta.",
+  "Change one variable in the model.": "Cambia una variable en el modelo.",
+  "Connect the result to a process.": "Relaciona el resultado con un proceso.",
+  "Explain the evidence in your own words.": "Explica la evidencia con tus propias palabras.",
+  "Find a lesson": "Busca una clase",
+  "Search lessons": "Buscar clases",
+  "Rivers, seasons, plate…": "Ríos, estaciones, placa…",
+  "Teaching stage": "Etapa escolar",
+  "All stages": "Todas las etapas",
+  Standard: "Estándar",
+  "All standards": "Todos los estándares",
+  "Choose a curriculum first": "Primero elige un plan de estudios",
+  "{shown} of {total} lessons": "{shown} de {total} clases",
+  "Share selection": "Compartir la selección",
+  "Standards alignment": "Alineación con estándares",
+  "No lessons match this selection. Clear a filter or try a broader term.":
+    "Ninguna clase coincide con esta selección. Quita un filtro o prueba un término más amplio.",
+  "{n} lesson": "{n} clase",
+  "{n} lessons": "{n} clases",
+  "Start a discussion": "Inicia una discusión",
+  "Open teacher notes": "Abrir las notas para docentes",
+  Code: "Código",
+  "Standard (short title)": "Estándar (título breve)",
+  "No lab yet": "Aún no hay laboratorio",
+  "Every lab mapped to the standards it teaches toward. Each NGSS expectation also lists the three dimensions it combines: a science and engineering practice, a crosscutting concept and disciplinary core ideas. Titles are short paraphrases; check each framework for its full wording. Open a lab's teacher notes for its lesson plan.":
+    "Cada laboratorio relacionado con los estándares que trabaja. Cada expectativa de los NGSS también indica las tres dimensiones que combina: una práctica de ciencias e ingeniería, un concepto transversal e ideas disciplinarias centrales. Los títulos son paráfrasis breves; consulta cada marco para ver su redacción completa. Abre las notas para docentes de un laboratorio para ver su plan de clase.",
+  "Labs address {covered} of the {total} NGSS Earth and space science performance expectations.":
+    "Los laboratorios abarcan {covered} de las {total} expectativas de desempeño de ciencias de la Tierra y el espacio de los NGSS.",
+  "Download as a spreadsheet (CSV)": "Descargar como hoja de cálculo (CSV)",
+  Breadcrumb: "Ruta de navegación",
+  "Labs arranged by course, unit and standard. Each lab has a Guided mode for students, a printable worksheet and teacher notes, and you can share it to Google Classroom from here. Standard titles are short paraphrases; check the framework for the full wording.":
+    "Laboratorios ordenados por curso, unidad y estándar. Cada laboratorio tiene un modo guiado para estudiantes, una hoja de trabajo para imprimir y notas para docentes, y desde aquí puedes compartirlo en Google Classroom. Los títulos de los estándares son paráfrasis breves; consulta el marco para ver la redacción completa.",
+  "No lab yet for {standards}.": "Aún no hay laboratorio para {standards}.",
+  "{n} lab": "{n} laboratorio",
+  "{n} labs": "{n} laboratorios",
+  "Also {standards}": "También {standards}",
+  Guided: "Guiado",
+  Notes: "Notas",
+  "Share to": "Compartir en",
+  "Name or note": "Nombre o nota",
+  Lab: "Laboratorio",
+  Date: "Fecha",
+  Score: "Puntaje",
+  "Q{n}": "P{n}",
+  Prediction: "Predicción",
+  Explanation: "Explicación",
+  "Invalid code": "Código no válido",
+  correct: "correcta",
+  wrong: "incorrecta",
+  yes: "sí",
+  no: "no",
+  "At the end of a lab, each student gets a 10-character code in the Check tab. Paste the codes below, one per line, with a name or note on the same line if you like (a copied spreadsheet column works). The codes are read in this browser; nothing is uploaded or saved.":
+    "Al final de un laboratorio, cada estudiante obtiene un código de 10 caracteres en la pestaña Comprobar. Pega los códigos abajo, uno por línea, con un nombre o una nota en la misma línea si quieres (sirve una columna copiada de una hoja de cálculo). Los códigos se leen en este navegador; no se sube ni se guarda nada.",
+  Codes: "Códigos",
+  "No codes yet.": "Aún no hay códigos.",
+  "{valid} valid, {bad} not recognized (check for typos).":
+    "{valid} válidos, {bad} no reconocidos (revisa si hay errores de escritura).",
+  "1 valid code.": "1 código válido.",
+  "{n} valid codes.": "{n} códigos válidos.",
+  "Decoded hand-in codes": "Códigos de entrega descifrados",
+  "First answers": "Primeras respuestas",
+  "Question {n}: not answered": "Pregunta {n}: sin responder",
+  "Question {n}: wrong": "Pregunta {n}: incorrecta",
+  Written: "Escrita",
+  "{code} is not a valid code. Check for a mistyped character.":
+    "{code} no es un código válido. Revisa si hay un carácter mal escrito.",
+  "What a code shows": "Qué muestra un código",
+  "The lab and the day the code was made.": "El laboratorio y el día en que se creó el código.",
+  "The first answer the student chose for each of the five Check questions. Students see feedback straight away and can change answers afterwards; the code keeps the first choice.":
+    "La primera respuesta que eligió el estudiante en cada una de las cinco preguntas de Comprobar. Los estudiantes ven la retroalimentación de inmediato y pueden cambiar sus respuestas después; el código guarda la primera elección.",
+  "Whether the student wrote a prediction and a claim–evidence–reasoning explanation in Guided mode. The writing itself is on the student's printed slip, not in the code.":
+    "Si el estudiante escribió una predicción y una explicación con afirmación, evidencia y razonamiento en el modo guiado. Lo que escribió está en su hoja de entrega impresa, no en el código.",
+  "A check character catches typing mistakes. It is not a lock: a determined student could make up a valid code, so use the codes for a quick overview and the slips for grading.":
+    "Un carácter de control detecta errores de escritura. No es un candado: un estudiante decidido podría inventar un código válido, así que usa los códigos para una vista rápida y las hojas de entrega para calificar.",
+  "Include answer key": "Incluir las respuestas",
+  "Print worksheet": "Imprimir la hoja de trabajo",
+  "Geolens worksheet": "Hoja de trabajo de Geolens",
+  "Scan to open the lab": "Escanea para abrir el laboratorio",
+  Name: "Nombre",
+  Class: "Grupo",
+  Tasks: "Tareas",
+  "Key words": "Palabras clave",
+  "Use at least three of these words in your answers.":
+    "Usa al menos tres de estas palabras en tus respuestas.",
+  "Circle one answer for each question.": "Encierra en un círculo una respuesta en cada pregunta.",
+  "Geolens · free Earth-science labs · ":
+    "Geolens · laboratorios gratuitos de ciencias de la Tierra · ",
+  "For the teacher": "Para el docente",
+  "Answer key · {lab}": "Respuestas · {lab}",
+  "Back to the lab": "Volver al laboratorio",
+  "Print this slip": "Imprimir esta hoja",
+  "Geolens hand-in slip": "Hoja de entrega de Geolens",
+  "My prediction": "Mi predicción",
+  "Evidence from the model": "Evidencia del modelo",
+  "Check questions: {correct} of {total} correct on the first try":
+    "Preguntas de Comprobar: {correct} de {total} correctas al primer intento",
+  "1 question not answered yet.": "Falta responder 1 pregunta.",
+  "{n} questions not answered yet.": "Falta responder {n} preguntas.",
+  "Not answered.": "Sin responder.",
+  "First answer {letter} ✓": "Primera respuesta: {letter} ✓",
+  "First answer {letter} ✗ (answer {right})":
+    "Primera respuesta: {letter} ✗ (respuesta correcta: {right})",
+  "Hand-in code": "Código de entrega",
+  "Your teacher enters this code on the Geolens Teachers page, under Check hand-in codes. The code holds no name and none of your written answers.":
+    "Tu docente escribe este código en la página Docentes de Geolens, en Revisar los códigos de entrega. El código no incluye tu nombre ni ninguna de tus respuestas escritas.",
+  "Before the lesson": "Antes de la clase",
+  "Open the model before the lesson and choose a view that makes the important feature easy to see. Drag to rotate, and use the on-screen controls to change one variable at a time. The Shortcuts button lists the keyboard shortcuts.":
+    "Abre el modelo antes de la clase y elige una vista en la que el rasgo importante se vea con facilidad. Arrastra para girar y usa los controles en pantalla para cambiar una variable a la vez. El botón Atajos de teclado los muestra todos.",
+  "Ask students to predict the result before you change a setting. Compare the new view with the starting state.":
+    "Pide a los estudiantes que predigan el resultado antes de cambiar un ajuste. Compara la nueva vista con el estado inicial.",
+  "Pause the animation at a useful moment. Ask students what should happen next, then play it to test their explanation.":
+    "Pausa la animación en un momento útil. Pregunta a los estudiantes qué debería pasar después y luego reprodúcela para poner a prueba su explicación.",
+  "Guide the demonstration": "Guía la demostración",
+  "Discuss a common misconception": "Comenta una idea errónea común",
+  "“{claim}” {truth}": "«{claim}» {truth}",
+  "Build the explanation": "Construye la explicación",
+  "Teaching notes": "Notas didácticas",
+  "Check understanding": "Comprueba la comprensión",
+  "Open Check for {count} questions. Ask students to explain their choice before revealing the answer.":
+    "Abre Comprobar para ver {count} preguntas. Pide a los estudiantes que expliquen su elección antes de mostrar la respuesta.",
+  "Return to the opening photograph. Ask students to identify one visible feature and explain which part of the model helps account for it.":
+    "Vuelve a la fotografía inicial. Pide a los estudiantes que identifiquen un rasgo visible y expliquen qué parte del modelo ayuda a explicarlo.",
+  "A lesson for your classroom or geography club": "Una clase para tu salón o tu club de geografía",
+  Observe: "Observar",
+  Tinker: "Experimentar",
+  "{title} — Geolens lesson notes": "{title} — notas de clase de Geolens",
+  "Aim: {aim}": "Objetivo: {aim}",
+  Misconceptions: "Ideas erróneas",
+  "Claim: {claim}": "Afirmación: {claim}",
+  "Correction: {truth}": "Corrección: {truth}",
+  "Exit question": "Pregunta de salida",
+  "Answer: {number}. {explanation}": "Respuesta: {number}. {explanation}",
+  "The model helps explain a process. Use the linked sources when you need measurements from a particular place.":
+    "El modelo ayuda a explicar un proceso. Usa las fuentes enlazadas cuando necesites mediciones de un lugar concreto.",
+  "also {ideas}": "también {ideas}",
+  "Science practice": "Práctica científica",
+  "Crosscutting concept": "Concepto transversal",
+  "Core ideas": "Ideas centrales",
+  "{term}: ": "{term}: ",
+
+  // Spanish coverage notes
+  "Spanish covers the whole site. Credits, source titles and films stay in their own language.":
+    "El español cubre todo el sitio. Los créditos, los títulos de las fuentes y los videos se quedan en su idioma original.",
+  "Spanish covers every page, lab, photo description and caption. Credits, source titles and data names from other organizations stay as written, and pages mark them as English.":
+    "El español cubre todas las páginas, los laboratorios, las descripciones de las fotos y los pies de foto. Los créditos, los títulos de las fuentes y los nombres de datos de otras organizaciones se quedan como están escritos, y las páginas los marcan como inglés.",
 };

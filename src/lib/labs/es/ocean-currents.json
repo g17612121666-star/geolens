@@ -127,6 +127,14 @@
     "evidence": "El giro del Atlántico Norte rota en sentido horario, con la corriente del Golfo fluyendo hacia el norte por la costa este de EE. UU. y la corriente de Canarias, más fría, fluyendo hacia el sur frente a África. El giro del Atlántico Sur rota en sentido contrario.",
     "reasoning": "Los alisios y los vientos del oeste empujan el agua superficial alrededor de cada cuenca, y el efecto de Coriolis la desvía a la derecha en el norte y a la izquierda en el sur. Como ese efecto aumenta con la latitud, el flujo de retorno se comprime contra el borde occidental y lleva el calor tropical hacia el polo."
   },
+  "teacher": {
+    "script": "Elige Atlántico Norte y encuentra sus corrientes de borde occidental y oriental. Sigue las flechas y nombra la corriente del Golfo y la corriente de Canarias.\n\nCambia a Atlántico Sur y explica por qué rota en sentido contrario. Luego visita los cinco giros subtropicales.",
+    "pitfalls": [
+      "Distingue los giros superficiales impulsados por el viento de la circulación de vuelco más profunda.",
+      "Explica que la Corriente del Golfo transporta calor como parte de un sistema océano–atmósfera más amplio.",
+      "Ten en cuenta la circulación atmosférica y la exposición marítima, además de las corrientes oceánicas, al hablar del clima del Reino Unido."
+    ]
+  },
   "controls": {
     "basin": {
       "label": "Giro oceánico",

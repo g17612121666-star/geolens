@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import type { LabMeta } from "./types";
 
 /**
- * A lab's student-facing text in Spanish, in src/lib/labs/es/<slug>.json. Everything is in the
- * same order as the English lab, and anything left out stays in English. Answer keys, standards
- * and teacher notes are not part of it: they come from the English lab, so hand-in codes and
- * marking are the same in both languages.
+ * A lab's text in Spanish, in src/lib/labs/es/<slug>.json: what students read, and the teacher
+ * notes and model notes. Everything is in the same order as the English lab, and anything left
+ * out stays in English. Answer keys and standards are not part of it: they come from the English
+ * lab, so hand-in codes and marking are the same in both languages.
  */
 export type LabSpanish = {
   title: string;
@@ -19,6 +19,8 @@ export type LabSpanish = {
   glossary: { term: string; def: string }[];
   predict?: { prompt: string };
   cer?: { prompt: string; claim: string; evidence: string; reasoning: string };
+  teacher?: { script: string; pitfalls: string[] };
+  modelNotes?: string[];
   /** Control labels by control key; an options control lists its options' labels in order. */
   controls?: Record<string, { label: string; options?: string[] }>;
 };
@@ -31,6 +33,10 @@ export const hasSpanish = (slug: string) => file(slug) in FILES;
 
 /** The slugs of the labs translated into Spanish. */
 export const SPANISH_LABS = Object.keys(FILES).map((path) => path.slice(5, -5));
+
+/** A lab's Spanish text, or null if it has none. */
+export const loadSpanishLab = (slug: string): Promise<LabSpanish | null> =>
+  FILES[file(slug)]?.().then((m) => m.default) ?? Promise.resolve(null);
 
 /** Loads a lab's Spanish text when it is wanted; null until it arrives, or if there is none. */
 export function useSpanishLab(slug: string, wanted: boolean): LabSpanish | null {
@@ -75,6 +81,8 @@ export function inSpanish(lab: LabMeta, es: LabSpanish): LabMeta {
     })),
     predict: es.predict ?? lab.predict,
     cer: lab.cer && es.cer ? { ...lab.cer, ...es.cer } : lab.cer,
+    teacher: es.teacher ?? lab.teacher,
+    modelNotes: es.modelNotes ?? lab.modelNotes,
     controls: {
       ...lab.controls,
       extra: lab.controls.extra?.map((e) => ({

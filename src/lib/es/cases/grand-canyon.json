@@ -1,0 +1,13 @@
+{
+  "title": "El Gran Cañón",
+  "place": "Arizona",
+  "lede": "El Gran Cañón deja ver capas de roca antiguas dentro de un valle excavado por un río mucho más joven. Separar la edad de las rocas de la edad de la forma del relieve es la clave para leer su historia.",
+  "body": [
+    "Las capas de roca que asoman en el cañón conservan largos intervalos de depósito, deformación y erosión. Las capas no son un reloj que marcha a ritmo constante: las discordancias representan tiempo que falta, y las rocas más antiguas expuestas son mucho más viejas que el propio cañón.",
+    "El río Colorado excavó un paisaje elevado cuando gran parte de esa historia de las rocas ya había ocurrido. Usa los modelos del tiempo geológico y de tipos de relieve para separar la formación de las rocas, el levantamiento y el encajamiento del río, y luego identifica la evidencia de cada etapa."
+  ],
+  "exam": {
+    "prompt": "Distingue la edad de las rocas de las paredes del Gran Cañón de la edad del cañón como forma del relieve.",
+    "hint": "Fecha por separado las rocas y el encajamiento. Unas capas sedimentarias antiguas pueden quedar expuestas por un episodio de erosión mucho más joven."
+  }
+}

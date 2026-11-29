@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { LibreMap, type Overlay } from "./libre-map";
+import { useT } from "@/lib/i18n";
 
 /** A small ring marker: unlike a pin, it leaves the basemap's own place label readable. */
 export function MapDot({ tone = "a" }: { tone?: "a" | "b" }) {
@@ -25,6 +26,7 @@ export function MiniMap({
   /** A named region outlined on the map, as [west, south, east, north] in degrees. */
   area?: { name: string; bounds: [number, number, number, number] };
 }) {
+  const t = useT();
   const overlays = useMemo<Overlay[]>(() => {
     if (!area) return [];
     const [w, s, e, n] = area.bounds;
@@ -67,7 +69,11 @@ export function MiniMap({
       fitMarkers={Boolean(second)}
       overlays={overlays}
       label={
-        label ? `Locator map for ${label}${second ? ` and ${second.name}` : ""}` : "Locator map"
+        label
+          ? second
+            ? t("Locator map for {place} and {second}", { place: label, second: second.name })
+            : t("Locator map for {place}", { place: label })
+          : t("Locator map")
       }
       className={
         className ??

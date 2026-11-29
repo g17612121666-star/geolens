@@ -121,6 +121,18 @@
     "evidence": "Con las Ondas P/S activadas, las ondas P viajan por el manto sólido, el núcleo externo líquido y el núcleo interno sólido, y se desvían en cada límite. Las ondas S viajan por el manto pero se detienen en el límite entre el núcleo y el manto, a unos 2,900 km de profundidad (radio de 3,480 km), y dejan una gran zona de sombra de ondas S en el lado opuesto de la Tierra.",
     "reasoning": "Las ondas S son ondas de cizalla, y los líquidos no resisten el cizallamiento, así que las ondas S no pueden viajar por un líquido. Que no lleguen al lado opuesto significa que la capa bajo el manto es líquida. Las ondas P son ondas de compresión, que sí cruzan los líquidos, así que siguen llegando, aunque refractadas."
   },
+  "teacher": {
+    "script": "Gira el corte y luego cambia Corte y Separar capas. Identifica las cuatro capas y lee su estado físico.\n\nVuelve a poner Separar capas en 0 %, luego activa Ondas P/S y pulsa Reproducir. Compara cómo viajan las ondas por el manto sólido y por el núcleo externo líquido.",
+    "pitfalls": [
+      "Describe el manto como roca mayormente sólida que puede deformarse lentamente, no como un océano global de magma.",
+      "Usa la ilustración de las ondas para hablar de cómo se transmiten a través de los materiales; no calcula las zonas de sombra sísmica.",
+      "Regresa las capas a su separación original antes de comparar sus profundidades o espesores."
+    ]
+  },
+  "modelNotes": [
+    "Este corte usa una corteza de referencia uniforme de 35 km, un límite entre el núcleo y el manto a un radio de 3480 km y un núcleo interno de 1221 km de radio.",
+    "La corteza oceánica suele tener de 5 a 10 km de espesor y la continental, de 30 a 50 km; los límites reales no son esferas perfectamente concéntricas."
+  ],
   "controls": {
     "waves": { "label": "Ondas P/S" }
   }

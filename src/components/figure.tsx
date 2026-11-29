@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useId } from "react";
 import { ZoomableImage } from "./zoomable-image";
+import { usePhotoText } from "@/lib/photos-es";
 export type FigureProps = {
   src: string;
   alt: string;
@@ -14,6 +15,7 @@ export type FigureProps = {
   id?: string;
 };
 export function Figure({ src, alt, caption, kind, className, size = "md", id }: FigureProps) {
+  const { photo, lang } = usePhotoText();
   const generatedId = useId(),
     capId = id ?? "figure-" + generatedId;
   return (
@@ -36,9 +38,12 @@ export function Figure({ src, alt, caption, kind, className, size = "md", id }: 
         describedBy={caption ? capId : undefined}
       />
       {caption && (
-        // Captions come from the English photo register, also on Spanish pages.
-        <figcaption id={capId} lang="en" className="px-4 py-3 text-sm leading-6 text-mist">
-          {caption}
+        <figcaption
+          id={capId}
+          lang={lang(caption)}
+          className="px-4 py-3 text-sm leading-6 text-mist"
+        >
+          {photo(caption)}
         </figcaption>
       )}
     </figure>

@@ -131,6 +131,22 @@
     "evidence": "A los 250 Ma con Evidencia fósil activada, los yacimientos de Mesosaurus de Brasil y Namibia quedan uno junto al otro, y los de Glossopteris y Lystrosaurus se agrupan entre Sudamérica, África, la India, la Antártida y Australia. Al ir hacia 0 Ma, el Atlántico se abre y la India se mueve hacia el norte hasta chocar con Asia.",
     "reasoning": "Mesosaurus vivía en agua dulce o salobre y no pudo cruzar un océano, así que la tierra tuvo que estar conectada. Una reconstrucción que encaja a la vez los fósiles, las franjas de rocas y las costas es una evidencia más sólida que cualquier pista por separado."
   },
+  "teacher": {
+    "script": "Empieza con la reconstrucción más antigua e identifica los grandes bloques continentales. Compara sus posiciones con el globo actual.\n\nMueve Ma antes del presente hacia 0 y sigue a la India hacia el norte. Usa la evidencia geológica, además de las costas, al explicar cómo se reconstruyen las posiciones anteriores.",
+    "pitfalls": [
+      "Explica que Pangea fue uno de varios supercontinentes y que la corteza oceánica se mueve con las placas.",
+      "Usa los márgenes continentales y la evidencia geológica, no solo el encaje de las playas actuales.",
+      "Distingue una placa tectónica de un país; el Reino Unido se mueve con la placa euroasiática."
+    ]
+  },
+  "modelNotes": [
+    "Los mapas que tratan las costas actuales como permanentes ocultan 250 millones de años de movimiento continental.",
+    "Pangea se mantuvo unida desde hace unos 300 Ma hasta que empezó a fragmentarse hace unos 200–180 Ma.",
+    "El globo usa la reconstrucción de placas Müller 2019 de EarthByte, en intervalos de 10 Ma.",
+    "Pon Ma antes del presente en 250 Ma y luego compara las instantáneas de 10 Ma hacia el presente.",
+    "Hace unos 250 Ma, las plataformas continentales encajan formando Pangea.",
+    "Evidencia fósil muestra algunos sitios publicados representativos de cada especie, desplazados con sus placas por el mismo modelo. Los puntos marcan dónde se encuentran los fósiles, no toda el área de distribución de cada especie."
+  ],
   "controls": {
     "ageMa": {
       "label": "Ma antes del presente"

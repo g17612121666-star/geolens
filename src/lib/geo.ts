@@ -60,9 +60,10 @@ export function vector3ToLatLon(v: { x: number; y: number; z: number }): {
   return xyzToLatLon(v.x, v.y, v.z);
 }
 
-export function fmtLatLon(lat: number, lon: number, digits = 2): string {
+/** "40.71°N  74.01°W"; Spanish writes west as O (oeste). */
+export function fmtLatLon(lat: number, lon: number, digits = 2, lang: "en" | "es" = "en"): string {
   const ns = lat >= 0 ? "N" : "S";
-  const ew = lon >= 0 ? "E" : "W";
+  const ew = lon >= 0 ? "E" : lang === "es" ? "O" : "W";
   return `${Math.abs(lat).toFixed(digits)}°${ns}  ${Math.abs(lon).toFixed(digits)}°${ew}`;
 }
 

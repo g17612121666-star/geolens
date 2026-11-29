@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useMemo } from "react";
 import { loadLab } from "@/lib/labs/catalog";
 import { LAB_SCENES } from "@/labs/registry";
 import { isListed } from "@/lib/labs/status";
@@ -8,6 +9,8 @@ import { useStudentName, useStudentWork, written } from "@/lib/student-work";
 import { headFor } from "@/lib/seo";
 import { labCard } from "@/lib/photo-cards";
 import { isUsStandard, standardLabel } from "@/lib/labs/standards";
+import { useLang, useT } from "@/lib/i18n";
+import { inSpanish, useSpanishLab } from "@/lib/labs/spanish";
 
 export const Route = createFileRoute("/slip/$slug")({
   beforeLoad: ({ params }) => {
@@ -34,7 +37,11 @@ const LETTERS = ["A", "B", "C", "D"];
 /** A printable record of this student's work, built from this browser only. */
 function SlipPage() {
   const { slug } = Route.useParams();
-  const { lab } = Route.useLoaderData();
+  const { lab: english } = Route.useLoaderData();
+  const t = useT();
+  const lang = useLang();
+  const es = useSpanishLab(slug, lang === "es");
+  const lab = useMemo(() => (es ? inSpanish(english, es) : english), [english, es]);
   const { first } = useQuizAnswers(slug);
   const { work } = useStudentWork(slug);
   const [name, setName] = useStudentName();
@@ -67,7 +74,7 @@ function SlipPage() {
           params={{ slug }}
           className="inline-flex min-h-11 items-center text-ice hover:underline"
         >
-          {"Back to the lab"}
+          {t("Back to the lab")}
         </Link>
         <span className="flex-1" />
         <button
@@ -75,17 +82,17 @@ function SlipPage() {
           onClick={() => window.print()}
           className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5"
         >
-          {"Print this slip"}
+          {t("Print this slip")}
         </button>
       </div>
-      <p className="section-label mt-6">{"Geolens hand-in slip"}</p>
+      <p className="section-label mt-6">{t("Geolens hand-in slip")}</p>
       <h1 className="mt-2 font-display text-3xl">{lab.title}</h1>
       <p className="mt-1 text-sm text-mist">
-        {new Date().toLocaleDateString("en-US", { dateStyle: "long" })}
+        {new Date().toLocaleDateString(lang === "es" ? "es-US" : "en-US", { dateStyle: "long" })}
         {us.length > 0 && ` · ${us.join(", ")}`}
       </p>
       <label className="mt-5 block text-sm text-mist">
-        {"Name"}
+        {t("Name")}
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -96,29 +103,34 @@ function SlipPage() {
 
       {lab.predict && (
         <section className="mt-6">
-          <h2 className="font-display text-xl">{"Prediction"}</h2>
+          <h2 className="font-display text-xl">{t("Prediction")}</h2>
           <p className="mt-1 text-sm text-mist">{lab.predict.prompt}</p>
-          {answerBlock("My prediction", work.prediction)}
+          {answerBlock(t("My prediction"), work.prediction)}
         </section>
       )}
 
       {lab.cer && (
         <section className="mt-6">
-          <h2 className="font-display text-xl">{"Explain with evidence"}</h2>
+          <h2 className="font-display text-xl">{t("Explain with evidence")}</h2>
           <p className="mt-1 text-sm text-mist">{lab.cer.prompt}</p>
-          {answerBlock("Claim", work.claim)}
-          {answerBlock("Evidence from the model", work.evidence)}
-          {answerBlock("Reasoning", work.reasoning)}
+          {answerBlock(t("Claim"), work.claim)}
+          {answerBlock(t("Evidence from the model"), work.evidence)}
+          {answerBlock(t("Reasoning"), work.reasoning)}
         </section>
       )}
 
       <section className="mt-6">
         <h2 className="font-display text-xl">
-          {`Check questions: ${correct} of ${lab.questions.length} correct on the first try`}
+          {t("Check questions: {correct} of {total} correct on the first try", {
+            correct,
+            total: lab.questions.length,
+          })}
         </h2>
         {answered < lab.questions.length && (
           <p className="mt-1 text-sm text-sandstone">
-            {`${lab.questions.length - answered} question(s) not answered yet.`}
+            {lab.questions.length - answered === 1
+              ? t("1 question not answered yet.")
+              : t("{n} questions not answered yet.", { n: lab.questions.length - answered })}
           </p>
         )}
         <ol className="mt-3 space-y-2 text-sm">
@@ -129,8 +141,13 @@ function SlipPage() {
                 <span className="text-chalk">{`${i + 1}. ${q.prompt} `}</span>
                 <span className="text-mist">
                   {pick === undefined
-                    ? "Not answered."
-                    : `First answer ${LETTERS[pick]}${pick === q.answer ? " ✓" : ` ✗ (answer ${LETTERS[q.answer]})`}`}
+                    ? t("Not answered.")
+                    : pick === q.answer
+                      ? t("First answer {letter} ✓", { letter: LETTERS[pick] })
+                      : t("First answer {letter} ✗ (answer {right})", {
+                          letter: LETTERS[pick],
+                          right: LETTERS[q.answer],
+                        })}
                 </span>
               </li>
             );
@@ -139,12 +156,12 @@ function SlipPage() {
       </section>
 
       <section className="mt-8 rounded-xl border border-white/20 p-4">
-        <p className="text-sm text-mist">{"Hand-in code"}</p>
+        <p className="text-sm text-mist">{t("Hand-in code")}</p>
         <p className="mt-1 font-mono text-3xl tracking-[0.15em]">{code}</p>
         <p className="mt-2 text-xs text-mist">
-          {
-            "Your teacher enters this code on the Geolens Teachers page, under Check hand-in codes. The code holds no name and none of your written answers."
-          }
+          {t(
+            "Your teacher enters this code on the Geolens Teachers page, under Check hand-in codes. The code holds no name and none of your written answers.",
+          )}
         </p>
       </section>
     </main>

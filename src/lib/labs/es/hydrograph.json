@@ -131,6 +131,19 @@
     "evidence": "Al subir Cobertura urbana de 0 a 1, la fracción de lluvia que escurre pasa de 0.25 a 0.85 y el pico de caudal se acerca al pico de lluvia, a las 2 horas. La rama ascendente se vuelve más empinada y el caudal máximo de los resultados aumenta.",
     "reasoning": "Las calles y los techos impiden que el agua se infiltre en el suelo, y los drenajes la llevan rápido al río. Se almacena y se frena menos agua, así que más lluvia llega al cauce en menos tiempo."
   },
+  "teacher": {
+    "script": "Reproduce la tormenta y haz una pausa en las líneas discontinuas que marcan el pico de lluvia (2 h) y el pico de caudal; el intervalo entre ellas es el tiempo de retardo que muestra la lectura.\n\nPon la Cobertura urbana en 0 y luego en 1 sin cambiar la Lluvia, y anota cada vez el caudal máximo y el tiempo de retardo. Luego cambia solo la Lluvia: el pico crece con la lluvia, pero el retardo no cambia, porque en este modelo el momento depende de la cuenca, no de cuánta lluvia cae.",
+    "pitfalls": [
+      "Distingue el nivel del río, que es una altura del agua, del caudal, que es un volumen que pasa por unidad de tiempo.",
+      "Compara el pico de lluvia con el pico de caudal y explica los procesos que producen el retardo.",
+      "Usa la escala de tiempo de la respuesta para distinguir una crecida rápida de una crecida con una recesión prolongada."
+    ]
+  },
+  "modelNotes": [
+    "Una tormenta triangular de cuatro horas alcanza un máximo de 20 mm/h multiplicado por el valor de Lluvia.",
+    "La Cobertura urbana sube la fracción de escorrentía de 0.25 a 0.85 y acorta el retardo y el tiempo de almacenamiento. Son supuestos didácticos, no valores medidos en un lugar real.",
+    "La gráfica muestra 24 horas, así que corta parte de la larga recesión; el modelo conserva esa agua almacenada. Un caudal base constante de 0.05 m³/s representa el agua subterránea que mantiene el río fluyendo entre tormentas."
+  ],
   "controls": {
     "urban": {
       "label": "Cobertura urbana"

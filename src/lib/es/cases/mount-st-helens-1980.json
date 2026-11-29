@@ -1,0 +1,13 @@
+{
+  "title": "El monte Santa Helena, 1980",
+  "place": "Estado de Washington",
+  "lede": "El 18 de mayo de 1980, la ladera norte del monte Santa Helena se derrumbó en el mayor deslizamiento de tierra registrado en la historia, y el volcán estalló de lado sobre el bosque. Es un ejemplo clásico de volcán compuesto sobre una zona de subducción.",
+  "body": [
+    "Durante la primavera de 1980, el magma que subía empujó hacia afuera el flanco norte del volcán más de 135 metros. A las 8:32 de la mañana del 18 de mayo, un sismo soltó ese abultamiento, y la cumbre y el flanco se deslizaron en una enorme avalancha de escombros. Al liberarse la presión, el magma rico en gases y el agua sobrecalentada explotaron de lado: la explosión lateral alcanzó al menos 480 km/h y derribó el bosque en una franja de unos 30 km de ancho. Después, los lahares bajaron por los valles de los ríos.",
+    "El monte Santa Helena está en el arco de las Cascadas, sobre la placa de Juan de Fuca, que se hunde bajo Norteamérica. Su magma viscoso y rico en gases forma conos empinados y produce erupciones explosivas, a diferencia del basalto fluido de Hawái. Compáralo con el Mauna Loa en «Volcanes reales» del laboratorio de volcanes, y usa el laboratorio de movimientos en masa para pensar en cómo falla una ladera."
+  ],
+  "exam": {
+    "prompt": "Explica por qué el monte Santa Helena hizo una erupción explosiva en 1980, mientras que los volcanes de Hawái suelen producir coladas de lava.",
+    "hint": "Relaciona la subducción con un magma viscoso y rico en gases; explica cómo el deslizamiento liberó la presión de golpe; contrástalo con el basalto fluido de un punto caliente."
+  }
+}

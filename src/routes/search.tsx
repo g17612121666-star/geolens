@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LABS } from "@/lib/labs/catalog";
+import { LAB_BY_SLUG, LABS, useLabSummary, useSpanishLabIndex } from "@/lib/labs/catalog";
 import { LAB_SCENES } from "@/labs/registry";
 import { GLOSSARY } from "@/lib/glossary-data";
 import { ATLAS } from "@/lib/atlas-data";
@@ -11,10 +11,13 @@ import { TEACHER_ARTICLES, TEACHER_SCRIPTS } from "virtual:lab-search";
 import { CASES_BY_REGION as CASES } from "@/lib/cases";
 
 import { expandSearchNeedle } from "@/lib/search-aliases";
-import { buildIndex, searchIndex } from "@/lib/site-search";
+import { buildIndex, searchIndex, stemEs } from "@/lib/site-search";
+import { msg, useT } from "@/lib/i18n";
+import { useCaseSummary, useSpanishCaseIndex } from "@/lib/cases-es";
 import { STANDARD_BY_ID, matchStandards, standardLabel } from "@/lib/labs/standards";
 import { ngssUrl } from "@/lib/labs/ngss";
 import { NgssDimensions } from "@/components/ngss-dimensions";
+import { useSpanishContent } from "@/lib/spanish-content";
 
 // A standard is found by its code ("HS-ESS2-6", "APES 4.7") or its title.
 const standardSearchText = (id: string) =>
@@ -39,32 +42,35 @@ const SHIPPED = LABS.filter((l) => LAB_SCENES[l.slug] && isListed(l.slug));
 const TOOL_HITS = [
   {
     to: "/tools/earth-motion" as const,
-    title: "Earth-motion calculator",
+    title: msg("Earth-motion calculator"),
     hay: "declination noon altitude sunrise day length tilt analemma seasons",
+    hayEs:
+      "declinación mediodía altura del sol amanecer duración del día inclinación analema estaciones",
   },
   {
     to: "/tools/live-weather" as const,
-    title: "Live weather",
+    title: msg("Live weather"),
     hay: "national weather service nws open-meteo forecast temperature wind gusts pressure precipitation humidity",
+    hayEs:
+      "servicio meteorológico pronóstico temperatura viento ráfagas presión precipitación lluvia humedad clima",
   },
   {
     to: "/tools/map" as const,
-    title: "World map studio",
+    title: msg("World map studio"),
     hay: "relief rivers plates koppen climate graticule san andreas holderness",
+    hayEs: "relieve ríos placas köppen clima retícula mapa batimetría san andrés",
   },
   {
     to: "/atlas" as const,
-    title: "Atlas",
+    title: msg("Atlas"),
     hay: "countries us states california hawaii alaska japan iceland uk nations hong kong shanghai taiwan macau",
+    hayEs:
+      "países estados unidos california hawái alaska japón islandia reino unido naciones hong kong shanghái taiwán macao",
   },
 ];
 
-const POPULAR = [
-  { q: "seasons", label: "seasons" },
-  { q: "Grand Canyon", label: "Grand Canyon" },
-  { q: "hurricanes", label: "hurricanes" },
-  { q: "San Andreas", label: "San Andreas" },
-] as const;
+/** Example searches, offered in the reader's language. */
+const POPULAR = [msg("seasons"), msg("Grand Canyon"), msg("hurricanes"), msg("San Andreas")];
 
 // Indexes are built once: titles first, then summaries, then body text.
 const LAB_INDEX = buildIndex(SHIPPED, (l) => [
@@ -95,6 +101,11 @@ const TOOL_INDEX = buildIndex(TOOL_HITS, (t) => [
   { text: t.title, weight: 6 },
   { text: t.hay, weight: 2 },
 ]);
+let toolIndexEs: typeof TOOL_INDEX | null = null;
+const loadGlossaryEs = () =>
+  import("virtual:lab-glossary-es") as Promise<{
+    default: Record<string, { term: string; def: string }>;
+  }>;
 const CASE_INDEX = buildIndex(CASES, (c) => [
   { text: c.title, weight: 6 },
   { text: `${c.place} ${c.region}`, weight: 4 },
@@ -114,6 +125,88 @@ function buildNoteIndex() {
 }
 
 function SearchPage() {
+  const t = useT();
+  const summary = useLabSummary();
+  const spanish = useSpanishLabIndex();
+  // Spanish readers search the Spanish lab titles, summaries and terms, and the English titles.
+  const labIndex = useMemo(
+    () =>
+      spanish
+        ? buildIndex(
+            SHIPPED,
+            (l) => {
+              const es = spanish[l.slug];
+              return [
+                { text: es?.title ?? l.title, weight: 6 },
+                { text: es ? `${es.hook} ${es.objective}` : "", weight: 3 },
+                {
+                  text: [...(es?.terms ?? []), ...l.standards.map(standardSearchText)].join(" "),
+                  weight: 2,
+                },
+                { text: l.title, weight: 1 },
+              ];
+            },
+            stemEs,
+          )
+        : LAB_INDEX,
+    [spanish],
+  );
+  // Spanish readers see and search each glossary term's Spanish name and definition.
+  const glossaryEs = useSpanishContent(loadGlossaryEs);
+  const glossary = useMemo(() => {
+    if (!glossaryEs) return GLOSSARY;
+    const es = new Map(Object.entries(glossaryEs).map(([k, v]) => [k.toLowerCase(), v]));
+    return GLOSSARY.map((g) => {
+      const s = es.get(g.term.toLowerCase());
+      return s ? { ...g, term: s.term, def: s.def, exam: undefined } : g;
+    });
+  }, [glossaryEs]);
+  const termIndex = useMemo(
+    () =>
+      glossaryEs
+        ? buildIndex(
+            glossary,
+            (g) => [
+              { text: g.term, weight: 6 },
+              { text: g.def, weight: 2 },
+            ],
+            stemEs,
+          )
+        : TERM_INDEX,
+    [glossaryEs, glossary],
+  );
+  const caseSummary = useCaseSummary();
+  const spanishCases = useSpanishCaseIndex();
+  // Spanish readers search the Spanish case titles, places and summaries.
+  const caseIndex = useMemo(
+    () =>
+      spanishCases
+        ? buildIndex(
+            CASES.map(caseSummary),
+            (c) => [
+              { text: c.title, weight: 6 },
+              { text: `${c.place} ${t(c.region)}`, weight: 4 },
+              { text: c.lede, weight: 2 },
+            ],
+            stemEs,
+          )
+        : CASE_INDEX,
+    [spanishCases, caseSummary, t],
+  );
+  const toolIndex = useMemo(
+    () =>
+      spanish
+        ? (toolIndexEs ??= buildIndex(
+            TOOL_HITS,
+            (tool) => [
+              { text: t(tool.title), weight: 6 },
+              { text: `${tool.hayEs} ${tool.title}`, weight: 2 },
+            ],
+            stemEs,
+          ))
+        : TOOL_INDEX,
+    [spanish, t],
+  );
   const initial = Route.useSearch().q ?? "";
   const [q, setQState] = useState(initial);
   const navigate = useNavigate({ from: "/search" });
@@ -145,20 +238,19 @@ function SearchPage() {
       standards.length
         ? SHIPPED.filter((l) => l.standards.some((id) => standards.includes(id)))
         : needle
-          ? searchIndex(LAB_INDEX, needle)
+          ? searchIndex(labIndex, needle)
           : SHIPPED.filter((l) => ["seasons", "coasts", "hydrograph"].includes(l.slug)),
-    [needle, standards],
+    [needle, standards, labIndex],
   );
 
   const terms = useMemo(
     () =>
       needle
-        ? searchIndex(TERM_INDEX, needle)
-        : GLOSSARY.filter((g) => /spit|stack|cirque|hydrograph|terminator/i.test(g.term)).slice(
-            0,
-            8,
-          ),
-    [needle],
+        ? searchIndex(termIndex, needle)
+        : glossary
+            .filter((_, i) => /spit|stack|cirque|hydrograph|terminator/i.test(GLOSSARY[i].term))
+            .slice(0, 8),
+    [needle, termIndex, glossary],
   );
 
   const places = useMemo(
@@ -173,7 +265,10 @@ function SearchPage() {
     [needle],
   );
 
-  const tools = useMemo(() => (needle ? searchIndex(TOOL_INDEX, needle) : TOOL_HITS), [needle]);
+  const tools = useMemo(
+    () => (needle ? searchIndex(toolIndex, needle) : TOOL_HITS),
+    [needle, toolIndex],
+  );
 
   const notes = useMemo(() => {
     if (!needle)
@@ -186,12 +281,13 @@ function SearchPage() {
 
   const caseHits = useMemo(
     () =>
-      needle
-        ? searchIndex(CASE_INDEX, needle).slice(0, 8)
+      (needle
+        ? searchIndex(caseIndex, needle).slice(0, 8)
         : CASES.filter((c) =>
             /grand canyon|san andreas|katrina|st\. helens/i.test(`${c.title} ${c.place}`),
-          ),
-    [needle],
+          )
+      ).map(caseSummary),
+    [needle, caseIndex, caseSummary],
   );
 
   const empty =
@@ -205,20 +301,20 @@ function SearchPage() {
 
   return (
     <main id="main" className="mx-auto max-w-[900px] px-5 pb-24 pt-24">
-      <h1 className="font-display text-4xl text-chalk md:text-5xl">{"Search"}</h1>
+      <h1 className="font-display text-4xl text-chalk md:text-5xl">{t("Search")}</h1>
       <p className="mt-3 text-sm text-mist">
-        {
-          "Search labs, case studies, places, glossary terms and teacher notes, or type a standard such as MS-ESS2-2 or APES 4.1 to find the labs for it. Press / to focus the search box."
-        }
+        {t(
+          "Search labs, case studies, places, glossary terms and teacher notes, or type a standard such as MS-ESS2-2 or APES 4.1 to find the labs for it. Press / to focus the search box.",
+        )}
       </p>
       <label className="relative mt-8 block">
-        <span className="sr-only">{"Search Geolens"}</span>
+        <span className="sr-only">{t("Search Geolens")}</span>
         <input
           ref={inputRef}
           autoFocus
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={"Seasons, Grand Canyon, Coriolis, San Andreas…"}
+          placeholder={t("Seasons, Grand Canyon, Coriolis, San Andreas…")}
           className="h-12 w-full rounded-[16px] border border-white/10 bg-white/6 px-4 pr-24 text-chalk placeholder:text-mist/70"
           suppressHydrationWarning
         />
@@ -231,7 +327,7 @@ function SearchPage() {
             }}
             className="absolute right-2 top-1/2 inline-flex h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full px-3 font-mono text-[11px] text-mist hover:text-chalk"
           >
-            {"Clear"}
+            {t("Clear")}
           </button>
         )}
       </label>
@@ -240,12 +336,12 @@ function SearchPage() {
         <div className="mt-5 flex flex-wrap gap-2">
           {POPULAR.map((p) => (
             <button
-              key={p.q}
+              key={p}
               type="button"
-              onClick={() => setQ(p.q)}
+              onClick={() => setQ(t(p))}
               className="h-9 rounded-full border border-white/10 bg-white/6 px-3 text-sm text-chalk hover:bg-white/10"
             >
-              {p.label}
+              {t(p)}
             </button>
           ))}
         </div>
@@ -253,10 +349,10 @@ function SearchPage() {
 
       {empty ? (
         <div className="mt-16 max-w-lg">
-          <h2 className="font-display text-2xl">{"No results found."}</h2>
-          <p className="mt-3 text-mist">{"Try a subject, landform or place name."}</p>
+          <h2 className="font-display text-2xl">{t("No results found.")}</h2>
+          <p className="mt-3 text-mist">{t("Try a subject, landform or place name.")}</p>
           <Button asChild className="mt-6">
-            <Link to="/explore">{"Explore labs"}</Link>
+            <Link to="/explore">{t("Explore labs")}</Link>
           </Button>
         </div>
       ) : (
@@ -264,28 +360,29 @@ function SearchPage() {
           {standards.length > 0 && <StandardsFound ids={standards} />}
           <section>
             <p className="section-label">
-              {"Labs · "}
-              {labs.length}
+              {t("Labs")} · {labs.length}
             </p>
             <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
-              {labs.slice(0, standards.length ? labs.length : 16).map((l) => (
-                <li key={l.slug}>
-                  <Link
-                    to="/lab/$slug"
-                    params={{ slug: l.slug }}
-                    className="flex flex-col gap-1 py-4 hover:text-glacier"
-                  >
-                    <span className="font-display text-xl text-chalk">{l.title}</span>
-                    <span className="text-sm text-mist">{l.hook}</span>
-                  </Link>
-                </li>
-              ))}
+              {labs
+                .slice(0, standards.length ? labs.length : 16)
+                .map(summary)
+                .map((l) => (
+                  <li key={l.slug}>
+                    <Link
+                      to="/lab/$slug"
+                      params={{ slug: l.slug }}
+                      className="flex flex-col gap-1 py-4 hover:text-glacier"
+                    >
+                      <span className="font-display text-xl text-chalk">{l.title}</span>
+                      <span className="text-sm text-mist">{l.hook}</span>
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </section>
           <section>
             <p className="section-label">
-              {"Terms · "}
-              {terms.length}
+              {t("Terms")} · {terms.length}
             </p>
             <ul className="mt-4 space-y-4">
               {terms.slice(0, 12).map((g, i) => (
@@ -293,7 +390,7 @@ function SearchPage() {
                   <p className="font-medium text-chalk">{g.term}</p>
                   <p className="text-sm text-mist">{g.def}</p>
                   <Link to="/glossary" className="text-sm text-ice hover:underline">
-                    {"Glossary"}
+                    {t("Glossary")}
                   </Link>
                   {" · "}
                   <Link
@@ -301,7 +398,7 @@ function SearchPage() {
                     params={{ slug: g.lab }}
                     className="text-sm text-ice hover:underline"
                   >
-                    {g.labTitle}
+                    {LAB_BY_SLUG[g.lab] ? summary(LAB_BY_SLUG[g.lab]).title : g.labTitle}
                   </Link>
                 </li>
               ))}
@@ -309,8 +406,7 @@ function SearchPage() {
           </section>
           <section>
             <p className="section-label">
-              {"Places · "}
-              {places.length}
+              {t("Places")} · {places.length}
             </p>
             <ul className="mt-4 space-y-3">
               {places.map((p) => (
@@ -318,7 +414,7 @@ function SearchPage() {
                   <Link to="/atlas" search={{ place: p.id }} className="hover:text-glacier">
                     <p className="font-display text-xl text-chalk">{p.name}</p>
                     <p className="text-sm text-mist">
-                      {p.capital !== "—" ? `Capital ${p.capital}. ` : ""}
+                      {p.capital !== "—" ? t("Capital {city}. ", { city: p.capital }) : ""}
                     </p>
                   </Link>
                 </li>
@@ -327,8 +423,7 @@ function SearchPage() {
           </section>
           <section>
             <p className="section-label">
-              {"Case studies · "}
-              {caseHits.length}
+              {t("Case studies")} · {caseHits.length}
             </p>
             <ul className="mt-4 space-y-2">
               {caseHits.map((c) => (
@@ -343,14 +438,13 @@ function SearchPage() {
           </section>
           <section>
             <p className="section-label">
-              {"Tools · "}
-              {tools.length}
+              {t("Tools")} · {tools.length}
             </p>
             <ul className="mt-4 space-y-2">
-              {tools.map((t) => (
-                <li key={t.to}>
-                  <Link to={t.to} className="font-display text-xl text-chalk hover:text-glacier">
-                    {t.title}
+              {tools.map((tool) => (
+                <li key={tool.to}>
+                  <Link to={tool.to} className="font-display text-xl text-chalk hover:text-glacier">
+                    {t(tool.title)}
                   </Link>
                 </li>
               ))}
@@ -358,8 +452,7 @@ function SearchPage() {
           </section>
           <section>
             <p className="section-label">
-              {"Teacher notes · "}
-              {notes.length}
+              {t("Teacher notes")} · {notes.length}
             </p>
             <ul className="mt-4 space-y-2">
               {notes.map((n) => (
@@ -369,8 +462,8 @@ function SearchPage() {
                     params={{ slug: n.lab.slug }}
                     className="hover:text-glacier"
                   >
-                    <p className="font-display text-xl text-chalk">{n.lab.title}</p>
-                    <p className="text-sm text-mist">{n.article.kicker}</p>
+                    <p className="font-display text-xl text-chalk">{summary(n.lab).title}</p>
+                    <p className="text-sm text-mist">{t(n.article.kicker)}</p>
                   </Link>
                 </li>
               ))}
@@ -384,17 +477,20 @@ function SearchPage() {
 
 /** The standard (or NGSS group) a search named, with its dimensions and where to read more. */
 function StandardsFound({ ids }: { ids: string[] }) {
+  const t = useT();
   return (
-    <section aria-label="Standards" className="border-l-2 border-glacier pl-4">
+    <section aria-label={t("Standards")} className="border-l-2 border-glacier pl-4">
       <ul className="space-y-3">
         {ids.map((id) => {
           const url = ngssUrl(id);
           return (
             <li key={id}>
               <p>
-                <span className="font-mono text-glacier">{standardLabel(id)}</span>
+                <span lang="en" className="font-mono text-glacier">
+                  {standardLabel(id)}
+                </span>
                 {STANDARD_BY_ID[id]?.title && (
-                  <span className="text-chalk"> · {STANDARD_BY_ID[id].title}</span>
+                  <span className="text-chalk"> · {t(STANDARD_BY_ID[id].title)}</span>
                 )}
               </p>
               {ids.length === 1 && <NgssDimensions id={id} className="mt-1" />}
@@ -405,8 +501,8 @@ function StandardsFound({ ids }: { ids: string[] }) {
                   rel="noreferrer"
                   className="text-xs text-ice underline underline-offset-4"
                 >
-                  Full expectation on nextgenscience.org
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  {t("Full expectation on nextgenscience.org")}
+                  <span className="sr-only">{t(" (opens in a new tab)")}</span>
                 </a>
               )}
             </li>
@@ -415,7 +511,7 @@ function StandardsFound({ ids }: { ids: string[] }) {
       </ul>
       <p className="mt-3 text-sm">
         <Link to="/teachers/standards" className="text-ice underline underline-offset-4">
-          Every lab by standard
+          {t("Every lab by standard")}
         </Link>
       </p>
     </section>

@@ -1,0 +1,13 @@
+{
+  "title": "Luna llena en Yosemite",
+  "place": "Valle de Yosemite",
+  "lede": "Ver una luna llena sobre los acantilados de Yosemite depende de la fase, del camino de la Luna por el cielo y de dónde está el observador. Un eclipse necesita además otra alineación.",
+  "body": [
+    "En luna llena, la Luna está más o menos opuesta al Sol vista desde la Tierra. Un acantilado alto puede retrasar su aparición, así que las fotografías de la salida de la Luna dependen tanto de la astronomía como del horizonte del lugar.",
+    "La mayoría de las lunas llenas pasan por encima o por debajo de la sombra de la Tierra porque la órbita lunar está inclinada. Usa el modelo de los eclipses para ubicar un nodo de la órbita y explicar por qué la luna llena por sí sola no basta para un eclipse lunar."
+  ],
+  "exam": {
+    "prompt": "¿Por qué la luna llena es necesaria, pero no suficiente, para un eclipse lunar?",
+    "hint": "Un eclipse lunar necesita una luna llena lo bastante cerca de un nodo de la órbita como para pasar por la sombra de la Tierra."
+  }
+}

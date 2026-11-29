@@ -131,6 +131,19 @@
     "evidence": "En Cascada y garganta, el borde es de roca resistente sobre estratos más blandos, con una poza al pie. Al subir Retroceso, el borde y la poza se mueven hasta 25 m río arriba, y la garganta se alarga detrás, mientras el agua sigue fluyendo río abajo.",
     "reasoning": "El agua que cae y las piedras que giran erosionan la poza y la roca más débil bajo la capa más rápido que la propia capa. Sin apoyo, la capa en voladizo se rompe, así que la posición de la caída se mueve río arriba paso a paso."
   },
+  "teacher": {
+    "script": "Sigue el agua río abajo y luego encuentra el borde, la capa resistente y la poza.\n\nCambia Retroceso para mover el borde río arriba y luego pon Elemento en Primer plano de una marmita o en Valle en V.",
+    "pitfalls": [
+      "Compara las formas de los valles y las condiciones de la roca en lugar de describir cada valle fluvial como un cañón.",
+      "Los estudiantes suelen pensar que una cascada se desplaza río abajo con el agua. Muestra que la socavación y el derrumbe mueven el borde río arriba, mientras el agua sigue fluyendo río abajo.",
+      "Distingue la edad de las rocas del tiempo durante el cual el río excavó el valle."
+    ]
+  },
+  "modelNotes": [
+    "Retroceso mueve el borde hasta 25 m río arriba en pasos elegidos, no a una velocidad fechada; la caída de agua y la poza se mueven con él.",
+    "El relieve vertical está ampliado 1.5 veces en las vistas de la cascada y del valle; Escala real quita la exageración.",
+    "La vista Real: Gran Cañón, AZ usa datos de elevación e imágenes aéreas del USGS para mostrar un río que se ha encajado unos 1.5 km en una meseta que se levanta."
+  ],
   "controls": {
     "feature": {
       "label": "Elemento",

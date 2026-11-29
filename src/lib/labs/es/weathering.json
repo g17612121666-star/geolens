@@ -122,6 +122,19 @@
     "evidence": "En Congelación en una diaclasa, el agua se expande cerca de un 9 % al convertirse en hielo y empuja las paredes de la diaclasa (se muestra ×10, salvo que actives Comparar con la escala real). En Disolución de carbonatos, la calcita se disuelve mientras la calcita sólida más la disuelta siempre suman la masa inicial.",
     "reasoning": "El hielo es menos denso que el agua (917 frente a 1000 kg/m³), así que el agua que se congela ocupa más espacio y abre las grietas como una cuña. El ácido carbónico débil reacciona con la calcita y se la lleva disuelta. Los dos procesos descomponen la roca sin transportarla, y esa es la diferencia con la erosión."
   },
+  "teacher": {
+    "script": "Elige Congelación en una diaclasa y compara el volumen antes y después de congelarse. Usa Comparar con la escala real para separar el ensanchamiento real de la exageración ×10.\n\nElige Disolución de carbonatos y lee la reacción y las masas totales. Luego elige Crecimiento de raíces y nombra sus efectos mecánicos y químicos.",
+    "pitfalls": [
+      "Distingue la meteorización, que ocurre en el lugar, de la erosión, que quita y transporta material.",
+      "Explica cómo el agua, la temperatura, los organismos y el tipo de roca influyen en qué procesos de meteorización son eficaces.",
+      "Usa una roca carbonatada, como la caliza, para demostrar la carbonatación, en lugar de suponer que todas las rocas reaccionan igual."
+    ]
+  },
+  "modelNotes": [
+    "Con densidades de 1000 kg/m³ para el agua líquida y 917 kg/m³ para el hielo, al congelarse el volumen ocupado aumenta alrededor de un 9%.",
+    "La diaclasa empieza con 20 mm de ancho. La vista didáctica exagera su ensanchamiento diez veces; Comparar con la escala real muestra el cambio real.",
+    "La calcita sólida más la calcita disuelta siempre suman la masa inicial (densidad de la calcita: 2710 kg/m³)."
+  ],
   "controls": {
     "method": {
       "label": "Mecanismo",

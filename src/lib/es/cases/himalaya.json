@@ -1,0 +1,13 @@
+{
+  "title": "El Himalaya y la meseta del Tíbet",
+  "place": "Nepal, la India, Bután y el Tíbet",
+  "lede": "El Himalaya sigue elevándose a medida que la India empuja contra Asia. El choque ha formado las montañas más altas del mundo y una meseta alta asentada sobre una corteza inusualmente gruesa.",
+  "body": [
+    "La India se desplazó hacia el norte durante decenas de millones de años mientras el océano que tenía delante subducía. Hace unos 50 millones de años, los dos continentes se encontraron. Ninguno se hunde con facilidad, así que la corteza se ha plegado, fallado y apilado, hasta alcanzar unos 70 km de espesor bajo el Tíbet. Hoy hay caliza marina con fósiles cerca de la cumbre del Everest.",
+    "La India sigue moviéndose hacia el norte unos 4 a 5 cm al año, y la tensión se libera en sismos como el de Gorkha, en Nepal, en 2015. Usa los modelos de límites de placas y de deriva continental para seguir el viaje de la India, y luego el modelo de la isostasia para ver por qué una corteza gruesa queda alta."
+  ],
+  "exam": {
+    "prompt": "Explica por qué el choque entre dos continentes forma montañas altas pero pocos volcanes.",
+    "hint": "Los dos continentes flotan demasiado como para subducir mucho, así que la corteza se acorta y se engrosa. Sin una placa oceánica que se hunda y libere agua, se forma poco magma."
+  }
+}

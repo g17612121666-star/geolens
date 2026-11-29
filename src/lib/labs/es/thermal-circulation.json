@@ -127,6 +127,17 @@
     "evidence": "A la hora local 15, los resultados muestran la tierra más caliente que el mar, con flujo en superficie hacia la costa y un flujo de retorno por arriba. A la hora 3, la tierra está más fría que el mar y el flujo en superficie se invierte. Con Calor urbano activado, la ciudad está más caliente que el campo y el aire fluye hacia ella.",
     "reasoning": "La tierra se calienta y se enfría más rápido que el agua. El aire más caliente es menos denso y sube, lo que baja la presión en superficie, así que entra por debajo aire más fresco y denso. Cuando el patrón de calentamiento se invierte por la noche, la diferencia de presión y el flujo también se invierten."
   },
+  "teacher": {
+    "script": "Arrastra el control Día hasta la hora local 15 y compara la temperatura del mar y la de la tierra. Sigue el flujo en superficie hacia la tierra más cálida y el flujo de retorno en altura.\n\nPasa a la hora 3: ¿se invirtió el flujo en superficie? Luego activa Calor urbano y compara la ciudad con el campo que la rodea.",
+    "pitfalls": [
+      "Las temperaturas de la tierra y del mar las fija el modelo; no se midieron en una costa real.",
+      "Explica que los contrastes locales de temperatura favorecen las brisas, mientras que los sistemas meteorológicos más grandes pueden cambiarlas o suprimirlas.",
+      "Explica que el efecto de Coriolis se deja fuera porque la circulación es pequeña y dura poco, no porque sea nulo cerca de las costas."
+    ]
+  },
+  "modelNotes": [
+    "El circuito se dibuja cuatro veces más alto de lo real; Escala real muestra las proporciones verdaderas de una zona del modelo de 20 km de ancho y 2 km de alto."
+  ],
   "controls": {
     "landsea": {
       "label": "Tierra–mar"

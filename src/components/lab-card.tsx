@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { LabSummary } from "@/lib/labs/types";
-import { REALMS } from "@/lib/labs/catalog";
+import { REALMS, useLabSummary } from "@/lib/labs/catalog";
 import { LabThumb } from "@/components/lab-thumb";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
-export function LabCard({ lab, className }: { lab: LabSummary; className?: string }) {
+export function LabCard({ lab: source, className }: { lab: LabSummary; className?: string }) {
+  const t = useT();
+  const lab = useLabSummary()(source);
   const realm = REALMS.find((r) => r.slug === lab.realm);
   return (
     <Link
@@ -19,7 +22,7 @@ export function LabCard({ lab, className }: { lab: LabSummary; className?: strin
         <LabThumb slug={lab.slug} className="zoom-img" />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <p className="text-sm text-glacier">{realm?.title}</p>
+        <p className="text-sm text-glacier">{realm && t(realm.title)}</p>
         <h3 className="font-display text-xl leading-snug text-chalk">{lab.title}</h3>
         <p className="text-sm leading-6 text-mist">{lab.hook}</p>
       </div>

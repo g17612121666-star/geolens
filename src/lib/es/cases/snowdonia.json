@@ -1,0 +1,13 @@
+{
+  "title": "Snowdonia / Eryri",
+  "place": "Norte de Gales",
+  "lede": "Los circos y las crestas de Eryri hacen más fáciles de entender los patrones de las curvas de nivel. Compara una ladera en el mapa con la forma del relieve que da forma a las líneas.",
+  "body": [
+    "La erosión glaciar ayudó a formar los circos, las crestas afiladas y los valles profundos alrededor de Yr Wyddfa. Las curvas de nivel convierten estas formas tridimensionales en líneas de igual altura. Las líneas muy juntas indican laderas empinadas, y la forma de las líneas distingue una hondonada de una cresta que sobresale.",
+    "Usa el modelo de curvas de nivel para girar un cerro antes de verlo desde arriba. Pide a los estudiantes que predigan las líneas alrededor de un circo y de un espolón, y luego que comparen sus bocetos con un mapa de Eryri. Revisa la equidistancia indicada en el mapa antes de calcular alturas."
+  ],
+  "exam": {
+    "prompt": "En un fragmento de mapa tipo Ordnance Survey de Yr Wyddfa, ¿cómo distinguirías un circo de un espolón usando solo las curvas de nivel?",
+    "hint": "Un circo aparece como una hondonada en forma de sillón con curvas muy juntas en su pared del fondo; un espolón aparece como curvas que se doblan en V o en U apuntando ladera abajo."
+  }
+}

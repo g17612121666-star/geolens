@@ -1,0 +1,13 @@
+{
+  "title": "La duración del día en el Reino Unido según la estación",
+  "place": "De Londres a Lerwick",
+  "lede": "La luz del día en invierno disminuye a medida que se viaja al norte, de Londres a Lerwick. El eje inclinado de la Tierra explica tanto los días más cortos como el Sol más bajo al mediodía.",
+  "body": [
+    "En el solsticio de diciembre, Londres tiene menos de ocho horas de luz y Lerwick, menos de seis. La diferencia se debe a la latitud: los lugares más al norte recorren un camino más corto por la mitad iluminada de la Tierra cuando el hemisferio norte se inclina en sentido contrario al Sol.",
+    "Usa el modelo de las estaciones para comparar diciembre con junio. Deja fija la inclinación del eje y sigue cada lugar durante una rotación completa. Las estaciones opuestas en Sídney son una buena prueba contra la idea de que la causa principal es el cambio de la distancia entre la Tierra y el Sol."
+  ],
+  "exam": {
+    "prompt": "Explica por qué el día de diciembre en Lerwick es más corto que en Londres, usando la inclinación del eje y no la distancia al Sol.",
+    "hint": "Explica cómo el hemisferio norte se inclina en sentido contrario al Sol en diciembre y luego compara los arcos de luz diurna en las dos latitudes."
+  }
+}

@@ -127,5 +127,16 @@
     "evidence": "El frente frío tiene una pendiente empinada (1:50 en el modelo) y el cálido, una suave (1:150), con nubes sobre los dos límites inclinados. Con Proceso en 0.70, el frente frío alcanza al cálido y el sector cálido se separa del suelo, y el panel de resultados indica a qué altura ha subido.",
     "reasoning": "El aire frío es más denso, así que se queda debajo y levanta el aire cálido como una cuña. El aire que sube se expande y se enfría; cuando llega a su punto de rocío, el vapor de agua se condensa. Un frente frío empinado levanta el aire rápido y da chubascos cortos e intensos; un frente cálido suave da lluvias más extensas y constantes."
   },
+  "teacher": {
+    "script": "Encuentra el aire frío, el sector cálido y el aire fresco que va delante. Compara las pendientes del frente frío y del frente cálido.\n\nArrastra el control Proceso hasta 0.70, donde el frente frío alcanza al cálido y el sector cálido desaparece del suelo. Sigue avanzando y lee en el panel de resultados a qué altura ha subido el aire cálido.",
+    "pitfalls": [
+      "Usa la pendiente tridimensional de un frente para explicar los patrones de nubes y lluvia más allá de su línea en un mapa.",
+      "Compara las pendientes de los frentes cálidos y fríos sin dibujar ninguno como una pared perfectamente vertical.",
+      "Distingue las bandas de lluvia asociadas a los frentes de latitudes medias de la estructura de un ciclón tropical."
+    ]
+  },
+  "modelNotes": [
+    "El modelo usa una pendiente de 1:50 para el frente frío y una más suave, de 1:150, para el frente cálido, en un corte de 600 km."
+  ],
   "controls": {}
 }

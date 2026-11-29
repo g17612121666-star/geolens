@@ -1,0 +1,13 @@
+{
+  "title": "El Misisipi y su delta",
+  "place": "Bajo Misisipi",
+  "lede": "El bajo Misisipi lleva agua y sedimento hasta un delta modelado por el depósito, el hundimiento del terreno y el mar. Las obras de ingeniería cambian dónde puede acumularse ese sedimento.",
+  "body": [
+    "Los meandros, las llanuras de inundación y los diques naturales registran la erosión y el depósito repetidos a lo largo del tramo bajo del río. En la costa, los canales distributarios aportan sedimento que forma tierra nueva allí donde el depósito sigue el ritmo de la erosión, el hundimiento y la subida del nivel del mar.",
+    "Los diques y las obras de control del río cambian las rutas del agua de las crecidas y del sedimento. Compara un delta construido por un río con un estuario dominado por las mareas y luego usa el modelo de depósito fluvial para explorar el equilibrio entre el aporte de sedimento, su redistribución y los cambios del nivel del agua."
+  ],
+  "exam": {
+    "prompt": "Explica por qué el Misisipi puede mantener un delta en pata de ave, mientras que muchos ríos del Reino Unido terminan en estuarios.",
+    "hint": "Considera el aporte de sedimento del río junto con las mareas, las olas y el hundimiento. Para que un delta crezca, el depósito debe compensar las pérdidas y el cambio relativo del nivel del mar."
+  }
+}

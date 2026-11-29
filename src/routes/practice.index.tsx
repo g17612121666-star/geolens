@@ -6,6 +6,9 @@ import { useToday } from "@/lib/use-today";
 import { tripCard } from "@/lib/photo-cards";
 import { headFor } from "@/lib/seo";
 import { CARD_SIZES, photoSrcSet } from "@/lib/responsive-image";
+import { useT } from "@/lib/i18n";
+import { useLocalTrips } from "@/lib/field-trips-es";
+import { usePhotoText } from "@/lib/photos-es";
 
 export const Route = createFileRoute("/practice/")({
   component: PracticeHub,
@@ -19,6 +22,9 @@ export const Route = createFileRoute("/practice/")({
 });
 
 function PracticeHub() {
+  const t = useT();
+  const pt = usePhotoText();
+  const local = useLocalTrips();
   const day = useToday();
   const [state, setState] = useState({
     xp: 0,
@@ -30,33 +36,34 @@ function PracticeHub() {
     const s = readDaily();
     setState({ xp: s.xp, streak: streak(s), quiz: s.days[day]?.quiz, where: s.days[day]?.where });
   }, [day]);
+  const today = placeOfTheDay(day);
   const lv = level(state.xp),
-    place = placeOfTheDay(day),
+    place = local.stop(today, today.trip, today.stop),
     photo = tripCard(place.photo),
     span = lv.next ? lv.next - lv.floor : 1;
   return (
     <main id="main" className="mx-auto max-w-[1280px] px-5 pb-24 pt-24">
       <div className="grid gap-5 border-b border-white/10 pb-8 md:grid-cols-[1.1fr_1fr]">
         <div>
-          <h1 className="font-display text-5xl md:text-6xl">{"Practice"}</h1>
+          <h1 className="font-display text-5xl md:text-6xl">{t("Practice")}</h1>
         </div>
         <p className="self-end text-lg leading-8 text-mist">
-          {
-            "Everyone gets the same challenges each day. Your streak and points stay on this device: there is no account and nothing is sent anywhere."
-          }
+          {t(
+            "Everyone gets the same challenges each day. Your streak and points stay on this device: there is no account and nothing is sent anywhere.",
+          )}
         </p>
       </div>
       <section
-        aria-label="Your progress"
+        aria-label={t("Your progress")}
         className="mt-8 grid gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:grid-cols-[1fr_auto_auto]"
       >
         <div>
-          <p className="text-sm text-mist">{`Level ${lv.number}`}</p>
-          <p className="font-display text-2xl text-chalk">{lv.name}</p>
+          <p className="text-sm text-mist">{t("Level {n}", { n: lv.number })}</p>
+          <p className="font-display text-2xl text-chalk">{t(lv.name)}</p>
           <div
             className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"
             role="progressbar"
-            aria-label="Points toward the next level"
+            aria-label={t("Points toward the next level")}
             aria-valuemin={lv.floor}
             aria-valuemax={lv.next ?? state.xp}
             aria-valuenow={state.xp}
@@ -67,41 +74,51 @@ function PracticeHub() {
             />
           </div>
           <p className="mt-1 text-sm text-mist">
-            {lv.next ? `${state.xp} / ${lv.next} points` : `${state.xp} points`}
+            {lv.next
+              ? t("{xp} / {next} points", { xp: state.xp, next: lv.next })
+              : t("{xp} points", { xp: state.xp })}
           </p>
         </div>
-        <Stat icon={Flame} value={state.streak} label="day streak" />
+        <Stat icon={Flame} value={state.streak} label={t("day streak")} />
         <Stat
           icon={CheckCircle2}
           value={(state.quiz != null ? 1 : 0) + (state.where != null ? 1 : 0)}
-          label="of 2 done today"
+          label={t("of 2 done today")}
         />
       </section>
       <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         <Card
           to="/practice/daily"
           icon={Sparkles}
-          title="Daily 5"
-          blurb="Five quick questions from across the labs, new every day."
-          status={state.quiz != null ? `Done today: ${state.quiz} / 5` : "New today"}
+          title={t("Daily 5")}
+          blurb={t("Five quick questions from across the labs, new every day.")}
+          status={
+            state.quiz != null
+              ? t("Done today: {score} / 5", { score: state.quiz })
+              : t("New today")
+          }
         />
         <Card
           to="/practice/where"
           icon={MapPinned}
-          title="Where on Earth?"
-          blurb="Five landscape photos. Pin each one on the map: the closer you are, the more points."
+          title={t("Where on Earth?")}
+          blurb={t(
+            "Five landscape photos. Pin each one on the map: the closer you are, the more points.",
+          )}
           status={
             state.where != null
-              ? `Done today: ${state.where.toLocaleString("en-US")} points`
-              : "New today"
+              ? t("Done today: {points} points", { points: state.where.toLocaleString("en-US") })
+              : t("New today")
           }
         />
         <Card
           to="/practice/landforms"
           icon={Mountain}
-          title="World landforms"
-          blurb="Learn and test the world's great mountain ranges, deserts, rivers and ocean features on the map."
-          status="Practice any time"
+          title={t("World landforms")}
+          blurb={t(
+            "Learn and test the world's great mountain ranges, deserts, rivers and ocean features on the map.",
+          )}
+          status={t("Practice any time")}
         />
       </div>
       <section className="mt-10 grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] md:grid-cols-[minmax(0,1fr)_1.2fr]">
@@ -111,12 +128,13 @@ function PracticeHub() {
             srcSet={photoSrcSet(photo.src)}
             sizes={CARD_SIZES}
             loading="lazy"
-            alt={photo.alt}
+            alt={pt.photo(photo.alt)}
+            lang={pt.lang(photo.alt)}
             className="aspect-[16/10] size-full object-cover"
           />
         )}
         <div className="flex flex-col p-6">
-          <p className="section-label">{"Place of the day"}</p>
+          <p className="section-label">{t("Place of the day")}</p>
           <h2 className="mt-2 font-display text-3xl text-chalk">{place.title}</h2>
           <p className="mt-1 text-mist">{place.place}</p>
           <p className="mt-4 font-semibold leading-7 text-chalk">{place.fact}</p>
@@ -126,7 +144,7 @@ function PracticeHub() {
             search={{ stop: place.stop }}
             className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-glacier px-4 pt-0 font-semibold text-basalt"
           >
-            {"Visit it on its field trip"}
+            {t("Visit it on its field trip")}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

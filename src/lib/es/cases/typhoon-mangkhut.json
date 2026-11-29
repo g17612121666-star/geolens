@@ -1,0 +1,13 @@
+{
+  "title": "El tifón Mangkhut",
+  "place": "Hong Kong, Macao y el delta del río de las Perlas",
+  "lede": "El tifón Mangkhut (2018) muestra los efectos combinados del viento, la lluvia intensa y la marejada ciclónica. Un tifón es el mismo tipo de tormenta que un huracán del Atlántico.",
+  "body": [
+    "Los nombres cambian según la región, pero un tifón es un ciclón tropical de núcleo cálido. Sus vientos empujan el agua hacia la costa, mientras que la baja presión, las mareas y las olas se suman al nivel del agua. La lluvia intensa añade una segunda fuente de inundación.",
+    "Compara los modelos del ciclón tropical y de la marejada, y luego ubica las costas bajas del delta del río de las Perlas. Mangkhut y Katrina comparten la misma física, pero sus trayectorias, sus costas y sus efectos deben estudiarse por separado."
+  ],
+  "exam": {
+    "prompt": "Explica por qué el tifón Mangkhut y el huracán Katrina son el mismo tipo de tormenta, aunque tengan nombres distintos.",
+    "hint": "Describe los rasgos comunes: el agua cálida del océano como fuente de energía, un núcleo cálido, un ojo y bandas de lluvia en espiral. Luego explica que el nombre depende solo de la cuenca oceánica."
+  }
+}

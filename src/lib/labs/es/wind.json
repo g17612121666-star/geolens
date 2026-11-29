@@ -117,6 +117,19 @@
     "evidence": "Con Soltar desde el reposo, el aire empieza hacia la presión más baja y gira a la derecha en el hemisferio norte (a la izquierda con Hemisferio sur activado) hasta que corre paralelo a las isobaras. Activar Fricción frena el viento, que entonces cruza las isobaras en ángulo hacia la presión más baja.",
     "reasoning": "El efecto Coriolis desvía el aire en movimiento hacia la derecha en el hemisferio norte y crece con la velocidad del viento. Se alcanza un viento estable cuando equilibra exactamente la fuerza del gradiente de presión. La fricción frena el aire y debilita la desviación, así que la fuerza de presión gana un poco."
   },
+  "teacher": {
+    "script": "Encuentra el lado de presión más baja y predice hacia dónde apunta la flecha del gradiente de presión. Luego activa y desactiva Hemisferio sur y compara el viento estable.\n\nActiva Fricción: ¿cruza ahora el viento las isobaras, y hacia qué lado? Luego activa Soltar desde el reposo y arrastra el control Proceso para ver cómo se forma el viento.",
+    "pitfalls": [
+      "Explica Coriolis como una desviación aparente en el marco de referencia giratorio de la Tierra y comprueba la dirección en cada hemisferio.",
+      "Usa ejemplos atmosféricos de gran escala, no lavabos ni inodoros, para demostrar el efecto de Coriolis.",
+      "Distingue la fuerza del gradiente de presión, que acelera el aire, de la fricción, que lo frena y cambia su dirección."
+    ]
+  },
+  "modelNotes": [
+    "La aceleración fija del gradiente de presión hacia el norte es de 0.001 m/s².",
+    "El parámetro de Coriolis f vale ±0.0001 s⁻¹; la fricción en superficie usa un coeficiente de arrastre lineal de 0.00005 s⁻¹.",
+    "Activa Soltar desde el reposo y luego presiona Reproducir o arrastra el control Proceso para ver las primeras 24 horas."
+  ],
   "controls": {
     "coriolis": {
       "label": "Coriolis"

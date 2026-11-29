@@ -8,6 +8,7 @@ import { LabCard } from "@/components/lab-card";
 import { headFor } from "@/lib/seo";
 import { Figure } from "@/components/figure";
 import { REALM_FIGURE } from "@/lib/figures";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/realms/$realm")({
   beforeLoad: ({ params }) => {
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/realms/$realm")({
 });
 
 function RealmPage() {
+  const t = useT();
   const { realm } = Route.useParams();
   const meta = REALMS.find((r) => r.slug === realm);
   if (!meta) throw notFound();
@@ -43,22 +45,24 @@ function RealmPage() {
     <main id="main" className="mx-auto max-w-[1280px] px-5 pb-24 pt-24">
       <div className="grid items-center gap-8 border-b border-white/10 pb-10 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          <h1 className="font-display text-5xl md:text-6xl">{meta.title}</h1>
-          <p className="mt-3 text-lg text-glacier">{meta.kicker}</p>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-mist">{meta.blurb}</p>
+          <h1 className="font-display text-5xl md:text-6xl">{t(meta.title)}</h1>
+          <p className="mt-3 text-lg text-glacier">{t(meta.kicker)}</p>
+          <p className="mt-5 max-w-xl text-lg leading-8 text-mist">{t(meta.blurb)}</p>
           <p className="mt-6 text-sm text-mist">
-            {labs.length} {labs.length === 1 ? "interactive lab" : "interactive labs"}
+            {labs.length === 1
+              ? t("{count} interactive lab", { count: 1 })
+              : t("{count} interactive labs", { count: labs.length })}
           </p>
         </div>
         {fig && <Figure {...fig} className="realm-cover" />}
       </div>
       {labs.length === 0 ? (
         <p className="mt-16 max-w-lg text-mist">
-          {"There are no labs in this subject yet. Try Explore to find another topic."}
+          {t("There are no labs in this subject yet. Try Explore to find another topic.")}
         </p>
       ) : (
         <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          <h2 className="sr-only">{`Labs in ${meta.title}`}</h2>
+          <h2 className="sr-only">{t("Labs in {subject}", { subject: t(meta.title) })}</h2>
           {labs.map((lab) => (
             <LabCard key={lab.slug} lab={lab} />
           ))}

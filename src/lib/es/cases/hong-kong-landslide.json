@@ -1,0 +1,13 @@
+{
+  "title": "Las laderas de Hong Kong",
+  "place": "Isla de Hong Kong y los Nuevos Territorios",
+  "lede": "Las lluvias intensas pueden desestabilizar las laderas empinadas de Hong Kong, incluidas las formadas sobre roca muy meteorizada. El papel del agua subterránea es distinto de la erosión de las olas al pie de un acantilado de Holderness.",
+  "body": [
+    "La meteorización puede convertir el granito y otras rocas en un material grueso y débil llamado saprolito. La lluvia que empapa una ladera eleva la presión del agua en los poros, lo que reduce la fricción que sujeta el material en su sitio. El ángulo de la ladera, el drenaje, la vegetación y las obras de ingeniería influyen en la estabilidad.",
+    "Compara este caso con los deslizamientos costeros de Holderness. Ambos son movimientos impulsados por la gravedad, pero sus materiales y desencadenantes son distintos. Usa el control de presión de poro del modelo de movimientos en masa para ver cómo el agua afecta a la estabilidad antes de hablar de un deslizamiento concreto."
+  ],
+  "exam": {
+    "prompt": "Contrasta la falla de una ladera de Hong Kong con el retroceso de los acantilados de Holderness, usando el tipo de roca y el proceso desencadenante.",
+    "hint": "Compara la roca meteorizada y la presión de poro causada por la lluvia en Hong Kong con el till glaciar y la erosión de las olas en Holderness."
+  }
+}

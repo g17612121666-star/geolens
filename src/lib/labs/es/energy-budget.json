@@ -131,6 +131,18 @@
     "evidence": "Los 1,361 W/m² que llegan equivalen a una media de 340.25 W/m² sobre todo el globo. Subir el Albedo por encima de 0.3 baja la luz solar absorbida y la temperatura de la superficie. Activar Retorno de efecto invernadero hace que la superficie emita más infrarrojo que antes, mientras la energía que sale en el tope de la atmósfera sigue equilibrando la luz solar absorbida.",
     "reasoning": "En equilibrio, la Tierra debe emitir tanta energía como absorbe. Reflejar más luz solar deja menos para absorber. Una capa que absorbe y vuelve a emitir infrarrojo devuelve parte de la emisión de la superficie, así que la superficie tiene que estar más caliente para emitir suficiente energía que escape."
   },
+  "teacher": {
+    "script": "Pon el Albedo en 0.3 y desactiva Retorno de efecto invernadero. Lee la temperatura de la superficie y luego explica por qué los 1361 W/m² que llegan se dividen entre cuatro.\n\nActiva Retorno de efecto invernadero. Compara lo que emite la superficie con lo que sale al espacio en el tope de la atmósfera. ¿Sigue siendo cero el balance en el tope de la atmósfera?",
+    "pitfalls": [
+      "Deja claro que el modelo muestra transferencias de energía; no predice el clima futuro.",
+      "Explica el albedo como la fracción de la luz solar que llega y se refleja, y distingue la luz solar de onda corta de la radiación de onda larga que sale.",
+      "Al revisar el balance, usa los valores del propio modelo; los diagramas publicados usan otras cifras porque incluyen la convección y la evaporación."
+    ]
+  },
+  "modelNotes": [
+    "Promediar 1361 W/m² sobre todo el globo da 340.25 W/m² antes de la reflexión.",
+    "Con Retorno de efecto invernadero activado, la absortividad y la emisividad infrarrojas valen 0.78."
+  ],
   "controls": {
     "albedo": {
       "label": "Albedo"

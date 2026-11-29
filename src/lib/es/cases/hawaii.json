@@ -1,0 +1,13 @@
+{
+  "title": "La traza del punto caliente de Hawái",
+  "place": "De Hawái a los montes submarinos del Emperador",
+  "lede": "La cadena de islas y montes submarinos de Hawái es más antigua cuanto más se aleja de su extremo sureste activo. Es una evidencia del movimiento de una placa oceánica sobre una fuente volcánica de larga vida.",
+  "body": [
+    "Las erupciones basálticas repetidas forman en Hawái amplios volcanes en escudo. A medida que la placa del Pacífico se mueve sobre el punto caliente, los volcanes más antiguos se alejan y se apagan, y se forman otros nuevos sobre la fuente activa. Después, los volcanes extintos se hunden y se erosionan.",
+    "Compara la posición y la edad a lo largo de la cadena en el modelo de puntos calientes. Debate por qué el codo hacia los montes submarinos del Emperador no se explica solo con un punto caliente fijo y una placa que se mueve siempre en la misma dirección."
+  ],
+  "exam": {
+    "prompt": "¿Por qué los volcanes de Hawái son volcanes en escudo y no estratovolcanes, y cómo registra la cadena de islas el movimiento de la placa?",
+    "hint": "Relaciona la lava basáltica fluida con la forma amplia del escudo y luego relaciona la edad creciente de los volcanes con el movimiento de la placa lejos del punto caliente."
+  }
+}

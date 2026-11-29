@@ -127,6 +127,18 @@
     "evidence": "Con poca Viscosidad se forma un escudo amplio y de pendiente suave; con mucha Viscosidad, un cono más empinado de capas de lava y ceniza. Subir Empuje del gas hace las erupciones más explosivas. Con Volcanes reales activado, Mauna Loa se eleva unos 4 km sobre el nivel del mar sobre una base muy ancha, mientras que el monte Santa Helena es mucho más pequeño y empinado.",
     "reasoning": "La lava fluida recorre una gran distancia antes de enfriarse y se extiende en laderas suaves. El magma viscoso recorre poca distancia y atrapa el gas, así que la presión aumenta hasta que el gas escapa de forma explosiva y acumula ceniza y lava en un cono empinado."
   },
+  "teacher": {
+    "script": "Mueve Viscosidad para comparar un escudo amplio con un cono compuesto más empinado. Luego sube solo Empuje del gas: con suficiente gas, incluso el basalto fluido puede tener una erupción explosiva. En cambio, el magma viscoso con poco gas forma un domo de lava.\n\nUsa el control Corte para mirar dentro. Sigue el magma desde la cámara por el conducto y observa cómo crecen sus burbujas de gas; en una erupción explosiva, busca dónde la espuma se rompe en ceniza. Luego activa Fisuras eruptivas: una fisura es una grieta en el suelo, no un tipo de magma.",
+    "pitfalls": [
+      "Compara la actividad efusiva y la explosiva en lugar de suponer que todos los volcanes hacen erupción de la misma manera.",
+      "Incluye ejemplos de puntos calientes y de límites divergentes, además de volcanes en zonas de subducción.",
+      "Explica cómo las coladas repetidas de lava fluida construyen un volcán en escudo, en lugar de describirlo como un estratovolcán erosionado."
+    ]
+  },
+  "modelNotes": [
+    "Los estilos de erupción siguen reglas sencillas, no una simulación: el gas impulsa la fragmentación y el magma viscoso atrapa su gas, así que hace falta menos gas para una erupción explosiva. Los lagos de lava, las fuentes, los domos, las columnas eruptivas y los flujos piroclásticos se dibujan para mostrar los procesos, no a escala.",
+    "Activa Volcanes reales (USGS) para comparar el Mauna Loa y el monte Santa Helena con datos de elevación del USGS a la misma escala (alturas desde el nivel del mar, exageradas ×3 a menos que actives Comparar con la escala real)."
+  ],
   "controls": {
     "visc": { "label": "Viscosidad" },
     "gas": { "label": "Empuje del gas" },

@@ -1,16 +1,50 @@
-import { createContext, useCallback, useContext } from "react";
+import { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 import { usePreferences, type Lang } from "./preferences.ts";
-import { ES } from "./i18n-es.ts";
 
 export type { Lang };
 export type Vars = Record<string, string | number>;
 
 /**
- * An English interface string in the reader's language, with {name} placeholders filled. The
- * English text is the key, so a string without a Spanish translation simply stays in English.
+ * The Spanish interface strings (src/lib/i18n-es.ts), keyed by the English. They load the first
+ * time a reader picks Spanish, so English readers never download them; until they arrive the
+ * interface stays in English.
+ */
+let ES: Record<string, string> | null = null;
+let loading: Promise<void> | null = null;
+const listeners = new Set<() => void>();
+
+export function loadSpanish(): Promise<void> {
+  loading ??= import("./i18n-es.ts").then(
+    (m) => {
+      ES = m.ES;
+      listeners.forEach((notify) => notify());
+    },
+    () => {
+      loading = null; // Offline for a moment: try again the next time Spanish is wanted.
+    },
+  );
+  return loading;
+}
+
+if (typeof window !== "undefined") {
+  const want = (lang: Lang) => void (lang === "es" && loadSpanish());
+  want(usePreferences.getState().lang);
+  usePreferences.subscribe((s) => want(s.lang));
+}
+
+const subscribe = (notify: () => void) => {
+  listeners.add(notify);
+  return () => void listeners.delete(notify);
+};
+const spanishLoaded = () => ES !== null;
+const onServer = () => false;
+
+/**
+ * An English interface string in the given language, with {name} placeholders filled. The English
+ * text is the key, so a string without a Spanish translation simply stays in English.
  */
 export function translate(lang: Lang, text: string, vars?: Vars): string {
-  const base = lang === "es" ? (ES[text] ?? text) : text;
+  const base = lang === "es" && ES ? (ES[text] ?? text) : text;
   return vars
     ? base.replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m))
     : base;
@@ -36,8 +70,24 @@ export function useLang(): Lang {
   return scoped ?? preferred;
 }
 
+/**
+ * `t(english, vars)` in a given language, such as the language of the text a control belongs to.
+ * Components re-render when the Spanish strings arrive.
+ */
+export function useTranslator(lang: Lang) {
+  const ready = useSpanishReady();
+  return useCallback(
+    (text: string, vars?: Vars) => translate(ready ? lang : "en", text, vars),
+    [lang, ready],
+  );
+}
+
+/** Whether the Spanish interface strings have arrived (always false on the server). */
+export function useSpanishReady(): boolean {
+  return useSyncExternalStore(subscribe, spanishLoaded, onServer);
+}
+
 /** `t(english, vars)` in the reader's language. */
 export function useT() {
-  const lang = useLang();
-  return useCallback((text: string, vars?: Vars) => translate(lang, text, vars), [lang]);
+  return useTranslator(useLang());
 }

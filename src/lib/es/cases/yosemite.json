@@ -1,0 +1,13 @@
+{
+  "title": "El borde del valle de Yosemite",
+  "place": "Sierra Nevada",
+  "lede": "El valle de Yosemite muestra cómo los glaciares pueden ensanchar y ahondar un valle fluvial que ya existía. Sus paredes empinadas y sus valles tributarios colgados ayudan a relacionar las formas del relieve con los mapas de curvas de nivel.",
+  "body": [
+    "Ya existía un valle fluvial antes de que los glaciares lo agrandaran hasta formar una amplia artesa. El glaciar principal erosionó más hondo que los glaciares tributarios, más pequeños, y dejó valles colgados desde los que ahora caen cascadas.",
+    "Compara el fondo amplio del valle con sus laderas empinadas y luego observa cómo se ven esas diferencias en la separación de las curvas de nivel. El río actual todavía modifica el fondo, pero su cauce pequeño no debe confundirse con todo el valle glaciar."
+  ],
+  "exam": {
+    "prompt": "¿Cómo distinguiría un mapa de curvas de nivel el valle de Yosemite de una garganta fluvial en V de profundidad parecida?",
+    "hint": "Identifica en una artesa glaciar un fondo ancho, paredes empinadas y valles tributarios colgados, y compáralos con las curvas de nivel de un valle fluvial más estrecho."
+  }
+}

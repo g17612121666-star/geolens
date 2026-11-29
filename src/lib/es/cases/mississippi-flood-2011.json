@@ -1,0 +1,14 @@
+{
+  "title": "La crecida del Misisipi de 2011 y el aliviadero de Morganza",
+  "place": "Bajo Misisipi, de Misuri a Luisiana",
+  "lede": "En la primavera de 2011, las lluvias intensas y el deshielo en las cuencas del Misisipi y del Ohio produjeron una de las mayores crecidas registradas. Los ingenieros inundaron tierras de cultivo a propósito por tres cauces de alivio para proteger los pueblos y ciudades río abajo.",
+  "body": [
+    "La noche del 2 de mayo, el Cuerpo de Ingenieros del Ejército voló el dique del cauce de alivio Birds Point–New Madrid, en Misuri, y envió agua sobre unas 53,000 hectáreas (130,000 acres) de tierras de cultivo para bajar el río cerca de Cairo, Illinois. El aliviadero Bonnet Carré, río arriba de Nueva Orleans, se abrió el 9 de mayo, y el 14 de mayo se abrió el aliviadero de Morganza por primera vez desde 1973, desviando agua hacia la cuenca del Atchafalaya. Fue la primera vez que los tres cauces de alivio funcionaron a la vez.",
+    "Un río de este tamaño reúne la lluvia y el deshielo de gran parte del centro de Estados Unidos, así que su pico de crecida se forma en semanas y no en horas. Usa el laboratorio de la cuenca hidrográfica para seguir cómo los afluentes alimentan una sola salida, y el laboratorio del hidrograma para comparar el pico rápido de una tormenta local con este pico lento y enorme."
+  ],
+  "exam": {
+    "prompt": "Explica por qué los ingenieros decidieron inundar tierras de cultivo a propósito durante la crecida del Misisipi de 2011.",
+    "hint": "Los cauces de alivio almacenan y desvían agua, lo que baja la cresta de la crecida río abajo; compara el costo de inundar tierras de cultivo con el riesgo para las ciudades y los diques."
+  },
+  "also": "Cauce de alivio Birds Point–New Madrid"
+}

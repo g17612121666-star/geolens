@@ -127,6 +127,17 @@
     "evidence": "Con Bombeo en 0, el nivel freático está a la altura de Carga en el límite. Al subir Bombeo hacia 800 m³/día, baja la carga en el pozo y aumenta el abatimiento de los resultados, con el nivel freático inclinado hacia el pozo. En el acuífero confinado, la superficie potenciométrica dorada baja, pero la arena bajo la arcilla sigue saturada.",
     "reasoning": "El agua subterránea fluye de una carga más alta a una más baja a través de los poros conectados. El bombeo extrae agua en el pozo y baja ahí la carga, así que el nivel freático se inclina hacia él. En un acuífero confinado, el bombeo baja la presión del agua en lugar de vaciar los poros."
   },
+  "teacher": {
+    "script": "Antes de bombear, encuentra los poros saturados y el nivel freático. Sube el Bombeo y compara la carga en el pozo con la Carga en el límite: la diferencia es el abatimiento que muestra la lectura.\n\nActiva Acuífero confinado. La superficie potenciométrica dorada es el nivel hasta el que subiría el agua en un pozo; el acuífero bajo la arcilla sigue saturado aunque ese nivel baje.",
+    "pitfalls": [
+      "Muestra el agua subterránea ocupando poros y fracturas, en lugar de presentar los ríos subterráneos como lo habitual.",
+      "Explica que el bombeo saca agua de una reserva existente y puede bajar el nivel freático.",
+      "Distingue la capacidad de una roca para almacenar agua de su capacidad para transmitir suficiente agua y servir como acuífero útil."
+    ]
+  },
+  "modelNotes": [
+    "La conductividad hidráulica es de 10 m/día, el radio del pozo de 0.2 m, el radio exterior de 500 m y el espesor confinado de 12 m."
+  ],
   "controls": {
     "head": {
       "label": "Carga en el límite"

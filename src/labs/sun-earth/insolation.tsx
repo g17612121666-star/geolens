@@ -10,6 +10,7 @@ import { Tag } from "../shared/kit";
 import { photoSrcSet } from "@/lib/responsive-image";
 import { beamAxes, footprint, meridianPoint, rayHit, type V3 } from "./beam";
 import { useT } from "@/lib/i18n";
+import { usePhotoText } from "@/lib/photos-es";
 
 /** Earth's radius in the scene, and the beam: about 880 km across at this scale. */
 const R = 1.3,
@@ -23,6 +24,7 @@ const v3 = (a: V3) => new THREE.Vector3(...a);
 
 export default function SunEarth() {
   const tr = useT();
+  const pt = usePhotoText();
   const { params } = useLabState("params"),
     lat = params.latitude ?? 40.7,
     decl = params.declination ?? 0,
@@ -181,7 +183,8 @@ export default function SunEarth() {
               src={photo.src}
               srcSet={photoSrcSet(photo.src)}
               sizes="64px"
-              alt={photo.alt}
+              alt={pt.photo(photo.alt)}
+              lang={pt.lang(photo.alt)}
               className="h-16 w-16 shrink-0 rounded object-contain"
             />
             <span>

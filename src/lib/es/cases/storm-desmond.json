@@ -1,0 +1,13 @@
+{
+  "title": "La tormenta Desmond y la lluvia récord de Cumbria",
+  "place": "Cumbria, Inglaterra",
+  "lede": "En diciembre de 2015, unos frentes lentos y una corriente de aire templado y húmedo se encontraron con las montañas de Cumbria. El resultado fueron las 24 horas más lluviosas jamás registradas en el Reino Unido e inundaciones graves en Carlisle, Keswick y Appleby.",
+  "body": [
+    "Una borrasca profunda cerca de Islandia arrastró frentes sobre el norte de Gran Bretaña, con una corriente de aire templado y húmedo del suroeste detrás de ellos. Donde ese aire tuvo que subir por las montañas del Lake District, se enfrió y la lluvia de los frentes se intensificó mucho: el paso de Honister registró 341.4 mm en las 24 horas hasta las 18:00 del 5 de diciembre de 2015, un récord en el Reino Unido.",
+    "La lluvia cayó sobre un suelo ya saturado por un noviembre húmedo, así que los ríos crecieron rápido y se mantuvieron altos. Usa el modelo de los frentes para ver cómo el aire se eleva a lo largo de un frente; después, las montañas obligaron al aire húmedo a subir todavía más en su lado de barlovento, al oeste. Los modelos del hidrograma y de la cuenca hidrográfica muestran por qué las cuencas saturadas producen picos de crecida altos y rápidos."
+  ],
+  "exam": {
+    "prompt": "Explica cómo se combinaron los frentes, el relieve y las condiciones previas para causar las inundaciones de la tormenta Desmond en Cumbria.",
+    "hint": "Describe la elevación frontal en una corriente húmeda del suroeste, añade la intensificación orográfica sobre las montañas y luego explica cómo el suelo saturado acortó el tiempo de desfase y elevó el caudal máximo."
+  }
+}

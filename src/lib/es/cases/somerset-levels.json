@@ -1,0 +1,13 @@
+{
+  "title": "Los Somerset Levels",
+  "place": "Somerset",
+  "lede": "Las inundaciones de los Somerset Levels dependen de lo rápido que el agua puede salir de un paisaje bajo. El suelo saturado, la capacidad de los ríos, las mareas y la gestión del drenaje influyen en la respuesta.",
+  "body": [
+    "Gran parte de los Levels es baja y plana, así que el agua se drena despacio. La lluvia prolongada llena el suelo y los canales antes de que el agua sobrante se extienda por la llanura de inundación. Los terraplenes, el bombeo y las mareas aguas abajo influyen en dónde se acumula el agua y cuánto tiempo permanece.",
+    "Usa el modelo del hidrograma para comparar una respuesta rápida de escorrentía con una rama descendente larga. Pide a los estudiantes que separen la lluvia que aporta el agua de las condiciones de drenaje que controlan lo rápido que sale."
+  ],
+  "exam": {
+    "prompt": "Usando la idea del tiempo de desfase, explica por qué los Somerset Levels pueden seguir inundados mucho después de que deja de llover.",
+    "hint": "Explica cómo el suelo saturado aumenta la escorrentía, mientras que las pendientes suaves y las salidas limitadas alargan la rama descendente."
+  }
+}

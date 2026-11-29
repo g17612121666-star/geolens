@@ -5,6 +5,10 @@ import { readDaily, recordDaily } from "@/lib/daily";
 import { dailyQuestions } from "@/lib/daily-quiz";
 import { useToday } from "@/lib/use-today";
 import { headFor } from "@/lib/seo";
+import { useT } from "@/lib/i18n";
+import { loadSpanishLab, type LabSpanish } from "@/lib/labs/spanish";
+import { useSpanishContent } from "@/lib/spanish-content";
+import type { DailyQuestion } from "@/lib/daily-questions";
 
 export const Route = createFileRoute("/practice/daily")({
   component: DailyFive,
@@ -17,8 +21,37 @@ export const Route = createFileRoute("/practice/daily")({
 });
 
 function DailyFive() {
+  const t = useT();
   const day = useToday();
-  const qs = useMemo(() => dailyQuestions(day), [day]);
+  const english = useMemo(() => dailyQuestions(day), [day]);
+  // Spanish readers get each question from its lab's Spanish file; answers stay the English ones.
+  const loadSpanish = useMemo(
+    () => () =>
+      Promise.all(
+        [...new Set(english.map((q) => q.lab))].map((slug) =>
+          loadSpanishLab(slug).then((es) => [slug, es] as const),
+        ),
+      ).then((labs) => ({ default: Object.fromEntries(labs) })),
+    [english],
+  );
+  const spanish = useSpanishContent<Record<string, LabSpanish | null>>(loadSpanish);
+  const qs = useMemo(
+    () =>
+      english.map((q): DailyQuestion => {
+        const lab = spanish?.[q.lab],
+          es = lab?.questions[q.index];
+        return lab && es
+          ? {
+              ...q,
+              labTitle: lab.title,
+              prompt: es.prompt,
+              choices: es.choices,
+              explain: es.explain,
+            }
+          : q;
+      }),
+    [english, spanish],
+  );
   const [i, setI] = useState(0);
   const [picks, setPicks] = useState<number[]>([]);
   const [earlier, setEarlier] = useState<number | undefined>();
@@ -33,15 +66,18 @@ function DailyFive() {
   return (
     <main id="main" className="mx-auto max-w-[760px] px-5 pb-24 pt-24">
       <Link to="/practice" className="text-sm text-mist hover:text-chalk">
-        {"← Practice"}
+        {t("← Practice")}
       </Link>
-      <h1 className="mt-2 font-display text-4xl text-chalk md:text-5xl">{"Daily 5"}</h1>
+      <h1 className="mt-2 font-display text-4xl text-chalk md:text-5xl">{t("Daily 5")}</h1>
       <p className="mt-2 text-mist">
         {earlier != null && !done
-          ? `You scored ${earlier} / 5 earlier today. Play again for fun: points only count once a day.`
-          : "Five questions from across the labs, the same for everyone today."}
+          ? t(
+              "You scored {score} / 5 earlier today. Play again for fun: points only count once a day.",
+              { score: earlier },
+            )
+          : t("Five questions from across the labs, the same for everyone today.")}
       </p>
-      <ol className="mt-6 flex gap-2" aria-label="Progress">
+      <ol className="mt-6 flex gap-2" aria-label={t("Progress")}>
         {qs.map((x, k) => (
           <li
             key={k}
@@ -52,7 +88,13 @@ function DailyFive() {
                   ? "bg-glacier"
                   : "bg-magma/70"
             }`}
-            aria-label={`Question ${k + 1}${picks[k] == null ? "" : picks[k] === x.answer ? ": correct" : ": incorrect"}`}
+            aria-label={
+              picks[k] == null
+                ? t("Question {n}", { n: k + 1 })
+                : picks[k] === x.answer
+                  ? t("Question {n}: correct", { n: k + 1 })
+                  : t("Question {n}: incorrect", { n: k + 1 })
+            }
           />
         ))}
       </ol>
@@ -61,12 +103,12 @@ function DailyFive() {
           className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-6"
           aria-live="polite"
         >
-          <p className="section-label">{"Today's result"}</p>
+          <p className="section-label">{t("Today's result")}</p>
           <p className="mt-2 font-display text-5xl text-chalk">{`${score} / 5`}</p>
           <p className="mt-3 text-mist">
             {score === 5
-              ? "A perfect score. Come back tomorrow for five more."
-              : "Open a lab below to see why, then come back tomorrow for five new questions."}
+              ? t("A perfect score. Come back tomorrow for five more.")
+              : t("Open a lab below to see why, then come back tomorrow for five new questions.")}
           </p>
           <ul className="mt-5 grid gap-2">
             {qs.map((x, k) => (
@@ -87,15 +129,17 @@ function DailyFive() {
             to="/practice/where"
             className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-glacier px-4 font-semibold text-basalt"
           >
-            {"Next: Where on Earth?"}
+            {t("Next: Where on Earth?")}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </section>
       ) : (
         <section className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-          <p className="text-sm text-mist">{`Question ${i + 1} of 5 · from ${q.labTitle}`}</p>
+          <p className="text-sm text-mist">
+            {t("Question {n} of {total} · from {lab}", { n: i + 1, total: 5, lab: q.labTitle })}
+          </p>
           <h2 className="mt-2 font-display text-2xl leading-snug text-chalk">{q.prompt}</h2>
-          <div className="mt-5 grid gap-2" role="group" aria-label="Answer choices">
+          <div className="mt-5 grid gap-2" role="group" aria-label={t("Answer choices")}>
             {q.choices.map((c, k) => {
               const chosen = pick === k,
                 reveal = pick != null && k === q.answer;
@@ -123,7 +167,7 @@ function DailyFive() {
             <div className="mt-5" aria-live="polite">
               <p className="leading-7 text-mist">
                 <span className="font-semibold text-chalk">
-                  {pick === q.answer ? "Correct. " : "Not quite. "}
+                  {pick === q.answer ? t("Correct. ") : t("Not quite. ")}
                 </span>
                 {q.explain}
               </p>
@@ -134,7 +178,7 @@ function DailyFive() {
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-glacier px-5 font-semibold text-basalt"
                   autoFocus
                 >
-                  {i === qs.length - 1 ? "See my result" : "Next question"}
+                  {i === qs.length - 1 ? t("See my result") : t("Next question")}
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </button>
                 <a
@@ -142,7 +186,7 @@ function DailyFive() {
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-chalk"
                 >
                   <FlaskConical className="size-4" aria-hidden="true" />
-                  {`Open ${q.labTitle}`}
+                  {t("Open {lab}", { lab: q.labTitle })}
                 </a>
               </div>
             </div>

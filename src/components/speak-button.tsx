@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Volume2, Square } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { translate } from "@/lib/i18n";
+import { useTranslator } from "@/lib/i18n";
 
 /** Reads text aloud with the browser's own speech engine (no network), in American English or US Spanish. */
 export function SpeakButton({
@@ -20,6 +20,7 @@ export function SpeakButton({
 }) {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const t = useTranslator(lang);
   useEffect(() => {
     setSupported(typeof window !== "undefined" && "speechSynthesis" in window);
     return () => {
@@ -54,7 +55,7 @@ export function SpeakButton({
     <button
       type="button"
       onClick={toggle}
-      aria-label={speaking ? translate(lang, "Stop reading") : label}
+      aria-label={speaking ? t("Stop reading") : label}
       aria-pressed={speaking}
       className={cn(
         "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full text-ice hover:text-chalk",
@@ -67,7 +68,7 @@ export function SpeakButton({
       ) : (
         <Volume2 className="size-4" aria-hidden />
       )}
-      {showLabel && <span>{translate(lang, speaking ? "Stop" : "Listen")}</span>}
+      {showLabel && <span>{speaking ? t("Stop") : t("Listen")}</span>}
     </button>
   );
 }

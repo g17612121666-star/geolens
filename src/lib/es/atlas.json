@@ -1,0 +1,922 @@
+{
+  "uk": {
+    "name": "Reino Unido",
+    "capital": "Londres",
+    "hook": "Cuatro naciones sobre una plataforma continental inundada, modeladas por el hielo, el till glaciar y el tiempo del Atlántico."
+  },
+  "ie": {
+    "name": "Irlanda",
+    "capital": "Dublín",
+    "hook": "Una isla de caliza y turba, con karst desnudo en el Burren y amplias turberas en el interior."
+  },
+  "is": {
+    "name": "Islandia",
+    "capital": "Reikiavik",
+    "hook": "Un país construido sobre una dorsal oceánica, donde se encuentran un punto caliente y el hielo."
+  },
+  "fr": {
+    "name": "Francia",
+    "capital": "París",
+    "hook": "Antiguas tierras altas en el Macizo Central, jóvenes montañas alpinas en el sureste y un clima atlántico templado."
+  },
+  "es": {
+    "name": "España",
+    "capital": "Madrid",
+    "hook": "Una alta meseta central, costas mediterráneas y un interior seco en la sombra pluviométrica de sus montañas."
+  },
+  "pt": {
+    "name": "Portugal",
+    "capital": "Lisboa",
+    "hook": "Una costa atlántica frente a una larga extensión de océano abierto, así que llega mucho oleaje."
+  },
+  "de": {
+    "name": "Alemania",
+    "capital": "Berlín",
+    "hook": "La llanura del norte de Europa en el norte, las estribaciones de los Alpes en el sur y grandes ríos entre ambos."
+  },
+  "it": {
+    "name": "Italia",
+    "capital": "Roma",
+    "hook": "Una península formada por un choque: los Alpes, los Apeninos y volcanes alimentados por la subducción."
+  },
+  "gr": {
+    "name": "Grecia",
+    "capital": "Atenas",
+    "hook": "Montañas en parte sumergidas por el mar, sobre un límite de placas activo con sismos frecuentes."
+  },
+  "no": {
+    "name": "Noruega",
+    "capital": "Oslo",
+    "hook": "Profundos valles en U excavados por los glaciares y luego inundados por el mar, que formaron fiordos."
+  },
+  "se": {
+    "name": "Suecia",
+    "capital": "Estocolmo",
+    "hook": "Roca antigua de escudo raspada por los mantos de hielo, junto al mar Báltico, de agua salobre."
+  },
+  "fi": {
+    "name": "Finlandia",
+    "capital": "Helsinki",
+    "hook": "Una tierra de lagos y morrenas que dejaron atrás los mantos de hielo."
+  },
+  "pl": {
+    "name": "Polonia",
+    "capital": "Varsovia",
+    "hook": "Una amplia llanura de depósitos glaciares que va de la costa del Báltico a los Cárpatos."
+  },
+  "nl": {
+    "name": "Países Bajos",
+    "capital": "Ámsterdam",
+    "hook": "Un delta fluvial donde gran parte del terreno está bajo el nivel del mar, protegido por diques y bombas."
+  },
+  "be": {
+    "name": "Bélgica",
+    "capital": "Bruselas",
+    "hook": "Una subida suave desde la costa del mar del Norte hasta las rocas antiguas de las Ardenas."
+  },
+  "ch": {
+    "name": "Suiza",
+    "capital": "Berna",
+    "hook": "Montañas levantadas por un choque, valles excavados por glaciares y ríos alimentados por el deshielo."
+  },
+  "at": {
+    "name": "Austria",
+    "capital": "Viena",
+    "hook": "Los Alpes orientales, que se abren al valle del Danubio."
+  },
+  "tr": {
+    "name": "Turquía",
+    "capital": "Ankara",
+    "hook": "Una meseta alta apretada entre placas que chocan; la falla del Norte de Anatolia es un caso de estudio clásico."
+  },
+  "eg": {
+    "name": "Egipto",
+    "capital": "El Cairo",
+    "hook": "Un desierto atravesado por un gran río, el Nilo."
+  },
+  "ke": {
+    "name": "Kenia",
+    "capital": "Nairobi",
+    "hook": "Tierras altas ecuatoriales partidas por el rift de África oriental, con dos estaciones de lluvias y tierras bajas más secas."
+  },
+  "za": {
+    "name": "Sudáfrica",
+    "capital": "Pretoria",
+    "hook": "Una alta meseta interior, una corriente oceánica fría en el oeste y lluvia de invierno alrededor de Ciudad del Cabo."
+  },
+  "ng": {
+    "name": "Nigeria",
+    "capital": "Abuya",
+    "hook": "El cinturón de lluvias tropical trae una larga estación húmeda al sur y una corta al norte, más seco."
+  },
+  "ma": {
+    "name": "Marruecos",
+    "capital": "Rabat",
+    "hook": "La cordillera del Atlas, la fresca corriente de Canarias frente a la costa y el borde del Sahara."
+  },
+  "us": {
+    "name": "Estados Unidos",
+    "capital": "Washington D. C.",
+    "hook": "Montañas en el oeste, un escudo antiguo, amplias llanuras centrales y dos costas oceánicas en un solo país."
+  },
+  "ca": {
+    "name": "Canadá",
+    "capital": "Ottawa",
+    "hook": "Roca antigua de escudo pulida por el hielo, con largas noches polares en el extremo norte."
+  },
+  "mx": {
+    "name": "México",
+    "capital": "Ciudad de México",
+    "hook": "Altas mesetas volcánicas, una fosa de subducción frente a la costa del Pacífico y desiertos secos en el norte."
+  },
+  "br": {
+    "name": "Brasil",
+    "capital": "Brasilia",
+    "hook": "La cuenca del Amazonas y las tierras altas de Brasil, regadas por el cinturón de lluvias tropical."
+  },
+  "ar": {
+    "name": "Argentina",
+    "capital": "Buenos Aires",
+    "hook": "Tierras secas a sotavento de los Andes, los pastizales húmedos de la Pampa y glaciares en la Patagonia."
+  },
+  "cl": {
+    "name": "Chile",
+    "capital": "Santiago",
+    "hook": "Una fosa oceánica profunda, los Andes y un desierto que una corriente fría mantiene seco."
+  },
+  "pe": {
+    "name": "Perú",
+    "capital": "Lima",
+    "hook": "La fría corriente de Humboldt, los Andes y la Amazonía: tres climas en un solo viaje hacia el interior."
+  },
+  "co": {
+    "name": "Colombia",
+    "capital": "Bogotá",
+    "hook": "Los Andes sobre el ecuador, donde la altitud, y no la latitud, decide el clima."
+  },
+  "au": {
+    "name": "Australia",
+    "capital": "Canberra",
+    "hook": "Un continente antiguo y seco, con un norte monzónico, un suroeste mediterráneo y un corazón desértico."
+  },
+  "nz": {
+    "name": "Nueva Zelanda",
+    "capital": "Wellington",
+    "hook": "Islas sobre un límite de placas, con los Alpes del Sur atravesados en el camino de los vientos del oeste."
+  },
+  "jp": {
+    "name": "Japón",
+    "capital": "Tokio",
+    "hook": "Un arco de islas volcánicas sobre zonas de subducción, con sismos frecuentes."
+  },
+  "cn": {
+    "name": "China",
+    "capital": "Pekín",
+    "hook": "Un este monzónico, un interior seco al oeste y el Himalaya alzándose en el suroeste."
+  },
+  "hk": {
+    "name": "Hong Kong",
+    "capital": "—",
+    "hook": "Granito muy meteorizado, laderas empinadas sobre una ciudad abarrotada y deslizamientos después de las lluvias intensas."
+  },
+  "shanghai": {
+    "name": "Shanghái",
+    "capital": "—",
+    "hook": "Una ciudad en el delta del Yangtsé, donde las mareas, las lluvias de principios del verano y los tifones elevan el río."
+  },
+  "tw": {
+    "name": "Taiwán",
+    "capital": "Taipéi",
+    "hook": "Una isla empujada hacia arriba por placas que chocan, con una alta cordillera central y tifones que llegan del este."
+  },
+  "mo": {
+    "name": "Macao",
+    "capital": "—",
+    "hook": "Tierra baja, en parte ganada al mar, en el estuario del río de las Perlas, expuesta a las marejadas de los tifones."
+  },
+  "in": {
+    "name": "India",
+    "capital": "Nueva Delhi",
+    "hook": "Un continente que se desplazó hacia el norte hasta chocar con Asia y arrugó el Himalaya."
+  },
+  "id": {
+    "name": "Indonesia",
+    "capital": "Yakarta",
+    "hook": "Islas volcánicas en el Cinturón de Fuego del Pacífico, rodeadas por algunas de las aguas oceánicas más cálidas de la Tierra."
+  },
+  "ph": {
+    "name": "Filipinas",
+    "capital": "Manila",
+    "hook": "Un arco de islas volcánicas donde los tifones golpean con más frecuencia que en casi cualquier otro lugar."
+  },
+  "kr": {
+    "name": "Corea del Sur",
+    "capital": "Seúl",
+    "hook": "Una península entre un mar frío y el monzón de Asia oriental."
+  },
+  "ru": {
+    "name": "Rusia",
+    "capital": "Moscú",
+    "hook": "Un enorme interior continental. Los mapas de Mercator la hacen parecer aún más grande de lo que es."
+  },
+  "ua": {
+    "name": "Ucrania",
+    "capital": "Kiev",
+    "hook": "Ricos suelos negros de chernozem en una amplia llanura que drena el Dniéper."
+  },
+  "sa": {
+    "name": "Arabia Saudita",
+    "capital": "Riad",
+    "hook": "Un desierto cálido sobre roca antigua de escudo, con el rift del mar Rojo a lo largo de su borde occidental."
+  },
+  "ir": {
+    "name": "Irán",
+    "capital": "Teherán",
+    "hook": "Montañas de plegamiento levantadas por un choque alrededor de una meseta interior seca."
+  },
+  "pk": {
+    "name": "Pakistán",
+    "capital": "Islamabad",
+    "hook": "La cuenca del Indo, en la sombra pluviométrica de las montañas del norte."
+  },
+  "bd": {
+    "name": "Bangladés",
+    "capital": "Daca",
+    "hook": "Casi todo el país es un delta, formado por el sedimento del Ganges y el Brahmaputra."
+  },
+  "vn": {
+    "name": "Vietnam",
+    "capital": "Hanói",
+    "hook": "Una costa monzónica con dos grandes deltas: el del río Rojo en el norte y el del Mekong en el sur."
+  },
+  "th": {
+    "name": "Tailandia",
+    "capital": "Bangkok",
+    "hook": "Un clima tropical con una estación húmeda y una seca bien marcadas."
+  },
+  "my": {
+    "name": "Malasia",
+    "capital": "Kuala Lumpur",
+    "hook": "Selva ecuatorial en la península malaya y en Borneo."
+  },
+  "sg": {
+    "name": "Singapur",
+    "capital": "Singapur",
+    "hook": "Casi sobre el ecuador, así que la duración del día apenas cambia a lo largo del año."
+  },
+  "ae": {
+    "name": "Emiratos Árabes Unidos",
+    "capital": "Abu Dabi",
+    "hook": "Una costa desértica y cálida sobre un mar poco profundo, donde mantenerse fresco cuesta mucha energía."
+  },
+  "qa": {
+    "name": "Catar",
+    "capital": "Doha",
+    "hook": "Una península baja de caliza en un golfo poco profundo, con veranos extremadamente calurosos."
+  },
+  "il": {
+    "name": "Israel",
+    "capital": "Jerusalén",
+    "hook": "De la costa mediterránea a un desierto en sombra pluviométrica en pocas horas de viaje."
+  },
+  "et": {
+    "name": "Etiopía",
+    "capital": "Adís Abeba",
+    "hook": "Una meseta alta partida por el rift de África oriental, fresca por su altura."
+  },
+  "tz": {
+    "name": "Tanzania",
+    "capital": "Dodoma",
+    "hook": "El rift de África oriental, tierras altas de cráteres volcánicos y lluvias monzónicas del océano Índico."
+  },
+  "gh": {
+    "name": "Ghana",
+    "capital": "Acra",
+    "hook": "Una costa del golfo de Guinea regada por el cinturón de lluvias tropical. El meridiano de Greenwich cruza el país."
+  },
+  "sn": {
+    "name": "Senegal",
+    "capital": "Dakar",
+    "hook": "El borde occidental del Sahel, donde el cinturón de lluvias tropical trae una estación húmeda corta."
+  },
+  "dz": {
+    "name": "Argelia",
+    "capital": "Argel",
+    "hook": "Una estrecha costa mediterránea y, más allá de las montañas, el Sahara."
+  },
+  "ly": {
+    "name": "Libia",
+    "capital": "Trípoli",
+    "hook": "Casi todo es Sahara, con una corta franja de costa mediterránea."
+  },
+  "sd": {
+    "name": "Sudán",
+    "capital": "Jartum",
+    "hook": "Donde se unen el Nilo Azul y el Nilo Blanco, con lluvia solo cuando el cinturón de lluvias tropical se desplaza al norte."
+  },
+  "cd": {
+    "name": "RD del Congo",
+    "capital": "Kinsasa",
+    "hook": "La selva de la cuenca del Congo, una de las regiones más lluviosas de la Tierra."
+  },
+  "ao": {
+    "name": "Angola",
+    "capital": "Luanda",
+    "hook": "Una costa seca enfriada por la corriente de Benguela, que sube hasta una alta meseta interior."
+  },
+  "mz": {
+    "name": "Mozambique",
+    "capital": "Maputo",
+    "hook": "Una larga costa del océano Índico que suelen azotar los ciclones tropicales."
+  },
+  "mg": {
+    "name": "Madagascar",
+    "capital": "Antananarivo",
+    "hook": "Un este húmedo, un oeste seco y montañas entre ambos que proyectan una sombra pluviométrica."
+  },
+  "cu": {
+    "name": "Cuba",
+    "capital": "La Habana",
+    "hook": "Una isla tropical de caliza en la ruta de los huracanes del Atlántico."
+  },
+  "ht": {
+    "name": "Haití",
+    "capital": "Puerto Príncipe",
+    "hook": "Montañas empinadas sobre un límite de placas activo, propensas a sismos e inundaciones repentinas."
+  },
+  "jm": {
+    "name": "Jamaica",
+    "capital": "Kingston",
+    "hook": "Una isla de caliza expuesta a los huracanes del Atlántico."
+  },
+  "cr": {
+    "name": "Costa Rica",
+    "capital": "San José",
+    "hook": "Un puente de tierra volcánico entre el Pacífico y el Caribe."
+  },
+  "pa": {
+    "name": "Panamá",
+    "capital": "Ciudad de Panamá",
+    "hook": "El istmo estrecho que atraviesa el canal, entre dos océanos."
+  },
+  "ec": {
+    "name": "Ecuador",
+    "capital": "Quito",
+    "hook": "Los Andes sobre el ecuador, y además las Galápagos, una cadena de islas de punto caliente lejos de la costa."
+  },
+  "bo": {
+    "name": "Bolivia",
+    "capital": "Sucre",
+    "hook": "El Altiplano: una cuenca alta y seca entre dos cordilleras de los Andes."
+  },
+  "uy": {
+    "name": "Uruguay",
+    "capital": "Montevideo",
+    "hook": "Pastizales templados a lo largo del Río de la Plata."
+  },
+  "py": {
+    "name": "Paraguay",
+    "capital": "Asunción",
+    "hook": "Un país sin salida al mar en las cuencas fluviales del interior del continente."
+  },
+  "ve": {
+    "name": "Venezuela",
+    "capital": "Caracas",
+    "hook": "Una costa caribeña, un ramal de los Andes y las amplias llanuras del Orinoco."
+  },
+  "gy": {
+    "name": "Guyana",
+    "capital": "Georgetown",
+    "hook": "Las rocas antiguas del escudo guayanés y una costa atlántica baja y fangosa."
+  },
+  "pg": {
+    "name": "Papúa Nueva Guinea",
+    "capital": "Port Moresby",
+    "hook": "Montañas altas y escarpadas levantadas por placas que chocan, en el trópico húmedo."
+  },
+  "fj": {
+    "name": "Fiyi",
+    "capital": "Suva",
+    "hook": "Islas tropicales sobre un límite de placas complicado, a menudo azotadas por ciclones."
+  },
+  "to": {
+    "name": "Tonga",
+    "capital": "Nukualofa",
+    "hook": "Una cadena de islas volcánicas junto a una de las fosas oceánicas más profundas."
+  },
+  "ws": {
+    "name": "Samoa",
+    "capital": "Apia",
+    "hook": "Islas volcánicas en los alisios del Pacífico Sur."
+  },
+  "np": {
+    "name": "Nepal",
+    "capital": "Katmandú",
+    "hook": "El corazón del Himalaya, donde chocan dos continentes."
+  },
+  "bt": {
+    "name": "Bután",
+    "capital": "Timbu",
+    "hook": "Montañas que se alzan con fuerza frente al monzón, en la misma zona de choque."
+  },
+  "lk": {
+    "name": "Sri Lanka",
+    "capital": "Sri Jayawardenepura Kotte",
+    "hook": "Una isla tropical con dos estaciones monzónicas y un centro montañoso."
+  },
+  "mm": {
+    "name": "Myanmar",
+    "capital": "Naipyidó",
+    "hook": "Tierras bajas monzónicas a lo largo del Irawadi, rodeadas por un arco de colinas."
+  },
+  "kh": {
+    "name": "Camboya",
+    "capital": "Nom Pen",
+    "hook": "Con cada monzón, el Mekong sube tanto que empuja agua de vuelta hacia el lago Tonlé Sap."
+  },
+  "la": {
+    "name": "Laos",
+    "capital": "Vientián",
+    "hook": "Un país monzónico sin salida al mar que drena el Mekong."
+  },
+  "mn": {
+    "name": "Mongolia",
+    "capital": "Ulán Bator",
+    "hook": "En lo profundo del continente, lejos de cualquier mar: inviernos fríos y aire seco."
+  },
+  "kz": {
+    "name": "Kazajistán",
+    "capital": "Astaná",
+    "hook": "Una estepa inmensa y cuencas interiores sin salida al mar: un clima continental de manual."
+  },
+  "uz": {
+    "name": "Uzbekistán",
+    "capital": "Taskent",
+    "hook": "Tierras de cultivo regadas en una región seca, resguardada de la lluvia por las montañas de Asia Central."
+  },
+  "af": {
+    "name": "Afganistán",
+    "capital": "Kabul",
+    "hook": "Montañas altas y secas levantadas por un choque, donde la mayor parte del agua viene de las cumbres."
+  },
+  "iq": {
+    "name": "Irak",
+    "capital": "Bagdad",
+    "hook": "La fértil llanura fluvial del Tigris y el Éufrates, entre desiertos."
+  },
+  "sy": {
+    "name": "Siria",
+    "capital": "Damasco",
+    "hook": "Un borde de la Media Luna Fértil: cultivos de secano en el oeste y estepa seca en el este."
+  },
+  "jo": {
+    "name": "Jordania",
+    "capital": "Amán",
+    "hook": "Un valle de rift que contiene el mar Muerto, junto a un desierto en sombra pluviométrica."
+  },
+  "lb": {
+    "name": "Líbano",
+    "capital": "Beirut",
+    "hook": "Montañas cerca de la costa que exprimen la lluvia de los vientos del Mediterráneo."
+  },
+  "cy": {
+    "name": "Chipre",
+    "capital": "Nicosia",
+    "hook": "Una isla mediterránea cerca del límite entre las placas africana y de Anatolia."
+  },
+  "mt": {
+    "name": "Malta",
+    "capital": "La Valeta",
+    "hook": "Pequeñas islas de caliza, con cuevas, acantilados y otras formas kársticas."
+  },
+  "hr": {
+    "name": "Croacia",
+    "capital": "Zagreb",
+    "hook": "Una costa de caliza con valles sumergidos e islas alargadas a lo largo del Adriático."
+  },
+  "ba": {
+    "name": "Bosnia y Herzegovina",
+    "capital": "Sarajevo",
+    "hook": "Las montañas calizas dináricas, llenas de cuevas y dolinas."
+  },
+  "rs": {
+    "name": "Serbia",
+    "capital": "Belgrado",
+    "hook": "El Danubio abriéndose paso entre colinas más antiguas en su camino hacia el este."
+  },
+  "ro": {
+    "name": "Rumania",
+    "capital": "Bucarest",
+    "hook": "El arco de los Cárpatos alrededor de una cuenca, y el delta del Danubio en el mar Negro."
+  },
+  "bg": {
+    "name": "Bulgaria",
+    "capital": "Sofía",
+    "hook": "Los montes Balcanes y una costa en el mar Negro."
+  },
+  "hu": {
+    "name": "Hungría",
+    "capital": "Budapest",
+    "hook": "Una amplia cuenca rodeada por los Cárpatos, con veranos continentales calurosos."
+  },
+  "cz": {
+    "name": "Chequia",
+    "capital": "Praga",
+    "hook": "Tierras altas antiguas y desgastadas que rodean la cuenca de Bohemia."
+  },
+  "sk": {
+    "name": "Eslovaquia",
+    "capital": "Bratislava",
+    "hook": "Los Cárpatos occidentales, que descienden hacia el Danubio."
+  },
+  "dk": {
+    "name": "Dinamarca",
+    "capital": "Copenhague",
+    "hook": "Colinas bajas de morrenas que dejaron los mantos de hielo."
+  },
+  "ee": {
+    "name": "Estonia",
+    "capital": "Tallin",
+    "hook": "Una costa báltica baja y glaciada sobre roca antigua de escudo."
+  },
+  "lv": {
+    "name": "Letonia",
+    "capital": "Riga",
+    "hook": "Colinas de morrenas y una costa báltica baja modelada por el hielo."
+  },
+  "lt": {
+    "name": "Lituania",
+    "capital": "Vilna",
+    "hook": "Una llanura glaciar entre el Báltico y el interior del continente."
+  },
+  "by": {
+    "name": "Bielorrusia",
+    "capital": "Minsk",
+    "hook": "Una llanura interior baja de morrenas, turberas y pantanos."
+  },
+  "md": {
+    "name": "Moldavia",
+    "capital": "Chisináu",
+    "hook": "Estepa ondulada y suelos de loess traídos por el viento, tierra adentro del mar Negro."
+  },
+  "ge": {
+    "name": "Georgia",
+    "capital": "Tiflis",
+    "hook": "El Gran Cáucaso, una muralla levantada por un choque, y una costa húmeda en el mar Negro."
+  },
+  "am": {
+    "name": "Armenia",
+    "capital": "Ereván",
+    "hook": "Una alta meseta volcánica alrededor del lago Sevan."
+  },
+  "az": {
+    "name": "Azerbaiyán",
+    "capital": "Bakú",
+    "hook": "Una costa en el Caspio, tierras bajas secas y la cordillera del Cáucaso al norte."
+  },
+  "uk-eng": {
+    "name": "Inglaterra",
+    "capital": "Londres",
+    "hook": "Colinas de creta en el sur, el mar del Norte al este y los acantilados de till de Holderness, que se desmoronan."
+  },
+  "uk-sct": {
+    "name": "Escocia",
+    "capital": "Edimburgo",
+    "hook": "Antiguas montañas caledonianas, valles excavados por glaciares y un oeste atlántico húmedo."
+  },
+  "uk-wls": {
+    "name": "Gales",
+    "capital": "Cardiff",
+    "hook": "Tierras altas de roca antigua, un oeste húmedo y una antigua cuenca carbonífera a lo largo de la costa sur."
+  },
+  "uk-nir": {
+    "name": "Irlanda del Norte",
+    "capital": "Belfast",
+    "hook": "Las columnas de basalto de la Calzada del Gigante y una franja de drumlins que dejó el hielo."
+  },
+  "uk-nyk": {
+    "name": "North Yorkshire",
+    "capital": "Northallerton",
+    "hook": "Páramos altos, un escarpe de caliza y una costa de till que sigue hacia el sur hasta Holderness."
+  },
+  "uk-cma": {
+    "name": "Cumbria",
+    "capital": "Carlisle",
+    "hook": "El Lake District: circos, crestas afiladas y lagos en valles que irradian desde el centro."
+  },
+  "uk-dwn": {
+    "name": "Devon",
+    "capital": "Exeter",
+    "hook": "Donde empieza la Costa Jurásica: capas de roca inclinadas que abarcan millones de años."
+  },
+  "uk-dor": {
+    "name": "Dorset",
+    "capital": "Dorchester",
+    "hook": "Roca plegada en Lulworth, los guijarros de Chesil Beach y una costa de farallones y arcos."
+  },
+  "uk-gwn": {
+    "name": "Gwynedd",
+    "capital": "Caernarfon",
+    "hook": "Eryri (Snowdonia): un lugar clásico para estudiar las curvas de nivel y las formas glaciares."
+  },
+  "uk-som": {
+    "name": "Somerset",
+    "capital": "Taunton",
+    "hook": "Los Somerset Levels, una llanura de inundación baja donde el agua de las crecidas puede quedarse semanas."
+  },
+  "uk-kent": {
+    "name": "Kent",
+    "capital": "Maidstone",
+    "hook": "Acantilados blancos de creta, el estuario del Támesis y el estrecho paso de Calais."
+  },
+  "uk-nbl": {
+    "name": "Northumberland",
+    "capital": "Morpeth",
+    "hook": "Una costa de till y el duro Whin Sill, con las colinas Cheviot tierra adentro."
+  },
+  "uk-hld": {
+    "name": "Highland",
+    "capital": "Inverness",
+    "hook": "La falla del Great Glen, lagos excavados por el hielo y una costa atlántica húmeda."
+  },
+  "uk-ery": {
+    "name": "East Riding of Yorkshire",
+    "capital": "Beverley",
+    "hook": "Los acantilados de till de Holderness, que se erosionan rápido, y la flecha litoral de Spurn Head."
+  },
+  "uk-holderness": {
+    "name": "Holderness",
+    "capital": "—",
+    "hook": "Acantilados glaciares blandos, deriva litoral hacia el sur y la flecha de Spurn Head."
+  },
+  "uk-lakes": {
+    "name": "Lake District",
+    "capital": "Keswick",
+    "hook": "Circos, crestas afiladas y valles que irradian desde una cúpula glaciada."
+  },
+  "uk-snowdonia": {
+    "name": "Snowdonia",
+    "capital": "—",
+    "hook": "Eryri (Snowdonia): curvas de nivel empinadas, formas glaciares y una montaña hecha para el trabajo de campo."
+  },
+  "uk-jurassic": {
+    "name": "Costa Jurásica",
+    "capital": "—",
+    "hook": "Capas de roca inclinadas que abarcan millones de años: Lulworth Cove, farallones y Chesil Beach."
+  },
+  "us-al": {
+    "name": "Alabama",
+    "capital": "Montgomery",
+    "hook": "Una llanura costera que sube hacia el norte hasta los desgastados Apalaches."
+  },
+  "us-ak": {
+    "name": "Alaska",
+    "capital": "Juneau",
+    "hook": "Subducción, glaciares y el borde de la placa del Pacífico."
+  },
+  "us-az": {
+    "name": "Arizona",
+    "capital": "Phoenix",
+    "hook": "Cuencas desérticas, una isla de calor urbana creciente en Phoenix y el Gran Cañón en la meseta del norte."
+  },
+  "us-ar": {
+    "name": "Arkansas",
+    "capital": "Little Rock",
+    "hook": "Las tierras altas de Ozark y Ouachita, que bajan hacia el este hasta la llanura de inundación del Misisipi."
+  },
+  "us-ca": {
+    "name": "California",
+    "capital": "Sacramento",
+    "hook": "Un límite de placas que se deslizan, los restos de una zona de subducción y desiertos en la sombra pluviométrica de Sierra Nevada."
+  },
+  "us-co": {
+    "name": "Colorado",
+    "capital": "Denver",
+    "hook": "Donde las Montañas Rocosas se encuentran con las Grandes Llanuras, a una milla sobre el nivel del mar."
+  },
+  "us-ct": {
+    "name": "Connecticut",
+    "capital": "Hartford",
+    "hook": "Colinas glaciadas de Nueva Inglaterra que bajan hasta una costa sumergida."
+  },
+  "us-de": {
+    "name": "Delaware",
+    "capital": "Dover",
+    "hook": "Una estrecha franja de llanura costera en la costa del Atlántico medio."
+  },
+  "us-dc": {
+    "name": "Distrito de Columbia",
+    "capital": "Washington D. C.",
+    "hook": "Una ciudad sobre la línea de caída del Potomac, donde la roca dura de las tierras altas se encuentra con la llanura costera blanda."
+  },
+  "us-fl": {
+    "name": "Florida",
+    "capital": "Tallahassee",
+    "hook": "Una plataforma baja de caliza con dolinas en el interior y costas de huracanes en dos lados."
+  },
+  "us-ga": {
+    "name": "Georgia",
+    "capital": "Atlanta",
+    "hook": "Colinas del Piedmont que bajan a una amplia llanura costera, con ciudades a lo largo de la línea de caída."
+  },
+  "us-hi": {
+    "name": "Hawái",
+    "capital": "Honolulú",
+    "hook": "Una cadena de volcanes de punto caliente que son más antiguos hacia el noroeste."
+  },
+  "us-id": {
+    "name": "Idaho",
+    "capital": "Boise",
+    "hook": "La llanura del río Snake, la huella que un punto caliente ha dejado a través del continente."
+  },
+  "us-il": {
+    "name": "Illinois",
+    "capital": "Springfield",
+    "hook": "Una pradera llana que dejaron los glaciares, con algunos de los suelos más ricos del mundo."
+  },
+  "us-in": {
+    "name": "Indiana",
+    "capital": "Indianápolis",
+    "hook": "Llanuras de till que dejaron los glaciares, hoy cubiertas de granjas."
+  },
+  "us-ia": {
+    "name": "Iowa",
+    "capital": "Des Moines",
+    "hook": "Loess traído por el viento y suelos profundos de pradera, más húmedos que los estados del Dust Bowl al suroeste."
+  },
+  "us-ks": {
+    "name": "Kansas",
+    "capital": "Topeka",
+    "hook": "Tierra de trigo de las Grandes Llanuras, cada vez más seca de este a oeste."
+  },
+  "us-ky": {
+    "name": "Kentucky",
+    "capital": "Frankfort",
+    "hook": "Mesetas de caliza y Mammoth Cave, el sistema de cuevas más largo que se conoce en la Tierra."
+  },
+  "us-la": {
+    "name": "Luisiana",
+    "capital": "Baton Rouge",
+    "hook": "El delta del Misisipi y una costa de huracanes, donde la tierra se hunde y desaparece más rápido de lo que el río puede construirla."
+  },
+  "us-me": {
+    "name": "Maine",
+    "capital": "Augusta",
+    "hook": "Una costa rocosa de granito y abetos, excavada por el hielo e inundada por el mar."
+  },
+  "us-md": {
+    "name": "Maryland",
+    "capital": "Annapolis",
+    "hook": "La bahía de Chesapeake, un valle fluvial sumergido cuando subió el nivel del mar."
+  },
+  "us-ma": {
+    "name": "Massachusetts",
+    "capital": "Boston",
+    "hook": "Depósitos glaciares, el gancho arenoso de Cape Cod y una costa sumergida de Nueva Inglaterra."
+  },
+  "us-mi": {
+    "name": "Míchigan",
+    "capital": "Lansing",
+    "hook": "Dos penínsulas enmarcadas por los Grandes Lagos, con crestas de morrena que dejó el hielo."
+  },
+  "us-mn": {
+    "name": "Minnesota",
+    "capital": "Saint Paul",
+    "hook": "Miles de lagos excavados por el hielo en el borde del escudo canadiense."
+  },
+  "us-ms": {
+    "name": "Misisipi",
+    "capital": "Jackson",
+    "hook": "La amplia llanura de inundación del Misisipi, bordeada por escarpes de loess traído por el viento."
+  },
+  "us-mo": {
+    "name": "Misuri",
+    "capital": "Jefferson City",
+    "hook": "La meseta de Ozark, la unión del Misisipi y el Misuri, y el borde del Callejón de los Tornados."
+  },
+  "us-mt": {
+    "name": "Montana",
+    "capital": "Helena",
+    "hook": "Las Rocosas del norte, que dan paso a altas llanuras secas en su sombra pluviométrica."
+  },
+  "us-ne": {
+    "name": "Nebraska",
+    "capital": "Lincoln",
+    "hook": "Colinas de loess y las dunas cubiertas de pasto de las Sandhills."
+  },
+  "us-nv": {
+    "name": "Nevada",
+    "capital": "Carson City",
+    "hook": "Cuencas y cordilleras: filas de montañas, valles desérticos y ríos que nunca llegan al mar."
+  },
+  "us-nh": {
+    "name": "Nuevo Hampshire",
+    "capital": "Concord",
+    "hook": "Tierras altas de granito donde los glaciares tallaron los pasos y las cumbres de las White Mountains."
+  },
+  "us-nj": {
+    "name": "Nueva Jersey",
+    "capital": "Trenton",
+    "hook": "Islas barrera, una llanura costera y el Piedmont. El huracán Sandy es la tormenta clave para estudiar."
+  },
+  "us-nm": {
+    "name": "Nuevo México",
+    "capital": "Santa Fe",
+    "hook": "Mesetas altas y secas, el rift del río Bravo y un río en el desierto."
+  },
+  "us-ny": {
+    "name": "Nueva York",
+    "capital": "Albany",
+    "hook": "El valle del Hudson, ahondado por el hielo, que se abre a un puerto sumergido."
+  },
+  "us-nc": {
+    "name": "Carolina del Norte",
+    "capital": "Raleigh",
+    "hook": "Los Outer Banks, islas barrera que la deriva litoral remodela sin parar."
+  },
+  "us-nd": {
+    "name": "Dakota del Norte",
+    "capital": "Bismarck",
+    "hook": "Charcas de la pradera y el lecho plano de un antiguo lago glaciar."
+  },
+  "us-oh": {
+    "name": "Ohio",
+    "capital": "Columbus",
+    "hook": "Llanuras de till glaciar que llegan al norte hasta la orilla del lago Erie, donde cae nieve por efecto lago."
+  },
+  "us-ok": {
+    "name": "Oklahoma",
+    "capital": "Oklahoma City",
+    "hook": "En el centro del Dust Bowl, donde la sequía, el viento y el suelo arado se convirtieron en tormentas de polvo."
+  },
+  "us-or": {
+    "name": "Oregón",
+    "capital": "Salem",
+    "hook": "La subducción de Cascadia, un oeste húmedo y un este seco."
+  },
+  "us-pa": {
+    "name": "Pensilvania",
+    "capital": "Harrisburg",
+    "hook": "Las capas de roca plegadas de los Apalaches forman crestas y valles paralelos; la roca dura y la blanda se erosionan a ritmos distintos."
+  },
+  "us-ri": {
+    "name": "Rhode Island",
+    "capital": "Providence",
+    "hook": "Una pequeña costa de valles sumergidos modelados por los glaciares."
+  },
+  "us-sc": {
+    "name": "Carolina del Sur",
+    "capital": "Columbia",
+    "hook": "Una amplia llanura costera expuesta a los huracanes del Atlántico."
+  },
+  "us-sd": {
+    "name": "Dakota del Sur",
+    "capital": "Pierre",
+    "hook": "Las Badlands, un este glaciado y un oeste seco."
+  },
+  "us-tn": {
+    "name": "Tennessee",
+    "capital": "Nashville",
+    "hook": "Crestas y valles plegados, luego la meseta de Cumberland y después llanuras hacia el Misisipi."
+  },
+  "us-tx": {
+    "name": "Texas",
+    "capital": "Austin",
+    "hook": "Una costa en el Golfo, la caliza de la meseta de Edwards y la línea seca en las Altas Llanuras."
+  },
+  "us-ut": {
+    "name": "Utah",
+    "capital": "Salt Lake City",
+    "hook": "El Gran Lago Salado en una cuenca sin salida y, al oeste, las cuencas y cordilleras."
+  },
+  "us-vt": {
+    "name": "Vermont",
+    "capital": "Montpelier",
+    "hook": "Las Green Mountains, una cresta que los glaciares modelaron en pequeños valles en U."
+  },
+  "us-va": {
+    "name": "Virginia",
+    "capital": "Richmond",
+    "hook": "Una capital sobre la línea de caída, con la Blue Ridge al oeste y la bahía de Chesapeake al este."
+  },
+  "us-wa": {
+    "name": "Washington",
+    "capital": "Olympia",
+    "hook": "La subducción de Cascadia, la selva templada de Olympic y un interior seco."
+  },
+  "us-wv": {
+    "name": "Virginia Occidental",
+    "capital": "Charleston",
+    "hook": "Una meseta cortada por los ríos en valles empinados en V."
+  },
+  "us-wi": {
+    "name": "Wisconsin",
+    "capital": "Madison",
+    "hook": "Drumlins y morrenas que dejaron los mantos de hielo."
+  },
+  "us-wy": {
+    "name": "Wyoming",
+    "capital": "Cheyenne",
+    "hook": "Altas llanuras y cordilleras, y Yellowstone, un punto caliente en medio de un continente."
+  }
+}

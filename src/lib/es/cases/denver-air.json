@@ -1,0 +1,13 @@
+{
+  "title": "El aire de Denver, a una milla de altura",
+  "place": "Colorado",
+  "lede": "La altura de Denver sobre el nivel del mar la hace un buen lugar para hablar de la presión del aire y la altitud, pero la ciudad sigue estando bien dentro de la troposfera, con la mayor parte de la capa donde ocurre el tiempo por encima.",
+  "body": [
+    "Denver está a unos 1.6 km sobre el nivel del mar. Allí la presión atmosférica es menor que al nivel del mar porque hay menos aire por encima de la ciudad. La tropopausa sigue estando varios kilómetros más arriba, y su altura varía con la latitud y el tiempo.",
+    "Busca la altura de Denver en el modelo de las capas de la atmósfera: está cerca de la base, no cerca de la cima. Compara la presión con la altitud y distingue este cambio de los cambios de presión de un día a otro que causan los sistemas meteorológicos."
+  ],
+  "exam": {
+    "prompt": "Denver está a una milla sobre el nivel del mar. Explica por qué su tiempo atmosférico sigue ocurriendo en la troposfera.",
+    "hint": "Compara la altura de la ciudad con el espesor mucho mayor de la troposfera; un terreno alto no deja a la ciudad fuera de la capa donde ocurre el tiempo."
+  }
+}

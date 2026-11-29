@@ -1,0 +1,38 @@
+{
+  "Arete": {
+    "term": "Arista",
+    "def": "Una cresta afilada que separa valles o circos erosionados por los glaciares (en inglés se escribe arête o arete)."
+  },
+  "Doline": {
+    "term": "Dolina",
+    "def": "Una depresión cerrada en un terreno kárstico, formada por la disolución o el hundimiento de rocas solubles. También se llama sumidero; algunas drenan bajo tierra y otras retienen agua."
+  },
+  "Extra-tropical": {
+    "term": "Extratropical",
+    "def": "Fuera de los trópicos. Un ciclón extratropical es un sistema de tormentas que suele estar asociado a frentes y a contrastes horizontales de temperatura."
+  },
+  "Levée": {
+    "term": "Dique (levée)",
+    "def": "Otra forma de escribir levee en inglés: una orilla elevada junto a un río, formada de manera natural por el sedimento que dejan las crecidas o construida para reducir las inundaciones."
+  },
+  "Log spiral": {
+    "term": "Espiral logarítmica",
+    "def": "Una espiral cuya distancia al centro crece en el mismo factor en cada vuelta. La espiral del laboratorio de El tiempo geológico no es logarítmica: a igual distancia a lo largo de ella siempre corresponde igual tiempo."
+  },
+  "Oxbow lake": {
+    "term": "Lago de meandro abandonado",
+    "def": "Un lago que ocupa un meandro separado del cauce principal del río, por lo general en una llanura de inundación."
+  },
+  "Terminator (day–night)": {
+    "term": "Terminador (día–noche)",
+    "def": "La línea que separa la mitad iluminada de la Tierra de su mitad oscura. Se mueve a medida que la Tierra gira, y su ángulo respecto a los polos cambia con las estaciones."
+  },
+  "Tombolo": {
+    "term": "Tómbolo",
+    "def": "Una barra de arena o guijarros depositados que une una isla con tierra firme o con otra isla; suele formarse donde la refracción de las olas favorece el depósito."
+  },
+  "Trench": {
+    "term": "Fosa",
+    "def": "Una depresión larga y estrecha del fondo marino asociada a una zona de subducción, donde una placa oceánica se curva hacia el manto."
+  }
+}

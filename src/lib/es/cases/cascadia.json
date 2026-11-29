@@ -1,0 +1,13 @@
+{
+  "title": "La zona de subducción de Cascadia",
+  "place": "Noroeste del Pacífico",
+  "lede": "Cascadia relaciona una zona de subducción frente a la costa con sismos, tsunamis y los volcanes de la cordillera de las Cascadas. El mismo contexto de placas produce estos riesgos mediante procesos distintos.",
+  "body": [
+    "En la zona de subducción de Cascadia, la litosfera oceánica desciende bajo Norteamérica. El agua que libera la placa que se hunde favorece la fusión parcial del manto de encima, lo que ayuda a alimentar el arco volcánico de las Cascadas a lo largo del tiempo geológico.",
+    "Un gran sismo en el límite de placas frente a la costa puede desplazar el fondo marino y generar un tsunami. Usa los modelos de límites de placas y de tsunamis para separar la subducción lenta, el deslizamiento repentino de la falla y el movimiento del agua que lo sigue."
+  ],
+  "exam": {
+    "prompt": "Explica cómo el sistema de subducción de Cascadia forma un arco volcánico a lo largo del tiempo geológico y cómo un megasismo de cabalgamiento puede generar un tsunami en minutos.",
+    "hint": "Distingue la formación de magma sobre la placa que desciende del desplazamiento rápido del fondo marino que puede producir un tsunami."
+  }
+}

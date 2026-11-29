@@ -1,0 +1,14 @@
+{
+  "title": "El tsunami de Kamchatka de 2025 en Hawái",
+  "place": "De Kamchatka, Rusia, a Hawái",
+  "lede": "El 29 de julio de 2025, un sismo de magnitud 8.8 frente a la península rusa de Kamchatka envió un tsunami a través del Pacífico Norte. Unas seis horas después llegó a Hawái, donde las olas superaron 1 metro y se evacuaron las zonas costeras.",
+  "body": [
+    "El sismo ocurrió en el megacabalgamiento donde la placa del Pacífico se hunde bajo la microplaca de Ojotsk. Fue el sexto sismo más grande jamás registrado, y el levantamiento repentino del fondo marino elevó toda la columna de agua que tenía encima. Hawái registró las olas más grandes fuera de Rusia; aun así, la NOAA señala que ni el temblor ni el tsunami causaron muertes.",
+    "Las alertas tuvieron horas para funcionar porque el tsunami cruzó las aguas profundas a la velocidad de un avión a reacción. El sistema GUARDIAN de la NASA incluso detectó sus ondas en la alta atmósfera, con señales de GPS, 32 minutos antes que el primer mareógrafo de Hawái. Usa el modelo de tsunamis para ver por qué la ola es rápida y baja en aguas profundas, y luego se frena y crece sobre la plataforma."
+  ],
+  "exam": {
+    "prompt": "Explica por qué un tsunami originado en Kamchatka tardó unas seis horas en llegar a Hawái y por qué apenas se notaba en mar abierto.",
+    "hint": "Usa c = √(g h): en unos 4 a 5 km de agua la ola viaja a unos 200 m/s, así que recorrer unos 5,000 km lleva varias horas. Su energía se reparte en toda la profundidad del agua, así que en alta mar la subida de la superficie es pequeña."
+  },
+  "also": "Epicentro frente a Kamchatka"
+}

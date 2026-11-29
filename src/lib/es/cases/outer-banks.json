@@ -1,0 +1,13 @@
+{
+  "title": "Los Outer Banks",
+  "place": "Carolina del Norte",
+  "lede": "Los Outer Banks de Carolina del Norte son islas barrera arenosas que remodelan las olas, el transporte de sedimento y las tormentas. Sirven para comparar con los acantilados de till de Holderness, que se erosionan.",
+  "body": [
+    "Las islas barrera separan el mar abierto de las aguas costeras poco profundas. La arena se mueve a lo largo de las islas y a través de ellas a medida que las olas, las mareas y las tormentas cambian la costa. El desbordamiento de las tormentas y las nuevas bocas mueven arena de un lado a otro de las islas, aunque los edificios y las carreteras se quedan fijos en su lugar.",
+    "Compara los Outer Banks con Holderness en el modelo de costas. Ambos necesitan una explicación basada en el balance de sedimentos, pero uno es un sistema de barreras de arena móvil y el otro es una costa de acantilados blandos que aportan sedimento al erosionarse."
+  ],
+  "exam": {
+    "prompt": "Compara la costa de Holderness y los Outer Banks como sistemas de sedimentos. ¿Qué tienen en común y en qué se diferencian?",
+    "hint": "Explica el papel común del transporte de sedimento a lo largo de la costa y luego compara la arena móvil de las barreras con el sedimento que aporta la erosión de los acantilados de till."
+  }
+}

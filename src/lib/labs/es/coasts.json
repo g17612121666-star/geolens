@@ -131,6 +131,17 @@
     "evidence": "Al avanzar por Etapa del promontorio se ve una cueva excavada en la base del acantilado, una abertura que atraviesa todo el promontorio (arco), un pilar que queda aparte después de que cae el techo (farallón) y un resto bajo sobre la plataforma de abrasión (tocón).",
     "reasoning": "El ataque de las olas se concentra en las diaclasas y las fallas, y las agranda hasta formar cuevas. Cuando se unen las cuevas de ambos lados, se forma un arco. La erosión en su base y la meteorización del techo hacen que se derrumbe, y el farallón aislado se sigue desgastando."
   },
+  "teacher": {
+    "script": "Mira dentro de la cueva marina y encuentra su pared del fondo. Cambia la Etapa del promontorio para comparar el arco, el farallón y el tocón sobre la plataforma de abrasión.\n\nPon Ambiente en Transporte en la playa y activa Espigón; luego elige Flecha y bahía y cambia Extensión de la flecha.",
+    "pitfalls": [
+      "Ten en cuenta las entradas y salidas de sedimento al explicar cómo cambia una forma del relieve costero.",
+      "Distingue un farallón de roca resistente de una flecha litoral formada por depósito de sedimento.",
+      "Pregunta cómo afecta un malecón u otra defensa a los tramos vecinos de la costa, en lugar de juzgar solo el lugar protegido."
+    ]
+  },
+  "modelNotes": [
+    "El promontorio de creta, con bandas de sílex, se levanta sobre una plataforma de abrasión. La cueva y el arco son aberturas reales en la roca, dibujadas a una escala común (1 unidad = 10 m)."
+  ],
   "controls": {
     "view": {
       "label": "Ambiente",

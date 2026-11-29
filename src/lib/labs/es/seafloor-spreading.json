@@ -131,6 +131,18 @@
     "evidence": "Las etiquetas de edad aumentan con la distancia a la dorsal en los dos flancos. Con una velocidad de expansión total de 25 mm/año, cada flanco se mueve 12.5 mm/año, es decir, 12.5 km por millón de años. El patrón de franjas es simétrico, con franjas anchas y estrechas porque las inversiones ocurren en momentos irregulares.",
     "reasoning": "Cuando la lava se enfría en la dorsal, los minerales magnéticos registran la dirección del campo magnético de la Tierra. Cuando el campo se invierte, la corteza recién formada registra la nueva dirección, así que cada franja es una banda de tiempo que se aleja hacia ambos lados."
   },
+  "teacher": {
+    "script": "Encuentra el eje de la dorsal y las etiquetas de edad en cada extremo del corte. Pon la Velocidad de expansión total en 25 mm/año y calcula la media velocidad de cada flanco.\n\nPulsa Reproducir para pasar la secuencia de inversiones y sigue los marcadores emparejados. Compara las franjas anchas y las estrechas; las inversiones no ocurren a intervalos regulares.",
+    "pitfalls": [
+      "Explica las bandas magnéticas como registros que quedan en la corteza al enfriarse, no como ondas que se desplazan por el fondo marino.",
+      "Compara la edad de la corteza a ambos lados de la dorsal y distingue la expansión del movimiento a lo largo del sistema transformante de San Andrés.",
+      "Ten en cuenta la exageración vertical de doce veces del modelo al interpretar la forma de la dorsal."
+    ]
+  },
+  "modelNotes": [
+    "Una velocidad de expansión total de 25 mm/año significa que cada flanco se mueve 12.5 mm/año, o 12.5 km por millón de años.",
+    "Cambia la Velocidad de expansión total y compara las edades indicadas en los dos extremos del corte."
+  ],
   "controls": {
     "rate": {
       "label": "Velocidad de expansión total"

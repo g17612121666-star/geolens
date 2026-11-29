@@ -127,5 +127,20 @@
     "evidence": "En 4,000 m de agua, la ola viaja a unos 200 m/s con una amplitud de unos 0.5 m. Sobre la plataforma se frena a unos 30 m/s a 100 m de profundidad, y el gráfico muestra cómo crece su altura a medida que el agua es menos profunda.",
     "reasoning": "La velocidad de un tsunami depende de la profundidad del agua: c = √(g h). La parte trasera de la ola, todavía en aguas más profundas, alcanza al frente, que va más lento, así que la longitud de onda se acorta. La misma energía queda en una ola más corta, así que la ola crece en altura."
   },
+  "teacher": {
+    "script": "Arrastra el control Proceso por la primera etapa, en la que el fondo marino sube y eleva el agua de encima. ¿En qué se diferencia de una marejada ciclónica causada por el viento? Luego sigue la ola en la segunda etapa mientras viaja hacia la plataforma.\n\nLee la velocidad de la ola en aguas profundas y otra vez en aguas poco profundas. Usa el gráfico, en metros, para comparar la altura de la ola.",
+    "pitfalls": [
+      "Distingue un tsunami de las mareas astronómicas y de la marejada ciclónica causada por el viento, como la del huracán Katrina o la inundación del mar del Norte de 1953.",
+      "Explica por qué un tsunami puede tener una altura de ola pequeña en aguas profundas y cambiar mucho al entrar en aguas poco profundas.",
+      "Relaciona la inundación costera con el proceso que la genera, en lugar de identificar la amenaza solo por el nivel del agua."
+    ]
+  },
+  "modelNotes": [
+    "La etapa de propagación empieza con un paquete de ondas fijo de 20 minutos con una amplitud de 0.5 m en aguas profundas.",
+    "A lo largo de un transecto de 500 km, la profundidad se mantiene en 4000 m durante los primeros 180 km y luego disminuye suavemente hasta 100 m.",
+    "En el primer 15% de Proceso, el fondo marino sube hasta 1 m y levanta el agua que tiene encima; el bloque y la flecha dorados muestran el levantamiento, ampliado. Luego la joroba se divide en dos ondas de cerca de la mitad de su altura, y el modelo sigue la que se dirige a la costa (0.5 m).",
+    "En la vista didáctica, la profundidad está ampliada ×20 y la altura de las olas, además, ×600; Escala real muestra ambas a escala verdadera.",
+    "Una profundidad que varía gradualmente, sin reflexión ni dispersión lateral, son supuestos fuertes; el transecto termina en aguas de 100 m antes de la costa."
+  ],
   "controls": {}
 }

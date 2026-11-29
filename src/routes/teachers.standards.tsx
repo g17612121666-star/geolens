@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LABS } from "@/lib/labs/catalog";
+import { LABS, useLabSummary } from "@/lib/labs/catalog";
 import { LAB_SCENES } from "@/labs/registry";
 import { isListed } from "@/lib/labs/status";
 import { FRAMEWORKS, STANDARDS, standardLabel, type Standard } from "@/lib/labs/standards";
@@ -7,6 +7,7 @@ import type { LabSummary } from "@/lib/labs/types";
 import { headFor, siteOrigin } from "@/lib/seo";
 import { NGSS_DIMENSIONS } from "@/lib/labs/ngss";
 import { NgssDimensions } from "@/components/ngss-dimensions";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/teachers/standards")({
   component: StandardsPage,
@@ -75,14 +76,16 @@ function downloadCsv() {
 }
 
 function StandardTable({ rows }: { rows: Standard[] }) {
+  const t = useT();
+  const summary = useLabSummary();
   return (
     <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
       <table className="w-full min-w-[640px] text-left text-sm">
         <thead className="text-mist">
           <tr className="border-b border-white/10">
-            <th className="w-44 p-2 font-medium">{"Code"}</th>
-            <th className="p-2 font-medium">{"Standard (short title)"}</th>
-            <th className="p-2 font-medium">{"Labs"}</th>
+            <th className="w-44 p-2 font-medium">{t("Code")}</th>
+            <th className="p-2 font-medium">{t("Standard (short title)")}</th>
+            <th className="p-2 font-medium">{t("Labs")}</th>
           </tr>
         </thead>
         <tbody>
@@ -90,14 +93,16 @@ function StandardTable({ rows }: { rows: Standard[] }) {
             const labs = LABS_BY_STANDARD.get(s.id) ?? [];
             return (
               <tr key={s.id} className="border-b border-white/5 align-top">
-                <td className="p-2 font-mono text-glacier">{standardLabel(s.id)}</td>
+                <td lang="en" className="p-2 font-mono text-glacier">
+                  {standardLabel(s.id)}
+                </td>
                 <td className="p-2 text-chalk/90">
-                  {s.title}
+                  {s.title && t(s.title)}
                   <NgssDimensions id={s.id} />
                 </td>
                 <td className="p-2">
                   {labs.length === 0 ? (
-                    <span className="text-mist">{"No lab yet"}</span>
+                    <span className="text-mist">{t("No lab yet")}</span>
                   ) : (
                     labs.map((lab, i) => (
                       <span key={lab.slug}>
@@ -107,7 +112,7 @@ function StandardTable({ rows }: { rows: Standard[] }) {
                           params={{ slug: lab.slug }}
                           className="text-ice hover:underline"
                         >
-                          {lab.title}
+                          {summary(lab).title}
                         </Link>
                       </span>
                     ))
@@ -123,6 +128,7 @@ function StandardTable({ rows }: { rows: Standard[] }) {
 }
 
 function StandardsPage() {
+  const t = useT();
   const ngss = rowsFor("NGSS"),
     covered = ngss.filter((s) => LABS_BY_STANDARD.has(s.id)).length;
   const us = FRAMEWORKS.filter((f) => f.country === "US"),
@@ -133,39 +139,42 @@ function StandardsPage() {
         to="/teachers"
         className="inline-flex min-h-11 items-center text-sm text-ice hover:underline"
       >
-        {"Teachers"}
+        {t("Teachers")}
       </Link>
-      <h1 className="mt-2 font-display text-4xl">{"Standards alignment"}</h1>
+      <h1 className="mt-2 font-display text-4xl">{t("Standards alignment")}</h1>
       <p className="mt-3 max-w-2xl text-mist">
-        {
-          "Every lab mapped to the standards it teaches toward. Each NGSS expectation also lists the three dimensions it combines: a science and engineering practice, a crosscutting concept and disciplinary core ideas. Titles are short paraphrases; check each framework for its full wording. Open a lab's teacher notes for its lesson plan."
-        }
+        {t(
+          "Every lab mapped to the standards it teaches toward. Each NGSS expectation also lists the three dimensions it combines: a science and engineering practice, a crosscutting concept and disciplinary core ideas. Titles are short paraphrases; check each framework for its full wording. Open a lab's teacher notes for its lesson plan.",
+        )}
       </p>
       <p className="mt-3 text-sm text-mist">
-        {`Labs address ${covered} of the ${ngss.length} NGSS Earth and space science performance expectations.`}
+        {t(
+          "Labs address {covered} of the {total} NGSS Earth and space science performance expectations.",
+          { covered, total: ngss.length },
+        )}
       </p>
       <button
         type="button"
         onClick={downloadCsv}
         className="mt-4 inline-flex min-h-11 items-center rounded-full border border-glacier/30 bg-glacier/10 px-4 text-sm text-glacier"
       >
-        {"Download as a spreadsheet (CSV)"}
+        {t("Download as a spreadsheet (CSV)")}
       </button>
       {us.map((f) => (
         <section key={f.id} className="mt-10" aria-labelledby={`fw-${f.id}`}>
           <h2 id={`fw-${f.id}`} className="font-display text-2xl">
-            {f.name}
+            {t(f.name)}
           </h2>
           <StandardTable rows={rowsFor(f.id)} />
         </section>
       ))}
       <section className="mt-12" aria-labelledby="fw-uk">
         <h2 id="fw-uk" className="font-display text-2xl">
-          {"England: KS3, GCSE and A-level"}
+          {t("England: KS3, GCSE and A-level")}
         </h2>
         {uk.map((f) => (
           <details key={f.id} className="mt-4">
-            <summary className="min-h-11 cursor-pointer py-2 text-chalk">{f.name}</summary>
+            <summary className="min-h-11 cursor-pointer py-2 text-chalk">{t(f.name)}</summary>
             <StandardTable rows={rowsFor(f.id)} />
           </details>
         ))}

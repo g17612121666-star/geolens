@@ -118,6 +118,25 @@
     "evidence": "Al activar Colina 3D se ve que la parte más empinada de la colina está donde las curvas de nivel se juntan. Siguiendo el valle de un arroyo, las curvas apuntan cuesta arriba; a lo largo del espolón de una cresta, apuntan cuesta abajo. Cambiar la equidistancia de 5 m a 20 m quita detalle, pero mantiene el mismo patrón.",
     "reasoning": "Cada curva de nivel une puntos de igual altura y las líneas vecinas difieren en la equidistancia. Donde la altura cambia rápido en poca distancia, las líneas tienen que estar más juntas. Las curvas se doblan aguas arriba donde cruzan un valle porque el terreno baja hacia el arroyo."
   },
+  "teacher": {
+    "script": "Desactiva y activa Colina 3D para comparar el mapa topográfico con la colina. Sigue un valle y un espolón, y compara hacia dónde se doblan sus curvas de nivel.\n\nCambia la Equidistancia sin cambiar el relieve. Compara las curvas de nivel muy juntas y las muy separadas, y explica la diferencia de pendiente.",
+    "pitfalls": [
+      "Cuenta los intervalos de altura entre las curvas de nivel al calcular un cambio de elevación.",
+      "Usa los valores de las curvas para saber hacia dónde sube el terreno; el norte del mapa no necesariamente apunta cuesta arriba.",
+      "Pide a los estudiantes que identifiquen la misma cresta o el mismo valle en el mapa y en el relieve tridimensional."
+    ]
+  },
+  "modelNotes": [
+    "En los mapas topográficos del USGS y en los mapas OS 1:25 000, los rasgos más pequeños que la equidistancia pueden quedar entre las curvas y desaparecer.",
+    "Puedes cambiar dos cosas: la Equidistancia y la vista Colina 3D.",
+    "La altura está exagerada 2.5 veces para que el relieve se lea con facilidad; Comparar con la escala real quita esta exageración.",
+    "Cambiar entre el mapa y la colina 3D no cambia el paisaje: una V que marca un valle en el mapa sigue siendo un valle en 3D.",
+    "Cambia la Equidistancia de 5 m a 20 m y pregunta qué detalles desaparecen.",
+    "Haz clic en cualquier punto de la colina para leer su altura y trazar el perfil A–B.",
+    "En un mapa plano, las curvas juntas indican terreno empinado y las separadas, terreno suave; una V que apunta cuesta arriba marca un valle, y un espolón se dobla hacia el otro lado.",
+    "Estas reglas bastan para las preguntas de Comprobar y para leer un fragmento de un mapa del USGS o del OS sin la vista 3D.",
+    "Elige Paisaje → Real: montaña Sugarloaf, MD para leer curvas de nivel sobre datos reales de elevación del USGS (alturas sobre el nivel del mar); la colina modelo está idealizada."
+  ],
   "controls": {
     "place": {
       "label": "Paisaje",

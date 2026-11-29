@@ -129,6 +129,21 @@
     "evidence": "Al ajustar Coordenada este y Coordenada norte se mueve el alfiler, y los resultados muestran las seis cifras. El alfiler marca la esquina suroeste del cuadrado de 100 m elegido. Una referencia completa de la Cuadrícula Nacional de EE. UU. añade la zona y las letras del cuadrado de 100 km, como 18T WL 246 513.",
     "reasoning": "La coordenada este aumenta hacia el este y la norte hacia el norte, así que vas a lo largo antes de subir. Cada par de cifras extra divide el cuadrado entre diez, así que seis cifras lo reducen a 100 m, no a un solo punto."
   },
+  "teacher": {
+    "script": "Lee la escala del mapa y ubica sus coordenadas este y norte. Distingue el cuadrado completo de 100 km de un cuadrado de 100 m elegido.\n\nAjusta la Coordenada este y luego la Coordenada norte, y lee la referencia de seis cifras. Después explica cómo la zona UTM y las letras del cuadrado de 100 km (como 18T WL) indican en qué cuadrado de 100 km está.\n\nActiva Cuadrícula Nacional Británica para mostrar que los mapas del Ordnance Survey usan el mismo método de primero el este y luego el norte, con un código de dos letras (como SH) en lugar de la zona y las letras del cuadrado.",
+    "pitfalls": [
+      "Lee la coordenada este antes que la norte y distingue la cuadrícula proyectada de la latitud y la longitud.",
+      "Explica que una referencia de seis cifras identifica un cuadrado de 100 m, no un punto exacto dentro de él.",
+      "Comprueba el sistema de coordenadas y el datum antes de comparar una referencia de cuadrícula con una ubicación GPS."
+    ]
+  },
+  "modelNotes": [
+    "Una referencia completa de la Cuadrícula Nacional de EE. UU. da la zona UTM y las letras del cuadrado de 100 km, y luego las coordenadas este y norte (por ejemplo, 18T WL 246 513); una referencia de la Cuadrícula Nacional Británica da en su lugar un par de letras (por ejemplo, SH 246 513).",
+    "Seis cifras identifican un cuadrado de 100 m, no un punto medido con precisión de un metro.",
+    "Cuatro cifras, como 1234, identifican el cuadrado de 1 km cuya esquina suroeste está en la coordenada este 12 y la coordenada norte 34.",
+    "Seis cifras subdividen hasta 100 m, y ocho cifras, hasta 10 m.",
+    "Este mapa ficticio cubre un cuadrado de 100 km; sus líneas principales de cuadrícula están separadas 10 km."
+  ],
   "controls": {
     "easting": {
       "label": "Coordenada este"

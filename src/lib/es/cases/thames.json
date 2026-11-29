@@ -1,0 +1,13 @@
+{
+  "title": "El agua en la cuenca del Támesis",
+  "place": "Sur de Gran Bretaña",
+  "lede": "El Támesis conecta el abastecimiento de agua, el agua subterránea y la gestión de las inundaciones por marea. Seguir sus reservas y transferencias muestra por qué una cuenca fluvial puede sufrir a la vez escasez y riesgo de inundación.",
+  "body": [
+    "La lluvia que entra en la cuenca del Támesis puede convertirse en escorrentía superficial, agua del suelo o agua subterránea antes de llegar al río. La extracción retira agua de estas reservas. Se produce una escasez regional cuando la extracción y otras pérdidas superan la recarga durante un tiempo.",
+    "El tramo bajo del río tiene marea, y la barrera del Támesis ayuda a controlar el riesgo de inundación por marejada aguas arriba. Compáralo con la gestión del abastecimiento: ambas tratan del agua, pero se ocupan de flujos, plazos y decisiones distintos."
+  ],
+  "exam": {
+    "prompt": "¿Por qué el nivel de un embalse de la cuenca del Támesis puede bajar en un verano seco aunque el ciclo global del agua sea cerrado?",
+    "hint": "Una reserva local se reduce cuando la extracción y otras pérdidas superan la recarga; que el agua se conserve a escala global no garantiza que haya agua disponible en un lugar."
+  }
+}

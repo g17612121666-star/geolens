@@ -1,0 +1,13 @@
+{
+  "title": "El karst de los Yorkshire Dales",
+  "place": "North Yorkshire",
+  "lede": "El agua disuelve la caliza de los Yorkshire Dales y se infiltra por ella, conectando los pavimentos de la superficie, los arroyos que se sumen y las cuevas subterráneas.",
+  "body": [
+    "El agua de lluvia absorbe dióxido de carbono y se vuelve ligeramente ácida. Al moverse por las diaclasas de la caliza, disuelve la calcita y agranda las fisuras y los conductos subterráneos. En la superficie, los clints y las grietas que los separan forman el patrón típico de un pavimento de caliza.",
+    "Un arroyo que entra en un sumidero puede reaparecer en un manantial en otro lugar. Su cuenca subterránea no tiene por qué seguir la divisoria de aguas de la superficie. Usa el modelo de karst para seguir una ruta posible y debate por qué el rastreo con colorante sirve para comprobarla."
+  ],
+  "exam": {
+    "prompt": "Explica cómo se forma un sumidero y qué muestra sobre el drenaje en la caliza carbonífera.",
+    "hint": "Relaciona la carbonatación a lo largo de las diaclasas con el drenaje subterráneo y explica por qué una divisoria de aguas superficial puede no coincidir con la cuenca del agua subterránea."
+  }
+}

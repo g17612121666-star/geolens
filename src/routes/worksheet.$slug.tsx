@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
 import { loadLab } from "@/lib/labs/catalog";
 import { LAB_SCENES } from "@/labs/registry";
@@ -7,6 +7,8 @@ import { isListed } from "@/lib/labs/status";
 import { LESSON_PHASES } from "@/lib/teachers/workflow";
 import { headFor, siteOrigin } from "@/lib/seo";
 import { labCard } from "@/lib/photo-cards";
+import { useLang, useT } from "@/lib/i18n";
+import { inSpanish, useSpanishLab } from "@/lib/labs/spanish";
 
 export const Route = createFileRoute("/worksheet/$slug")({
   beforeLoad: ({ params }) => {
@@ -43,7 +45,10 @@ function Lines({ count }: { count: number }) {
 }
 
 function WorksheetPage() {
-  const { lab } = Route.useLoaderData();
+  const { lab: english } = Route.useLoaderData();
+  const t = useT();
+  const es = useSpanishLab(english.slug, useLang() === "es");
+  const lab = useMemo(() => (es ? inSpanish(english, es) : english), [english, es]);
   const [answers, setAnswers] = useState(false);
   const [qr, setQr] = useState("");
   const url = `${siteOrigin()}/lab/${lab.slug}`;
@@ -66,7 +71,7 @@ function WorksheetPage() {
           params={{ slug: lab.slug }}
           className="inline-flex min-h-11 items-center text-ice hover:underline"
         >
-          {"Teacher notes"}
+          {t("Teacher notes")}
         </Link>
         <span className="text-mist">{"·"}</span>
         <Link
@@ -74,7 +79,7 @@ function WorksheetPage() {
           params={{ slug: lab.slug }}
           className="inline-flex min-h-11 items-center text-ice hover:underline"
         >
-          {"Open the lab"}
+          {t("Open the lab")}
         </Link>
         <span className="flex-1" />
         <label className="inline-flex min-h-11 items-center gap-2 text-mist">
@@ -84,21 +89,21 @@ function WorksheetPage() {
             onChange={(e) => setAnswers(e.target.checked)}
             className="accent-glacier"
           />
-          {"Include answer key"}
+          {t("Include answer key")}
         </label>
         <button
           type="button"
           onClick={() => window.print()}
           className="min-h-11 rounded-full border border-glacier/30 bg-glacier/10 px-5 text-glacier"
         >
-          {"Print worksheet"}
+          {t("Print worksheet")}
         </button>
       </div>
 
       <div className="mt-6 flex items-start gap-6 border-b border-white/15 pb-5 print:mt-0">
         <div className="flex-1">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-glacier">
-            {"Geolens worksheet"}
+            {t("Geolens worksheet")}
           </p>
           <h1 className="mt-2 font-display text-4xl">{lab.title}</h1>
           <p className="mt-3 leading-7 text-chalk/85">{lab.objective}</p>
@@ -110,14 +115,14 @@ function WorksheetPage() {
               dangerouslySetInnerHTML={{ __html: qr }}
             />
             <figcaption className="mt-1 text-[11px] leading-4 text-mist">
-              {"Scan to open the lab"}
+              {t("Scan to open the lab")}
             </figcaption>
           </figure>
         )}
       </div>
 
       <div className="mt-5 grid grid-cols-3 gap-4 text-sm">
-        {["Name", "Class", "Date"].map((field) => (
+        {[t("Name"), t("Class"), t("Date")].map((field) => (
           <div key={field} className="flex items-end gap-2">
             <span className="text-mist">{field}</span>
             <span className="flex-1 border-b border-white/25" />
@@ -127,12 +132,12 @@ function WorksheetPage() {
       <p className="mt-4 break-all font-mono text-xs text-mist">{url}</p>
 
       <section className="mt-8">
-        <h2 className="font-display text-2xl">{"Tasks"}</h2>
+        <h2 className="font-display text-2xl">{t("Tasks")}</h2>
         <ol className="mt-3 space-y-6">
           {tasks.map((step, i) => (
             <li key={step.title} className="break-inside-avoid">
               <p className="font-mono text-xs text-glacier">
-                {`${i + 1} · ${LESSON_PHASES[i]?.name ?? step.title}`}
+                {`${i + 1} · ${LESSON_PHASES[i] ? t(LESSON_PHASES[i].name) : step.title}`}
               </p>
               <p className="mt-1 leading-7">{step.body}</p>
               <Lines count={i === 2 ? 5 : 3} />
@@ -143,9 +148,9 @@ function WorksheetPage() {
 
       {lab.glossary.length > 0 && (
         <section className="mt-10 break-inside-avoid">
-          <h2 className="font-display text-2xl">{"Key words"}</h2>
+          <h2 className="font-display text-2xl">{t("Key words")}</h2>
           <p className="mt-2 text-sm text-mist">
-            {"Use at least three of these words in your answers."}
+            {t("Use at least three of these words in your answers.")}
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {lab.glossary.map((g) => (
@@ -162,8 +167,8 @@ function WorksheetPage() {
 
       {lab.questions.length > 0 && (
         <section className="mt-10 print:break-before-page print:mt-0">
-          <h2 className="font-display text-2xl">{"Check your understanding"}</h2>
-          <p className="mt-2 text-sm text-mist">{"Circle one answer for each question."}</p>
+          <h2 className="font-display text-2xl">{t("Check your understanding")}</h2>
+          <p className="mt-2 text-sm text-mist">{t("Circle one answer for each question.")}</p>
           <ol className="mt-4 space-y-6">
             {lab.questions.map((q, i) => (
               <li key={q.prompt} className="break-inside-avoid">
@@ -188,16 +193,18 @@ function WorksheetPage() {
       )}
 
       <p className="mt-10 text-xs text-mist">
-        {"Geolens · free Earth-science labs · "}
+        {t("Geolens · free Earth-science labs · ")}
         {url.replace(/\/lab\/.*/, "")}
       </p>
 
       {answers && (
         <section className="mt-12 border-t border-white/15 pt-8 print:break-before-page print:border-0 print:pt-0">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-glacier">
-            {"For the teacher"}
+            {t("For the teacher")}
           </p>
-          <h2 className="mt-2 font-display text-2xl">{`Answer key · ${lab.title}`}</h2>
+          <h2 className="mt-2 font-display text-2xl">
+            {t("Answer key · {lab}", { lab: lab.title })}
+          </h2>
           <ol className="mt-4 space-y-4">
             {lab.questions.map((q, i) => (
               <li key={q.prompt} className="break-inside-avoid leading-7">
@@ -210,7 +217,7 @@ function WorksheetPage() {
           </ol>
           {lab.teacher.pitfalls.length > 0 && (
             <>
-              <h3 className="mt-6 font-display text-xl">{"Points to watch for"}</h3>
+              <h3 className="mt-6 font-display text-xl">{t("Points to watch for")}</h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 leading-7 text-chalk/80">
                 {lab.teacher.pitfalls.map((p) => (
                   <li key={p}>{p}</li>

@@ -2,12 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { encodeHandIn } from "@/lib/hand-in";
 import { labThumbSrc, labThumbSrcSet } from "@/lib/lab-thumbs";
 import type { LabMeta } from "@/lib/labs/types";
+import { inSpanish, useSpanishLab } from "@/lib/labs/spanish";
+import { msg, useLang, useT } from "@/lib/i18n";
 
 const TEACHER_LINKS = [
-  { to: "/teachers/courses", label: "Courses by standard" },
-  { to: "/teachers/standards", label: "Every lab by standard" },
-  { to: "/teachers", label: "Teacher notes and worksheets" },
-  { to: "/teachers/check", label: "Check hand-in codes" },
+  { to: "/teachers/courses", label: msg("Courses by standard") },
+  { to: "/teachers/standards", label: msg("Every lab by standard") },
+  { to: "/teachers", label: msg("Teacher notes and worksheets") },
+  { to: "/teachers/check", label: msg("Check hand-in codes") },
 ] as const;
 
 /**
@@ -15,7 +17,10 @@ const TEACHER_LINKS = [
  * explanation prompt and a valid example hand-in code (every answer right, both written parts
  * done) that the hand-in checker decodes.
  */
-export function TeacherFlow({ lab }: { lab: LabMeta }) {
+export function TeacherFlow({ lab: source }: { lab: LabMeta }) {
+  const t = useT();
+  const spanish = useSpanishLab(source.slug, useLang() === "es");
+  const lab = spanish ? inSpanish(source, spanish) : source;
   const code = encodeHandIn({
     slug: lab.slug,
     answers: lab.questions.map((q) => q.answer),
@@ -27,7 +32,7 @@ export function TeacherFlow({ lab }: { lab: LabMeta }) {
   const head = (n: number, label: string) => (
     <p className="flex items-baseline justify-between gap-3 text-sm">
       <span className="font-semibold text-chalk">{label}</span>
-      <span className="text-xs text-mist">{`Step ${n} of 4`}</span>
+      <span className="text-xs text-mist">{t("Step {n} of {total}", { n, total: 4 })}</span>
     </p>
   );
   const note = (text: string) => (
@@ -44,10 +49,13 @@ export function TeacherFlow({ lab }: { lab: LabMeta }) {
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
           <div>
             <h2 id="teachers-heading" className="font-display text-3xl text-chalk md:text-[2.5rem]">
-              For teachers
+              {t("For teachers")}
             </h2>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-mist">
-              {`Every lab can run in Guided mode: students predict, test the idea in the model, explain what happened and answer five questions, then hand in a short code. Here is the ${lab.title} lab.`}
+              {t(
+                "Every lab can run in Guided mode: students predict, test the idea in the model, explain what happened and answer five questions, then hand in a short code. Here is the {lab} lab.",
+                { lab: lab.title },
+              )}
             </p>
           </div>
           <ul className="grid border-t border-white/10 text-sm sm:grid-cols-2 sm:gap-x-8">
@@ -57,7 +65,7 @@ export function TeacherFlow({ lab }: { lab: LabMeta }) {
                   to={item.to}
                   className="block py-3 font-medium text-chalk underline-offset-4 hover:underline"
                 >
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               </li>
             ))}
@@ -65,17 +73,17 @@ export function TeacherFlow({ lab }: { lab: LabMeta }) {
         </div>
         <ol
           className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4"
-          aria-label="A Guided lab, step by step"
+          aria-label={t("A Guided lab, step by step")}
         >
           <li className={step}>
-            {head(1, "Predict")}
+            {head(1, t("Predict"))}
             <p className="mt-4 font-display text-lg leading-snug text-chalk">
               {`“${lab.predict?.prompt ?? lab.objective}”`}
             </p>
-            {note("Written before the model opens.")}
+            {note(t("Written before the model opens."))}
           </li>
           <li className={step}>
-            {head(2, "Explore")}
+            {head(2, t("Explore"))}
             <img
               src={labThumbSrc(lab.slug, 320)}
               srcSet={labThumbSrcSet(lab.slug)}
@@ -84,27 +92,30 @@ export function TeacherFlow({ lab }: { lab: LabMeta }) {
               height={480}
               loading="lazy"
               decoding="async"
-              alt={`The ${lab.title} model`}
+              alt={t("The {lab} model", { lab: lab.title })}
               className="mt-4 aspect-[4/3] w-full rounded-[6px] bg-[#f7f3eb] object-cover"
             />
-            {note("Students change the model to test their prediction.")}
+            {note(t("Students change the model to test their prediction."))}
           </li>
           <li className={step}>
-            {head(3, "Explain")}
+            {head(3, t("Explain"))}
             <p className="mt-4 font-display text-lg leading-snug text-chalk">
               {`“${lab.cer?.prompt ?? lab.objective}”`}
             </p>
-            {note("A claim, the evidence from the model and the reasoning.")}
+            {note(t("A claim, the evidence from the model and the reasoning."))}
           </li>
           <li className={step}>
-            {head(4, "Hand in")}
+            {head(4, t("Hand in"))}
             <p className="mt-4 whitespace-nowrap font-mono text-2xl tracking-wide text-glacier">
               {code}
             </p>
             <p className="mt-2 text-sm leading-6 text-mist">
-              {`Example code: ${lab.questions.length} of ${lab.questions.length} correct, prediction and explanation written.`}
+              {t(
+                "Example code: {correct} of {total} correct, prediction and explanation written.",
+                { correct: lab.questions.length, total: lab.questions.length },
+              )}
             </p>
-            {note("No accounts: the code carries the answers, and the checker decodes it.")}
+            {note(t("No accounts: the code carries the answers, and the checker decodes it."))}
           </li>
         </ol>
       </div>

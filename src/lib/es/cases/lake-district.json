@@ -1,0 +1,13 @@
+{
+  "title": "Un río de montaña del Reino Unido",
+  "place": "Lake District",
+  "lede": "Los ríos del Lake District fluyen por valles que los glaciares remodelaron antes. Sus cauces muestran cómo el agua corriente sigue modificando un paisaje heredado.",
+  "body": [
+    "El hielo ensanchó y ahondó muchos valles del Lake District y dejó artesas, valles colgados y lagos. Desde que el hielo se retiró, los ríos han excavado cauces más pequeños en esos fondos de valle y han transportado sedimentos por ellos, así que el paisaje registra más de un proceso.",
+    "Compara un perfil transversal amplio del valle con el cauce estrecho que hay dentro. Luego cambia entre los modelos de glaciares, ríos y curvas de nivel para relacionar la forma del valle, el flujo actual y el patrón dibujado en un mapa."
+  ],
+  "exam": {
+    "prompt": "Explica por qué un valle del Lake District puede tener un perfil transversal en U y a la vez un cauce interior en V.",
+    "hint": "Distingue la artesa glaciar más antigua del cauce más pequeño que excavó el río después de la retirada del hielo."
+  }
+}

@@ -127,6 +127,18 @@
     "evidence": "En ENOS 0, el agua cálida y el aire que asciende están en el oeste, sobre una termoclina profunda, mientras que en el este hay agua más fría cerca de la superficie. Al mover ENOS a +1, el agua superficial del este se calienta, la termoclina se aplana y la rama ascendente se desplaza al este. En −1 (La Niña), el contraste entre oeste y este se refuerza.",
     "reasoning": "Normalmente, los alisios empujan el agua superficial cálida hacia el oeste y permiten que aflore agua fría en el este. El aire que asciende y la lluvia siguen al agua más cálida, así que cuando los vientos se debilitan y el agua cálida se extiende, la lluvia se desplaza hacia el Pacífico central y oriental."
   },
+  "teacher": {
+    "script": "Empieza en ENOS 0 (neutral) y encuentra el oeste, el este y la termoclina. Sigue el aire que asciende en el oeste y los alisios de superficie que soplan hacia allí.\n\nMueve ENOS hacia +1 (El Niño) y compara la temperatura del este y la profundidad de la termoclina. Luego prueba −1 (La Niña) y explica el mayor contraste entre oeste y este.",
+    "pitfalls": [
+      "Ubica los cambios en los vientos alisios, el agua cálida y el aire ascendente en el Pacífico tropical antes de hablar de los efectos en otras regiones.",
+      "Describe el ENOS como un patrón que cambia la probabilidad de ciertas condiciones regionales, no como un pronóstico para un día concreto.",
+      "Pide a los estudiantes que expliquen la interacción océano–atmósfera antes de relacionar el modelo con un evento meteorológico lejano."
+    ]
+  },
+  "modelNotes": [
+    "El corte del océano mide 15,000 km de ancho y muestra los 500 m superiores.",
+    "La profundidad está ampliada 10,000 veces a menos que cambies a Escala real (T)."
+  ],
   "controls": {
     "enso": {
       "label": "ENOS"

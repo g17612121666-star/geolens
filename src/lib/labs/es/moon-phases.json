@@ -131,6 +131,22 @@
     "evidence": "En la vista de la órbita, el Sol siempre ilumina la mitad de la Luna. En la luna nueva, la mitad iluminada mira lejos de la Tierra; en el cuarto creciente, a unos 90° de la línea Sol–Tierra, vemos la mitad de la mitad iluminada; en la luna llena, opuesta al Sol, toda la mitad iluminada mira hacia nosotros. El ciclo de fases dura unos 29.5 días.",
     "reasoning": "La parte oscura de una creciente es el propio lado nocturno de la Luna. La sombra de la Tierra solo llega a la Luna durante un eclipse lunar, cuando la luna llena se alinea con el Sol y la Tierra cerca de un nodo de su órbita inclinada."
   },
+  "teacher": {
+    "script": "Reproduce un mes en la Geometría de la órbita y observa la mitad iluminada de la Luna. Luego cambia al Primer plano de la Luna para ver la fase tal como se ve desde el hemisferio norte de la Tierra.\n\nHaz una pausa en el cuarto creciente y en la luna llena. Compara la órbita continua con la línea discontinua (el plano de la órbita de la Tierra): en la mayoría de las lunas llenas, la Luna está por encima o por debajo de ella. Activa la Alineación para eclipses para aplanar la órbita y luego explica por qué la inclinación de 5° suele impedir un eclipse.",
+    "pitfalls": [
+      "Explica las fases como vistas cambiantes de la mitad iluminada de la Luna; la sombra de la Tierra solo interviene en un eclipse lunar.",
+      "Recuerda a los estudiantes que la distancia media entre la Tierra y la Luna es de unos 30 diámetros terrestres, mucho mayor de lo que sugiere una pantalla compacta en el salón.",
+      "Deja clara la posición del observador en la Tierra al comparar la vista de la órbita con la fase visible."
+    ]
+  },
+  "modelNotes": [
+    "La órbita de la Luna está inclinada unos 5° respecto a la eclíptica, así que la mayoría de los meses no pasa por la sombra de la Tierra.",
+    "Los tamaños están exagerados para que el modelo se vea desde el fondo del salón; la Luna real está a unos 30 diámetros terrestres.",
+    "El mes sinódico, de luna nueva a luna nueva, dura unos 29.53 días, más que el mes sideral porque la Tierra se ha desplazado.",
+    "Activa Alineación para eclipses (pone en cero la inclinación de 5°, así que cada luna llena quedaría alineada con la sombra de la Tierra) y luego pregunta por qué las lunas llenas reales por lo general no son eclipses.",
+    "Sin la vista 3D: la mitad de la Luna siempre está iluminada por el Sol; las fases dependen del ángulo desde el que la vemos en la Tierra; los eclipses requieren que la Luna esté cerca de un nodo de su órbita inclinada.",
+    "El Primer plano de la Luna muestra la fase como se ve desde el hemisferio norte. Desde el hemisferio sur la vista está girada, así que una luna creciente se ve iluminada por la izquierda."
+  ],
   "controls": {
     "align": { "label": "Alineación para eclipses" }
   }

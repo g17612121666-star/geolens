@@ -1,0 +1,13 @@
+{
+  "title": "La falla de San Andrés",
+  "place": "California",
+  "lede": "La falla de San Andrés registra el movimiento horizontal entre las placas del Pacífico y de Norteamérica. Las formas del relieve desplazadas ayudan a revelar un movimiento difícil de notar de un día para otro.",
+  "body": [
+    "San Andrés forma parte de un límite transformante, en el que la placa del Pacífico se mueve hacia el noroeste respecto a Norteamérica. La fricción puede trabar tramos de la falla mientras se acumula la tensión, que luego se libera con un deslizamiento repentino durante un sismo. Otros tramos pueden moverse de forma más gradual.",
+    "Busca cauces desplazados u otros elementos que crucen la falla y compara su movimiento con el modelo de límites de placas. Contrasta este caso con Cascadia, donde la subducción también alimenta una cadena de volcanes."
+  ],
+  "exam": {
+    "prompt": "¿Por qué el sistema de San Andrés produce grandes sismos pero no un arco volcánico, a diferencia de Cascadia?",
+    "hint": "Un límite transformante acomoda sobre todo deslizamiento horizontal. En Cascadia una placa subduce y libera agua que favorece la fusión del manto que tiene encima."
+  }
+}

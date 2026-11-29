@@ -1,0 +1,13 @@
+{
+  "title": "El descenso del agua del lago Mead",
+  "place": "Nevada y Arizona",
+  "lede": "El lago Mead, el mayor embalse de Estados Unidos, bajó de unos 1,204 pies (367 m) sobre el nivel del mar en 2000 a unos 1,049 pies (320 m) a fines de mayo de 2022, su nivel más bajo desde que se llenó por primera vez en 1937. Un anillo blanco en las paredes del cañón muestra cuánto bajó.",
+  "body": [
+    "Un embalse es una reserva: su nivel sube cuando las entradas superan a las descargas, las extracciones y la evaporación, y baja cuando ganan las salidas. Desde 2000, una larga sequía ha reducido el deshielo que alimenta el río Colorado, mientras ciudades y granjas de siete estados y de México han seguido tomando su agua. En agosto de 2021, la Oficina de Reclamación declaró por primera vez una escasez en el bajo Colorado para 2022, porque se preveía que el lago Mead empezaría el año por debajo de 1,075 pies (328 m).",
+    "Usa el laboratorio del ciclo del agua para ver cómo la extracción hace bajar un embalse mientras el total de agua de la Tierra sigue igual, y el laboratorio del régimen fluvial para ver cómo el caudal de un río alimentado por la nieve depende de la nieve acumulada en invierno."
+  ],
+  "exam": {
+    "prompt": "Usando entradas, salidas y almacenamiento, explica por qué el nivel del lago Mead bajó entre 2000 y 2022.",
+    "hint": "Compara la menor entrada de agua por la sequía y la menor nieve acumulada con las descargas, extracciones y evaporación que continuaron; una reserva se reduce cuando las salidas superan a las entradas."
+  }
+}

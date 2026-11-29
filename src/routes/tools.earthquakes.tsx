@@ -22,6 +22,7 @@ import {
   type FeedId,
   type Quake,
 } from "@/lib/quakes";
+import { msg, useLang, useT, type Lang, type Vars } from "@/lib/i18n";
 
 export const Route = createFileRoute("/tools/earthquakes")({
   component: EarthquakesTool,
@@ -37,11 +38,13 @@ export const Route = createFileRoute("/tools/earthquakes")({
 const NEAR_KM = 200;
 const R = 1.004;
 
+type FeedProblem = { text: string; vars?: Vars };
+
 function useQuakeFeed(feed: FeedId) {
   const [state, setState] = useState<{
     feed: FeedId;
     quakes: Quake[] | null;
-    error: string | null;
+    error: FeedProblem | null;
     loadedAt: number | null;
   }>({ feed, quakes: null, error: null, loadedAt: null });
   const [version, setVersion] = useState(0);
@@ -58,7 +61,10 @@ function useQuakeFeed(feed: FeedId) {
           setState({
             feed,
             quakes: null,
-            error: e instanceof QuakeError ? e.message : "The earthquake feed is unavailable.",
+            error:
+              e instanceof QuakeError
+                ? { text: e.message, vars: e.vars }
+                : { text: msg("The earthquake feed is unavailable.") },
             loadedAt: null,
           });
       });
@@ -172,8 +178,8 @@ function SelectedRing({ quake }: { quake: Quake | null }) {
   );
 }
 
-const fmtTime = (t: number) =>
-  new Date(t).toLocaleString("en-US", {
+const fmtTime = (t: number, lang: Lang) =>
+  new Date(t).toLocaleString(lang === "es" ? "es-US" : "en-US", {
     day: "numeric",
     month: "short",
     hour: "2-digit",
@@ -183,6 +189,8 @@ const fmtTime = (t: number) =>
   }) + " UTC";
 
 function EarthquakesTool() {
+  const t = useT();
+  const lang = useLang();
   const units = usePreferences((s) => s.units);
   // Kilometers as USGS reports them, with miles alongside for readers who chose US units.
   const km = (value: number) =>
@@ -205,18 +213,18 @@ function EarthquakesTool() {
     <main id="main" className="mx-auto max-w-[1280px] px-5 pb-24 pt-24">
       <p className="section-label">
         <Link to="/tools" className="hover:text-chalk">
-          {"Tools"}
+          {t("Tools")}
         </Link>
       </p>
-      <h1 className="mt-3 font-display text-4xl md:text-5xl">{"Live earthquakes"}</h1>
+      <h1 className="mt-3 font-display text-4xl md:text-5xl">{t("Live earthquakes")}</h1>
       <p className="mt-4 max-w-3xl text-lg leading-8 text-mist">
-        {
-          "Recent earthquakes recorded by the US Geological Survey, plotted on a 3D globe with today’s plate boundaries. Look for where they cluster, and how deep they are."
-        }
+        {t(
+          "Recent earthquakes recorded by the US Geological Survey, plotted on a 3D globe with today’s plate boundaries. Look for where they cluster, and how deep they are.",
+        )}
       </p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
-        <section aria-label="Earthquake globe">
+        <section aria-label={t("Earthquake globe")}>
           <div className="relative aspect-square max-h-[640px] w-full overflow-hidden rounded-2xl border border-white/10 bg-void">
             <ClientCanvas
               camera={{ position: [0.8, 1.2, 3.2], fov: 38 }}
@@ -240,22 +248,25 @@ function EarthquakesTool() {
               >
                 {error ? (
                   <>
-                    <p className="text-chalk">{error}</p>
+                    <p className="text-chalk">{t(error.text, error.vars)}</p>
                     <button
                       type="button"
                       onClick={retry}
                       className="mt-2 min-h-11 rounded-full border border-white/20 px-4 text-ice"
                     >
-                      {"Try again"}
+                      {t("Try again")}
                     </button>
                   </>
                 ) : (
-                  <p className="text-mist">{"Loading recent earthquakes…"}</p>
+                  <p className="text-mist">{t("Loading recent earthquakes…")}</p>
                 )}
               </div>
             )}
           </div>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-mist" aria-label="Key">
+          <ul
+            className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-mist"
+            aria-label={t("Key")}
+          >
             {(["shallow", "intermediate", "deep"] as const).map((k) => (
               <li key={k} className="flex items-center gap-2">
                 <span
@@ -264,24 +275,24 @@ function EarthquakesTool() {
                   style={{ background: DEPTH_COLOUR[k] }}
                 />
                 {k === "shallow"
-                  ? `Shallow focus: under ${km(70)}`
+                  ? t("Shallow focus: under {depth}", { depth: km(70) })
                   : k === "intermediate"
-                    ? `Intermediate: ${km(70)} to ${km(300)}`
-                    : `Deep: over ${km(300)}`}
+                    ? t("Intermediate: {top} to {bottom}", { top: km(70), bottom: km(300) })
+                    : t("Deep: over {depth}", { depth: km(300) })}
               </li>
             ))}
-            <li>{"Lines: plate boundaries · larger dot: higher magnitude"}</li>
+            <li>{t("Lines: plate boundaries · larger dot: higher magnitude")}</li>
           </ul>
           <p className="mt-2 text-xs leading-5 text-mist">
-            {
-              "Dots mark epicenters and are enlarged to be visible; they are not to scale. Drag to rotate the globe and select a dot or a row in the list to focus on it."
-            }
+            {t(
+              "Dots mark epicenters and are enlarged to be visible; they are not to scale. Drag to rotate the globe and select a dot or a row in the list to focus on it.",
+            )}
           </p>
         </section>
 
-        <section aria-label="Earthquake data" className="space-y-5">
+        <section aria-label={t("Earthquake data")} className="space-y-5">
           <label className="block text-sm text-mist">
-            {"Show"}
+            {t("Show")}
             <select
               value={feed}
               onChange={(e) => {
@@ -292,7 +303,7 @@ function EarthquakesTool() {
             >
               {FEEDS.map((f) => (
                 <option key={f.id} value={f.id}>
-                  {f.label}
+                  {t(f.label)}
                 </option>
               ))}
             </select>
@@ -301,30 +312,36 @@ function EarthquakesTool() {
           {quakes && (
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
               <p className="font-display text-3xl text-chalk">
-                {quakes.length} {quakes.length === 1 ? "earthquake" : "earthquakes"}
+                {quakes.length === 1
+                  ? t("{n} earthquake", { n: 1 })
+                  : t("{n} earthquakes", { n: quakes.length.toLocaleString("en-US") })}
               </p>
               {near !== null && quakes.length > 0 && (
                 <p className="mt-2 leading-7 text-chalk/90">
                   <strong className="text-glacier">
                     {Math.round((100 * near) / quakes.length)}%
-                  </strong>
-                  {` (${near} of ${quakes.length}) lie within ${km(NEAR_KM)} of a plate boundary.`}
+                  </strong>{" "}
+                  {t("({near} of {total}) lie within {distance} of a plate boundary.", {
+                    near,
+                    total: quakes.length,
+                    distance: km(NEAR_KM),
+                  })}
                 </p>
               )}
               <p className="mt-2 text-sm leading-6 text-mist">
-                {`${counts.shallow} shallow · ${counts.intermediate} intermediate · ${counts.deep} deep`}
+                {t("{shallow} shallow · {intermediate} intermediate · {deep} deep", counts)}
               </p>
               <p className="mt-3 text-sm leading-6 text-mist">
-                {
-                  "Deep earthquakes happen only where a cold oceanic plate sinks into the mantle at a subduction zone. Find them, then look at which side of the trench they lie."
-                }
+                {t(
+                  "Deep earthquakes happen only where a cold oceanic plate sinks into the mantle at a subduction zone. Find them, then look at which side of the trench they lie.",
+                )}
               </p>
             </div>
           )}
 
           {quakes && quakes.length > 0 && (
             <div>
-              <h2 className="section-label">{"Strongest in this period"}</h2>
+              <h2 className="section-label">{t("Strongest in this period")}</h2>
               <ol className="mt-2 divide-y divide-white/10 rounded-2xl border border-white/10">
                 {quakes.slice(0, 8).map((q) => (
                   <li key={q.id}>
@@ -338,13 +355,25 @@ function EarthquakesTool() {
                         {q.mag.toFixed(1)}
                       </span>
                       <span className="flex-1">
-                        <span className="block text-sm text-chalk">{q.place}</span>
+                        {/* USGS names the place in English. */}
+                        {q.place ? (
+                          <span lang="en" className="block text-sm text-chalk">
+                            {q.place}
+                          </span>
+                        ) : (
+                          <span className="block text-sm text-chalk">{t("Unnamed location")}</span>
+                        )}
                         <span className="block text-xs text-mist">
-                          {`${fmtTime(q.time)} · depth ${km(q.depthKm)}`}
+                          {t("{time} · depth {depth}", {
+                            time: fmtTime(q.time, lang),
+                            depth: km(q.depthKm),
+                          })}
                           {distances?.has(q.id)
-                            ? ` · ${km(distances.get(q.id)!)} from a boundary`
+                            ? t(" · {distance} from a boundary", {
+                                distance: km(distances.get(q.id)!),
+                              })
                             : ""}
-                          {q.tsunami ? " · tsunami alert issued" : ""}
+                          {q.tsunami ? t(" · tsunami alert issued") : ""}
                         </span>
                       </span>
                     </button>
@@ -362,27 +391,27 @@ function EarthquakesTool() {
                 rel="noreferrer"
                 className="text-ice underline"
               >
-                {"USGS event page for the selected earthquake"}
+                {t("USGS event page for the selected earthquake")}
               </a>
             </p>
           )}
 
           <div className="text-xs leading-5 text-mist">
             <p>
-              {
-                "Data: USGS Earthquake Hazards Program (public domain), refreshed by USGS every minute. Magnitudes and locations can be revised after an event."
-              }
-              {loadedAt ? ` Loaded ${fmtTime(loadedAt)}.` : ""}
+              {t(
+                "Data: USGS Earthquake Hazards Program (public domain), refreshed by USGS every minute. Magnitudes and locations can be revised after an event.",
+              )}
+              {loadedAt ? t(" Loaded {time}.", { time: fmtTime(loadedAt, lang) }) : ""}
             </p>
             <p className="mt-1">
-              {
-                "Plate boundaries: Bird (2003) PB2002 model. Distances are measured to the nearest boundary line."
-              }
+              {t(
+                "Plate boundaries: Bird (2003) PB2002 model. Distances are measured to the nearest boundary line.",
+              )}
             </p>
             <p className="mt-2">
-              {"Explore the processes: "}
+              {t("Explore the processes: ")}
               <Link to="/lab/$slug" params={{ slug: "earthquakes" }} className="text-ice underline">
-                {"Earthquakes lab"}
+                {t("Earthquakes lab")}
               </Link>
               {" · "}
               <Link
@@ -390,7 +419,7 @@ function EarthquakesTool() {
                 params={{ slug: "plate-boundaries" }}
                 className="text-ice underline"
               >
-                {"Plate boundaries lab"}
+                {t("Plate boundaries lab")}
               </Link>
             </p>
           </div>

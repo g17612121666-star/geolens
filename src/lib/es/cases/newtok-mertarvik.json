@@ -1,0 +1,14 @@
+{
+  "title": "Newtok se muda a Mertarvik",
+  "place": "Oeste de Alaska",
+  "lede": "La aldea yupik de Newtok, junto al río Ninglick, cerca del mar de Bering, ha ido perdiendo tierra por la erosión, el deshielo del permafrost y las inundaciones. En octubre de 2019, sus primeras familias cruzaron el río hacia una aldea nueva, Mertarvik, construida sobre roca firme.",
+  "body": [
+    "Newtok está sobre un terreno bajo y rico en permafrost. Al deshelarse, el suelo se ablanda y se hunde, y las olas del río y de las tormentas se llevan las orillas debilitadas: la erosión ha eliminado casi una milla (unos 1.6 km) de tierra alrededor de la aldea. El nuevo sitio, Mertarvik, en la isla Nelson, se eligió porque sus casas podían apoyarse en bases excavadas hasta la roca firme, que se mantiene estable mientras el suelo de encima se congela y se deshiela.",
+    "La mudanza llevó años y todavía no ha terminado: las familias se mudaron a medida que las casas estaban listas, y para 2025 todos habían dejado Newtok, aunque en Mertarvik aún faltaban viviendas y servicios. Usa el laboratorio periglaciar para ver la capa activa y el hielo del suelo, y el laboratorio de costas para pensar en cómo retrocede una orilla cuando se socava su base."
+  ],
+  "exam": {
+    "prompt": "Explica cómo el deshielo del permafrost y la erosión del río hicieron juntos que Newtok fuera inseguro, y por qué las casas de Mertarvik se construyeron sobre bases excavadas hasta la roca firme.",
+    "hint": "El deshielo debilita y hace bajar el terreno rico en hielo, así que las orillas se erosionan más rápido y las inundaciones llegan más lejos; la roca firme no cambia de volumen cuando el suelo se congela y se deshiela."
+  },
+  "also": "Newtok"
+}

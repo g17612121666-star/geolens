@@ -1,0 +1,13 @@
+{
+  "title": "El rift de África oriental",
+  "place": "Etiopía, Kenia y Tanzania",
+  "lede": "África oriental se está separando lentamente. El rift de África oriental muestra la primera etapa de un posible océano nuevo, con valles de falla, lagos de rift y volcanes.",
+  "body": [
+    "La placa somalí y la parte nubia de la placa africana se separan unos pocos milímetros al año. Al estirarse la corteza, unos bloques se hunden entre fallas normales y forman un valle de rift, y el magma sube para alimentar volcanes como el Kilimanjaro y el Ol Doinyo Lengai.",
+    "En la región de Afar, en Etiopía, el rift se une al mar Rojo y al golfo de Adén, donde el mar ya entró. Usa el modelo de límites de placas para comparar un rift continental con una dorsal oceánica, y luego el modelo del ciclo de Wilson para debatir si este rift llegará a ser un océano. Muchos rifts se detienen antes."
+  ],
+  "exam": {
+    "prompt": "Usando el rift de África oriental, describe las formas del relieve que se producen cuando un continente se separa.",
+    "hint": "Explica la extensión y las fallas normales que forman un valle de rift, el ascenso del magma que forma volcanes y la posibilidad de que algún día el rift se abra en un océano."
+  }
+}

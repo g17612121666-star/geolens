@@ -131,6 +131,20 @@
     "evidence": "En la ventana Historia de la Tierra (4,540 Ma), el largo Precámbrico ocupa la mayor parte de la espiral. Nuestra especie aparece hace solo unos 300,000 años y la historia escrita hace unos pocos miles de años, algo que solo se ve en la ventana del Cuaternario (2.58 Ma).",
     "reasoning": "En una línea de tiempo proporcional, las mismas distancias representan el mismo tiempo. Unos pocos miles de años son más o menos una millonésima parte de 4,540 millones de años, así que se reducen casi a nada. Acercarse a una ventana más corta extiende el tiempo reciente sin cambiar cuánto duró ningún intervalo."
   },
+  "teacher": {
+    "script": "Pon la Ventana de tiempo en Historia de la Tierra y mueve Más antiguo → presente hasta el extremo más antiguo.\n\nAcércate al presente y luego cambia la Ventana de tiempo a Fanerozoico o Cuaternario.",
+    "pitfalls": [
+      "Lee las fechas numéricas, no el ancho de la marca de un evento, para juzgar su duración.",
+      "Distingue la espiral del tiempo de una columna que muestra el espesor de rocas reales.",
+      "Explica que ampliar una ventana de tiempo cambia la escala de la pantalla sin cambiar cuánto duraron los eventos."
+    ]
+  },
+  "modelNotes": [
+    "La Tierra tiene unos 4,540 millones de años.",
+    "El inicio en 4540 Ma no es la base exacta del Hádico, que la tabla de la ICS sitúa en 4567 Ma.",
+    "El Fanerozoico empieza en 538.8 Ma en la tabla ICS 2026/06.",
+    "La evidencia de vida se remonta al menos a unos 3,500 millones de años, mientras que la historia humana ocupa una parte diminuta de toda la ventana."
+  ],
   "controls": {
     "window": {
       "label": "Ventana de tiempo",

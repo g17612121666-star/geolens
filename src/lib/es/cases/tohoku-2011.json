@@ -1,0 +1,13 @@
+{
+  "title": "El sismo y tsunami de Tōhoku, 2011",
+  "place": "Noreste de Honshu, Japón",
+  "lede": "El 11 de marzo de 2011, un sismo de magnitud 9.1 en el megacabalgamiento de la fosa de Japón levantó el fondo marino y lanzó un tsunami contra la costa del noreste de Japón. Unas 18,000 personas murieron o siguen desaparecidas.",
+  "body": [
+    "En la fosa de Japón, la placa del Pacífico se hunde hacia el oeste bajo el noreste de Japón. La fricción había trabado parte del límite de placas, y en 2011 se deslizó decenas de metros a lo largo de una zona de cientos de kilómetros. El levantamiento repentino del fondo marino elevó toda la columna de agua del océano que tenía encima.",
+    "El tsunami cruzó el océano profundo como una ola baja y rápida, y luego se frenó y creció en aguas poco profundas. En algunas bahías estrechas el agua subió unos 40 m tierra adentro. Usa el modelo de límites de placas para ubicar la zona de subducción, el de los terremotos para comparar las ondas sísmicas y el de tsunamis para ver por qué la ola crece en la costa."
+  ],
+  "exam": {
+    "prompt": "Explica cómo el deslizamiento en el megacabalgamiento de una zona de subducción generó el tsunami de Tōhoku de 2011 y por qué la ola llegó tan alta a la costa.",
+    "hint": "Relaciona las placas trabadas y el deslizamiento repentino con el movimiento vertical del fondo marino, y luego explica el asomeramiento: la ola se frena en aguas poco profundas y su altura aumenta."
+  }
+}

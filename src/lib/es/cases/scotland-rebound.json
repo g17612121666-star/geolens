@@ -1,0 +1,13 @@
+{
+  "title": "La costa de Escocia que se eleva",
+  "place": "Oeste de Escocia",
+  "lede": "Antiguas líneas de costa están hoy varios metros por encima del mar a lo largo de las costas del oeste de Escocia. El terreno todavía se eleva lentamente después de que desapareció el peso del último manto de hielo.",
+  "body": [
+    "Durante la última glaciación, un grueso manto de hielo cubrió Escocia y hundió la corteza en el manto. Cuando el hielo se derritió, el terreno empezó a elevarse de nuevo, pero el manto fluye tan despacio que el rebote continúa hoy, uno o dos milímetros al año en partes del oeste de Escocia.",
+    "Las playas levantadas, con terrazas planas y antiguos acantilados por encima de la orilla actual, registran niveles del mar anteriores respecto a la tierra. En cambio, partes del sur de Inglaterra, más allá del antiguo borde del hielo, se hunden lentamente. Usa el modelo de la isostasia para cargar y descargar un bloque de corteza, y luego compara las playas levantadas con el modelo de glaciares."
+  ],
+  "exam": {
+    "prompt": "Explica cómo las playas levantadas del oeste de Escocia son una evidencia del rebote isostático.",
+    "hint": "Relaciona el peso del manto de hielo con el hundimiento de la corteza, y luego explica cómo el rebote lento después del deshielo elevó antiguas líneas de costa por encima del mar actual."
+  }
+}

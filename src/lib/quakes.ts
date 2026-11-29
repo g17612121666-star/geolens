@@ -1,11 +1,12 @@
 /** Live earthquake data from the USGS Earthquake Hazards Program (public domain, no key). */
+import { msg, type Vars } from "./i18n.ts";
 
 export type FeedId = "4.5_day" | "4.5_week" | "4.5_month" | "significant_month";
 export const FEEDS: { id: FeedId; label: string }[] = [
-  { id: "4.5_day", label: "M4.5+ · past day" },
-  { id: "4.5_week", label: "M4.5+ · past 7 days" },
-  { id: "4.5_month", label: "M4.5+ · past 30 days" },
-  { id: "significant_month", label: "Significant · past 30 days" },
+  { id: "4.5_day", label: msg("M4.5+ · past day") },
+  { id: "4.5_week", label: msg("M4.5+ · past 7 days") },
+  { id: "4.5_month", label: msg("M4.5+ · past 30 days") },
+  { id: "significant_month", label: msg("Significant · past 30 days") },
 ];
 export const feedUrl = (id: FeedId) =>
   `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${id}.geojson`;
@@ -22,7 +23,14 @@ export type Quake = {
   tsunami: boolean;
 };
 
-export class QuakeError extends Error {}
+/** A feed problem to show the reader: English text for t(), with any values it names. */
+export class QuakeError extends Error {
+  vars?: Vars;
+  constructor(message: string, vars?: Vars) {
+    super(message);
+    this.vars = vars;
+  }
+}
 
 type Feature = {
   id?: string;
@@ -40,7 +48,7 @@ type Feature = {
 export function parseFeed(json: unknown): Quake[] {
   const features = (json as { features?: Feature[] })?.features;
   if (!Array.isArray(features))
-    throw new QuakeError("The earthquake feed returned unexpected data.");
+    throw new QuakeError(msg("The earthquake feed returned unexpected data."));
   const out: Quake[] = [];
   for (const f of features) {
     const [lon, lat, depth] = f.geometry?.coordinates ?? [];
@@ -49,7 +57,7 @@ export function parseFeed(json: unknown): Quake[] {
     out.push({
       id: String(f.id ?? `${lat},${lon},${f.properties?.time}`),
       mag: mag as number,
-      place: f.properties?.place ?? "Unnamed location",
+      place: f.properties?.place ?? "",
       time: f.properties?.time ?? 0,
       lat: lat as number,
       lon: lon as number,
@@ -92,11 +100,13 @@ export async function fetchQuakes(id: FeedId, signal?: AbortSignal): Promise<Qua
     response = await fetch(feedUrl(id), { signal });
   } catch {
     throw new QuakeError(
-      "The USGS earthquake feed could not be reached. Check the connection and try again.",
+      msg("The USGS earthquake feed could not be reached. Check the connection and try again."),
     );
   }
   if (!response.ok)
-    throw new QuakeError(`The USGS earthquake feed is unavailable (${response.status}).`);
+    throw new QuakeError(msg("The USGS earthquake feed is unavailable ({status})."), {
+      status: response.status,
+    });
   return parseFeed(await response.json());
 }
 

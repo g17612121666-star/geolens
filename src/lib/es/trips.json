@@ -1,0 +1,426 @@
+{
+  "plate-boundaries": {
+    "title": "Donde se encuentran las placas",
+    "kicker": "Placas y volcanes",
+    "summary": "De una fosa tectónica que se puede recorrer a pie en Islandia hasta el techo del mundo: cómo las placas en movimiento construyen y rompen el terreno.",
+    "stops": [
+      {
+        "title": "Caminar entre dos placas",
+        "place": "Þingvellir, Islandia",
+        "fact": "Islandia está sobre la dorsal mesoatlántica, donde Norteamérica y Eurasia se separan.",
+        "body": "Las placas se separan unos 2 cm al año. El terreno se estira y se agrieta, así que se abren largas fallas y fosas tectónicas a lo ancho de la isla. El magma sube por la abertura y forma corteza nueva; por eso Islandia es tan volcánica.",
+        "labLabel": "Límite divergente en Los límites de placas"
+      },
+      {
+        "title": "Fondo marino nuevo bajo el océano",
+        "place": "Rift de Galápagos, océano Pacífico",
+        "fact": "La mayor parte de la corteza nueva se forma fuera de la vista, a lo largo de dorsales en el fondo del océano.",
+        "body": "En un centro de expansión, la lava brota en el agua de mar fría y se enfría casi al instante en forma de almohadillas redondeadas. A medida que las placas se separan, esta corteza nueva se aleja de la dorsal hacia ambos lados.",
+        "labLabel": "La expansión del fondo oceánico"
+      },
+      {
+        "title": "Un continente que empieza a partirse",
+        "place": "Gran Valle del Rift, Kenia",
+        "fact": "Un rift puede partir un continente: África oriental se está estirando lentamente.",
+        "body": "Al estirarse la corteza, unos bloques se hunden entre fallas y forman un largo valle de rift con volcanes y lagos. Si el estiramiento sigue durante millones de años, el mar puede inundarlo, pero un rift no siempre llega a ser un océano.",
+        "labLabel": "Límite divergente en Los límites de placas"
+      },
+      {
+        "title": "El techo del mundo",
+        "place": "Himalaya, Nepal y China",
+        "fact": "El choque de la India con Asia, que sigue a unos pocos centímetros al año, levantó el Himalaya.",
+        "body": "La corteza continental flota demasiado como para hundirse mucho, así que cuando los dos continentes se encontraron, la corteza se plegó y se engrosó. Las montañas son tan altas porque debajo hay una raíz profunda de corteza ligera.",
+        "labLabel": "Límite convergente en Los límites de placas"
+      },
+      {
+        "title": "Un volcán formado por subducción",
+        "place": "Monte Fuji, Japón",
+        "fact": "Donde una placa oceánica se hunde bajo otra, la fusión por encima de ella alimenta una cadena de volcanes.",
+        "body": "El Fuji es un estratovolcán: capas de lava y ceniza de muchas erupciones formaron su cono empinado y simétrico. El magma viscoso y rico en gases hace que aquí las erupciones sean más explosivas que en Hawái.",
+        "labLabel": "Magma viscoso en Los volcanes"
+      },
+      {
+        "title": "Cuando una zona de subducción se desliza",
+        "place": "Kesennuma, Tōhoku, Japón",
+        "fact": "En 2011, un sismo de magnitud 9 frente a Japón levantó el fondo marino y lanzó un tsunami contra la costa.",
+        "body": "Las placas llevaban siglos trabadas. Cuando se deslizaron, el fondo marino se movió de golpe y empujó hacia arriba toda la columna de agua del océano. La ola era baja mar adentro, pero creció al llegar a las aguas poco profundas cerca de la costa.",
+        "labLabel": "Los tsunamis"
+      },
+      {
+        "title": "Placas que se deslizan una junto a otra",
+        "place": "Carrizo Plain, California",
+        "fact": "A lo largo de la falla de San Andrés, la placa del Pacífico se desplaza hacia el noroeste junto a la de Norteamérica.",
+        "body": "En un límite transformante las placas se mueven de lado, así que la corteza ni se crea ni se destruye. La tensión se acumula y se libera en sismos. Aquí hay pocos volcanes.",
+        "labLabel": "Límite transformante en Los límites de placas"
+      },
+      {
+        "title": "Un volcán lejos de todo límite",
+        "place": "Kīlauea, Hawái",
+        "fact": "Hawái está en medio de la placa del Pacífico, sobre un punto caliente.",
+        "body": "Una pluma de manto caliente asciende bajo la placa en movimiento. Cada volcán crece sobre el punto caliente, luego la placa lo aleja hacia el noroeste y se apaga, dejando una cadena de islas cada vez más antiguas con la distancia.",
+        "labLabel": "Los puntos calientes"
+      }
+    ],
+    "check": {
+      "prompt": "¿En qué tipo de límite de placas se forma corteza nueva?",
+      "choices": [
+        "Donde las placas se separan",
+        "Donde se hunde una placa oceánica",
+        "Donde las placas se deslizan una junto a otra",
+        "Solo sobre un punto caliente"
+      ],
+      "why": "En los límites divergentes, como Islandia y las dorsales oceánicas, el magma sube por la abertura y forma corteza nueva."
+    }
+  },
+  "ice": {
+    "title": "Paisajes de hielo",
+    "kicker": "Glaciares y climas fríos",
+    "summary": "Glaciares de valle, picos afilados, colinas aerodinámicas y suelo helado: cómo el hielo modela el terreno, hoy y en el pasado.",
+    "stops": [
+      {
+        "title": "Un río de hielo",
+        "place": "Glaciar Aletsch, Suiza",
+        "fact": "El hielo de un glaciar fluye cuesta abajo por su propio peso y arrastra rocas a su paso.",
+        "body": "El Aletsch es el glaciar más grande de los Alpes, con más de 20 km de largo. Las franjas oscuras son morrenas centrales: fragmentos de roca de los bordes de dos glaciares que se unieron y ahora fluyen uno junto al otro.",
+        "labLabel": "Glaciar de valle en Relieve glaciar"
+      },
+      {
+        "title": "Hondonadas y crestas",
+        "place": "Glaciar Muldrow, Denali, Alaska",
+        "fact": "El hielo erosiona las hondonadas de las montañas hasta formar circos en forma de sillón y afila las crestas entre ellos.",
+        "body": "La nieve se acumula en hondonadas resguardadas y se convierte en hielo. Al moverse, el hielo arranca y pule la roca de debajo y ahonda la hondonada. Donde dos circos se erosionan espalda con espalda, queda una cresta afilada llamada arista.",
+        "labLabel": "Circos en Relieve glaciar"
+      },
+      {
+        "title": "Un pico piramidal",
+        "place": "Little Matterhorn, Montana",
+        "fact": "Cuando los circos erosionan una cumbre por varios lados, queda un pico piramidal afilado llamado horn.",
+        "body": "Este pico del Parque Nacional Glacier toma su nombre del famoso Cervino (Matterhorn) de los Alpes, que se formó de la misma manera. Los glaciares que lo tallaron casi se han derretido, pero la forma permanece.",
+        "labLabel": "Horns en Relieve glaciar"
+      },
+      {
+        "title": "Colinas que señalan el camino",
+        "place": "Horicon Marsh, Wisconsin",
+        "fact": "Los drumlins son colinas aerodinámicas modeladas bajo un manto de hielo; registran hacia dónde fluyó el hielo.",
+        "body": "Un manto de hielo cubrió esta zona hace unos 20,000 años. Su base moldeó los sedimentos de debajo en miles de colinas bajas con forma de huevo, todas alineadas con la dirección del flujo.",
+        "labLabel": "Relieve glaciar"
+      },
+      {
+        "title": "Roca rota por la helada",
+        "place": "Foel Fras, Gales",
+        "fact": "Las heladas y los deshielos repetidos rompen la roca en bloques angulosos y afilados.",
+        "body": "El agua se filtra en las grietas, se congela y se expande cerca de un 9 %, y separa la roca. En cumbres altas y frías esto deja un campo de bloques sueltos. Los minerales mismos no cambian.",
+        "labLabel": "Hielo en una diaclasa en La meteorización"
+      },
+      {
+        "title": "Patrones en el suelo helado",
+        "place": "Tundra de Noatak, Alaska",
+        "fact": "En el permafrost, el suelo que se agrieta cada invierno forma cuñas de hielo que se unen en polígonos.",
+        "body": "Los inviernos muy fríos hacen que el suelo helado se contraiga y se agriete. En primavera, el agua de deshielo llena las grietas y se congela, añadiendo cada año una delgada vena de hielo. Con los siglos, las cuñas crecen y dibujan una red de polígonos.",
+        "labLabel": "Red de polígonos en Relieve periglaciar"
+      },
+      {
+        "title": "Hielo que mueve el océano",
+        "place": "Mar de Ross, Antártida",
+        "fact": "Cuando el agua de mar se congela, deja la sal atrás, así que el agua de debajo se vuelve más densa y se hunde.",
+        "body": "El hielo marino nuevo se forma como pequeños discos que se van uniendo. El agua fría y salada que queda debajo se hunde hacia el fondo del océano y se extiende hacia el norte, lo que ayuda a impulsar la circulación oceánica global.",
+        "labLabel": "Cinta transportadora termohalina"
+      }
+    ],
+    "check": {
+      "prompt": "¿Qué nos dicen los drumlins cerca de Horicon Marsh?",
+      "choices": [
+        "Dónde los ríos llegaban al mar",
+        "Qué tan profundo es el permafrost",
+        "Hacia dónde fluyó un manto de hielo",
+        "Dónde hizo erupción un volcán"
+      ],
+      "why": "El hielo en movimiento da a los drumlins su forma aerodinámica, así que sus ejes largos se alinean con la dirección del flujo."
+    }
+  },
+  "rivers": {
+    "title": "Del nacimiento al mar",
+    "kicker": "Ríos",
+    "summary": "Cascadas, gargantas, meandros y deltas: sigue las formas que un río construye y erosiona en su camino hacia el mar.",
+    "stops": [
+      {
+        "title": "Una cascada en las colinas",
+        "place": "Cwmorthin, Gales",
+        "fact": "El agua que cae y las piedras que arrastra excavan una poza al pie de una cascada.",
+        "body": "Los ríos de montaña son empinados y erosionan hacia abajo. Donde una roca dura está sobre otra más blanda, se forma un escalón. La roca blanda de abajo se socava, el borde duro se derrumba y la cascada retrocede poco a poco río arriba.",
+        "labLabel": "Cascada y garganta en Erosión fluvial"
+      },
+      {
+        "title": "Un río que cambió de lado",
+        "place": "Garganta del Wutach, Alemania",
+        "fact": "Un río más empinado puede erosionar hacia atrás a través de una divisoria y capturar las cabeceras de otro río.",
+        "body": "El Wutach alto antes desembocaba en el Danubio. Un afluente corto y empinado del Rin erosionó hacia atrás hasta su valle y se llevó su agua. Con una ruta más empinada hacia el mar, el río excavó después esta garganta profunda.",
+        "labLabel": "Después de la captura en Captura fluvial"
+      },
+      {
+        "title": "Un cañón excavado por un río",
+        "place": "Gran Cañón, Arizona",
+        "fact": "El río Colorado ha excavado unos 1.8 km a través de capas de roca.",
+        "body": "A medida que el terreno se elevaba, el río seguía excavando. Por el clima seco, las paredes no se desgastan en laderas suaves, así que las capas duras forman acantilados y las blandas, laderas entre ellos.",
+        "labLabel": "Valles fluviales en Erosión fluvial"
+      },
+      {
+        "title": "Dos ríos se vuelven uno",
+        "place": "Coblenza, Alemania",
+        "fact": "En una confluencia, un afluente se une al río principal, que lleva más adelante el agua de ambas cuencas.",
+        "body": "El Mosela drena parte de Francia, Luxemburgo y Alemania; aquí se une al Rin. Aguas abajo de cada confluencia el río lleva más agua, así que suele ser más ancho y profundo.",
+        "labLabel": "Confluencia en Cuenca hidrográfica"
+      },
+      {
+        "title": "Un río contenido",
+        "place": "Presa Glen Canyon, Arizona",
+        "fact": "Un embalse almacena los caudales altos y los libera después, lo que aplana el pico anual del río.",
+        "body": "Antes de la presa, el deshielo enviaba cada primavera una gran crecida por el Colorado. Ahora el lago Powell almacena esa agua y la presa la libera de forma constante; además retiene los sedimentos que antes llegaban al Gran Cañón.",
+        "labLabel": "Presa en Régimen fluvial"
+      },
+      {
+        "title": "Curvas sobre la llanura de inundación",
+        "place": "Río Ucayali, Perú",
+        "fact": "Los meandros migran: el exterior de cada curva se erosiona mientras el sedimento se acumula en el interior.",
+        "body": "En una llanura de inundación ancha y suave, el río oscila de un lado a otro. Con el tiempo, algunas curvas quedan cortadas y dejan lagos en forma de herradura y cauces antiguos a través de la selva.",
+        "labLabel": "Curva y barra de meandro en Depósito fluvial"
+      },
+      {
+        "title": "Orillas que frenan las inundaciones",
+        "place": "Hannibal, Misuri",
+        "fact": "Las crecidas depositan primero su sedimento más grueso y forman diques naturales a lo largo de las orillas.",
+        "body": "Cuando el Misisipi se desborda, el agua se frena al salir del cauce y deja la arena cerca. La gente ha elevado y reforzado estas orillas hasta convertirlas en diques artificiales para proteger los pueblos.",
+        "labLabel": "Llanura de inundación desbordada en Depósito fluvial"
+      },
+      {
+        "title": "El delta más grande del mundo",
+        "place": "Delta del Ganges y el Brahmaputra, Bangladés",
+        "fact": "Donde un río llega al mar y se frena, deposita su sedimento y forma un delta.",
+        "body": "El Ganges y el Brahmaputra arrastran enormes cargas de sedimento del Himalaya. Repartido por muchos canales ramificados, ha formado una llanura vasta, baja y fértil donde viven decenas de millones de personas, muy expuesta a inundaciones y marejadas ciclónicas.",
+        "labLabel": "Desembocadura en delta en Depósito fluvial"
+      }
+    ],
+    "check": {
+      "prompt": "¿Por qué una cascada se desplaza poco a poco río arriba?",
+      "choices": [
+        "El río fluye más rápido cada año",
+        "La roca más blanda de abajo se socava y el borde se derrumba",
+        "El nivel del mar sube detrás de ella",
+        "El depósito de sedimentos eleva la poza"
+      ],
+      "why": "La poza y las salpicaduras erosionan la roca más blanda bajo el borde duro. El voladizo se derrumba y la cascada retrocede río arriba."
+    }
+  },
+  "coasts": {
+    "title": "Costas en movimiento",
+    "kicker": "Costas y riesgos",
+    "summary": "Farallones, deslizamientos, flechas litorales y marejadas: cómo las olas, las mareas y las tormentas construyen y desgastan la costa.",
+    "stops": [
+      {
+        "title": "Un farallón con agujeros",
+        "place": "Hvítserkur, Islandia",
+        "fact": "Las olas agrandan los puntos débiles hasta formar cuevas y arcos; cuando un arco se derrumba, queda un farallón.",
+        "body": "Hvítserkur es un farallón de basalto en el mar. Las olas ya han abierto huecos a través de su base, así que con el tiempo puede partirse o derrumbarse más.",
+        "labLabel": "Farallón en Costas"
+      },
+      {
+        "title": "Agujas de creta",
+        "place": "Zona de Old Harry Rocks, Purbeck, Dorset",
+        "fact": "Al retroceder los acantilados de creta, dejan farallones y tocones más bajos en el mar.",
+        "body": "La erosión sigue las diaclasas y fallas de la creta. Los cabos se desgastan en cuevas y arcos, luego en farallones y por último en tocones que tal vez solo se ven con la marea baja.",
+        "labLabel": "Tocón en Costas"
+      },
+      {
+        "title": "Acantilados que se deslizan",
+        "place": "Redcliff Point, Dorset",
+        "fact": "Los acantilados de arcilla húmeda pueden romperse por una superficie curva y deslizarse hacia el mar.",
+        "body": "La lluvia empapa el acantilado y eleva la presión del agua en el terreno, lo que lo debilita. El mar retira los escombros del pie, así que el acantilado sigue rompiéndose.",
+        "labLabel": "Los movimientos en masa"
+      },
+      {
+        "title": "Una flecha litoral frente a un estuario",
+        "place": "Spurn Point, East Yorkshire",
+        "fact": "La deriva litoral lleva arena y guijarros a lo largo de la costa y forma una flecha donde la costa cambia de dirección.",
+        "body": "Las olas llegan en ángulo, empujan el sedimento playa arriba y luego lo arrastran en línea recta de vuelta. Paso a paso, avanza a lo largo de la orilla. En la desembocadura del Humber, la deriva continúa mar adentro y forma una flecha de unos 5 km de largo.",
+        "labLabel": "Flecha y bahía en Costas"
+      },
+      {
+        "title": "Una barrera que atrapa arena",
+        "place": "Tallebudgera Creek, Gold Coast, Australia",
+        "fact": "Un espigón frena la arena que se mueve por la playa: la acumula a un lado y deja sin ella al otro.",
+        "body": "Los espigones protegen un tramo de playa, pero la arena que atrapan ya no llega a las playas más adelante, que pueden erosionarse más rápido.",
+        "labLabel": "Espigón en Costas"
+      },
+      {
+        "title": "Una isla unida a tierra",
+        "place": "Giens, cerca de Hyères, Francia",
+        "fact": "Un tómbolo es una barra de arena o guijarros que une una isla con tierra firme.",
+        "body": "Las olas que rodean la isla depositan sedimento en su lado resguardado. En Giens se formaron dos barreras paralelas que encierran una laguna entre ellas.",
+        "labLabel": "Flecha y bahía en Costas"
+      },
+      {
+        "title": "Cuando el mar entra en tierra",
+        "place": "Península de Bolívar, Texas",
+        "fact": "Los vientos fuertes hacia tierra y la presión baja amontonan el agua de mar contra la costa en una marejada ciclónica.",
+        "body": "Durante el huracán Ike, en 2008, la marejada barrió esta península baja y arenosa. Las marejadas son más altas donde el mar es poco profundo, la costa es baja y el viento sopla directo hacia tierra.",
+        "labLabel": "Marejada ciclónica"
+      },
+      {
+        "title": "Contener la marea",
+        "place": "Barrera del Támesis, Londres",
+        "fact": "Unas compuertas móviles pueden cerrarse ante una marejada que sube por un estuario.",
+        "body": "La barrera del Támesis se cierra cuando una marea alta y una marejada del mar del Norte amenazan Londres. Reduce las inundaciones por marea río arriba, pero no puede impedir las inundaciones por lluvias intensas.",
+        "labLabel": "Marejada ciclónica"
+      }
+    ],
+    "check": {
+      "prompt": "¿Qué forma una flecha litoral como Spurn Point?",
+      "choices": [
+        "Los ríos al depositar su carga",
+        "La subida del nivel del mar",
+        "Los glaciares al soltar sedimentos",
+        "La deriva litoral, que lleva sedimento a lo largo de la costa"
+      ],
+      "why": "Las olas que llegan en ángulo mueven el sedimento a lo largo de la orilla; donde la costa cambia de dirección, la deriva sigue y forma una flecha."
+    }
+  },
+  "climate": {
+    "title": "El tiempo y el clima en el mundo",
+    "kicker": "Atmósfera y clima",
+    "summary": "Selva, sabana, desierto, sombras pluviométricas, huracanes y tormentas de polvo: por qué los climas cambian de un lugar a otro.",
+    "stops": [
+      {
+        "title": "Húmedo todo el año",
+        "place": "Bodiman, Camerún",
+        "fact": "Cerca del ecuador, el sol intenso hace subir el aire, así que llueve casi todos los meses.",
+        "body": "El aire cálido y húmedo sube, se enfría y forma nubes altísimas casi todas las tardes. El calor y la lluvia constantes mantienen la selva tropical, que almacena mucho carbono.",
+        "labLabel": "Climas tropicales en Tipos de clima"
+      },
+      {
+        "title": "Una estación húmeda y una seca",
+        "place": "Serengueti, Tanzania",
+        "fact": "La sabana tiene una estación húmeda cuando llega el cinturón de lluvias y una larga estación seca cuando se aleja.",
+        "body": "La franja de aire ascendente cerca del ecuador se desplaza al norte y al sur con las estaciones. Los pastos resisten los meses secos mejor que la mayoría de los árboles, así que el terreno es una pradera abierta con árboles dispersos.",
+        "labLabel": "La circulación de tres celdas"
+      },
+      {
+        "title": "Un desierto junto al mar",
+        "place": "Sossusvlei, desierto del Namib, Namibia",
+        "fact": "El aire que desciende y una corriente fría frente a la costa mantienen muy seco el desierto del Namib.",
+        "body": "El aire que desciende sobre los subtrópicos se calienta y se seca. Frente a la costa, la fría corriente de Benguela enfría el aire de encima, que queda demasiado estable para subir y dar lluvia. El viento amontona la arena en algunas de las dunas más altas de la Tierra.",
+        "labLabel": "Duna barján en Relieve eólico"
+      },
+      {
+        "title": "Húmedo de un lado, seco del otro",
+        "place": "Islas de Hawái",
+        "fact": "Los alisios húmedos suben por las montañas y dejan lluvia en el lado de barlovento, y detrás queda una sombra pluviométrica seca.",
+        "body": "Al subir, el aire se enfría y su vapor de agua se condensa. Al bajar por el otro lado, el aire seco se calienta, así que las laderas de sotavento son pardas y las de barlovento, verdes.",
+        "labLabel": "Sombra pluviométrica"
+      },
+      {
+        "title": "Un muro de nubes",
+        "place": "Cilaos, Reunión",
+        "fact": "Las nubes se forman donde el aire sube por las montañas y desaparecen donde baja y se calienta.",
+        "body": "Este muro de foehn marca el borde de la nube en la cresta de la montaña. Más allá, el aire que desciende se calienta por compresión y la nube se evapora.",
+        "labLabel": "Sombra pluviométrica"
+      },
+      {
+        "title": "Una tormenta con ojo",
+        "place": "Huracán Isabel, océano Atlántico",
+        "fact": "Los ciclones tropicales obtienen su energía del agua cálida del océano.",
+        "body": "El aire gira en espiral hacia la baja presión del centro y sube en un anillo de nubes altísimas, la pared del ojo. En el ojo, el aire desciende y el cielo puede estar casi despejado. Isabel se fotografió desde la Estación Espacial Internacional en 2003.",
+        "labLabel": "Ciclón tropical"
+      },
+      {
+        "title": "Cuando el suelo se voló",
+        "place": "Texas Panhandle, EE. UU.",
+        "fact": "La sequía y el suelo desnudo y arado permitieron que el viento arrancara la capa superficial en el Dust Bowl de la década de 1930.",
+        "body": "Sin raíces ni cubierta vegetal que lo sujetaran, el suelo seco fue levantado por el viento y llevado muy lejos. Hoy, los cultivos de cobertura y las cortinas rompevientos ayudan a proteger los suelos de las llanuras.",
+        "labLabel": "Transporte por viento seco en Erosión del suelo"
+      },
+      {
+        "title": "Nieve que refleja la luz del sol",
+        "place": "Cairngorms, Escocia",
+        "fact": "La nieve fresca refleja la mayor parte de la luz solar que le llega y mantiene frío el suelo.",
+        "body": "Esta capacidad de reflejar se llama albedo. Cuando la nieve y el hielo se derriten, el suelo más oscuro absorbe más luz solar y se calienta más; esa es una razón por la que el Ártico se calienta más rápido que el promedio mundial.",
+        "labLabel": "Albedo alto en El balance de energía de la Tierra"
+      }
+    ],
+    "check": {
+      "prompt": "¿Por qué las laderas de sotavento de Hawái son más secas que las de barlovento?",
+      "choices": [
+        "Están más cerca del mar",
+        "El aire perdió su humedad al subir por las montañas y se calienta al bajar",
+        "La roca volcánica impide que caiga la lluvia",
+        "Los alisios soplan desde el lado de sotavento"
+      ],
+      "why": "El aire que sube se enfría y deja su lluvia en el lado de barlovento; el aire que baja por sotavento es más seco y más cálido."
+    }
+  },
+  "deep-time": {
+    "title": "Leer el tiempo profundo en las rocas",
+    "kicker": "Rocas e historia de la Tierra",
+    "summary": "Discordancias, cabalgamientos, fósiles y perforaciones: cómo los geólogos leen en el campo miles de millones de años de historia de la Tierra.",
+    "stops": [
+      {
+        "title": "La discordancia de Hutton",
+        "place": "Siccar Point, Escocia",
+        "fact": "Una arenisca suavemente inclinada descansa sobre estratos más antiguos casi verticales, lo que registra un enorme hueco en el tiempo.",
+        "body": "Los estratos más antiguos se depositaron horizontales, se plegaron hasta quedar de pie, se desgastaron y luego quedaron cubiertos por sedimentos nuevos. James Hutton visitó el lugar en 1788 y comprendió que una secuencia así necesita lapsos de tiempo inmensos.",
+        "labLabel": "Fanerozoico en El tiempo geológico"
+      },
+      {
+        "title": "Roca antigua sobre roca joven",
+        "place": "Knockan Crag, Escocia",
+        "fact": "En una falla de cabalgamiento, la compresión empuja rocas más antiguas sobre otras más jóvenes.",
+        "body": "Durante la formación de las montañas caledonianas, las rocas fueron empujadas muchos kilómetros hacia el oeste a lo largo del cabalgamiento de Moine. Los geólogos que cartografiaron la zona en la década de 1880 mostraron que un cabalgamiento puede poner rocas más antiguas sobre otras más jóvenes, invirtiendo el orden habitual.",
+        "labLabel": "Falla inversa en Pliegues y fallas"
+      },
+      {
+        "title": "Animales del mar cámbrico",
+        "place": "Monte Stephen, Canadá",
+        "fact": "Estos trilobites vivieron en el mar hace más de 500 millones de años.",
+        "body": "Los fósiles como estos ayudan a los geólogos a relacionar rocas de la misma edad en lugares distintos. Hoy están en lo alto de las Montañas Rocosas, muy por encima del fondo marino donde se formaron.",
+        "labLabel": "Fanerozoico en El tiempo geológico"
+      },
+      {
+        "title": "Plantas que unieron los continentes",
+        "place": "Montes Transantárticos, Antártida",
+        "fact": "Los mismos fósiles de plantas del Pérmico aparecen en la Antártida, la India, África, Sudamérica y Australia.",
+        "body": "Glossopteris no pudo haber cruzado océanos, así que los continentes del sur tuvieron que estar unidos en Gondwana. Esta evidencia ayudó a convencer a los geólogos de que los continentes se mueven.",
+        "labLabel": "Evidencia fósil en La deriva continental"
+      },
+      {
+        "title": "El día en que terminaron los dinosaurios",
+        "place": "Scollard Canyon, Alberta",
+        "fact": "Una capa delgada en la roca marca el final de los dinosaurios, hace unos 66 millones de años.",
+        "body": "Este límite K–Pg aparece en todo el mundo y es rico en iridio, un elemento escaso en la superficie de la Tierra pero común en los asteroides: evidencia de un impacto enorme.",
+        "labLabel": "Fanerozoico en El tiempo geológico"
+      },
+      {
+        "title": "El pozo más profundo jamás perforado",
+        "place": "Península de Kola, Rusia",
+        "fact": "El pozo de Kola llegó a unos 12 km, todavía muy dentro de la corteza continental.",
+        "body": "A esa profundidad la roca estaba a unos 180 °C, mucho más caliente de lo esperado, y la perforación se detuvo. Todo lo que sabemos del interior más profundo viene de las ondas sísmicas, no de muestras.",
+        "labLabel": "El interior de la Tierra"
+      },
+      {
+        "title": "Calor desde abajo",
+        "place": "Grand Prismatic Spring, Yellowstone",
+        "fact": "Las aguas termales de Yellowstone se calientan por un punto caliente bajo la placa norteamericana.",
+        "body": "Al moverse la placa hacia el suroeste sobre el punto caliente, los centros volcánicos más antiguos quedan atrás. El agua subterránea caliente sube en manantiales y géiseres, y los microbios que viven con calor dan a las pozas sus franjas de colores brillantes.",
+        "labLabel": "Yellowstone en Los puntos calientes"
+      }
+    ],
+    "check": {
+      "prompt": "¿Por qué los fósiles de Glossopteris en continentes del sur separados apoyan la deriva continental?",
+      "choices": [
+        "La planta no pudo haber cruzado los océanos que los separan",
+        "Todos los fósiles son más jóvenes que los océanos",
+        "Glossopteris solo crecía en la Antártida",
+        "El viento llevó las semillas de un continente a otro"
+      ],
+      "why": "Una planta terrestre de semillas pesadas no pudo haberse extendido a través de océanos anchos, así que los continentes tuvieron que estar unidos."
+    }
+  }
+}

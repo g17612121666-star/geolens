@@ -1,0 +1,13 @@
+{
+  "title": "El albedo de la nieve en los Cairngorms",
+  "place": "Tierras Altas de Escocia",
+  "lede": "En los Cairngorms, el terreno nevado y el terreno sin nieve reflejan cantidades distintas de luz solar. Su contraste hace visible el papel del albedo en un paisaje conocido.",
+  "body": [
+    "La nieve fresca suele reflejar una fracción de la luz solar mucho mayor que el suelo oscuro expuesto. Cuando cambia la cubierta de nieve, también cambia la fracción de la energía solar que absorbe el paisaje. El efecto depende además de las nubes, del ángulo del Sol y del estado de la nieve.",
+    "En el modelo del balance de energía, mueve el control de albedo de un valor de nieve a un valor de suelo oscuro. Pide a los estudiantes que expliquen el cambio en la energía absorbida antes de hablar de otros factores, como las nubes."
+  ],
+  "exam": {
+    "prompt": "¿Por qué una meseta de los Cairngorms cubierta de nieve calienta el aire menos que una superficie de turba sin nieve, con la misma radiación solar entrante?",
+    "hint": "Con la misma luz solar entrante, un albedo más alto significa más reflexión y menos absorción en la superficie."
+  }
+}

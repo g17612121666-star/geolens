@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { LABS, REALMS } from "@/lib/labs/catalog";
+import { useMemo, useState } from "react";
+import { LABS, REALMS, useLabSummary, useSpanishLabIndex } from "@/lib/labs/catalog";
 import { LAB_SCENES } from "@/labs/registry";
 import { isListed } from "@/lib/labs/status";
 import { headFor } from "@/lib/seo";
@@ -12,10 +12,11 @@ import {
   standardLabel,
   type FrameworkId,
 } from "@/lib/labs/standards";
-import { buildIndex, searchIndex } from "@/lib/site-search";
+import { buildIndex, searchIndex, stemEs } from "@/lib/site-search";
 import { LESSON_PHASES, lessonLink } from "@/lib/teachers/workflow";
 import { labThumbSrc, labThumbSrcSet } from "@/lib/lab-thumbs";
 import { CARD_SIZES } from "@/lib/responsive-image";
+import { useT } from "@/lib/i18n";
 
 type TeacherSearch = {
   q?: string;
@@ -55,8 +56,38 @@ const TEACHER_INDEX = buildIndex(
   ],
 );
 function TeachersIndex() {
+  const t = useT();
+  const summary = useLabSummary();
+  const spanish = useSpanishLabIndex();
   const search = Route.useSearch(),
     navigate = Route.useNavigate();
+  /** "NGSS HS-ESS2-6 · Carbon cycling among Earth's spheres", in the reader's language. */
+  const standardName = (id: string) =>
+    [standardLabel(id), STANDARD_BY_ID[id]?.title && t(STANDARD_BY_ID[id].title)]
+      .filter(Boolean)
+      .join(" · ");
+  // Spanish readers search the Spanish titles, summaries and terms, and the English titles too.
+  const index = useMemo(
+    () =>
+      spanish
+        ? buildIndex(
+            LABS.filter((lab) => LAB_SCENES[lab.slug] && isListed(lab.slug)),
+            (lab) => {
+              const es = spanish[lab.slug];
+              return es
+                ? [
+                    { text: es.title, weight: 6 },
+                    { text: es.objective, weight: 3 },
+                    { text: es.terms.join(" "), weight: 2 },
+                    { text: lab.title, weight: 1 },
+                  ]
+                : [{ text: lab.title, weight: 6 }];
+            },
+            stemEs,
+          )
+        : TEACHER_INDEX,
+    [spanish],
+  );
   const [status, setStatus] = useState("");
   const shipped = LABS.filter((lab) => LAB_SCENES[lab.slug] && isListed(lab.slug));
   const ages = [...new Set(shipped.flatMap((lab) => lab.ages))];
@@ -66,7 +97,7 @@ function TeachersIndex() {
     used.filter((id) => STANDARD_BY_ID[id].framework === search.framework),
   );
   const needle = (search.q ?? "").trim();
-  const filtered = (needle ? searchIndex(TEACHER_INDEX, needle) : shipped).filter(
+  const filtered = (needle ? searchIndex(index, needle) : shipped).filter(
     (lab) =>
       (!search.realm || lab.realm === search.realm) &&
       (!search.age || lab.ages.some((age) => age === search.age)) &&
@@ -80,53 +111,55 @@ function TeachersIndex() {
   async function share() {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setStatus("Selection link copied.");
+      setStatus(t("Selection link copied."));
     } catch {
-      setStatus("Copy the address-bar link to share this selection.");
+      setStatus(t("Copy the address-bar link to share this selection."));
     }
   }
   return (
     <main id="main" className="mx-auto max-w-[1280px] px-5 pb-24 pt-24">
-      <h1 className="max-w-3xl font-display text-4xl text-chalk md:text-5xl">{"Teacher notes"}</h1>
+      <h1 className="max-w-3xl font-display text-4xl text-chalk md:text-5xl">
+        {t("Teacher notes")}
+      </h1>
       <p className="mt-5 max-w-3xl text-lg leading-7 text-mist">
-        {
-          "Lesson notes for every lab: how to run it, discussion prompts, common misconceptions and answers, each with a printable worksheet and a Guided link for students. Everything works without an account."
-        }
+        {t(
+          "Lesson notes for every lab: how to run it, discussion prompts, common misconceptions and answers, each with a printable worksheet and a Guided link for students. Everything works without an account.",
+        )}
       </p>
       <div className="mt-5 flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-white/10 p-4 text-sm text-mist">
         <span>
-          {
-            "Collect work without accounts: every lab ends with a hand-in code, and a Guided link turns a lab into a 15-minute predict, explore and explain activity."
-          }
+          {t(
+            "Collect work without accounts: every lab ends with a hand-in code, and a Guided link turns a lab into a 15-minute predict, explore and explain activity.",
+          )}
         </span>
         <Link to="/teachers/check" className="text-ice hover:underline">
-          {"Check hand-in codes"}
+          {t("Check hand-in codes")}
         </Link>
       </div>
       <p className="mt-4 max-w-3xl text-mist">
-        {"Planning a unit? "}
+        {t("Planning a unit? ")}
         <Link to="/teachers/courses" className="text-ice underline underline-offset-4">
-          {"Courses"}
+          {t("Courses")}
         </Link>
-        {
-          " arranges the labs by NGSS middle and high school, AP Environmental Science, AP Human Geography, and England from KS3 to A level."
-        }
+        {t(
+          " arranges the labs by NGSS middle and high school, AP Environmental Science, AP Human Geography, and England from KS3 to A level.",
+        )}
       </p>
       <ol
         className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4"
-        aria-label={"A lesson in four stages"}
+        aria-label={t("A lesson in four stages")}
       >
         {LESSON_PHASES.map((phase, i) => (
           <li key={phase.name} className="border-t border-glacier/30 py-4">
             <p className="font-mono text-xs text-glacier">0{i + 1}</p>
-            <p className="mt-1 font-display text-xl">{phase.name}</p>
+            <p className="mt-1 font-display text-xl">{t(phase.name)}</p>
             <p className="mt-2 text-sm leading-6 text-mist">
               {
                 [
-                  "Notice a feature and ask a question.",
-                  "Change one variable in the model.",
-                  "Connect the result to a process.",
-                  "Explain the evidence in your own words.",
+                  t("Notice a feature and ask a question."),
+                  t("Change one variable in the model."),
+                  t("Connect the result to a process."),
+                  t("Explain the evidence in your own words."),
                 ][i]
               }
             </p>
@@ -134,50 +167,50 @@ function TeachersIndex() {
         ))}
       </ol>
       <section
-        aria-label={"Find a lesson"}
+        aria-label={t("Find a lesson")}
         className="mt-8 rounded-2xl border border-white/10 bg-white/[.025] p-5"
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <label className="text-sm text-mist">
-            {"Search lessons"}
+            {t("Search lessons")}
             <input
               className={field}
               type="search"
-              placeholder={"Rivers, seasons, plate…"}
+              placeholder={t("Rivers, seasons, plate…")}
               value={search.q ?? ""}
               onChange={(e) => update({ q: e.target.value || undefined })}
             />
           </label>
           <label className="text-sm text-mist">
-            {"Subject"}
+            {t("Subject")}
             <select
               className={field}
               value={search.realm ?? ""}
               onChange={(e) => update({ realm: e.target.value || undefined })}
             >
-              <option value="">{"All subjects"}</option>
+              <option value="">{t("All subjects")}</option>
               {REALMS.map((r) => (
                 <option key={r.slug} value={r.slug}>
-                  {r.title}
+                  {t(r.title)}
                 </option>
               ))}
             </select>
           </label>
           <label className="text-sm text-mist">
-            {"Teaching stage"}
+            {t("Teaching stage")}
             <select
               className={field}
               value={search.age ?? ""}
               onChange={(e) => update({ age: e.target.value || undefined })}
             >
-              <option value="">{"All stages"}</option>
+              <option value="">{t("All stages")}</option>
               {ages.map((age) => (
                 <option key={age}>{age}</option>
               ))}
             </select>
           </label>
           <label className="text-sm text-mist">
-            {"Curriculum"}
+            {t("Curriculum")}
             <select
               className={field}
               value={search.framework ?? ""}
@@ -185,16 +218,16 @@ function TeachersIndex() {
                 update({ framework: e.target.value || undefined, standard: undefined })
               }
             >
-              <option value="">{"All curricula"}</option>
+              <option value="">{t("All curricula")}</option>
               {frameworks.map((f) => (
                 <option key={f} value={f}>
-                  {FRAMEWORK_BY_ID[f as FrameworkId].short}
+                  {t(FRAMEWORK_BY_ID[f as FrameworkId].short)}
                 </option>
               ))}
             </select>
           </label>
           <label className="text-sm text-mist">
-            {"Standard"}
+            {t("Standard")}
             <select
               className={field}
               value={search.standard ?? ""}
@@ -202,11 +235,11 @@ function TeachersIndex() {
               onChange={(e) => update({ standard: e.target.value || undefined })}
             >
               <option value="">
-                {search.framework ? "All standards" : "Choose a curriculum first"}
+                {search.framework ? t("All standards") : t("Choose a curriculum first")}
               </option>
               {standards.map((id) => (
                 <option key={id} value={id}>
-                  {standardText(id)}
+                  {standardName(id)}
                 </option>
               ))}
             </select>
@@ -214,17 +247,16 @@ function TeachersIndex() {
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <p className="mr-auto text-sm text-mist" role="status">
-            {filtered.length} {"of "}
-            {shipped.length} {"lessons"}
+            {t("{shown} of {total} lessons", { shown: filtered.length, total: shipped.length })}
           </p>
           <button className={button} onClick={() => void navigate({ search: {}, replace: true })}>
-            {"Clear filters"}
+            {t("Clear filters")}
           </button>
           <button className={button} onClick={() => void share()}>
-            {"Share selection"}
+            {t("Share selection")}
           </button>
           <Link to="/teachers/standards" className={button}>
-            {"Standards alignment"}
+            {t("Standards alignment")}
           </Link>
         </div>
         <p className="mt-2 text-sm text-mist" aria-live="polite">
@@ -233,7 +265,7 @@ function TeachersIndex() {
       </section>
       {!filtered.length && (
         <p className="mt-10 rounded-xl border border-white/10 p-6 text-mist">
-          {"No lessons match this selection. Clear a filter or try a broader term."}
+          {t("No lessons match this selection. Clear a filter or try a broader term.")}
         </p>
       )}
       <div className="mt-10 space-y-12">
@@ -242,9 +274,11 @@ function TeachersIndex() {
           return labs.length ? (
             <section key={realm.slug} id={`realm-${realm.slug}`}>
               <h2 className="border-b border-white/10 pb-3 font-display text-3xl">
-                {realm.title}
+                {t(realm.title)}
                 <span className="ml-3 align-middle text-sm text-mist">
-                  {labs.length} {labs.length === 1 ? "lesson" : "lessons"}
+                  {labs.length === 1
+                    ? t("{n} lesson", { n: 1 })
+                    : t("{n} lessons", { n: labs.length })}
                 </span>
               </h2>
               <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -279,27 +313,27 @@ function TeachersIndex() {
                           params={{ slug: lab.slug }}
                           className="hover:text-glacier"
                         >
-                          {lab.title}
+                          {summary(lab).title}
                         </Link>
                       </h3>
                       <p className="mt-2 line-clamp-3 text-sm leading-6 text-chalk/90">
-                        {lab.objective}
+                        {summary(lab).objective}
                       </p>
                       <p className="mb-5 mt-4 line-clamp-4 border-l-2 border-glacier/40 pl-4 text-sm leading-6 text-mist">
                         <span className="mb-1 block font-medium text-chalk">
-                          {"Start a discussion"}
+                          {t("Start a discussion")}
                         </span>
-                        {lab.preview}
+                        {summary(lab).preview}
                       </p>
                       <div className="mt-auto flex flex-wrap gap-2">
                         <Link to="/teachers/$slug" params={{ slug: lab.slug }} className={button}>
-                          {"Open teacher notes"}
+                          {t("Open teacher notes")}
                         </Link>
                         <a
                           href={lessonLink(lab)}
                           className={`${button} border-glacier/30 bg-glacier/10`}
                         >
-                          {"Open in projector view"}
+                          {t("Open in projector view")}
                         </a>
                       </div>
                     </div>

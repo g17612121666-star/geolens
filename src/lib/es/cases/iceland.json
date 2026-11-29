@@ -1,0 +1,13 @@
+{
+  "title": "Islandia y el Eyjafjallajökull",
+  "place": "Dorsal mesoatlántica",
+  "lede": "Islandia deja ver sobre el nivel del mar un límite de placas en expansión. Sus rifts y volcanes permiten relacionar el estiramiento de la corteza con el magma que sube desde el manto.",
+  "body": [
+    "La dorsal mesoatlántica cruza Islandia, donde las placas norteamericana y euroasiática se separan. El estiramiento produce fallas y fisuras, mientras el material del manto que sube se funde en parte al bajar la presión. Una pluma del manto bajo Islandia aporta magma adicional; por eso hay tanta actividad volcánica.",
+    "La lava basáltica es común, pero no todas las erupciones de Islandia se comportan igual. La composición del magma, su contenido de gas y el contacto con el hielo o el agua influyen en lo explosiva que es una erupción. Compara un modelo de límite divergente con un modelo de volcán antes de hablar de una erupción concreta."
+  ],
+  "exam": {
+    "prompt": "Explica por qué Islandia tiene tanto erupciones fisurales basálticas tranquilas como, de vez en cuando, erupciones explosivas ricas en ceniza, como la del Eyjafjallajökull en 2010.",
+    "hint": "Explica el límite divergente y el ascenso del manto, y luego considera cómo la composición del magma y su contacto con el hielo pueden cambiar el tipo de erupción."
+  }
+}

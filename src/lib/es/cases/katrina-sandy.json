@@ -1,0 +1,14 @@
+{
+  "title": "Katrina y Sandy",
+  "place": "Nueva Orleans y la ensenada de Nueva York",
+  "lede": "Katrina y Sandy azotaron costas distintas, pero ambas muestran cómo los vientos de una tormenta pueden elevar el mar. La forma de la costa, las mareas y las defensas influyeron en las inundaciones que siguieron.",
+  "body": [
+    "La marejada ciclónica es la subida del nivel del mar por encima de la marea prevista, causada sobre todo por el viento que empuja el agua hacia tierra y en parte por la baja presión del aire. El nivel del agua en la costa también depende de las olas, del momento de la marea alta y de la forma y la profundidad de la costa, así que la categoría del viento de una tormenta no basta para describir la amenaza de inundación.",
+    "Katrina (2005) inundó Nueva Orleans; Sandy (2012) inundó partes de Nueva York y Nueva Jersey después de perder sus características tropicales justo antes de tocar tierra. Usa el modelo de marejada ciclónica para ver cómo el viento y la profundidad de la plataforma cambian la marejada, pero estudia cada caso en su propio contexto."
+  ],
+  "exam": {
+    "prompt": "Explica por qué la inundación de Nueva Orleans durante el huracán Katrina no se explica solo con la categoría del viento de la tormenta.",
+    "hint": "Separa la marejada ciclónica, las olas y la marea, y luego explica cómo el agua costera poco profunda, el terreno bajo y las defensas que fallaron aumentaron la inundación."
+  },
+  "also": "Ensenada de Nueva York (Sandy)"
+}

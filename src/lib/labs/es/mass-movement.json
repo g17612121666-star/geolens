@@ -127,6 +127,18 @@
     "evidence": "El factor de seguridad inicial es mayor que 1. Al subir la Presión de poros, baja; cuando cae por debajo de 1, Reproducir muestra el deslizamiento girando sobre su superficie de cizalla curva, con la cabeza hundiéndose y el pie empujado hacia fuera.",
     "reasoning": "La fricción depende de cuánto se aprietan los granos del suelo entre sí. La presión del agua en los poros separa los granos y reduce este esfuerzo efectivo, mientras el peso que impulsa el deslizamiento casi no cambia. Cuando la resistencia cae por debajo de la fuerza que impulsa, la ladera falla."
   },
+  "teacher": {
+    "script": "Encuentra la corona, la superficie de cizalla curva y el pie. Lee el factor de seguridad inicial y luego abre Cómo leer estos resultados para ver los valores de resistencia del suelo.\n\nAumenta la Presión de poros y explica por qué baja la resistencia al disminuir el esfuerzo efectivo. Cuando el factor de seguridad baje de 1, pulsa Reproducir para ver girar el deslizamiento.",
+    "pitfalls": [
+      "Ten en cuenta juntos el material de la ladera, la gravedad y la presión del agua, en lugar de atribuir cada rotura de ladera a la erosión de las olas.",
+      "Distingue un desprendimiento de rocas de un deslizamiento o un flujo describiendo cómo se mueve el material.",
+      "Explica cómo la saturación puede reducir la estabilidad de una ladera, incluso en laderas que no están junto al mar."
+    ]
+  },
+  "modelNotes": [
+    "Un cálculo de Bishop simplificado divide la masa deslizante inicial en 160 rebanadas verticales.",
+    "La cohesión efectiva es de 2 kPa, el ángulo de fricción de 15° y el peso unitario del suelo de 20 kN/m³."
+  ],
   "controls": {
     "rain": {
       "label": "Presión de poros"

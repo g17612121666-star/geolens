@@ -8,12 +8,15 @@ import { TeacherFlow } from "@/components/home/teacher-flow";
 import { TodayCards } from "@/components/home/today-cards";
 import { CASE_SUMMARIES } from "@/lib/case-index";
 import { watchInkTop } from "@/lib/ink-header";
-import { LAB_BY_SLUG, LABS, loadLab } from "@/lib/labs/catalog";
+import { LAB_BY_SLUG, LABS, loadLab, useLabSummary } from "@/lib/labs/catalog";
+import { useT } from "@/lib/i18n";
 import { labThumbSrc } from "@/lib/lab-thumbs";
 import { caseCard } from "@/lib/photo-cards";
 import { useRecentLabs } from "@/lib/recent-labs";
 import { photoSrcSet } from "@/lib/responsive-image";
 import { headFor } from "@/lib/seo";
+import { useCaseSummary } from "@/lib/cases-es";
+import { usePhotoText } from "@/lib/photos-es";
 
 /** The lab whose Guided flow the teacher section shows. */
 const EXAMPLE_LAB = "glaciers";
@@ -39,6 +42,7 @@ const card = "zoom-card group overflow-hidden rounded-[10px] border border-white
 
 function Home() {
   const { example } = Route.useLoaderData();
+  const t = useT();
   useEffect(watchInkTop, []);
   return (
     <main id="main">
@@ -46,27 +50,30 @@ function Home() {
         <div className="mx-auto grid max-w-[1280px] items-center gap-x-10 gap-y-2 px-5 pb-4 pt-24 md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] md:pb-8 md:pt-20">
           <div>
             <h1 className="max-w-[15ch] font-display text-[2.7rem] leading-[1.04] tracking-[-0.015em] text-chalk sm:text-[3.4rem] lg:text-[4.15rem]">
-              3D labs for Earth science and geography
+              {t("3D labs for Earth science and geography")}
             </h1>
             <p className="mt-6 max-w-[34rem] text-lg leading-8 text-mist">
-              {`${LABS.length} models you can turn and change, from plate boundaries to hurricanes. Each lab has steps for students, five check questions, a printable worksheet and teacher notes aligned to NGSS, AP and GCSE. Free to use, with no accounts or ads.`}
+              {t(
+                "{count} models you can turn and change, from plate boundaries to hurricanes. Each lab has steps for students, five check questions, a printable worksheet and teacher notes aligned to NGSS, AP and GCSE. Free to use, with no accounts or ads.",
+                { count: LABS.length },
+              )}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link
                 to="/explore"
                 className="inline-flex min-h-12 items-center rounded-md bg-glacier px-6 font-medium text-void hover:bg-glacier/90"
               >
-                Browse the labs
+                {t("Browse the labs")}
               </Link>
               <Link to="/teachers/courses" className={`min-h-11 py-2.5 font-medium ${link}`}>
-                Courses for teachers
+                {t("Courses for teachers")}
               </Link>
             </div>
           </div>
           <figure className="mx-auto w-full max-w-[24rem] md:max-w-[35rem]">
             <HomeHero />
             <figcaption className="mt-1 text-center text-sm text-mist">
-              Drag to turn the globe. The clouds are illustrative, not today’s weather.
+              {t("Drag to turn the globe. The clouds are illustrative, not today’s weather.")}
             </figcaption>
           </figure>
         </div>
@@ -83,19 +90,22 @@ function Home() {
 }
 
 function CaseStudies() {
+  const t = useT();
+  const pt = usePhotoText();
+  const local = useCaseSummary();
   const [lead, ...rest] = FEATURED.flatMap((slug) => {
     const c = CASE_SUMMARIES.find((x) => x.slug === slug);
-    return c ? [{ ...c, photo: caseCard(slug) }] : [];
+    return c ? [{ ...local(c), photo: caseCard(slug) }] : [];
   });
   if (!lead) return null;
   return (
     <section aria-labelledby="cases-heading" className="mx-auto max-w-[1280px] px-5 pt-20 md:pt-28">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h2 id="cases-heading" className="font-display text-3xl text-chalk md:text-[2.5rem]">
-          Case studies
+          {t("Case studies")}
         </h2>
         <Link to="/explore" search={{ kind: "cases" }} className={`text-sm ${link}`}>
-          {`All ${CASE_SUMMARIES.length} case studies`}
+          {t("All {count} case studies", { count: CASE_SUMMARIES.length })}
         </Link>
       </div>
       <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
@@ -108,7 +118,8 @@ function CaseStudies() {
                 sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
                 loading="lazy"
                 decoding="async"
-                alt={lead.photo.alt}
+                alt={pt.photo(lead.photo.alt)}
+                lang={pt.lang(lead.photo.alt)}
                 className="zoom-img aspect-[16/10] w-full object-cover"
               />
             </span>
@@ -137,7 +148,8 @@ function CaseStudies() {
                       sizes="192px"
                       loading="lazy"
                       decoding="async"
-                      alt={c.photo.alt}
+                      alt={pt.photo(c.photo.alt)}
+                      lang={pt.lang(c.photo.alt)}
                       className="zoom-img absolute inset-0 size-full object-cover"
                     />
                   </span>
@@ -160,18 +172,21 @@ function CaseStudies() {
 
 /** Labs this browser opened recently; nothing is stored anywhere else. */
 function RecentLabs() {
+  const t = useT();
+  const summary = useLabSummary();
   const [slugs, forget] = useRecentLabs();
   const labs = slugs
     .map((s) => LAB_BY_SLUG[s])
     .filter(Boolean)
-    .slice(0, 3);
+    .slice(0, 3)
+    .map(summary);
   if (labs.length === 0) return null;
   return (
     <section aria-labelledby="recent-labs" className="ink-band" data-ink-top="">
       <div className="mx-auto max-w-[1280px] px-5">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 py-4">
           <h2 id="recent-labs" className="text-sm font-semibold text-chalk">
-            Continue where you left off
+            {t("Continue where you left off")}
           </h2>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {labs.map((lab) => (
@@ -200,7 +215,7 @@ function RecentLabs() {
             onClick={forget}
             className="min-h-11 text-sm text-mist underline-offset-4 hover:text-chalk hover:underline"
           >
-            Clear
+            {t("Clear")}
           </button>
         </div>
       </div>

@@ -21,6 +21,8 @@ import { fmtLatLon, haversineKm } from "@/lib/geo";
 import { sphericalAreaKm2, geodesicCoordinates } from "@/lib/map-measure";
 import { headFor } from "@/lib/seo";
 import { nightPolygon, subsolarPoint } from "@/lib/solar";
+import { msg, useLang, useT } from "@/lib/i18n";
+import { useLocalAtlas } from "@/lib/atlas-es";
 
 export const Route = createFileRoute("/tools/map")({
   component: MapStudio,
@@ -84,7 +86,26 @@ const LAYER_OFF: Layers = {
   night: false,
 };
 
+/** An overlay's names and notes in the reader's language (all listed in i18n-es.ts). */
+function localizeOverlay<T extends { features: unknown[] }>(fc: T, t: (text: string) => string): T {
+  return {
+    ...fc,
+    features: (fc.features as { properties: Record<string, string> }[]).map((f) => ({
+      ...f,
+      properties: {
+        ...f.properties,
+        ...(f.properties.name && { name: t(f.properties.name) }),
+        ...(f.properties.title && { title: t(f.properties.title) }),
+        ...(f.properties.note && { note: t(f.properties.note) }),
+      },
+    })),
+  };
+}
+
 function MapStudio() {
+  const t = useT();
+  const lang = useLang();
+  const local = useLocalAtlas();
   const [baseMap, setBaseMap] = useState<BaseMap>("vector");
   const [layers, setLayers] = useState<Layers>(LAYER_OFF);
   const [center, setCenter] = useState<[number, number]>([10, 20]);
@@ -206,9 +227,9 @@ function MapStudio() {
     window.history.replaceState(null, "", url);
     try {
       await navigator.clipboard.writeText(url);
-      setNotice("View link copied, including layers and both panes.");
+      setNotice(t("View link copied, including layers and both panes."));
     } catch {
-      setNotice("Your view is saved in the address bar. Copy that link.");
+      setNotice(t("Your view is saved in the address bar. Copy that link."));
     }
   }
   const [cursor, setCursor] = useState<{ lat: number; lon: number } | null>(null);
@@ -262,11 +283,29 @@ function MapStudio() {
         opacity,
       });
     if (layers.rivers)
-      o.push({ id: "rivers", data: RIVERS, color: "#7FD4FF", width: 2.2, opacity });
+      o.push({
+        id: "rivers",
+        data: localizeOverlay(RIVERS, t),
+        color: "#7FD4FF",
+        width: 2.2,
+        opacity,
+      });
     if (layers.basins)
-      o.push({ id: "basins", data: BASINS, color: "#7c9a6a", width: 1.6, opacity });
+      o.push({
+        id: "basins",
+        data: localizeOverlay(BASINS, t),
+        color: "#7c9a6a",
+        width: 1.6,
+        opacity,
+      });
     if (layers.currents)
-      o.push({ id: "currents", data: CURRENTS, color: "#7FD4FF", width: 2.4, opacity });
+      o.push({
+        id: "currents",
+        data: localizeOverlay(CURRENTS, t),
+        color: "#7FD4FF",
+        width: 2.4,
+        opacity,
+      });
     if (layers.trenches && dataset)
       o.push({
         id: "trenches",
@@ -292,7 +331,13 @@ function MapStudio() {
         opacity,
       });
     if (layers.arrows)
-      o.push({ id: "arrows", data: PLATE_ARROWS, color: "#E8B86D", width: 2.6, opacity });
+      o.push({
+        id: "arrows",
+        data: localizeOverlay(PLATE_ARROWS, t),
+        color: "#E8B86D",
+        width: 2.6,
+        opacity,
+      });
     if (layers.plates && dataset)
       o.push({
         id: "plates",
@@ -306,18 +351,36 @@ function MapStudio() {
     if (layers.settlements)
       o.push({
         id: "towns",
-        data: SETTLEMENTS,
+        data: localizeOverlay(SETTLEMENTS, t),
         color: "#E8B86D",
         circle: true,
         ranked: true,
         opacity,
       });
     if (layers.climate)
-      o.push({ id: "koppen", data: KOPPEN, color: "#3EE0C6", circle: true, opacity });
+      o.push({
+        id: "koppen",
+        data: localizeOverlay(KOPPEN, t),
+        color: "#3EE0C6",
+        circle: true,
+        opacity,
+      });
     if (layers.volcanoes)
-      o.push({ id: "volcanoes", data: VOLCANOES, color: "#FF6A3D", circle: true, opacity });
+      o.push({
+        id: "volcanoes",
+        data: localizeOverlay(VOLCANOES, t),
+        color: "#FF6A3D",
+        circle: true,
+        opacity,
+      });
     if (layers.quakes)
-      o.push({ id: "quakes", data: QUAKES, color: "#E8B86D", circle: true, opacity });
+      o.push({
+        id: "quakes",
+        data: localizeOverlay(QUAKES, t),
+        color: "#E8B86D",
+        circle: true,
+        opacity,
+      });
     if (path.length > 1) {
       const coords = geodesicCoordinates(path, measuring === "area");
       const data = {
@@ -326,9 +389,9 @@ function MapStudio() {
           {
             type: "Feature",
             properties: {
-              name: measuring === "area" ? "Measured area" : "Measured path",
+              name: measuring === "area" ? t("Measured area") : t("Measured path"),
               kind: "measure",
-              note: "Classroom measure. Great-circle km.",
+              note: t("Classroom measure. Great-circle km."),
             },
             geometry:
               measuring === "area" && path.length > 2
@@ -347,53 +410,68 @@ function MapStudio() {
       });
     }
     return o;
-  }, [layers, opacity, path, measuring, dataset, now]);
+  }, [layers, opacity, path, measuring, dataset, now, t]);
 
+  // Places match by their English and their translated names, and show in the reader's language.
   const searchHits = useMemo(() => {
     const needle = q.trim().toLowerCase();
     if (needle.length < 2) return [];
-    const fromAtlas = ATLAS.filter((p) =>
-      `${p.name} ${p.capital} ${p.hook} ${(p.alias ?? []).join(" ")}`
-        .toLowerCase()
-        .includes(needle),
-    ).slice(0, 6);
-    const fromPoi = SEARCH_POI.filter((p) => p.name.toLowerCase().includes(needle));
-    const fromTeach = TEACHING_PRESETS.filter((p) => p.name.toLowerCase().includes(needle));
+    const has = (...texts: string[]) => texts.join(" ").toLowerCase().includes(needle);
+    const fromAtlas = ATLAS.filter((p) => {
+      const s = local.place(p);
+      return has(p.name, p.capital, p.hook, ...(p.alias ?? []), s.name, s.capital);
+    })
+      .slice(0, 6)
+      .map(local.place);
+    const fromPoi = SEARCH_POI.filter((p) => has(p.name, t(p.name)));
+    const fromTeach = TEACHING_PRESETS.filter((p) => has(p.name, t(p.name)));
     return [
       ...fromTeach.map((p) => ({
-        name: p.name,
+        name: t(p.name),
         lat: p.lat,
         lon: p.lon,
         zoom: p.zoom,
-        note: p.note,
+        note: t(p.note),
       })),
-      ...fromPoi.map((p) => ({ name: p.name, lat: p.lat, lon: p.lon, zoom: p.zoom, note: p.note })),
+      ...fromPoi.map((p) => ({
+        name: t(p.name),
+        lat: p.lat,
+        lon: p.lon,
+        zoom: p.zoom,
+        note: t(p.note),
+      })),
       ...fromAtlas.map((p) => ({
-        name: `${p.name} · ${p.capital}`,
+        name: p.capital === "—" ? p.name : `${p.name} · ${p.capital}`,
         lat: p.lat,
         lon: p.lon,
         zoom: p.kind === "country" ? 4 : 7,
         note: p.hook,
       })),
     ].slice(0, 10);
-  }, [q]);
+  }, [q, t, local]);
 
   function go(lat: number, lon: number, z = 5, name = "", note = "") {
     setCenter([lon, lat]);
     setZoom(z);
     const near = nearestAtlasPlace(lat, lon, 4);
+    const nearName = near ? local.place(near).name : "";
     setLand({
       lat,
       lon,
-      name: name || near?.name || "Dropped point",
+      name: name || nearName || t("Dropped point"),
       notes: note
         ? [note]
         : near
           ? [
-              `Use the layers to investigate the relief, climate and plate setting around ${near.name}.`,
+              t(
+                "Use the layers to investigate the relief, climate and plate setting around {place}.",
+                {
+                  place: nearName,
+                },
+              ),
             ]
-          : ["Click a location or a mapped feature to investigate its surroundings."],
-      kind: near ? atlasKindLabel(near.kind) : "Locator",
+          : [t("Click a location or a mapped feature to investigate its surroundings.")],
+      kind: near ? t(atlasKindLabel(near.kind)) : t("Locator"),
     });
     setHit(null);
   }
@@ -404,18 +482,26 @@ function MapStudio() {
       return;
     }
     const near = nearestAtlasPlace(c.lat, c.lon);
+    const nearName = near ? local.place(near).name : "";
     setLand({
       lat: c.lat,
       lon: c.lon,
-      name: near ? `Near ${near.name} (reference point)` : "Dropped point",
+      name: near ? t("Near {place} (reference point)", { place: nearName }) : t("Dropped point"),
       notes: near
         ? [
-            `Use the layers to investigate the relief, climate and plate setting around ${near.name}.`,
+            t(
+              "Use the layers to investigate the relief, climate and plate setting around {place}.",
+              {
+                place: nearName,
+              },
+            ),
           ]
         : [
-            "There is no Atlas reference point within about 400 km. Use the map layers to investigate this location.",
+            t(
+              "There is no Atlas reference point within about 400 km. Use the map layers to investigate this location.",
+            ),
           ],
-      kind: near ? atlasKindLabel(near.kind) : "Locator",
+      kind: near ? t(atlasKindLabel(near.kind)) : t("Locator"),
     });
     if (pane === "b") {
       setCenterB([c.lon, c.lat]);
@@ -445,31 +531,31 @@ function MapStudio() {
         projector ? "max-w-[1600px] text-lg" : "max-w-[1280px]",
       )}
     >
-      <p className="section-label">{"Tools"}</p>
-      <h1 className="mt-3 font-display text-4xl">{"World map studio"}</h1>
+      <p className="section-label">{t("Tools")}</p>
+      <h1 className="mt-3 font-display text-4xl">{t("World map studio")}</h1>
       <p className="mt-4 max-w-2xl text-mist">
-        {
-          "Explore coastlines, relief and ocean depth, then compare them with plate boundaries or climate. Choose a teaching example, inspect a feature or measure between places. Earthquake markers show selected past events."
-        }
+        {t(
+          "Explore coastlines, relief and ocean depth, then compare them with plate boundaries or climate. Choose a teaching example, inspect a feature or measure between places. Earthquake markers show selected past events.",
+        )}
       </p>
       <p className="mt-2 text-sm text-mist">
-        {"Also:"}{" "}
+        {t("Also:")}{" "}
         <Link to="/tools/live-weather" className="text-ice hover:underline">
-          {"Live weather"}
+          {t("Live weather")}
         </Link>
         {" · "}
         <Link to="/atlas" className="text-ice hover:underline">
-          {"Atlas"}
+          {t("Atlas")}
         </Link>
       </p>
 
-      <section aria-label={"Classroom presets"} className="mt-6 flex flex-wrap gap-2">
+      <section aria-label={t("Classroom presets")} className="mt-6 flex flex-wrap gap-2">
         {(
           [
-            ["tectonics", "Plate margins"],
-            ["water", "Water and relief"],
-            ["climate", "Climate examples"],
-            ["blank", "Blank classroom map"],
+            ["tectonics", msg("Plate margins")],
+            ["water", msg("Water and relief")],
+            ["climate", msg("Climate examples")],
+            ["blank", msg("Blank classroom map")],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -477,7 +563,7 @@ function MapStudio() {
             className="min-h-11 rounded-full border border-glacier/30 bg-glacier/5 px-4 text-sm hover:bg-glacier/15"
             onClick={() => preset(id)}
           >
-            {label}
+            {t(label)}
           </button>
         ))}
       </section>
@@ -486,71 +572,87 @@ function MapStudio() {
       </p>
       <details className="mt-4 rounded-2xl border border-white/10 p-4">
         <summary className="min-h-11 cursor-pointer text-sm text-mist">
-          {"Basemap and optional teaching layers"}
+          {t("Basemap and optional teaching layers")}
         </summary>
-        <p className="section-label mt-3 mb-3">{"Basemap"}</p>
+        <p className="section-label mt-3 mb-3">{t("Basemap")}</p>
         <div className="flex flex-wrap gap-2">
           {(
             [
-              ["vector", "Vector coast"],
-              ["relief", "Relief hillshade"],
-              ["political", "Political outlines"],
-              ["bathymetry", "Bathymetry"],
+              ["vector", msg("Vector coast")],
+              ["relief", msg("Relief hillshade")],
+              ["political", msg("Political outlines")],
+              ["bathymetry", msg("Bathymetry")],
             ] as const
           ).map(([id, label]) => (
-            <Toggle key={id} on={baseMap === id} set={() => setBaseMap(id)} label={label} />
+            <Toggle key={id} on={baseMap === id} set={() => setBaseMap(id)} label={t(label)} />
           ))}
         </div>
 
-        <p className="section-label mt-6 mb-3">{"Layers"}</p>
+        <p className="section-label mt-6 mb-3">{t("Layers")}</p>
         <div className="flex flex-wrap gap-2">
-          <Toggle on={layers.rivers} set={(v) => setLayer("rivers", v)} label={"Rivers"} />
-          <Toggle on={layers.basins} set={(v) => setLayer("basins", v)} label={"Basin sketches"} />
+          <Toggle on={layers.rivers} set={(v) => setLayer("rivers", v)} label={t("Rivers")} />
+          <Toggle
+            on={layers.basins}
+            set={(v) => setLayer("basins", v)}
+            label={t("Basin sketches")}
+          />
           <Toggle
             on={layers.settlements}
             set={(v) => setLayer("settlements", v)}
-            label={"Settlements"}
+            label={t("Settlements")}
           />
-          <Toggle on={layers.borders} set={(v) => setLayer("borders", v)} label={"Borders"} />
+          <Toggle on={layers.borders} set={(v) => setLayer("borders", v)} label={t("Borders")} />
           <Toggle
             on={layers.plates}
             set={(v) => setLayer("plates", v)}
-            label={"Plate boundaries"}
+            label={t("Plate boundaries")}
           />
           <Toggle
             on={layers.plateFill}
             set={(v) => setLayer("plateFill", v)}
-            label={"Plate polygons"}
+            label={t("Plate polygons")}
           />
-          <Toggle on={layers.arrows} set={(v) => setLayer("arrows", v)} label={"Motion sketches"} />
+          <Toggle
+            on={layers.arrows}
+            set={(v) => setLayer("arrows", v)}
+            label={t("Motion sketches")}
+          />
           <Toggle
             on={layers.night}
             set={(v) => setLayer("night", v)}
-            label={"Day and night (now)"}
+            label={t("Day and night (now)")}
           />
-          <Toggle on={layers.trenches} set={(v) => setLayer("trenches", v)} label={"Trenches"} />
-          <Toggle on={layers.ridges} set={(v) => setLayer("ridges", v)} label={"Ridges"} />
-          <Toggle on={layers.volcanoes} set={(v) => setLayer("volcanoes", v)} label={"Volcanoes"} />
+          <Toggle on={layers.trenches} set={(v) => setLayer("trenches", v)} label={t("Trenches")} />
+          <Toggle on={layers.ridges} set={(v) => setLayer("ridges", v)} label={t("Ridges")} />
+          <Toggle
+            on={layers.volcanoes}
+            set={(v) => setLayer("volcanoes", v)}
+            label={t("Volcanoes")}
+          />
           <Toggle
             on={layers.quakes}
             set={(v) => setLayer("quakes", v)}
-            label={"Historical earthquakes"}
+            label={t("Historical earthquakes")}
           />
           <Toggle
             on={layers.currents}
             set={(v) => setLayer("currents", v)}
-            label={"Current paths"}
+            label={t("Current paths")}
           />
           <Toggle
             on={layers.climate}
             set={(v) => setLayer("climate", v)}
-            label={"Köppen examples"}
+            label={t("Köppen examples")}
           />
-          <Toggle on={layers.graticule} set={(v) => setLayer("graticule", v)} label={"Graticule"} />
+          <Toggle
+            on={layers.graticule}
+            set={(v) => setLayer("graticule", v)}
+            label={t("Graticule")}
+          />
         </div>
 
         <label className="mt-4 flex max-w-xs items-center gap-3 text-sm text-mist">
-          {"Overlay opacity"}
+          {t("Overlay opacity")}
           <input
             type="range"
             min={0.25}
@@ -563,7 +665,7 @@ function MapStudio() {
           <span className="font-mono text-xs">{Math.round(opacity * 100)}%</span>
         </label>
       </details>
-      <p className="section-label mt-6 mb-3">{"Classroom"}</p>
+      <p className="section-label mt-6 mb-3">{t("Classroom")}</p>
       <div className="flex flex-wrap gap-2">
         <Toggle
           on={measuring === "line"}
@@ -571,7 +673,7 @@ function MapStudio() {
             setMeasuring(v ? "line" : "off");
             setPath([]);
           }}
-          label={"Measure km"}
+          label={t("Measure km")}
         />
         <Toggle
           on={measuring === "area"}
@@ -579,16 +681,16 @@ function MapStudio() {
             setMeasuring(v ? "area" : "off");
             setPath([]);
           }}
-          label={"Measure km²"}
+          label={t("Measure km²")}
         />
-        <Toggle on={split} set={setSplit} label={"Split view"} />
-        <Toggle on={projector} set={setProjector} label={"Projector"} />
+        <Toggle on={split} set={setSplit} label={t("Split view")} />
+        <Toggle on={projector} set={setProjector} label={t("Projector")} />
         <button
           type="button"
           onClick={copyView}
           className="min-h-11 rounded-full border border-white/10 px-3.5 text-sm text-mist hover:text-chalk"
         >
-          {"Copy view link"}
+          {t("Copy view link")}
         </button>
         <button
           type="button"
@@ -607,23 +709,23 @@ function MapStudio() {
           }}
           className="min-h-11 rounded-full border border-white/10 px-3.5 text-sm text-mist hover:text-chalk"
         >
-          {"Reset view"}
+          {t("Reset view")}
         </button>
       </div>
 
       <details className="mt-4">
         <summary className="min-h-11 cursor-pointer text-sm text-mist">
-          {"Jump to a city or case-study place"}
+          {t("Jump to a city or case-study place")}
         </summary>
         <div className="mt-2 flex flex-wrap gap-2">
           {CITY_PRESETS.map((p) => (
             <button
               key={p.name}
               type="button"
-              onClick={() => go(p.lat, p.lon, p.zoom, p.name, "")}
+              onClick={() => go(p.lat, p.lon, p.zoom, t(p.name), "")}
               className="min-h-11 rounded-full border border-white/10 bg-white/6 px-3 text-sm text-chalk hover:bg-white/10"
             >
-              {p.name}
+              {t(p.name)}
             </button>
           ))}
         </div>
@@ -632,20 +734,20 @@ function MapStudio() {
             <button
               key={p.name}
               type="button"
-              onClick={() => go(p.lat, p.lon, p.zoom, p.name, p.note)}
+              onClick={() => go(p.lat, p.lon, p.zoom, t(p.name), t(p.note))}
               className="min-h-11 rounded-full border border-white/10 px-3 text-sm text-mist hover:bg-white/10 hover:text-chalk"
             >
-              {p.name}
+              {t(p.name)}
             </button>
           ))}
         </div>
 
         <label className="relative mt-4 block max-w-md">
-          <span className="sr-only">{"Search places"}</span>
+          <span className="sr-only">{t("Search places")}</span>
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={"Holderness, Himalaya, San Andreas, Shanghai…"}
+            placeholder={t("Holderness, Himalaya, San Andreas, Shanghai…")}
             className="h-11 w-full rounded-[12px] border border-white/10 bg-white/6 px-3 text-chalk placeholder:text-mist/70"
             suppressHydrationWarning
           />
@@ -671,43 +773,43 @@ function MapStudio() {
 
         {q.trim().length >= 2 && searchHits.length === 0 && (
           <p role="status" className="mt-2 text-sm text-mist">
-            {"No matching place. Try a country, city or landform name."}
+            {t("No matching place. Try a country, city or landform name.")}
           </p>
         )}
       </details>
       {!dataset && (
         <div role="status" className="mt-3 text-sm text-mist">
           {dataError ? (
-            "Plate and border data could not load."
+            t("Plate and border data could not load.")
           ) : (
-            <LoadingProgress label={"Loading plate and border data"} />
+            <LoadingProgress label={t("Loading plate and border data")} />
           )}
           {dataError && (
             <button
               className="ml-2 min-h-11 underline"
               onClick={() => setDataAttempt((n) => n + 1)}
             >
-              {"Retry layers"}
+              {t("Retry layers")}
             </button>
           )}
         </div>
       )}
       {measuring !== "off" && (
         <p className="mt-3 rounded-xl border border-glacier/20 bg-glacier/5 p-3 text-sm">
-          {"Click or tap "}
+          {t("Click or tap ")}
           {measuring === "area"
-            ? "at least three corners of a simple polygon"
-            : "two or more points"}
-          {". Segments follow great circles. "}
+            ? t("at least three corners of a simple polygon")
+            : t("two or more points")}
+          {t(". Segments follow great circles. ")}
           <button
             className="min-h-11 px-3 underline disabled:opacity-40"
             disabled={!path.length}
             onClick={() => setPath((p) => p.slice(0, -1))}
           >
-            {"Undo point"}
+            {t("Undo point")}
           </button>
           <button className="min-h-11 px-3 underline" onClick={() => setPath([])}>
-            {"Clear"}
+            {t("Clear")}
           </button>
         </p>
       )}
@@ -729,7 +831,7 @@ function MapStudio() {
               lon: f.lon,
               name: f.title,
               notes: [f.note],
-              kind: f.kind || "Overlay",
+              kind: f.kind || t("Overlay"),
             });
           }}
           onClick={(c) => onClickMap(c, "a")}
@@ -738,7 +840,7 @@ function MapStudio() {
             "h-[min(72vh,42rem)] w-full overflow-hidden rounded-2xl border border-white/10 bg-trench",
             projector && "!h-[78vh]",
           )}
-          label={"World map studio A"}
+          label={t("World map studio A")}
         />
         {split && (
           <LibreMap
@@ -758,80 +860,86 @@ function MapStudio() {
                 lon: f.lon,
                 name: f.title,
                 notes: [f.note],
-                kind: f.kind || "Overlay",
+                kind: f.kind || t("Overlay"),
               });
             }}
             onClick={(c) => onClickMap(c, "b")}
             onMove={setCursor}
             className="h-[min(72vh,42rem)] w-full overflow-hidden rounded-2xl border border-white/10 bg-trench"
-            label={"World map studio B"}
+            label={t("World map studio B")}
           />
         )}
       </div>
       <div
         className="mt-4 flex flex-wrap gap-x-5 gap-y-2 rounded-xl border border-white/10 p-4 text-sm text-mist"
         role="group"
-        aria-label={"Visible layer legend"}
+        aria-label={t("Visible layer legend")}
       >
         {layers.rivers && (
           <span>
-            <b className="text-ice">━</b> {"Selected rivers"}
+            <b className="text-ice">━</b> {t("Selected rivers")}
           </span>
         )}
         {layers.basins && (
           <span>
-            <b className="text-[#7c9a6a]">━</b> {"Schematic basin/corridor"}
+            <b className="text-[#7c9a6a]">━</b> {t("Schematic basin/corridor")}
           </span>
         )}
         {layers.volcanoes && (
           <span>
-            <b className="text-[#FF6A3D]">●</b> {"Selected volcanoes"}
+            <b className="text-[#FF6A3D]">●</b> {t("Selected volcanoes")}
           </span>
         )}
         {layers.quakes && (
           <span>
-            <b className="text-[#E8B86D]">●</b> {"Historical epicenters"}
+            <b className="text-[#E8B86D]">●</b> {t("Historical epicenters")}
           </span>
         )}
         {layers.currents && (
           <span>
-            <b className="text-ice">━</b> {"Schematic current paths"}
+            <b className="text-ice">━</b> {t("Schematic current paths")}
           </span>
         )}
         {layers.arrows && (
           <span>
-            <b className="text-[#E8B86D]">━</b> {"Plate movement directions"}
+            <b className="text-[#E8B86D]">━</b> {t("Plate movement directions")}
           </span>
         )}
         {layers.settlements && (
           <span>
-            <b className="text-[#E8B86D]">●</b> {"Settlements"}
+            <b className="text-[#E8B86D]">●</b> {t("Settlements")}
           </span>
         )}
         {layers.plateFill && (
           <span>
-            <b className="text-glacier">▰</b> {"PB2002 plate interiors"}
+            <b className="text-glacier">▰</b> {t("PB2002 plate interiors")}
           </span>
         )}
-        {layers.graticule && <span>{"Graticule at 30° longitude and 15° latitude"}</span>}
+        {layers.graticule && <span>{t("Graticule at 30° longitude and 15° latitude")}</span>}
         {layers.night && (
           <span>
-            <b className="text-slate">▰</b>
-            {` Night side at ${now.toISOString().slice(11, 16)} UTC · Sun overhead at ${Math.abs(subsolarPoint(now).lat).toFixed(1)}°${subsolarPoint(now).lat >= 0 ? "N" : "S"}, updated each minute; twilight not shown`}
+            <b className="text-slate">▰</b>{" "}
+            {t(
+              "Night side at {time} UTC · Sun overhead at {lat}, updated each minute; twilight not shown",
+              {
+                time: now.toISOString().slice(11, 16),
+                lat: `${Math.abs(subsolarPoint(now).lat).toFixed(1)}°${subsolarPoint(now).lat >= 0 ? "N" : "S"}`,
+              },
+            )}
           </span>
         )}
       </div>
       {cursor && (
         <p className="mt-2 font-mono text-xs text-mist">
-          {"Cursor "}
-          {fmtLatLon(cursor.lat, cursor.lon, 2)}
+          {t("Cursor ")}
+          {fmtLatLon(cursor.lat, cursor.lon, 2, lang)}
         </p>
       )}
       {split && (
         <p className="mt-2 text-sm text-mist">
-          {
-            "The left map shows place A. Click the right map to choose place B and compare the same layers in two locations."
-          }
+          {t(
+            "The left map shows place A. Click the right map to choose place B and compare the same layers in two locations.",
+          )}
         </p>
       )}
 
@@ -844,18 +952,18 @@ function MapStudio() {
                 className="flex h-full w-full flex-col items-start gap-2 rounded-xl border border-white/10 p-4 text-left leading-6 hover:border-glacier/40 hover:text-chalk"
                 onClick={() => {
                   if (l.kind === "divergent")
-                    go(64.15, -21.94, 4, "Divergent boundary in Iceland", l.note);
+                    go(64.15, -21.94, 4, t("Divergent boundary in Iceland"), t(l.note));
                   else if (l.kind === "convergent")
-                    go(35.68, 139.65, 4, "Convergent boundary near Japan", l.note);
-                  else go(36.0, -120.5, 5, "San Andreas transform boundary", l.note);
+                    go(35.68, 139.65, 4, t("Convergent boundary near Japan"), t(l.note));
+                  else go(36.0, -120.5, 5, t("San Andreas transform boundary"), t(l.note));
                 }}
               >
                 <span
                   className="inline-block h-1.5 w-8 rounded-full"
                   style={{ background: l.color }}
                 />
-                <span className="text-chalk">{l.label}</span>
-                <span>{l.note}</span>
+                <span className="text-chalk">{t(l.label)}</span>
+                <span>{t(l.note)}</span>
               </button>
             </li>
           ))}
@@ -865,18 +973,18 @@ function MapStudio() {
       {layers.climate && (
         <ul
           className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5"
-          aria-label="Climate families"
+          aria-label={t("Climate families")}
         >
           {[
-            ["A: Tropical", "Monthly mean temperatures remain warm throughout the year."],
-            ["B: Dry", "Precipitation is below the classification’s dryness threshold."],
-            ["C: Temperate", "Winters are mild compared with continental climates."],
-            ["D: Continental", "Cold winters contrast with a warmer summer."],
-            ["E: Polar", "Even the warmest month remains cool."],
+            [msg("A: Tropical"), msg("Monthly mean temperatures remain warm throughout the year.")],
+            [msg("B: Dry"), msg("Precipitation is below the classification’s dryness threshold.")],
+            [msg("C: Temperate"), msg("Winters are mild compared with continental climates.")],
+            [msg("D: Continental"), msg("Cold winters contrast with a warmer summer.")],
+            [msg("E: Polar"), msg("Even the warmest month remains cool.")],
           ].map(([name, description]) => (
             <li key={name} className="rounded-xl border border-white/10 p-4">
-              <p className="font-medium text-chalk">{name}</p>
-              <p className="mt-2 text-xs leading-6 text-mist">{description}</p>
+              <p className="font-medium text-chalk">{t(name)}</p>
+              <p className="mt-2 text-xs leading-6 text-mist">{t(description)}</p>
             </li>
           ))}
         </ul>
@@ -884,25 +992,32 @@ function MapStudio() {
 
       {path.length > 0 && (
         <p className="mt-4 font-mono text-sm text-glacier">
-          {path.length} {"point"}
-          {path.length === 1 ? "" : "s"}
-          {path.length > 1 && ` · path ${pathKm.toFixed(0)} km`}
-          {measuring === "area" && path.length > 2 && ` · area ~${areaKm2.toFixed(0)} km²`}
+          {path.length === 1
+            ? t("{count} point", { count: 1 })
+            : t("{count} points", { count: path.length })}
+          {path.length > 1 && t(" · path {km} km", { km: pathKm.toFixed(0) })}
+          {measuring === "area" &&
+            path.length > 2 &&
+            t(" · area ~{km2} km²", { km2: areaKm2.toFixed(0) })}
           {path[0] &&
-            ` · last ${fmtLatLon(path[path.length - 1]!.lat, path[path.length - 1]!.lon)}`}
+            t(" · last {point}", {
+              point: fmtLatLon(path[path.length - 1]!.lat, path[path.length - 1]!.lon, 2, lang),
+            })}
           {" · "}
           <button type="button" className="underline" onClick={() => setPath([])}>
-            {"Clear measure"}
+            {t("Clear measure")}
           </button>
         </p>
       )}
       {land && (
         <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-glacier">
-            {hit?.kind || land.kind}
+            {hit?.kind ? t(hit.kind) : land.kind}
           </p>
           <h2 className="mt-1 font-display text-2xl text-chalk">{land.name}</h2>
-          <p className="mt-1 font-mono text-sm text-ice">{fmtLatLon(land.lat, land.lon, 2)}</p>
+          <p className="mt-1 font-mono text-sm text-ice">
+            {fmtLatLon(land.lat, land.lon, 2, lang)}
+          </p>
           <div className="mt-3 space-y-2 leading-7 text-chalk/90">
             {land.notes.filter(Boolean).map((n) => (
               <p key={n.slice(0, 48)}>{n}</p>
@@ -912,38 +1027,41 @@ function MapStudio() {
       )}
 
       <p className="mt-4 text-sm leading-6 text-mist">
-        Drag to pan and use Ctrl + scroll, pinch or the map’s plus and minus controls to zoom. Click
-        a location to read its coordinates.
+        {t(
+          "Drag to pan and use Ctrl + scroll, pinch or the map’s plus and minus controls to zoom. Click a location to read its coordinates.",
+        )}
       </p>
       <details className="mt-5 rounded-xl border border-white/10 p-4 text-sm text-mist">
         <summary className="min-h-11 cursor-pointer text-chalk">
-          Map sources and measurement method
+          {t("Map sources and measurement method")}
         </summary>
         <div className="max-w-3xl space-y-3 leading-6">
           <p>
-            Plate boundaries use{" "}
+            {t("Plate boundaries use")}{" "}
             <a href="https://github.com/fraxen/tectonicplates" className="text-ice underline">
-              Bird’s PB2002 model (2003), converted by Nordpil under ODC-BY 1.0
+              {t("Bird’s PB2002 model (2003), converted by Nordpil under ODC-BY 1.0")}
             </a>
-            . Borders come from Natural Earth’s public-domain dataset. Other overlays show selected
-            teaching examples; ocean-current paths and motion arrows are simplified.
+            {t(
+              ". Borders come from Natural Earth’s public-domain dataset. Other overlays show selected teaching examples; ocean-current paths and motion arrows are simplified.",
+            )}
           </p>
           <p>
-            Distance and area calculations use a sphere with a radius of 6,371 km. For area
-            measurements, draw a polygon smaller than a hemisphere without crossing its own edges.
+            {t(
+              "Distance and area calculations use a sphere with a radius of 6,371 km. For area measurements, draw a polygon smaller than a hemisphere without crossing its own edges.",
+            )}
           </p>
           <p>
-            Basemaps are supplied by OpenFreeMap and OpenStreetMap contributors. Relief shading and
-            ocean depth are drawn by the map itself from the Terrain Tiles open dataset on AWS
-            (USGS, NOAA ETOPO1 and others; see{" "}
+            {t(
+              "Basemaps are supplied by OpenFreeMap and OpenStreetMap contributors. Relief shading and ocean depth are drawn by the map itself from the Terrain Tiles open dataset on AWS (USGS, NOAA ETOPO1 and others; see",
+            )}{" "}
             <Link
               to="/image-credits"
               hash="elevation"
               className="text-ice underline decoration-ice/40 underline-offset-4"
             >
-              Map elevation data
+              {t("Map elevation data")}
             </Link>
-            ). Attribution for the active basemap remains on each map.
+            {t("). Attribution for the active basemap remains on each map.")}
           </p>
         </div>
       </details>
