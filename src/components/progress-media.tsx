@@ -8,6 +8,7 @@ import {
 import { LoadingProgress } from "./loading-progress";
 import { CARD_SIZES, photoSrcSet } from "@/lib/responsive-image";
 import { msg, useT } from "@/lib/i18n";
+import { usePhotoText } from "@/lib/photos-es";
 export function ProgressImage({
   className = "",
   src,
@@ -20,6 +21,7 @@ export function ProgressImage({
   ...props
 }: ImgHTMLAttributes<HTMLImageElement>) {
   const t = useT();
+  const pt = usePhotoText();
   const ref = useRef<HTMLImageElement>(null),
     [state, setState] = useState("loading"),
     [attempt, setAttempt] = useState(0);
@@ -35,7 +37,8 @@ export function ProgressImage({
         src={src}
         srcSet={srcSet ?? photoSrcSet(src)}
         sizes={sizes ?? (srcSet || photoSrcSet(src) ? CARD_SIZES : undefined)}
-        alt={alt}
+        alt={pt.photo(alt)}
+        lang={pt.lang(alt)}
         loading={loading}
         decoding="async"
         onLoad={(e) => {
@@ -65,7 +68,7 @@ export function ProgressImage({
       )}
       {state === "error" && (
         <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-basalt p-4 text-center text-sm text-mist">
-          <span>{alt || t("Photograph unavailable")}</span>
+          <span>{pt.photo(alt) || t("Photograph unavailable")}</span>
           <button
             type="button"
             className="min-h-11 rounded-full border border-white/20 px-4 text-chalk"

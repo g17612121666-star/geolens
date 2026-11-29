@@ -8,6 +8,7 @@ import { headFor } from "@/lib/seo";
 import { CARD_SIZES, photoSrcSet } from "@/lib/responsive-image";
 import { useT } from "@/lib/i18n";
 import { useLocalTrips } from "@/lib/field-trips-es";
+import { usePhotoText } from "@/lib/photos-es";
 
 export const Route = createFileRoute("/practice/")({
   component: PracticeHub,
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/practice/")({
 
 function PracticeHub() {
   const t = useT();
+  const pt = usePhotoText();
   const local = useLocalTrips();
   const day = useToday();
   const [state, setState] = useState({
@@ -126,7 +128,8 @@ function PracticeHub() {
             srcSet={photoSrcSet(photo.src)}
             sizes={CARD_SIZES}
             loading="lazy"
-            alt={photo.alt}
+            alt={pt.photo(photo.alt)}
+            lang={pt.lang(photo.alt)}
             className="aspect-[16/10] size-full object-cover"
           />
         )}

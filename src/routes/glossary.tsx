@@ -9,6 +9,7 @@ import { SpeakButton } from "@/components/speak-button";
 import { buildIndex, searchIndex, stemEs } from "@/lib/site-search";
 import { useLang, useT } from "@/lib/i18n";
 import { useSpanishContent } from "@/lib/spanish-content";
+import { usePhotoText } from "@/lib/photos-es";
 
 type GlossarySearch = { q?: string; letter?: string; realm?: string; term?: string };
 export const Route = createFileRoute("/glossary")({
@@ -521,14 +522,15 @@ function LabLinks({ labs }: { labs: typeof LABS }) {
 
 function Definition({ entry }: { entry: GlossaryEntry }) {
   const t = useT();
+  const pt = usePhotoText();
   return (
     <div className="mt-4 space-y-4">
       <p className="text-base leading-7 text-chalk/90">{entry.def}</p>
       {entry.observation && (
         <div className="border-l-2 border-glacier/30 pl-4">
           <h3 className="text-sm font-medium text-glacier">{t("What to look for")}</h3>
-          <p className="mt-2 text-sm leading-6 text-mist" lang="en">
-            {entry.observation}
+          <p className="mt-2 text-sm leading-6 text-mist" lang={pt.lang(entry.observation)}>
+            {pt.photo(entry.observation)}
           </p>
         </div>
       )}

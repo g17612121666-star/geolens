@@ -8,6 +8,7 @@ import { buildIndex, searchIndex, stemEs } from "@/lib/site-search";
 import { CARD_SIZES, photoSrcSet } from "@/lib/responsive-image";
 import { useT } from "@/lib/i18n";
 import { useLocalTrips, useSpanishTrips } from "@/lib/field-trips-es";
+import { usePhotoText } from "@/lib/photos-es";
 
 export const Route = createFileRoute("/trips/")({
   component: TripsIndex,
@@ -37,6 +38,7 @@ const STOP_INDEX = stopIndex(FIELD_TRIPS);
 
 function TripsIndex() {
   const t = useT();
+  const pt = usePhotoText();
   const local = useLocalTrips();
   const spanish = useSpanishTrips();
   const trips = useMemo(() => FIELD_TRIPS.map(local.trip), [local]);
@@ -127,7 +129,8 @@ function TripsIndex() {
                   src={cover?.src}
                   srcSet={photoSrcSet(cover?.src)}
                   sizes={CARD_SIZES}
-                  alt={cover?.alt ?? ""}
+                  alt={pt.photo(cover?.alt ?? "")}
+                  lang={pt.lang(cover?.alt ?? "")}
                   className="zoom-img size-full object-cover"
                   loading="lazy"
                 />

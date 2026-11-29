@@ -8,6 +8,7 @@ import { headFor } from "@/lib/seo";
 import { photoSrcSet } from "@/lib/responsive-image";
 import { useT } from "@/lib/i18n";
 import { useLocalTrips } from "@/lib/field-trips-es";
+import { usePhotoText } from "@/lib/photos-es";
 
 type TripSearch = { stop?: number };
 export const Route = createFileRoute("/trips/$slug")({
@@ -44,6 +45,7 @@ function TripPlayer() {
 
 function Player({ trip }: { trip: FieldTrip }) {
   const t = useT();
+  const pt = usePhotoText();
   const { stop } = Route.useSearch();
   const navigate = useNavigate({ from: "/trips/$slug" });
   const n = trip.stops.length;
@@ -142,7 +144,8 @@ function Player({ trip }: { trip: FieldTrip }) {
                   src={photo.src}
                   srcSet={photoSrcSet(photo.src)}
                   sizes="(min-width: 1024px) 420px, 100vw"
-                  alt={photo.alt}
+                  alt={pt.photo(photo.alt)}
+                  lang={pt.lang(photo.alt)}
                   className="aspect-[16/10] w-full object-cover"
                 />
               )}

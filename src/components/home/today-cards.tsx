@@ -7,6 +7,7 @@ import { photoSrcSet } from "@/lib/responsive-image";
 import { useToday } from "@/lib/use-today";
 import { useLang, useT } from "@/lib/i18n";
 import { useLocalTrips } from "@/lib/field-trips-es";
+import { usePhotoText } from "@/lib/photos-es";
 
 const DATE = (lang: "en" | "es") =>
   new Intl.DateTimeFormat(lang === "es" ? "es-US" : "en-US", {
@@ -23,6 +24,7 @@ const card =
 /** Today's place, the next field trip and the daily practice, as three photo-led cards. */
 export function TodayCards() {
   const t = useT();
+  const pt = usePhotoText();
   const local = useLocalTrips();
   const lang = useLang();
   const day = useToday();
@@ -59,7 +61,8 @@ export function TodayCards() {
           sizes="(min-width: 1280px) 400px, (min-width: 768px) 32vw, 100vw"
           loading="lazy"
           decoding="async"
-          alt={p.alt}
+          alt={pt.photo(p.alt)}
+          lang={pt.lang(p.alt)}
           className="zoom-img aspect-[3/2] w-full object-cover"
         />
       </span>

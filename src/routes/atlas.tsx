@@ -25,6 +25,7 @@ import { headFor } from "@/lib/seo";
 import { msg, useLang, useT } from "@/lib/i18n";
 import { spanishAtlasSearch, useLocalAtlas } from "@/lib/atlas-es";
 import { LAB_BY_SLUG, useLabSummary } from "@/lib/labs/catalog";
+import { usePhotoText } from "@/lib/photos-es";
 import "@/components/atlas-weather.css";
 
 type AtlasSearch = {
@@ -557,6 +558,7 @@ function PlaceCard({
 }) {
   const t = useT();
   const lang = useLang();
+  const pt = usePhotoText();
   const summary = useLabSummary();
   const photo = showPhoto ? atlasPhoto(p) : undefined,
     climate = atlasClimateDetail(p);
@@ -633,7 +635,9 @@ function PlaceCard({
             sizes="(min-width: 1024px) 900px, 100vw"
             describedBy={`atlas-photo-${p.id}`}
           />
-          <figcaption id={`atlas-photo-${p.id}`}>{photo.caption}</figcaption>
+          <figcaption id={`atlas-photo-${p.id}`} lang={pt.lang(photo.caption)}>
+            {pt.photo(photo.caption)}
+          </figcaption>
         </figure>
       )}
       <div className={`atlas-map-frame ${photo ? "" : "atlas-map-frame--hero"}`}>

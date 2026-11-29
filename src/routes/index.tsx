@@ -16,6 +16,7 @@ import { useRecentLabs } from "@/lib/recent-labs";
 import { photoSrcSet } from "@/lib/responsive-image";
 import { headFor } from "@/lib/seo";
 import { useCaseSummary } from "@/lib/cases-es";
+import { usePhotoText } from "@/lib/photos-es";
 
 /** The lab whose Guided flow the teacher section shows. */
 const EXAMPLE_LAB = "glaciers";
@@ -90,6 +91,7 @@ function Home() {
 
 function CaseStudies() {
   const t = useT();
+  const pt = usePhotoText();
   const local = useCaseSummary();
   const [lead, ...rest] = FEATURED.flatMap((slug) => {
     const c = CASE_SUMMARIES.find((x) => x.slug === slug);
@@ -116,7 +118,8 @@ function CaseStudies() {
                 sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
                 loading="lazy"
                 decoding="async"
-                alt={lead.photo.alt}
+                alt={pt.photo(lead.photo.alt)}
+                lang={pt.lang(lead.photo.alt)}
                 className="zoom-img aspect-[16/10] w-full object-cover"
               />
             </span>
@@ -145,7 +148,8 @@ function CaseStudies() {
                       sizes="192px"
                       loading="lazy"
                       decoding="async"
-                      alt={c.photo.alt}
+                      alt={pt.photo(c.photo.alt)}
+                      lang={pt.lang(c.photo.alt)}
                       className="zoom-img absolute inset-0 size-full object-cover"
                     />
                   </span>
