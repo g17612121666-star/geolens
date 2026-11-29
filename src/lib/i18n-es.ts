@@ -4207,6 +4207,122 @@ export const ES: Record<string, string> = {
   "Explore the processes: ": "Explora los procesos: ",
   "Earthquakes lab": "Laboratorio de terremotos",
 
+  // Depth cross-sections (tools.earthquakes.tsx, quake-section.tsx, quake-section.ts)
+  "Depth (km)": "Profundidad (km)",
+  "Distance from A (km)": "Distancia desde A (km)",
+  "M{mag} · depth {depth}": "M{mag} · profundidad {depth}",
+  "{distance} from A · {date}": "a {distance} de A · {date}",
+  "Drawn to scale: depth and distance share one scale.":
+    "Dibujado a escala: la profundidad y la distancia usan la misma escala.",
+  "Depth is stretched: 100 km down is drawn as long as {n} km across, so slopes look steeper than they are.":
+    "La profundidad está estirada: 100 km hacia abajo se dibujan tan largos como {n} km en horizontal, así que las pendientes parecen más empinadas de lo que son.",
+  "Depth is squeezed: 100 km down is drawn as long as {n} km across, so slopes look gentler than they are.":
+    "La profundidad está comprimida: 100 km hacia abajo se dibujan tan largos como {n} km en horizontal, así que las pendientes parecen más suaves de lo que son.",
+  "Southern Alaska": "Sur de Alaska",
+  "Gulf of Alaska": "Golfo de Alaska",
+  "Interior Alaska": "Interior de Alaska",
+  "The Pacific Plate sinks northwestward beneath southern Alaska. The line crosses the Aleutian Trench, passes Anchorage and ends beyond the Alaska Range.":
+    "La placa del Pacífico se hunde hacia el noroeste bajo el sur de Alaska. La línea cruza la fosa de las Aleutianas, pasa por Anchorage y termina más allá de la cordillera de Alaska.",
+  "Northern Japan": "Norte de Japón",
+  "Pacific Ocean": "Océano Pacífico",
+  "Northeast China": "Noreste de China",
+  "The Pacific Plate sinks westward beneath Japan. The line crosses the Japan Trench and northern Honshu, then the Sea of Japan, and ends in northeast China.":
+    "La placa del Pacífico se hunde hacia el oeste bajo Japón. La línea cruza la fosa de Japón y el norte de Honshu, luego el mar de Japón, y termina en el noreste de China.",
+  "Tonga and Fiji": "Tonga y Fiyi",
+  Fiji: "Fiyi",
+  "The Pacific Plate sinks westward beneath the Tonga Islands, where more deep earthquakes happen than anywhere else. The line crosses the Tonga Trench and ends near Fiji.":
+    "La placa del Pacífico se hunde hacia el oeste bajo las islas Tonga, donde ocurren más sismos profundos que en ningún otro lugar. La línea cruza la fosa de Tonga y termina cerca de Fiyi.",
+  "Chile and Argentina": "Chile y Argentina",
+  "Northern Argentina": "Norte de Argentina",
+  "The Nazca Plate sinks eastward beneath South America. The line crosses the Peru–Chile Trench and the Andes and ends on the plains of northern Argentina.":
+    "La placa de Nazca se hunde hacia el este bajo Sudamérica. La línea cruza la fosa de Perú-Chile y los Andes y termina en las llanuras del norte de Argentina.",
+  "Java, Indonesia": "Java, Indonesia",
+  Borneo: "Borneo",
+  "The Australian Plate sinks northward beneath Indonesia. The line crosses the Java Trench and central Java, then the Java Sea, and ends on Borneo.":
+    "La placa australiana se hunde hacia el norte bajo Indonesia. La línea cruza la fosa de Java y el centro de Java, luego el mar de Java, y termina en Borneo.",
+  "The earthquake catalog returned unexpected data.":
+    "El catálogo de sismos devolvió datos inesperados.",
+  "The USGS earthquake catalog could not be reached. Check the connection and try again.":
+    "No se pudo conectar con el catálogo de sismos del USGS. Revisa la conexión e inténtalo de nuevo.",
+  "The USGS earthquake catalog is unavailable ({status}).":
+    "El catálogo de sismos del USGS no está disponible ({status}).",
+  "The earthquake catalog is unavailable.": "El catálogo de sismos no está disponible.",
+  "time (UTC)": "fecha y hora (UTC)",
+  magnitude: "magnitud",
+  "depth (km)": "profundidad (km)",
+  "distance from A (km)": "distancia desde A (km)",
+  "distance from the line (km)": "distancia a la línea (km)",
+  latitude: "latitud",
+  longitude: "longitud",
+  place: "lugar",
+  "USGS event id": "identificador del evento (USGS)",
+  "No earthquakes of magnitude {mag} or more in the past {years} years lie within {width} of this line.":
+    "Ningún sismo de magnitud {mag} o más de los últimos {years} años está a menos de {width} de esta línea.",
+  "{n} earthquake of magnitude {mag} or more in the past {years} years, within {width} of the line.":
+    "{n} sismo de magnitud {mag} o más en los últimos {years} años, a menos de {width} de la línea.",
+  "{n} earthquakes of magnitude {mag} or more in the past {years} years, within {width} of the line.":
+    "{n} sismos de magnitud {mag} o más en los últimos {years} años, a menos de {width} de la línea.",
+  "The deepest is {depth} down, {distance} from A.":
+    "El más profundo está a {depth} de profundidad y a {distance} de A.",
+  "Now select the end of the line (B).": "Ahora selecciona el final de la línea (B).",
+  "Select the start of the line (A) on the globe.":
+    "Selecciona en el globo el inicio de la línea (A).",
+  "Choose two points between {min} and {max} apart.":
+    "Elige dos puntos separados entre {min} y {max}.",
+  Cancel: "Cancelar",
+  "Depth cross-section": "Sección transversal de profundidad",
+  "Slice through the Earth along a line and see the earthquakes beneath it from the side. Where one plate sinks beneath another, they form a sloping band that traces the sinking plate.":
+    "Corta la Tierra a lo largo de una línea y mira de lado los sismos que hay debajo. Donde una placa se hunde bajo otra, forman una banda inclinada que dibuja la placa que se hunde.",
+  "Choose a section": "Elige una sección",
+  "Your line": "Tu línea",
+  "Draw your own line": "Dibuja tu propia línea",
+  "Your line runs {length} from A to B. It is drawn on the globe above.":
+    "Tu línea mide {length} de A a B. Está dibujada en el globo de arriba.",
+  "It is drawn on the globe above.": "Está dibujada en el globo de arriba.",
+  "Depth cross-section from A ({from}) to B ({to}).":
+    "Sección transversal de profundidad de A ({from}) a B ({to}).",
+  "Loading {years} years of earthquakes along the line…":
+    "Cargando {years} años de sismos a lo largo de la línea…",
+  "This area has more earthquakes than one request returns, so only the {limit} strongest were loaded.":
+    "Esta zona tiene más sismos de los que devuelve una sola consulta, así que solo se cargaron los {limit} más fuertes.",
+  Shallow: "Someros",
+  Intermediate: "Intermedios",
+  Deep: "Profundos",
+  "Larger dot: higher magnitude": "Punto más grande: mayor magnitud",
+  "Trench (subduction boundary)": "Fosa (límite de subducción)",
+  "Other plate boundary": "Otro límite de placas",
+  "Each dot is the focus of one earthquake, the place underground where it started, seen from the side. Point at a dot to see its details.":
+    "Cada punto es el foco de un sismo, el lugar bajo tierra donde comenzó, visto de lado. Señala un punto para ver sus datos.",
+  "Distances run along Earth’s surface from A. The section is drawn flat, without Earth’s curve.":
+    "Las distancias se miden sobre la superficie de la Tierra desde A. La sección se dibuja plana, sin la curvatura de la Tierra.",
+  "When the depth of a shallow earthquake cannot be measured, USGS gives it a standard depth, often 10 km. A straight row of dots at that depth comes from this practice, not from the rock.":
+    "Cuando no se puede medir la profundidad de un sismo somero, el USGS le asigna una profundidad estándar, a menudo 10 km. Una fila recta de puntos a esa profundidad se debe a esta práctica, no a la roca.",
+  "Data: USGS earthquake catalog (public domain), magnitude {mag} and larger in the past {years} years, up to {width} either side of the line. Trenches and plate boundaries: Bird (2003) PB2002 model.":
+    "Datos: catálogo de sismos del USGS (dominio público), magnitud {mag} o más en los últimos {years} años, hasta {width} a cada lado de la línea. Fosas y límites de placas: modelo PB2002 de Bird (2003).",
+  "Download these earthquakes (CSV)": "Descargar estos sismos (CSV)",
+  "Questions to explore": "Preguntas para explorar",
+  "Which way does the band of earthquakes slope? That is the way the plate is sinking.":
+    "¿Hacia dónde se inclina la banda de sismos? Esa es la dirección en que se hunde la placa.",
+  "How deep does the band reach, and how far is that from the trench?":
+    "¿Hasta qué profundidad llega la banda y a qué distancia de la fosa?",
+  "Compare two sections. Where does the plate sink most steeply, and where does it reach deepest?":
+    "Compara dos secciones. ¿Dónde se hunde la placa con más pendiente y dónde llega más hondo?",
+  "Draw a line across a mid-ocean ridge, such as the Mid-Atlantic Ridge. How deep are its earthquakes, and why?":
+    "Dibuja una línea que cruce una dorsal oceánica, como la dorsal mesoatlántica. ¿Qué tan profundos son sus sismos y por qué?",
+  "Enter the ends as coordinates": "Escribe los extremos como coordenadas",
+  "Start (A)": "Inicio (A)",
+  "End (B)": "Final (B)",
+  Latitude: "Latitud",
+  Longitude: "Longitud",
+  "Degrees: north and east are positive, south and west negative. The ends must be {min} to {max} apart.":
+    "Grados: el norte y el este son positivos; el sur y el oeste, negativos. Los extremos deben estar separados entre {min} y {max}.",
+  "Show this section": "Mostrar esta sección",
+
+  "Smallest magnitude": "Magnitud mínima",
+  "M{mag} and larger": "M{mag} o más",
+  "Below magnitude 4.5 the catalog is complete only where seismometers are close together, as in much of the United States.":
+    "Por debajo de la magnitud 4.5, el catálogo solo está completo donde hay muchos sismómetros cerca unos de otros, como en gran parte de los Estados Unidos.",
+
   // Earth-motion calculator (tools.earth-motion.tsx)
   "No crossing": "Sin cruce",
   "{clock} ({offset} day)": "{clock} ({offset} día)",
