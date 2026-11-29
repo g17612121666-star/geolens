@@ -127,6 +127,18 @@
     "evidence": "Al subir Viento hacia tierra, sube la sobreelevación en la costa, y con el mismo viento una plataforma poco profunda da una sobreelevación mucho mayor que una de 100 m. Con el viento en cero, una caída de presión de 3,000 Pa eleva el mar solo unos 0.3 m, aproximadamente 1 cm por hectopascal.",
     "reasoning": "El viento arrastra el agua superficial hacia la costa hasta que la pendiente de la superficie del mar empuja hacia atrás con la misma fuerza con que el viento empuja hacia adelante. En aguas poco profundas, el mismo esfuerzo del viento necesita una pendiente más pronunciada para equilibrarse, así que el agua se acumula más alto. La presión del aire más baja deja que la superficie del mar se abombe un poco hacia arriba."
   },
+  "teacher": {
+    "script": "Pon Viento hacia tierra y Caída de presión en cero y encuentra el nivel del mar de referencia (línea discontinua). Sube el Viento hacia tierra y luego compara dos valores de Profundidad de la plataforma.\n\nPon Viento hacia tierra en cero y Caída de presión en 3000 Pa para ver solo el efecto de la presión. Luego combina ambos y cambia a Escala real (1:1) para ver lo pequeña que es la subida al lado de la plataforma.",
+    "pitfalls": [
+      "Distingue la marejada ciclónica de un tsunami explicando el proceso que eleva el nivel del agua.",
+      "Ten en cuenta la acumulación de agua causada por el viento y la presión atmosférica, además de las olas de la superficie.",
+      "Usa la profundidad del agua y la forma de la costa para explicar por qué las plataformas poco profundas y las bahías que se estrechan pueden amplificar una marejada."
+    ]
+  },
+  "modelNotes": [
+    "Este experimento estable tiene una plataforma plana de 100 km, un nivel del mar mar adentro fijo en cero y una costa cerrada. Se supone que la caída de presión crece de manera constante, desde cero mar adentro hasta su valor completo en la costa.",
+    "La tensión del viento usa una densidad del aire de 1.225 kg/m³ y un coeficiente de arrastre constante de 0.0015."
+  ],
   "controls": {
     "wind": {
       "label": "Viento hacia tierra"

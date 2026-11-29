@@ -127,6 +127,17 @@
     "evidence": "Subir Extracción traslada hasta 6,000 m³ del embalse de 10,000 m³ a una reserva de uso humano, y el nivel del embalse baja, mientras que el balance en los resultados muestra que el total combinado sigue igual.",
     "reasoning": "El agua se mueve entre reservas mediante procesos como la precipitación, la escorrentía, la evaporación y la extracción. Una reserva local depende del balance entre estos flujos. El agua que se extrae sigue existiendo en otra parte del ciclo, pero puede que no esté disponible en el mismo lugar al mismo tiempo."
   },
+  "teacher": {
+    "script": "Identifica las reservas del océano, la atmósfera, la nieve y el hielo, el suelo y el agua subterránea. Elige un proceso en Seguir una transferencia y sigue la ruta resaltada entre las reservas.\n\nActiva Cuenca hidrográfica y luego aumenta Extracción. Observa el nivel del embalse y el balance en los resultados, y explica cómo extraer agua de una reserva local cambia el agua disponible en la cuenca.",
+    "pitfalls": [
+      "Nombra cada reserva de agua antes de seguir las transferencias entre ellas.",
+      "Distingue la cantidad de agua almacenada en un río del volumen que pasa por él a lo largo del tiempo.",
+      "Pide a los estudiantes que expliquen adónde va el agua en cada transferencia, en lugar de solo memorizar los nombres de los procesos."
+    ]
+  },
+  "modelNotes": [
+    "La Extracción lleva hasta 6,000 m³ de un embalse inventado de 10,000 m³ a una reserva de uso humano."
+  ],
   "controls": {
     "abstraction": { "label": "Extracción" },
     "transfer": {

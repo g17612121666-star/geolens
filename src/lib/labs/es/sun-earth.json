@@ -127,6 +127,19 @@
     "evidence": "Con una declinación de 0°, la energía del mediodía es de unos 1,361 W/m² en el ecuador y de la mitad, unos 680 W/m², a 60°, porque el factor es cos 60° = 0.5. En los polos es cero. En el solsticio de junio (+23.44°), el punto subsolar se mueve al trópico de Cáncer.",
     "reasoning": "Un haz de luz solar lleva una cantidad fija de energía. Cuando llega inclinado, cubre más terreno, así que cada metro cuadrado recibe menos. La energía es proporcional al coseno del ángulo entre los rayos del Sol y la vertical."
   },
+  "teacher": {
+    "script": "Pon la Declinación solar en 0° y usa Latitud para comparar el ecuador, los 60° y un polo.\n\nMueve la Declinación solar a ±23.44° (los solsticios) y compara los valores del mediodía y de la media diaria.",
+    "pitfalls": [
+      "Distingue la luz solar medida perpendicular al haz de la energía que recibe una superficie horizontal.",
+      "Incluye las horas de la noche al interpretar un promedio diario de la energía solar que llega.",
+      "Explica las estaciones con la inclinación del eje de la Tierra, no con cambios en las manchas solares visibles."
+    ]
+  },
+  "modelNotes": [
+    "La referencia fija aquí es de 1361 W/m² a 1 ua, cerca de la parte superior de la atmósfera terrestre.",
+    "Para una superficie horizontal al mediodía local, la energía geométrica que llega es 1361 × máx(0, cos(latitud − declinación solar)).",
+    "La declinación mueve la latitud subsolar entre unos 23.44° sur y 23.44° norte a lo largo del año."
+  ],
   "controls": {
     "latitude": { "label": "Latitud" },
     "declination": { "label": "Declinación solar" },

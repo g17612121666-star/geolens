@@ -131,6 +131,18 @@
     "evidence": "En el modelo, el aire sube en la ZCIT cerca del ecuador, va hacia el polo por arriba y baja cerca de los 30°, y luego vuelve como los alisios del este. Al reproducir un año, la ZCIT del modelo se mueve entre los 10° S y los 10° N.",
     "reasoning": "El aire que sube se expande y se enfría, así que su vapor de agua se condensa en nubes y lluvias intensas. El aire que baja se comprime y se calienta, lo que baja su humedad relativa e impide que se formen nubes, y así aparecen las altas subtropicales y los desiertos."
   },
+  "teacher": {
+    "script": "Encuentra en el globo las celdas de Hadley, de Ferrel y polar. Sigue los vientos del este y del oeste en superficie.\n\nCompara la celda de Ferrel, que se mantiene gracias a los sistemas meteorológicos, con las celdas de Hadley y polar, impulsadas por el calor. Reproduce un año para desplazar la ZCIT y luego explica por qué la ZCIT real se mueve de forma menos ordenada.",
+    "pitfalls": [
+      "Usa el modelo de tres celdas como un patrón general de circulación, no como tres celdas iguales y fijas.",
+      "Ubica el Reino Unido en las latitudes medias, no en la celda de Hadley, y deja que la ZCIT se desplace con las estaciones.",
+      "Explica que la celda de Ferrel es una circulación indirecta en la que influyen los sistemas meteorológicos de latitudes medias."
+    ]
+  },
+  "modelNotes": [
+    "Reproduce un año para mover la ZCIT del modelo entre 10° S y 10° N.",
+    "Escala real (T) reduce las celdas a su verdadera altura de 12 km frente al radio terrestre de 6371 km."
+  ],
   "controls": {
     "three": {
       "label": "Tres celdas"

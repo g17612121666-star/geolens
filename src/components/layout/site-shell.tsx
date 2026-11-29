@@ -15,6 +15,8 @@ const SPANISH_PAGES: RegExp[] = [
   /^\/$/,
   /^\/(explore|search|skills|glossary|atlas|about|privacy|accessibility|student-data|image-credits)$/,
   /^\/tools(\/(map|live-weather|earthquakes|earth-motion))?$/,
+  /^\/teachers(\/[^/]+)?$/,
+  /^\/(worksheet|slip)\/[^/]+$/,
   /^\/realms\/[^/]+$/,
   /^\/practice(\/(daily|where|landforms))?$/,
   /^\/trips(\/[^/]+)?$/,

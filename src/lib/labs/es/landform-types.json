@@ -127,6 +127,14 @@
     "evidence": "A la misma escala, los resultados muestran la montaña con el punto más alto y el mayor relieve, la meseta con una cima alta pero poco relieve en ella, y la llanura baja y con poco relieve. El punto más bajo de la cuenca está por debajo del terreno que la rodea.",
     "reasoning": "La altitud mide la altura sobre una referencia, mientras que el relieve mide la diferencia entre los puntos más alto y más bajo de una zona. Una meseta puede ser alta pero tener un relieve suave en la cima, con sus pendientes más fuertes solo en los bordes."
   },
+  "teacher": {
+    "script": "Compara Montaña con Llanura a la misma escala. Usa los resultados para distinguir la altitud (el punto más alto) del relieve local (el punto más alto menos el más bajo).\n\nPon Relieve derecho en Meseta y explica su superficie alta y plana. Luego compara Colina con Cuenca y gira la vista. Señala que las pendientes más empinadas de la meseta están en sus bordes y que el fondo de la cuenca es el punto más bajo de su muestra.",
+    "pitfalls": [
+      "Usa las categorías de relieve para organizar las observaciones, sin tratarlas como reglas universales con límites nítidos.",
+      "Distingue un cañón excavado en un paisaje de una cordillera levantada por procesos tectónicos.",
+      "Explica que la diferencia entre una colina y una montaña no tiene un umbral de altura aceptado universalmente."
+    ]
+  },
   "controls": {
     "left": {
       "label": "Relieve izquierdo",

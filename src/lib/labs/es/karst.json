@@ -127,6 +127,18 @@
     "evidence": "Al subir Apertura de las diaclasas, se ensanchan las grietas entre los bloques. Con Corte activado, la ruta discontinua del agua va desde la dolina, por diaclasas ensanchadas, hasta una galería de cueva y sale en un manantial, pasando junto a estalactitas y estalagmitas.",
     "reasoning": "El agua con dióxido de carbono disuelto forma un ácido carbónico débil, que disuelve la calcita: CaCO₃ + CO₂ + H₂O → Ca²⁺ + 2HCO₃⁻. La disolución es más rápida a lo largo de las diaclasas, así que crecen hasta formar fisuras, dolinas y cuevas."
   },
+  "teacher": {
+    "script": "Empieza con Corte desactivado: los estudiantes nombran los clints, las grietas y la dolina solo desde la superficie y predicen adónde va el agua.\n\nArrastra Apertura de las diaclasas para mostrar que la disolución se concentra a lo largo de las diaclasas. Luego activa Corte y sigue la ruta discontinua desde la dolina hasta la galería y el manantial. Pregunta por qué la calcita se disuelve al entrar pero se deposita como estalactitas y estalagmitas en la cueva (el dióxido de carbono escapa al aire de la cueva).",
+    "pitfalls": [
+      "Relaciona las formas de disolución con el agua que se mueve a través de roca soluble, en lugar de suponer que toda depresión es volcánica.",
+      "Distingue las cuevas de disolución en caliza de los tubos de lava formados durante la actividad volcánica.",
+      "Usa una roca soluble adecuada, como la caliza, al explicar cómo se desarrolla el karst."
+    ]
+  },
+  "modelNotes": [
+    "El agua con dióxido de carbono disuelto puede disolver la calcita: CaCO₃ + CO₂ + H₂O → Ca²⁺ + 2HCO₃⁻.",
+    "El relieve del bloque de 60 × 30 m está exagerado 1.3 veces a menos que se elija Escala real."
+  ],
   "controls": {
     "joint": {
       "label": "Apertura de las diaclasas"

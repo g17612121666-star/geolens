@@ -127,6 +127,18 @@
     "evidence": "Al elegir Tropical se resalta una franja cerca del ecuador que incluye las cuencas del Amazonas y del Congo. Al elegir Seco se resaltan el Sahara, Arabia y el centro de Australia, cerca de los 30° N y S, además de interiores y sombras pluviométricas en otras partes. Ambas incluyen lugares que son calurosos todo el año.",
     "reasoning": "El sistema de Köppen–Geiger usa la temperatura y la precipitación mensuales a largo plazo. Un clima seco (B) se define por tener muy poca precipitación para su temperatura, sea cual sea esa temperatura. El aire que asciende cerca del ecuador trae lluvias intensas, mientras que el aire subtropical que desciende mantiene secos los desiertos."
   },
+  "teacher": {
+    "script": "Elige Tropical y pide a los estudiantes que describan dónde se presenta. Luego elige Seco y comenten por qué importa la lluvia además de la temperatura.\n\nUbica Washington D. C. como ejemplo templado y luego compara Saint Paul (Minnesota) y Nuuk. Pregunta a los estudiantes por qué la clasificación de una ciudad no debe asignarse a todo su país.\n\nTermina distinguiendo el clima del tiempo de hoy. Comenten por qué la vegetación también depende del suelo, del uso del terreno y de las perturbaciones, y luego usa Comprobar para poner a prueba la explicación.",
+    "pitfalls": [
+      "Usa los patrones de temperatura y lluvia a largo plazo para explicar las clases de clima, en lugar de tratarlas como el tiempo de hoy.",
+      "Separa el clima de un punto de referencia de la variedad de climas que hay en todo un país.",
+      "Explica que una familia climática puede albergar varios tipos de vegetación y no determina un único bioma."
+    ]
+  },
+  "modelNotes": [
+    "La clasificación usa Beck et al. V3 para 1991–2020. El globo agrupa la cuadrícula oficial de 0.1° en cinco familias.",
+    "Singapur, El Cairo, Washington D. C. y Saint Paul son puntos de referencia del ráster de 1 km del Atlas; Nuuk se muestrea de la cuadrícula del globo de 0.1°. Las distintas resoluciones pueden cambiar la clasificación cerca de un límite."
+  ],
   "controls": {
     "biome": {
       "label": "Familia climática",

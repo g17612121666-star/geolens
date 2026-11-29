@@ -50,6 +50,15 @@ test("each Spanish lab mirrors its English lab, so answer keys and hand-in codes
     es.glossary.forEach((g) => (filled(g.term, slug), filled(g.def, `${slug} ${g.term}`)));
     assert.equal(Boolean(es.predict), Boolean(en.predict), `${slug}: predict`);
     assert.equal(Boolean(es.cer), Boolean(en.cer), `${slug}: explanation`);
+    // Teacher notes: the same paragraphs and points to watch for, and the model notes in order.
+    const paragraphs = (text) => text.split(/\n+/).filter(Boolean).length;
+    assert.ok(es.teacher, `${slug}: teacher notes untranslated`);
+    filled(es.teacher.script, `${slug} teacher script`);
+    assert.equal(paragraphs(es.teacher.script), paragraphs(en.teacher.script), `${slug}: script`);
+    assert.equal(es.teacher.pitfalls.length, en.teacher.pitfalls.length, `${slug}: pitfalls`);
+    es.teacher.pitfalls.forEach((p) => filled(p, `${slug} pitfall`));
+    assert.equal(es.modelNotes?.length ?? 0, en.modelNotes?.length ?? 0, `${slug}: model notes`);
+    es.modelNotes?.forEach((note) => filled(note, `${slug} model note`));
     const keys = new Map([
       ...(en.controls.extra ?? []).map((e) => [e.key, e.options?.length ?? 0]),
       ...(en.controls.toggles ?? []).map((t) => [t.key, 0]),

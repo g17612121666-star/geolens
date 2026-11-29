@@ -123,6 +123,14 @@
     "evidence": "El perfil longitudinal es empinado cerca del nacimiento y suave cerca de la desembocadura. El cauce es estrecho y rocoso río arriba, y ancho y con curvas en el curso bajo. Al subir Caudal, el cauce mojado se ensancha y sube el nivel del agua.",
     "reasoning": "Los afluentes añaden agua río abajo, así que el caudal aumenta y el río necesita un cauce más grande para llevarla. En el curso alto, el río excava su lecho; río abajo, más energía se dedica a mover sedimentos hacia los lados y a depositarlos, lo que forma un fondo de valle más ancho."
   },
+  "teacher": {
+    "script": "Sigue el lecho desde el tramo alto, más empinado, por las curvas, hasta el tramo bajo, más suave. Son partes de un mismo río.\n\nSube Caudal y compara el nivel del agua y el ancho del cauce mojado. Reproducir sigue el agua río abajo; el cauce en sí no se erosiona.",
+    "pitfalls": [
+      "Sigue el curso alto, el medio y el bajo como partes conectadas de un mismo sistema fluvial.",
+      "Distingue un delta de un estuario con mareas al hablar de la desembocadura de un río.",
+      "Compara los cambios de pendiente y de forma del cauce sin suponer que todos los ríos siguen un perfil idéntico."
+    ]
+  },
   "controls": {
     "discharge": {
       "label": "Caudal"

@@ -127,6 +127,18 @@
     "evidence": "La barra de meandro está en el lado interior de la curva, más lento, frente a la orilla cóncava que se erosiona en el exterior. Con Agua desbordada activado, el sedimento más grueso cae más cerca del cauce y forma diques naturales. En el tubo de sedimentación, los granos más grandes se depositan más rápido: un grano de 50 μm se hunde mucho más rápido que uno de 10 μm.",
     "reasoning": "El agua más lenta tiene menos energía para llevar sedimento, así que deja primero los granos más pesados. La velocidad de sedimentación aumenta con el tamaño del grano, así que los granos gruesos se depositan cerca de donde se frena el flujo y los finos viajan más lejos."
   },
+  "teacher": {
+    "script": "Encuentra la barra de meandro en el lado interior de la curva y la orilla de erosión (orilla cóncava) en el exterior.\n\nCompara Llanura de inundación desbordada (activa o desactiva Agua desbordada) con Desembocadura en delta y luego cambia el Diámetro del grano en el tubo de sedimentación.",
+    "pitfalls": [
+      "Distingue la acumulación de sedimento en un delta de los procesos que actúan en un estuario con mareas.",
+      "Ubica correctamente el depósito en la orilla interior y la erosión en la orilla exterior al interpretar un meandro.",
+      "Explica que los diques naturales pueden formarse durante las crecidas, además de que las personas construyen o amplían diques."
+    ]
+  },
+  "modelNotes": [
+    "Un cálculo de Stokes aparte usa esferas de cuarzo aisladas de 10–50 μm en agua dulce quieta a 20 °C, con densidad de 998 kg/m³ y viscosidad dinámica de 1.002 mPa·s.",
+    "Estima la velocidad terminal de sedimentación y la distancia recorrida a 0.1 m/s a lo largo de 2 m de profundidad."
+  ],
   "controls": {
     "feature": {
       "label": "Ambiente",

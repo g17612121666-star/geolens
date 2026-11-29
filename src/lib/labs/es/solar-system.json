@@ -131,6 +131,19 @@
     "evidence": "En Movimiento orbital, Mercurio completa una órbita en unos 88 días, la Tierra en un año, Marte en unos 1.9 años y Neptuno en unos 165 años, mucho más de 30 años terrestres. Los planetas interiores se mueven visiblemente más rápido por sus órbitas.",
     "reasoning": "La gravedad del Sol se debilita con la distancia, así que un planeta lejano necesita menos velocidad para mantenerse en órbita. La tercera ley de Kepler (T² ∝ a³) combina el camino más largo y la velocidad menor, así que el periodo crece más rápido que la distancia."
   },
+  "teacher": {
+    "script": "Reproduce las órbitas interiores y compara los periodos y la velocidad a lo largo de cada elipse.\n\nActiva Las ocho órbitas, luego cambia a la escala real y compara los radios de los planetas con las distancias entre sus órbitas.",
+    "pitfalls": [
+      "En la vista orbital, la separación de las órbitas usa una sola escala en ua, pero en la escala didáctica el Sol y los planetas están agrandados en distinta medida; en la comparación de radios, la separación es solo una forma de acomodarlos en pantalla.",
+      "Describe los anillos planetarios como conjuntos de partículas, no como discos sólidos.",
+      "Distingue los colores de superficie o de nubes de un modelo de las mediciones hechas por un instrumento de observación."
+    ]
+  },
+  "modelNotes": [
+    "El movimiento orbital usa los semiejes mayores, las excentricidades, las inclinaciones y las orientaciones orbitales J2000 del JPL, que se mantienen fijos.",
+    "El mapa de Mercurio de 4096 píxeles de la misión MESSENGER usa color realzado, no el color que vería el ojo humano.",
+    "Júpiter usa un mapa de la NASA de 6000 píxeles; Marte y Saturno usan geometría y materiales cartografiados de la NASA."
+  ],
   "controls": {
     "view": {
       "label": "Vista",

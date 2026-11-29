@@ -127,6 +127,19 @@
     "evidence": "Con Contorno de la cuenca activado, la divisoria sigue el terreno alto alrededor del borde de la cuenca. Al seguir un afluente se ve el agua bajar hasta una confluencia y luego hasta la única salida; las laderas más allá del borde drenan en la dirección contraria.",
     "reasoning": "El agua fluye cuesta abajo. La divisoria es la línea de terreno más alto entre cuencas, así que separa las laderas que drenan hacia una salida de las que drenan hacia otra."
   },
+  "teacher": {
+    "script": "Usa Contorno de la cuenca para mostrar la divisoria de aguas y sigue el borde de la cuenca. Identifica qué laderas drenan hacia la misma salida.\n\nSigue un afluente hasta su confluencia con el río principal. Oculta las etiquetas y pide a un compañero que encuentre el nacimiento, la confluencia y la salida.",
+    "pitfalls": [
+      "Sigue toda la superficie que drena hacia la salida, no solo los cauces de los ríos.",
+      "Aclara qué significa cada término en el vocabulario que usan: la divisoria de aguas (o parteaguas) es el borde; la cuenca es toda el área que drena.",
+      "Distingue la desembocadura del río de un delta, que solo se forma donde el sedimento se acumula en condiciones adecuadas."
+    ]
+  },
+  "modelNotes": [
+    "El relieve está exagerado para que la forma de cuenco se vea con facilidad. Una divisoria real, como la divisoria baja entre las cuencas de los Grandes Lagos y del Misisipi cerca de Chicago, puede ser una elevación casi imperceptible.",
+    "Gira alrededor del modelo: la cuenca es un paisaje 3D, no una superficie plana coloreada.",
+    "Sin la vista 3D, dibuja un borde (la divisoria), un nacimiento, afluentes que se unen en una confluencia y una salida."
+  ],
   "controls": {
     "feature": {
       "label": "Elemento",

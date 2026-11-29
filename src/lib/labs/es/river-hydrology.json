@@ -127,6 +127,20 @@
     "evidence": "La curva azul nival sigue baja durante el invierno mientras se acumula la nieve y luego sube bruscamente con el deshielo de primavera. La curva dorada pluvial alcanza su pico en invierno. Al activar Presa en el río nival, el pico es más bajo, más tardío y más largo que en la curva discontinua sin la presa.",
     "reasoning": "Bajo 0 °C, la precipitación se almacena como nieve en lugar de escurrir, así que solo llega al río cuando suben las temperaturas. Un embalse almacena parte del pico del deshielo y lo libera en los meses siguientes."
   },
+  "teacher": {
+    "script": "Lee las curvas de caudal dorada (pluvial) y azul (nival). Arrastra el control Año por el invierno y encuentra dónde se almacena el agua como nieve.\n\nSigue el deshielo de primavera y compara su pico de caudal con el pico de invierno del río pluvial. Activa Presa en el río nival y compara el pico y la descarga retrasada.",
+    "pitfalls": [
+      "Compara regímenes de distintos climas en lugar de aplicar un mismo patrón anual a todos los ríos.",
+      "Distingue un régimen fluvial mensual de la respuesta a corto plazo que muestra un hidrograma de tormenta.",
+      "Usa la escala indicada en la gráfica y evita leer valores exactos de caudal en una curva que solo es ilustrativa."
+    ]
+  },
+  "modelNotes": [
+    "Dos cuencas inventadas de 100 km² repiten cada año el mismo tiempo de 365 días.",
+    "En el caso nival, la precipitación se almacena por debajo de 0 °C y se derriten hasta 3 mm de equivalente en agua por cada grado Celsius positivo al día.",
+    "Se pierde una parte fija de la lluvia y del agua de deshielo (40% en el río pluvial y 25% en el nival). Del resto, el 70% llega al río en pocos días y el 30% se infiltra en el agua subterránea, que drena lentamente durante meses como caudal base, así que ambos ríos siguen fluyendo entre los picos.",
+    "El relieve 3D es ilustrativo: está ampliado diez veces a menos que cambies a Escala real (T), y el ancho del cauce y la presa son símbolos."
+  ],
   "controls": {
     "dam": {
       "label": "Presa en el río nival"

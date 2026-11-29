@@ -126,6 +126,24 @@
     "evidence": "Al mover Latitud, el marcador se desliza por un meridiano y el arco dorado crece desde el ecuador; al mover Longitud, el arco azul crece por el ecuador. Los resultados muestran 1° de longitud como unos 111 km en el ecuador, 84 km a 40.7° N (Nueva York) y 56 km a 60°. El punto 0°, 0° está en el golfo de Guinea.",
     "reasoning": "La latitud y la longitud son ángulos medidos desde el centro de la Tierra. Los meridianos convergen en los polos, así que la distancia entre ellos disminuye con el coseno de la latitud, mientras que los grados de latitud se mantienen a unos 111 km entre sí."
   },
+  "teacher": {
+    "script": "Ubica el ecuador y el meridiano de origen, y luego sigue un paralelo y un meridiano alrededor del globo.\n\nCambia primero la Latitud y luego la Longitud. Pregunta a los estudiantes qué arco crece con cada control (dorado para la latitud, azul para la longitud); luego pon la Latitud en 0°, 40.7° y 80° y compara la longitud de 1° de longitud que da la lectura.",
+    "pitfalls": [
+      "Comprueba la convención este–oeste con un lugar conocido; Nueva York está al oeste de Greenwich.",
+      "Distingue el meridiano de Greenwich de la línea internacional de cambio de fecha, y ubica el punto de 0° de latitud y 0° de longitud sobre el ecuador.",
+      "Explica que los husos horarios son convenciones humanas para los relojes, mientras que la rotación de la Tierra produce el día y la noche."
+    ]
+  },
+  "modelNotes": [
+    "Los cuatro husos horarios de la parte continental de EE. UU. (del Este, del Centro, de la Montaña y del Pacífico) abarcan unos 60° de longitud; sus límites se doblan siguiendo las fronteras estatales, pero la salida y la puesta del Sol no.",
+    "Dallas está unos 15° al este de Phoenix, así que allí el Sol sale alrededor de una hora antes.",
+    "Los horarios de los ferrocarriles impulsaron la adopción de husos horarios estándar, por lo general basados en meridianos separados 15°.",
+    "El ecuador no tiene ningún papel en los husos horarios: es la latitud 0°, del otro conjunto de líneas de la red.",
+    "La latitud es el ángulo desde el ecuador, de 0° a 90° norte o sur.",
+    "La longitud es el ángulo desde el meridiano de Greenwich, de 0° a 180° este u oeste.",
+    "El ecuador es la latitud 0°, no una línea de longitud.",
+    "Greenwich es la longitud 0° por acuerdo; la rotación de la Tierra no depende de qué meridiano llamemos cero."
+  ],
   "controls": {
     "lat": {
       "label": "Latitud"

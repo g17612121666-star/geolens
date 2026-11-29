@@ -127,6 +127,19 @@
     "evidence": "Con la Inclinación del eje en 0° y el Estiramiento de la órbita en 0, todos los lugares excepto los polos tienen días de 12 horas todo el año. Con 23.44° de inclinación, las horas de luz en Nueva York pasan de unas 9 en diciembre a unas 15 en junio, mientras que Sídney tiene el patrón opuesto. En realidad, la Tierra está más cerca del Sol a principios de enero, durante el invierno del norte.",
     "reasoning": "Cuando un hemisferio está inclinado hacia el Sol, recibe días más largos y un Sol más alto al mediodía, así que cada metro cuadrado de suelo recibe más energía. Ambos hemisferios están a la misma distancia del Sol en cada momento, así que la distancia no puede explicar por qué tienen estaciones opuestas."
   },
+  "teacher": {
+    "script": "Deja el Estiramiento de la órbita en 0 y pon la Inclinación del eje en 0°. Reproduce un año y lee los dos valores de 12 horas de luz. Cambia al Primer plano de la Tierra para examinar el terminador y el eje.\n\nPon la Inclinación del eje en 23.44° y haz una pausa en el solsticio de junio y luego en el de diciembre. Compara Nueva York con Sídney y sigue la dirección fija del eje.",
+    "pitfalls": [
+      "Usa la posición del modelo en el año para comparar la geometría de las estaciones, no para identificar una fecha exacta del calendario.",
+      "Distingue el patrón de la luz solar que llega de una predicción de la temperatura local.",
+      "Explica que la Tierra y su eje están agrandados en la pantalla para que los estudiantes vean la geometría."
+    ]
+  },
+  "modelNotes": [
+    "El Estiramiento de la órbita cambia una excentricidad hipotética de 0 a 0.4.",
+    "La excentricidad real de la Tierra es de unos 0.0167, con el perihelio a principios de enero; este experimento empieza en marzo y no reproduce ese momento.",
+    "Con la Inclinación del eje y el Estiramiento de la órbita en 0, todos los lugares, salvo los polos, tienen días de 12 horas."
+  ],
   "controls": {
     "tilt": { "label": "Inclinación del eje" },
     "ecc": { "label": "Estiramiento de la órbita" }

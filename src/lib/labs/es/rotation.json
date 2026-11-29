@@ -123,5 +123,18 @@
     "evidence": "Mover el control Día un cuarto de la escala gira la Tierra 90° en 6 horas. Una ciudad que se sigue a través del terminador pasa de la luz del día a la oscuridad sin que el Sol se mueva. Activar Husos horarios cambia las etiquetas del reloj, pero no dónde está el límite entre el día y la noche.",
     "reasoning": "La Tierra gira 360° respecto al Sol en unas 24 horas, así que 360 ÷ 24 = 15° por hora. Los lugares más al este entran primero en la luz del Sol. Los husos horarios son etiquetas humanas para los relojes, así que no pueden causar el día y la noche."
   },
+  "teacher": {
+    "script": "Reproduce la animación, observa cómo la Tierra gira hacia el este y sigue una ciudad marcada desde la luz del día hasta la oscuridad. Identifica el terminador antes de activar Husos horarios.\n\nHaz una pausa y mueve el control Día. Comprueba que un cuarto de vuelta tarda seis horas y luego explica por qué los husos horarios no causan el día y la noche.",
+    "pitfalls": [
+      "Comprueba que los estudiantes describan la rotación de la Tierra de oeste a este.",
+      "Distingue el día solar, de unas 24 horas, del día sideral, un poco más corto.",
+      "Pide a los estudiantes que sigan un lugar a través del límite entre el día y la noche antes de hablar de los husos horarios."
+    ]
+  },
+  "modelNotes": [
+    "Los lugares más al este ven salir el Sol primero: Dallas, unos 15° al este de Phoenix, ve la salida del Sol alrededor de una hora antes.",
+    "Respecto al Sol, la Tierra gira 360° en unas 24 horas: 15° por hora.",
+    "Un día sideral dura unas 23 h 56 min; un día solar medio, 24 h."
+  ],
   "controls": { "zones": { "label": "Husos horarios" } }
 }

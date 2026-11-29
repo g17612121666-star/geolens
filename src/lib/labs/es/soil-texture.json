@@ -122,6 +122,18 @@
     "evidence": "Con 90% de arena, el punto queda cerca del vértice de la arena en el triángulo (arena o arena franca). Al subir Arcilla %, el punto se mueve hacia el vértice de la arcilla. Los granos de arena miden de 0.05 a 2 mm, el limo de 0.002 a 0.05 mm y la arcilla menos de 0.002 mm.",
     "reasoning": "Los granos grandes de arena dejan poros grandes por los que el agua drena rápido. Las partículas diminutas de arcilla dejan poros muy pequeños y una gran superficie, que retienen el agua con fuerza y solo la dejan moverse despacio."
   },
+  "teacher": {
+    "script": "Lee los ejes de arena, limo y arcilla, y ubica la mezcla elegida en el triángulo de texturas. Comprueba que sus fracciones sumen 100%.\n\nCambia Arena % y Arcilla % y sigue el punto entre las clases de textura; el limo completa el resto. Explica en qué se diferencian los tamaños de las partículas y luego distingue la textura de la estructura del suelo.",
+    "pitfalls": [
+      "Clasifica la textura mineral con las proporciones de arena, limo y arcilla, no con el color del suelo ni con una etiqueta comercial.",
+      "Comprueba que las tres fracciones minerales sumen 100% antes de marcar un punto en el triángulo.",
+      "Explica que en la turba domina la materia orgánica y que no es un cuarto vértice del triángulo de texturas minerales."
+    ]
+  },
+  "modelNotes": [
+    "El triángulo de texturas del USDA es un diagrama ternario: los tres porcentajes deben sumar 100.",
+    "El limo se calcula como el resto, así que los tres siempre suman 100."
+  ],
   "controls": {
     "sand": {
       "label": "Arena %"

@@ -127,6 +127,19 @@
     "evidence": "Subir el Grosor del hielo a 3,000 m baja la columna de corteza unos 830 m en los resultados, lo que coincide con 3,000 × 917 ÷ 3,300. Quitar el hielo devuelve la columna a su nivel inicial. El terreno alrededor de la bahía de Hudson y del golfo de Botnia todavía sube hoy.",
     "reasoning": "La corteza flota en equilibrio sobre el manto, más denso. Añadir hielo añade masa, así que la columna se hunde hasta desplazar una masa igual de manto. Como el manto fluye muy despacio, el rebote después de la fusión tarda miles de años."
   },
+  "teacher": {
+    "script": "Identifica la corteza, el Moho y el manto sólido. Pon el Grosor del hielo en 0 m, predice hacia dónde se moverá la corteza y luego ponlo en 3000 m.\n\nCalcula 3000 × 917/3300 y compáralo con el hundimiento que muestran los resultados. Cambia a la Escala real para quitar la exageración vertical ×5; el ancho del manto de hielo sigue siendo esquemático.",
+    "pitfalls": [
+      "Explica cómo responde la litosfera a una carga, en lugar de tratar la corteza como si descansara sobre un piso rígido.",
+      "Describe el manto como material mayormente sólido que puede fluir lentamente en escalas de tiempo largas.",
+      "Distingue los cambios locales del nivel relativo del mar causados por el rebote de los cambios del nivel global del mar."
+    ]
+  },
+  "modelNotes": [
+    "Este experimento local de Airy mantiene sin cambios una columna de corteza de 35 km y agrega hasta 3000 m de hielo.",
+    "Las densidades de la corteza, el manto y el hielo son 2800, 3300 y 917 kg/m³.",
+    "Igual masa por encima de una profundidad de compensación da un hundimiento de equilibrio igual al grosor del hielo × 917/3300."
+  ],
   "controls": {
     "ice": {
       "label": "Grosor del hielo"

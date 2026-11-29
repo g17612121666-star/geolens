@@ -463,7 +463,7 @@ function SearchPage() {
                     className="hover:text-glacier"
                   >
                     <p className="font-display text-xl text-chalk">{summary(n.lab).title}</p>
-                    <p className="text-sm text-mist">{n.article.kicker}</p>
+                    <p className="text-sm text-mist">{t(n.article.kicker)}</p>
                   </Link>
                 </li>
               ))}
@@ -486,9 +486,11 @@ function StandardsFound({ ids }: { ids: string[] }) {
           return (
             <li key={id}>
               <p>
-                <span className="font-mono text-glacier">{standardLabel(id)}</span>
+                <span lang="en" className="font-mono text-glacier">
+                  {standardLabel(id)}
+                </span>
                 {STANDARD_BY_ID[id]?.title && (
-                  <span className="text-chalk"> · {STANDARD_BY_ID[id].title}</span>
+                  <span className="text-chalk"> · {t(STANDARD_BY_ID[id].title)}</span>
                 )}
               </p>
               {ids.length === 1 && <NgssDimensions id={id} className="mt-1" />}

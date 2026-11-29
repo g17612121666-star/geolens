@@ -127,6 +127,14 @@
     "evidence": "Alrededor de la baja, el aire de superficie entra en espiral en sentido antihorario (horario con Hemisferio sur activado) y la flecha del centro apunta hacia arriba, con bandas de nubes y lluvia. Con Anticiclón activado, el aire de superficie sale en espiral en sentido horario, la flecha del centro apunta hacia abajo y en el cielo solo hay cúmulos dispersos.",
     "reasoning": "El aire que converge cerca del suelo tiene que ir a algún lado, así que asciende; el aire que asciende se enfría y su vapor se condensa. El aire que desciende se calienta al comprimirse, así que las nubes se evaporan. El efecto de Coriolis desvía el aire en movimiento, y eso fija el sentido del giro."
   },
+  "teacher": {
+    "script": "Encuentra la baja y sigue cómo converge hacia ella el aire de superficie. Fíjate en el sentido del giro visto desde arriba y luego activa Hemisferio sur.\n\nActiva Anticiclón. ¿En qué se diferencia el aire que se dispersa (divergencia) del aire que gira (rotación)? Nombra el movimiento vertical que muestra la flecha exagerada del centro.",
+    "pitfalls": [
+      "Comprueba el hemisferio antes de describir el sentido de la circulación alrededor de las altas y las bajas presiones.",
+      "Distingue un ciclón de latitudes medias con frentes de un ciclón tropical impulsado por las condiciones de un océano cálido.",
+      "Explica que un anticiclón puede traer niebla o nubes bajas, así que la alta presión no garantiza sol."
+    ]
+  },
   "controls": {
     "anti": {
       "label": "Anticiclón"

@@ -215,7 +215,8 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
                   ))}
                 </div>
               )}
-              <ul className="mt-3 space-y-2 text-mist">
+              {/* Sources keep their own (English) titles. */}
+              <ul lang="en" className="mt-3 space-y-2 text-mist">
                 {lab.sources.map((s) => (
                   <li key={s.label}>
                     {s.href ? (

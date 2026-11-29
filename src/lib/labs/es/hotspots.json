@@ -131,6 +131,18 @@
     "evidence": "En la cadena de Hawái, el volcán más joven y activo está en el extremo sureste y las islas son más antiguas hacia el noroeste; Kauaʻi tiene unos 5 millones de años. Al reproducir el modelo, la placa aleja el volcán activo de la pluma mientras crece un nuevo monte submarino. La cadena de Yellowstone es más antigua hacia el suroeste por la llanura del río Snake, hasta unos 17 millones de años.",
     "reasoning": "Un punto caliente es una fuente de fusión duradera bajo la placa. Cada volcán se forma sobre ella y luego la placa lo aleja al moverse, así que la línea de volcanes envejece en la dirección del movimiento de la placa."
   },
+  "teacher": {
+    "script": "Empieza solo con Hawái. Pide a los estudiantes que encuentren el extremo más joven (negro, incandescente) y el más antiguo (atolón, monte submarino hundido) y luego presiona Reproducir: la placa se lleva el volcán activo y un nuevo monte submarino empieza a formarse sobre la pluma.\n\nActiva Yellowstone. En ambos cortes la flecha apunta hacia donde se mueve la placa, así que pregunta qué dirección de la brújula es en cada caso (noroeste para la placa del Pacífico, suroeste para la placa norteamericana) y por qué los centros más antiguos quedan en esa dirección.",
+    "pitfalls": [
+      "Trata los ejemplos de puntos calientes elegidos como sistemas volcánicos separados, no como una sola pluma continua.",
+      "Describe la región caliente del manto como material mayormente sólido que puede producir fusión parcial.",
+      "Usa las formas del relieve ilustradas para explicar el proceso; no leas en ellas fechas ni tamaños reales."
+    ]
+  },
+  "modelNotes": [
+    "En la cadena principal de islas de Hawái, los volcanes más antiguos suelen estar al noroeste del extremo sureste, hoy activo; Kauaʻi conserva rocas de unos 5–5.5 Ma.",
+    "La traza de Yellowstone es cada vez más antigua hacia el suroeste a lo largo de la llanura del río Snake y se remonta a unos 17 Ma."
+  ],
   "controls": {
     "hawaii": {
       "label": "Hawái"

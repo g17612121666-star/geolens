@@ -4533,4 +4533,542 @@ export const ES: Record<string, string> = {
 
   // Loading bar
   "Loading…": "Cargando…",
+
+  // Curriculum standards: short titles (src/lib/labs/standards.ts)
+  "Earth–Sun–Moon model: lunar phases, eclipses and seasons":
+    "Modelo Tierra–Sol–Luna: fases lunares, eclipses y estaciones",
+  "Gravity and the motions within the solar system and galaxies":
+    "La gravedad y los movimientos dentro del sistema solar y las galaxias",
+  "Scale properties of objects in the solar system":
+    "Propiedades de escala de los objetos del sistema solar",
+  "Rock strata and the geologic time scale":
+    "Los estratos de roca y la escala del tiempo geológico",
+  "Cycling of Earth's materials and the energy that drives it":
+    "El ciclo de los materiales de la Tierra y la energía que lo impulsa",
+  "Geoscience processes change Earth's surface at many scales":
+    "Los procesos geocientíficos cambian la superficie terrestre a muchas escalas",
+  "Fossils, rocks, coastlines and seafloor as evidence of plate motion":
+    "Fósiles, rocas, costas y fondo oceánico como evidencia del movimiento de las placas",
+  "Water cycling driven by sunlight and gravity":
+    "El ciclo del agua impulsado por la luz solar y la gravedad",
+  "Air masses and changes in weather": "Las masas de aire y los cambios del tiempo",
+  "Unequal heating and rotation: circulation and regional climates":
+    "Calentamiento desigual y rotación: circulación y climas regionales",
+  "Uneven distribution of mineral, energy and groundwater resources":
+    "Distribución desigual de los recursos minerales, energéticos y de agua subterránea",
+  "Natural hazard data, forecasts and mitigation":
+    "Datos, pronósticos y mitigación de amenazas naturales",
+  "Monitoring and reducing a human impact on the environment":
+    "Vigilar y reducir un impacto humano en el ambiente",
+  "Population, consumption and Earth's systems": "Población, consumo y los sistemas de la Tierra",
+  "Causes of the rise in global temperatures": "Causas del aumento de las temperaturas globales",
+  "The Sun's life span and the energy that reaches Earth":
+    "La vida del Sol y la energía que llega a la Tierra",
+  "Astronomical evidence for the Big Bang": "Evidencia astronómica del Big Bang",
+  "How stars produce elements": "Cómo producen elementos las estrellas",
+  "Predicting the motion of orbiting objects": "Predecir el movimiento de los objetos en órbita",
+  "Plate tectonics and the ages of crustal rocks":
+    "La tectónica de placas y la edad de las rocas de la corteza",
+  "Earth's formation and early history": "La formación de la Tierra y su historia temprana",
+  "Internal and surface processes build continents and ocean floors":
+    "Los procesos internos y superficiales forman los continentes y los fondos oceánicos",
+  "Feedbacks between Earth's systems": "Retroalimentaciones entre los sistemas de la Tierra",
+  "Earth's interior and the cycling of matter by convection":
+    "El interior de la Tierra y el ciclo de la materia por convección",
+  "Changes in energy flow and changes in climate":
+    "Cambios en el flujo de energía y cambios en el clima",
+  "Water's properties and its effects on rock and landscapes":
+    "Las propiedades del agua y sus efectos en las rocas y los paisajes",
+  "Carbon cycling among Earth's spheres": "El ciclo del carbono entre las esferas de la Tierra",
+  "Coevolution of Earth's systems and life":
+    "La coevolución de los sistemas de la Tierra y la vida",
+  "Resources, natural hazards and climate shape human activity":
+    "Los recursos, las amenazas naturales y el clima moldean la actividad humana",
+  "Design solutions for energy and mineral resources":
+    "Diseñar soluciones para los recursos energéticos y minerales",
+  "Resource management, sustainability and biodiversity":
+    "Gestión de recursos, sostenibilidad y biodiversidad",
+  "Reducing human impacts on natural systems":
+    "Reducir los impactos humanos en los sistemas naturales",
+  "Climate data, models and forecasts": "Datos, modelos y pronósticos del clima",
+  "Earth systems changed by human activity":
+    "Los sistemas de la Tierra cambiados por la actividad humana",
+  "The carbon cycle": "El ciclo del carbono",
+  "The hydrologic (water) cycle": "El ciclo hidrológico (del agua)",
+  "Plate tectonics": "Tectónica de placas",
+  "Soil formation and erosion": "Formación y erosión del suelo",
+  "Soil composition and properties": "Composición y propiedades del suelo",
+  "Earth's atmosphere": "La atmósfera de la Tierra",
+  "Global wind patterns": "Patrones globales de viento",
+  Watersheds: "Cuencas hidrográficas",
+  "Solar radiation and Earth's seasons": "La radiación solar y las estaciones de la Tierra",
+  "Earth's geography and climate": "La geografía y el clima de la Tierra",
+  "El Niño and La Niña": "El Niño y La Niña",
+  "Methods to reduce urban runoff": "Métodos para reducir la escorrentía urbana",
+  "The greenhouse effect": "El efecto invernadero",
+  "Increases in greenhouse gases": "El aumento de los gases de efecto invernadero",
+  "Introduction to maps: map types, elevation and map projections":
+    "Introducción a los mapas: tipos de mapas, elevación y proyecciones cartográficas",
+  "Spatial concepts, including absolute and relative location":
+    "Conceptos espaciales, incluidas la ubicación absoluta y la relativa",
+  "Construct maps that show spatial patterns": "Construir mapas que muestren patrones espaciales",
+  "Use mapping techniques to analyze spatial patterns":
+    "Usar técnicas cartográficas para analizar patrones espaciales",
+  "How Earth's tilt and orbit cause the seasons":
+    "Cómo la inclinación y la órbita de la Tierra causan las estaciones",
+  "Sun, Earth and Moon positions and daily, spring and neap tides":
+    "Las posiciones del Sol, la Tierra y la Luna y las mareas diarias, vivas y muertas",
+  "Biosphere, hydrosphere, atmosphere and geosphere": "Biosfera, hidrosfera, atmósfera y geosfera",
+  "Earth's layers: crust, mantle, outer core and inner core":
+    "Las capas de la Tierra: corteza, manto, núcleo externo y núcleo interno",
+  "How rocks form and change in the rock cycle":
+    "Cómo se forman y cambian las rocas en el ciclo de las rocas",
+  "Why managing resources matters": "Por qué importa gestionar los recursos",
+  "Conserving air, water, soil and energy resources":
+    "Conservar el aire, el agua, el suelo y los recursos energéticos",
+  "The Sun, planets, moons and small bodies of the solar system":
+    "El Sol, los planetas, las lunas y los cuerpos menores del sistema solar",
+  "Gravity governs motion in the solar system":
+    "La gravedad rige el movimiento en el sistema solar",
+  "Characteristics of Earth that allow life": "Características de la Tierra que permiten la vida",
+  "Evidence that Earth has changed: fossils, plates and superposition":
+    "Evidencia de que la Tierra ha cambiado: fósiles, placas y superposición",
+  "Plate tectonics: ocean basins, earthquakes, mountains, volcanoes and hot spots":
+    "Tectónica de placas: cuencas oceánicas, terremotos, montañas, volcanes y puntos calientes",
+  "Human influences on groundwater and surface water in a watershed":
+    "Influencias humanas en el agua subterránea y superficial de una cuenca",
+  "Human dependence on, and impacts on, ocean systems":
+    "La dependencia humana de los sistemas oceánicos y los impactos humanos en ellos",
+  "The life cycle of stars and the Hertzsprung–Russell diagram":
+    "El ciclo de vida de las estrellas y el diagrama de Hertzsprung–Russell",
+  "Types of galaxy and the solar system's place in the Milky Way":
+    "Tipos de galaxias y el lugar del sistema solar en la Vía Láctea",
+  "Evidence for theories of the origin of the universe":
+    "Evidencia de las teorías sobre el origen del universo",
+  "How the Sun, oceans and atmosphere interact in weather and climate":
+    "Cómo interactúan el Sol, los océanos y la atmósfera en el tiempo y el clima",
+  "Global patterns of atmospheric movement and local weather":
+    "Patrones globales del movimiento atmosférico y el tiempo local",
+  "Ocean currents, air masses and tropical cyclones":
+    "Corrientes oceánicas, masas de aire y ciclones tropicales",
+  "Natural causes of climate change, including greenhouse gases":
+    "Causas naturales del cambio climático, incluidos los gases de efecto invernadero",
+  "Human influences on climate: greenhouse gases, deforestation and cities":
+    "Influencias humanas en el clima: gases de efecto invernadero, deforestación y ciudades",
+  "Accretion of planetesimals from the solar nebula":
+    "Acreción de planetesimales a partir de la nebulosa solar",
+  "Comets, asteroids, meteoroids and planets, and their effects on Earth":
+    "Cometas, asteroides, meteoroides y planetas, y sus efectos en la Tierra",
+  "Hypotheses for the origin of the Moon": "Hipótesis sobre el origen de la Luna",
+  "How the young Earth separated into layers": "Cómo la Tierra joven se separó en capas",
+  "Volcanic outgassing, comets and the first atmosphere and oceans":
+    "La desgasificación volcánica, los cometas y la primera atmósfera y los primeros océanos",
+  "Earth's atmosphere before oxygen": "La atmósfera de la Tierra antes del oxígeno",
+  "Hypotheses for the origin of life": "Hipótesis sobre el origen de la vida",
+  "Photosynthesis, oxygen and Earth's systems":
+    "La fotosíntesis, el oxígeno y los sistemas de la Tierra",
+  "Radiometric dating and its limits": "La datación radiométrica y sus límites",
+  "Relative dating and the order of rock layers":
+    "La datación relativa y el orden de las capas de roca",
+  "A model of the geologic time scale": "Un modelo de la escala del tiempo geológico",
+  "How complete the fossil record is": "Qué tan completo es el registro fósil",
+  "Biozones, faunal succession and past environments":
+    "Biozonas, sucesión faunística y ambientes del pasado",
+  "Rock and fossil evidence of extinctions, climate change and tectonic events":
+    "Evidencia en rocas y fósiles de extinciones, cambios climáticos y eventos tectónicos",
+  "Convection, conduction, plate tectonics and volcanism":
+    "Convección, conducción, tectónica de placas y vulcanismo",
+  "Evidence for Earth's layers from magnetism, meteorites and seismic waves":
+    "Evidencia de las capas de la Tierra a partir del magnetismo, los meteoritos y las ondas sísmicas",
+  "How new data and technology led to the theory of plate tectonics":
+    "Cómo los nuevos datos y la tecnología llevaron a la teoría de la tectónica de placas",
+  "Density in Earth's interior and the motion of plates":
+    "La densidad en el interior de la Tierra y el movimiento de las placas",
+  "Plate tectonics explains ridges, rifts, subduction, earthquakes, volcanoes and hot spots":
+    "La tectónica de placas explica dorsales, rifts, subducción, terremotos, volcanes y puntos calientes",
+  "Calculating plate motion from rate, time and distance":
+    "Calcular el movimiento de las placas a partir de la velocidad, el tiempo y la distancia",
+  "Plate boundary types from the pattern of earthquakes and volcanoes":
+    "Tipos de límites de placas según el patrón de terremotos y volcanes",
+  "Plate tectonics and long-term global change":
+    "La tectónica de placas y el cambio global a largo plazo",
+  "Interpreting surface features from imagery and maps":
+    "Interpretar rasgos de la superficie a partir de imágenes y mapas",
+  "Weathering by surface water and groundwater, and water as a resource":
+    "La meteorización por el agua superficial y subterránea, y el agua como recurso",
+  "Mass wasting, erosion and deposition reshape Earth's surface":
+    "Los movimientos en masa, la erosión y el depósito remodelan la superficie de la Tierra",
+  "How weather and people affect freshwater resources":
+    "Cómo el tiempo y las personas afectan los recursos de agua dulce",
+  "How the ocean's composition and structure drive thermohaline circulation":
+    "Cómo la composición y la estructura del océano impulsan la circulación termohalina",
+  "How changes in the deep ocean and polar ice affect thermohaline circulation":
+    "Cómo los cambios en el océano profundo y el hielo polar afectan la circulación termohalina",
+  "What drives surface ocean circulation": "Qué impulsa la circulación oceánica superficial",
+  "Milankovitch cycles, albedo and absorption as climate mechanisms":
+    "Los ciclos de Milankovitch, el albedo y la absorción como mecanismos del clima",
+  "The layered atmosphere, the jet stream and the Hadley and Ferrel cells":
+    "La atmósfera en capas, la corriente en chorro y las celdas de Hadley y de Ferrel",
+  "How greenhouse gases trap thermal energy":
+    "Cómo los gases de efecto invernadero retienen la energía térmica",
+  "Feedback loops and global climate": "Los ciclos de retroalimentación y el clima global",
+  "Evidence for climate change over Earth's history":
+    "Evidencia del cambio climático a lo largo de la historia de la Tierra",
+  "Thermal energy moving between Earth's spheres, and weather":
+    "La energía térmica que se mueve entre las esferas de la Tierra, y el tiempo",
+  "El Niño–Southern Oscillation and global weather and climate":
+    "El Niño–Oscilación del Sur y el tiempo y el clima globales",
+  "How earthquakes, tsunamis and eruptions affect people":
+    "Cómo afectan a las personas los terremotos, los tsunamis y las erupciones",
+  "How floods, hurricanes, tornadoes and thunderstorms affect people":
+    "Cómo afectan a las personas las inundaciones, los huracanes, los tornados y las tormentas eléctricas",
+  "Natural and human factors in extreme weather":
+    "Factores naturales y humanos en el tiempo extremo",
+  "Consequences of changing ocean temperatures":
+    "Consecuencias de los cambios en la temperatura del océano",
+  "How using Texas's resources changes the cycling of matter and energy":
+    "Cómo el uso de los recursos de Texas cambia el ciclo de la materia y la energía",
+  "Carbon cycling among Earth's systems over Earth's history":
+    "El ciclo del carbono entre los sistemas de la Tierra a lo largo de su historia",
+  "Weather, climate and Earth–Sun relationships": "El tiempo, el clima y las relaciones Tierra–Sol",
+  "Physical processes: weather, tectonic forces, erosion and soil building":
+    "Procesos físicos: el tiempo, las fuerzas tectónicas, la erosión y la formación del suelo",
+  "How hurricanes, El Niño, earthquakes and volcanoes affect Earth's spheres":
+    "Cómo afectan a las esferas de la Tierra los huracanes, El Niño, los terremotos y los volcanes",
+  "What controls temperature, precipitation and climate regions":
+    "Qué controla la temperatura, la precipitación y las regiones climáticas",
+  "Landforms and the processes that make them":
+    "Las formas del relieve y los procesos que las crean",
+  "Consequences of floods, tsunamis, eruptions and El Niño for people":
+    "Consecuencias de las inundaciones, los tsunamis, las erupciones y El Niño para las personas",
+  "Creating and interpreting maps": "Crear e interpretar mapas",
+  "Science: the Sun, seasons, day length, gravity and light-years":
+    "Ciencias: el Sol, las estaciones, la duración del día, la gravedad y los años luz",
+  "Science: Earth's structure, rock cycle, carbon and climate":
+    "Ciencias: la estructura de la Tierra, el ciclo de las rocas, el carbono y el clima",
+  "Geography: plate tectonics, rocks, weather, rivers, coasts, ice":
+    "Geografía: tectónica de placas, rocas, tiempo, ríos, costas, hielo",
+  "Geography: maps, grid references, scale and fieldwork":
+    "Geografía: mapas, referencias de cuadrícula, escala y trabajo de campo",
+  "Tectonic hazards": "Amenazas tectónicas",
+  "Weather hazards": "Amenazas meteorológicas",
+  "Climate change": "Cambio climático",
+  "Cold environments": "Ambientes fríos",
+  "Coastal landscapes in the UK": "Paisajes costeros del Reino Unido",
+  "River landscapes in the UK": "Paisajes fluviales del Reino Unido",
+  "Glacial landscapes in the UK": "Paisajes glaciares del Reino Unido",
+  "Geographical skills": "Habilidades geográficas",
+  "Changing landscapes of the UK": "Paisajes cambiantes del Reino Unido",
+  "Weather hazards and climate change": "Amenazas meteorológicas y cambio climático",
+  "Hazardous Earth": "Una Tierra peligrosa",
+  "The UK's evolving physical landscape": "El paisaje físico cambiante del Reino Unido",
+  "Water and carbon cycles": "Los ciclos del agua y del carbono",
+  "Hot desert systems and landscapes": "Sistemas y paisajes de los desiertos cálidos",
+  "Coastal systems and landscapes": "Sistemas y paisajes costeros",
+  "Glacial systems and landscapes": "Sistemas y paisajes glaciares",
+
+  // Curriculum frameworks
+  "Next Generation Science Standards (Earth and space science)":
+    "Estándares de Ciencias de la Próxima Generación (ciencias de la Tierra y el espacio)",
+  "AP Environmental Science": "AP Environmental Science",
+  "AP Human Geography": "AP Human Geography",
+  "C3 Framework for Social Studies (geography)": "Marco C3 para Estudios Sociales (geografía)",
+  "Texas Essential Knowledge and Skills (science grades 6 to 8, Earth Systems Science, World Geography Studies)":
+    "Conocimientos y Destrezas Esenciales de Texas (ciencias de 6.º a 8.º grado, Ciencias de los Sistemas de la Tierra, Estudios de Geografía Mundial)",
+  "England national curriculum, key stage 3": "Currículo nacional de Inglaterra, etapa clave 3",
+  "AQA GCSE Geography (8035)": "AQA GCSE Geography (8035)",
+  "Pearson Edexcel GCSE Geography A (1GA0)": "Pearson Edexcel GCSE Geography A (1GA0)",
+  "Pearson Edexcel GCSE Geography B (1GB0)": "Pearson Edexcel GCSE Geography B (1GB0)",
+  "OCR GCSE Geography A (J383)": "OCR GCSE Geography A (J383)",
+  "OCR GCSE Geography B (J384)": "OCR GCSE Geography B (J384)",
+  "AQA A-level Geography (7037)": "AQA A-level Geography (7037)",
+  NGSS: "NGSS",
+  "C3 Framework (geography)": "Marco C3 (geografía)",
+  "Texas TEKS": "TEKS de Texas",
+  "KS3 (England)": "KS3 (Inglaterra)",
+  "AQA GCSE": "AQA GCSE",
+  "Edexcel GCSE A": "Edexcel GCSE A",
+  "Edexcel GCSE B": "Edexcel GCSE B",
+  "OCR GCSE A": "OCR GCSE A",
+  "OCR GCSE B": "OCR GCSE B",
+  "AQA A-level": "AQA A-level",
+
+  // NGSS practices, crosscutting concepts and core ideas (src/lib/labs/ngss.ts)
+  "Asking Questions and Defining Problems": "Hacer preguntas y definir problemas",
+  "Developing and Using Models": "Desarrollar y usar modelos",
+  "Planning and Carrying Out Investigations": "Planificar y llevar a cabo investigaciones",
+  "Analyzing and Interpreting Data": "Analizar e interpretar datos",
+  "Using Mathematics and Computational Thinking":
+    "Usar las matemáticas y el pensamiento computacional",
+  "Constructing Explanations and Designing Solutions":
+    "Construir explicaciones y diseñar soluciones",
+  "Engaging in Argument from Evidence": "Argumentar a partir de evidencia",
+  "Obtaining, Evaluating, and Communicating Information":
+    "Obtener, evaluar y comunicar información",
+  Patterns: "Patrones",
+  "Cause and Effect": "Causa y efecto",
+  "Scale, Proportion, and Quantity": "Escala, proporción y cantidad",
+  "Systems and System Models": "Sistemas y modelos de sistemas",
+  "Energy and Matter": "Energía y materia",
+  "Structure and Function": "Estructura y función",
+  "Stability and Change": "Estabilidad y cambio",
+  "The Universe and Its Stars": "El universo y sus estrellas",
+  "Earth and the Solar System": "La Tierra y el sistema solar",
+  "The History of Planet Earth": "La historia del planeta Tierra",
+  "Earth’s Materials and Systems": "Los materiales y sistemas de la Tierra",
+  "Plate Tectonics and Large-Scale System Interactions":
+    "La tectónica de placas y las interacciones de sistemas a gran escala",
+  "The Roles of Water in Earth’s Surface Processes":
+    "El papel del agua en los procesos de la superficie terrestre",
+  "Weather and Climate": "El tiempo y el clima",
+  "Natural Resources": "Recursos naturales",
+  "Natural Hazards": "Amenazas naturales",
+  "Human Impacts on Earth Systems": "Impactos humanos en los sistemas de la Tierra",
+  "Global Climate Change": "Cambio climático global",
+  "Nuclear Processes": "Procesos nucleares",
+  "Energy in Chemical Processes and Everyday Life":
+    "La energía en los procesos químicos y la vida cotidiana",
+  "Wave Properties": "Propiedades de las ondas",
+  "Electromagnetic Radiation": "Radiación electromagnética",
+  "Developing Possible Solutions": "Desarrollo de posibles soluciones",
+
+  // Teacher courses (src/lib/labs/courses.ts)
+  "Middle school Earth & space": "Tierra y espacio, escuela intermedia",
+  "Middle school Earth and space science": "Ciencias de la Tierra y el espacio, escuela intermedia",
+  "NGSS performance expectations for grades 6 to 8, grouped by disciplinary core idea.":
+    "Expectativas de desempeño de los NGSS para 6.º a 8.º grado, agrupadas por idea disciplinaria central.",
+  "High school Earth & space": "Tierra y espacio, escuela secundaria",
+  "High school Earth and space science": "Ciencias de la Tierra y el espacio, escuela secundaria",
+  "NGSS performance expectations for high school Earth and space science, grouped by disciplinary core idea.":
+    "Expectativas de desempeño de los NGSS para ciencias de la Tierra y el espacio en la escuela secundaria, agrupadas por idea disciplinaria central.",
+  "Topics from the College Board course framework, by unit.":
+    "Temas del marco del curso del College Board, por unidad.",
+  "Geolens is mainly physical geography and Earth science, so for AP Human Geography it covers the map skills of Unit 1. The same labs suit middle school geography under the C3 Framework.":
+    "Geolens es sobre todo geografía física y ciencias de la Tierra, así que para AP Human Geography cubre las habilidades cartográficas de la Unidad 1. Los mismos laboratorios sirven para la geografía de la escuela intermedia según el Marco C3.",
+  "Texas (TEKS)": "Texas (TEKS)",
+  "Texas Essential Knowledge and Skills": "Conocimientos y Destrezas Esenciales de Texas",
+  "The Earth and space strand of grades 6 to 8 science, the high school Earth Systems Science course, and the physical geography and map skills of World Geography Studies.":
+    "La línea de Tierra y espacio de ciencias de 6.º a 8.º grado, el curso de Ciencias de los Sistemas de la Tierra de la escuela secundaria, y la geografía física y las habilidades cartográficas de Estudios de Geografía Mundial.",
+  "England: KS3 to A level": "Inglaterra: de KS3 a A level",
+  "England: KS3, GCSE and A level": "Inglaterra: KS3, GCSE y A level",
+  "The national curriculum at key stage 3, then each GCSE specification and AQA A level. Pick your exam board.":
+    "El currículo nacional en la etapa clave 3, luego cada especificación de GCSE y el A level de AQA. Elige tu junta examinadora.",
+  "ESS1: Earth’s place in the universe": "ESS1: El lugar de la Tierra en el universo",
+  "ESS2: Earth’s systems": "ESS2: Los sistemas de la Tierra",
+  "ESS3: Earth and human activity": "ESS3: La Tierra y la actividad humana",
+  "Unit 1: The Living World: Ecosystems": "Unidad 1: El mundo vivo: ecosistemas",
+  "Unit 4: Earth Systems and Resources": "Unidad 4: Sistemas y recursos de la Tierra",
+  "Unit 5: Land and Water Use": "Unidad 5: Uso de la tierra y del agua",
+  "Unit 9: Global Change": "Unidad 9: Cambio global",
+  "Unit 1: Thinking Geographically": "Unidad 1: Pensar geográficamente",
+  "C3 Framework: geography, grades 6 to 8": "Marco C3: geografía, 6.º a 8.º grado",
+  "Grade 6 science": "Ciencias de 6.º grado",
+  "Grade 7 science": "Ciencias de 7.º grado",
+  "Grade 8 science": "Ciencias de 8.º grado",
+  "Earth Systems Science": "Ciencias de los Sistemas de la Tierra",
+  "World Geography Studies": "Estudios de Geografía Mundial",
+  "Key stage 3": "Etapa clave 3",
+  "GCSE: AQA (8035)": "GCSE: AQA (8035)",
+  "GCSE: Edexcel A (1GA0)": "GCSE: Edexcel A (1GA0)",
+  "GCSE: Edexcel B (1GB0)": "GCSE: Edexcel B (1GB0)",
+  "GCSE: OCR A (J383)": "GCSE: OCR A (J383)",
+  "GCSE: OCR B (J384)": "GCSE: OCR B (J384)",
+  "A level: AQA (7037)": "A level: AQA (7037)",
+
+  // Teacher pages: notes, index, standards, courses, code check, worksheet and slip
+  "Clipboard access is unavailable. Select and copy the text below.":
+    "No se puede usar el portapapeles. Selecciona y copia el texto de abajo.",
+  "Lesson outline prepared for download.": "El esquema de la clase está listo para descargar.",
+  "All teacher notes": "Todas las notas para docentes",
+  "Open the lab": "Abrir el laboratorio",
+  "Open in projector view": "Abrir en vista de proyector",
+  "Lesson outline copied.": "Se copió el esquema de la clase.",
+  "Copy outline": "Copiar el esquema",
+  "Download outline": "Descargar el esquema",
+  "Print lesson": "Imprimir la clase",
+  "Student worksheet": "Hoja de trabajo para estudiantes",
+  "Guided link copied. Students predict, explore, explain and get a hand-in code.":
+    "Se copió el enlace guiado. Los estudiantes predicen, exploran, explican y obtienen un código de entrega.",
+  "Copy Guided student link": "Copiar el enlace guiado para estudiantes",
+  "Share Guided lab to Google Classroom": "Compartir el laboratorio guiado en Google Classroom",
+  "Large text": "Texto grande",
+  "Text to copy": "Texto para copiar",
+  "Guided activity and model answer": "Actividad guiada y respuesta modelo",
+  "The Guided link asks students to predict before the model opens, explore, then explain with claim, evidence and reasoning. Their hand-in code shows whether each part was written; the slip carries the writing.":
+    "El enlace guiado pide a los estudiantes que predigan antes de que se abra el modelo, que exploren y luego que expliquen con afirmación, evidencia y razonamiento. Su código de entrega muestra si escribieron cada parte; la hoja de entrega lleva lo que escribieron.",
+  "Prediction prompt: ": "Pregunta para predecir: ",
+  "Lesson plan": "Plan de clase",
+  "A suggested lesson sequence": "Una secuencia de clase sugerida",
+  "Use these stages at your own pace. Pause for students to sketch, compare observations or lead part of the demonstration.":
+    "Usa estas etapas a tu propio ritmo. Haz pausas para que los estudiantes dibujen, comparen observaciones o dirijan parte de la demostración.",
+  "Open {phase}": "Abrir {phase}",
+  "{phase} link copied.": "Se copió el enlace de {phase}.",
+  "Copy {phase} link": "Copiar el enlace de {phase}",
+  "Rehearse with the model": "Ensaya con el modelo",
+  "The same scene and controls as the lab. Load it when you are ready; use Open in projector view for the full classroom view.":
+    "La misma escena y los mismos controles que el laboratorio. Cárgalo cuando estés listo; usa Abrir en vista de proyector para la vista completa en el salón.",
+  "Close model": "Cerrar el modelo",
+  "Load interactive model": "Cargar el modelo interactivo",
+  "{lab} interactive rehearsal": "Ensayo interactivo: {lab}",
+  "Loading interactive model": "Cargando el modelo interactivo",
+  "Preparing the model and its controls for your lesson.":
+    "Preparando el modelo y sus controles para tu clase.",
+  "Look more closely": "Mira más de cerca",
+  "Use these observations to connect the vocabulary to features students can identify.":
+    "Usa estas observaciones para relacionar el vocabulario con rasgos que los estudiantes puedan identificar.",
+  "Read the definition": "Leer la definición",
+  "Sources for the lesson": "Fuentes para la clase",
+  "Watch an explanation": "Mira una explicación",
+  "More in this subject": "Más de este tema",
+  "England: KS3, GCSE and A-level": "Inglaterra: KS3, GCSE y A-level",
+  "Selection link copied.": "Se copió el enlace de la selección.",
+  "Copy the address-bar link to share this selection.":
+    "Copia el enlace de la barra de direcciones para compartir esta selección.",
+  "Lesson notes for every lab: how to run it, discussion prompts, common misconceptions and answers, each with a printable worksheet and a Guided link for students. Everything works without an account.":
+    "Notas de clase para cada laboratorio: cómo llevarlo a cabo, preguntas para la discusión, ideas erróneas comunes y respuestas, cada una con una hoja de trabajo para imprimir y un enlace guiado para los estudiantes. Todo funciona sin cuenta.",
+  "Collect work without accounts: every lab ends with a hand-in code, and a Guided link turns a lab into a 15-minute predict, explore and explain activity.":
+    "Recoge el trabajo sin cuentas: cada laboratorio termina con un código de entrega, y un enlace guiado convierte un laboratorio en una actividad de 15 minutos para predecir, explorar y explicar.",
+  "Planning a unit? ": "¿Estás planificando una unidad? ",
+  " arranges the labs by NGSS middle and high school, AP Environmental Science, AP Human Geography, and England from KS3 to A level.":
+    " ordena los laboratorios según los NGSS de escuela intermedia y secundaria, AP Environmental Science, AP Human Geography e Inglaterra, de KS3 a A level.",
+  "A lesson in four stages": "Una clase en cuatro etapas",
+  "Notice a feature and ask a question.": "Observa un rasgo y haz una pregunta.",
+  "Change one variable in the model.": "Cambia una variable en el modelo.",
+  "Connect the result to a process.": "Relaciona el resultado con un proceso.",
+  "Explain the evidence in your own words.": "Explica la evidencia con tus propias palabras.",
+  "Find a lesson": "Busca una clase",
+  "Search lessons": "Buscar clases",
+  "Rivers, seasons, plate…": "Ríos, estaciones, placa…",
+  "Teaching stage": "Etapa escolar",
+  "All stages": "Todas las etapas",
+  Standard: "Estándar",
+  "All standards": "Todos los estándares",
+  "Choose a curriculum first": "Primero elige un plan de estudios",
+  "{shown} of {total} lessons": "{shown} de {total} clases",
+  "Share selection": "Compartir la selección",
+  "Standards alignment": "Alineación con estándares",
+  "No lessons match this selection. Clear a filter or try a broader term.":
+    "Ninguna clase coincide con esta selección. Quita un filtro o prueba un término más amplio.",
+  "{n} lesson": "{n} clase",
+  "{n} lessons": "{n} clases",
+  "Start a discussion": "Inicia una discusión",
+  "Open teacher notes": "Abrir las notas para docentes",
+  Code: "Código",
+  "Standard (short title)": "Estándar (título breve)",
+  "No lab yet": "Aún no hay laboratorio",
+  "Every lab mapped to the standards it teaches toward. Each NGSS expectation also lists the three dimensions it combines: a science and engineering practice, a crosscutting concept and disciplinary core ideas. Titles are short paraphrases; check each framework for its full wording. Open a lab's teacher notes for its lesson plan.":
+    "Cada laboratorio relacionado con los estándares que trabaja. Cada expectativa de los NGSS también indica las tres dimensiones que combina: una práctica de ciencias e ingeniería, un concepto transversal e ideas disciplinarias centrales. Los títulos son paráfrasis breves; consulta cada marco para ver su redacción completa. Abre las notas para docentes de un laboratorio para ver su plan de clase.",
+  "Labs address {covered} of the {total} NGSS Earth and space science performance expectations.":
+    "Los laboratorios abarcan {covered} de las {total} expectativas de desempeño de ciencias de la Tierra y el espacio de los NGSS.",
+  "Download as a spreadsheet (CSV)": "Descargar como hoja de cálculo (CSV)",
+  Breadcrumb: "Ruta de navegación",
+  "Labs arranged by course, unit and standard. Each lab has a Guided mode for students, a printable worksheet and teacher notes, and you can share it to Google Classroom from here. Standard titles are short paraphrases; check the framework for the full wording.":
+    "Laboratorios ordenados por curso, unidad y estándar. Cada laboratorio tiene un modo guiado para estudiantes, una hoja de trabajo para imprimir y notas para docentes, y desde aquí puedes compartirlo en Google Classroom. Los títulos de los estándares son paráfrasis breves; consulta el marco para ver la redacción completa.",
+  "No lab yet for {standards}.": "Aún no hay laboratorio para {standards}.",
+  "{n} lab": "{n} laboratorio",
+  "{n} labs": "{n} laboratorios",
+  "Also {standards}": "También {standards}",
+  Guided: "Guiado",
+  Notes: "Notas",
+  "Share to": "Compartir en",
+  "Name or note": "Nombre o nota",
+  Lab: "Laboratorio",
+  Date: "Fecha",
+  Score: "Puntaje",
+  "Q{n}": "P{n}",
+  Prediction: "Predicción",
+  Explanation: "Explicación",
+  "Invalid code": "Código no válido",
+  correct: "correcta",
+  wrong: "incorrecta",
+  yes: "sí",
+  no: "no",
+  "At the end of a lab, each student gets a 10-character code in the Check tab. Paste the codes below, one per line, with a name or note on the same line if you like (a copied spreadsheet column works). The codes are read in this browser; nothing is uploaded or saved.":
+    "Al final de un laboratorio, cada estudiante obtiene un código de 10 caracteres en la pestaña Comprobar. Pega los códigos abajo, uno por línea, con un nombre o una nota en la misma línea si quieres (sirve una columna copiada de una hoja de cálculo). Los códigos se leen en este navegador; no se sube ni se guarda nada.",
+  Codes: "Códigos",
+  "No codes yet.": "Aún no hay códigos.",
+  "{valid} valid, {bad} not recognized (check for typos).":
+    "{valid} válidos, {bad} no reconocidos (revisa si hay errores de escritura).",
+  "1 valid code.": "1 código válido.",
+  "{n} valid codes.": "{n} códigos válidos.",
+  "Decoded hand-in codes": "Códigos de entrega descifrados",
+  "First answers": "Primeras respuestas",
+  "Question {n}: not answered": "Pregunta {n}: sin responder",
+  "Question {n}: wrong": "Pregunta {n}: incorrecta",
+  Written: "Escrita",
+  "{code} is not a valid code. Check for a mistyped character.":
+    "{code} no es un código válido. Revisa si hay un carácter mal escrito.",
+  "What a code shows": "Qué muestra un código",
+  "The lab and the day the code was made.": "El laboratorio y el día en que se creó el código.",
+  "The first answer the student chose for each of the five Check questions. Students see feedback straight away and can change answers afterwards; the code keeps the first choice.":
+    "La primera respuesta que eligió el estudiante en cada una de las cinco preguntas de Comprobar. Los estudiantes ven la retroalimentación de inmediato y pueden cambiar sus respuestas después; el código guarda la primera elección.",
+  "Whether the student wrote a prediction and a claim–evidence–reasoning explanation in Guided mode. The writing itself is on the student's printed slip, not in the code.":
+    "Si el estudiante escribió una predicción y una explicación con afirmación, evidencia y razonamiento en el modo guiado. Lo que escribió está en su hoja de entrega impresa, no en el código.",
+  "A check character catches typing mistakes. It is not a lock: a determined student could make up a valid code, so use the codes for a quick overview and the slips for grading.":
+    "Un carácter de control detecta errores de escritura. No es un candado: un estudiante decidido podría inventar un código válido, así que usa los códigos para una vista rápida y las hojas de entrega para calificar.",
+  "Include answer key": "Incluir las respuestas",
+  "Print worksheet": "Imprimir la hoja de trabajo",
+  "Geolens worksheet": "Hoja de trabajo de Geolens",
+  "Scan to open the lab": "Escanea para abrir el laboratorio",
+  Name: "Nombre",
+  Class: "Grupo",
+  Tasks: "Tareas",
+  "Key words": "Palabras clave",
+  "Use at least three of these words in your answers.":
+    "Usa al menos tres de estas palabras en tus respuestas.",
+  "Circle one answer for each question.": "Encierra en un círculo una respuesta en cada pregunta.",
+  "Geolens · free Earth-science labs · ":
+    "Geolens · laboratorios gratuitos de ciencias de la Tierra · ",
+  "For the teacher": "Para el docente",
+  "Answer key · {lab}": "Respuestas · {lab}",
+  "Back to the lab": "Volver al laboratorio",
+  "Print this slip": "Imprimir esta hoja",
+  "Geolens hand-in slip": "Hoja de entrega de Geolens",
+  "My prediction": "Mi predicción",
+  "Evidence from the model": "Evidencia del modelo",
+  "Check questions: {correct} of {total} correct on the first try":
+    "Preguntas de Comprobar: {correct} de {total} correctas al primer intento",
+  "1 question not answered yet.": "Falta responder 1 pregunta.",
+  "{n} questions not answered yet.": "Falta responder {n} preguntas.",
+  "Not answered.": "Sin responder.",
+  "First answer {letter} ✓": "Primera respuesta: {letter} ✓",
+  "First answer {letter} ✗ (answer {right})":
+    "Primera respuesta: {letter} ✗ (respuesta correcta: {right})",
+  "Hand-in code": "Código de entrega",
+  "Your teacher enters this code on the Geolens Teachers page, under Check hand-in codes. The code holds no name and none of your written answers.":
+    "Tu docente escribe este código en la página Docentes de Geolens, en Revisar los códigos de entrega. El código no incluye tu nombre ni ninguna de tus respuestas escritas.",
+  "Before the lesson": "Antes de la clase",
+  "Open the model before the lesson and choose a view that makes the important feature easy to see. Drag to rotate, and use the on-screen controls to change one variable at a time. The Shortcuts button lists the keyboard shortcuts.":
+    "Abre el modelo antes de la clase y elige una vista en la que el rasgo importante se vea con facilidad. Arrastra para girar y usa los controles en pantalla para cambiar una variable a la vez. El botón Atajos de teclado los muestra todos.",
+  "Ask students to predict the result before you change a setting. Compare the new view with the starting state.":
+    "Pide a los estudiantes que predigan el resultado antes de cambiar un ajuste. Compara la nueva vista con el estado inicial.",
+  "Pause the animation at a useful moment. Ask students what should happen next, then play it to test their explanation.":
+    "Pausa la animación en un momento útil. Pregunta a los estudiantes qué debería pasar después y luego reprodúcela para poner a prueba su explicación.",
+  "Guide the demonstration": "Guía la demostración",
+  "Discuss a common misconception": "Comenta una idea errónea común",
+  "“{claim}” {truth}": "«{claim}» {truth}",
+  "Build the explanation": "Construye la explicación",
+  "Teaching notes": "Notas didácticas",
+  "Check understanding": "Comprueba la comprensión",
+  "Open Check for {count} questions. Ask students to explain their choice before revealing the answer.":
+    "Abre Comprobar para ver {count} preguntas. Pide a los estudiantes que expliquen su elección antes de mostrar la respuesta.",
+  "Return to the opening photograph. Ask students to identify one visible feature and explain which part of the model helps account for it.":
+    "Vuelve a la fotografía inicial. Pide a los estudiantes que identifiquen un rasgo visible y expliquen qué parte del modelo ayuda a explicarlo.",
+  "A lesson for your classroom or geography club": "Una clase para tu salón o tu club de geografía",
+  Observe: "Observar",
+  Tinker: "Experimentar",
+  "{title} — Geolens lesson notes": "{title} — notas de clase de Geolens",
+  "Aim: {aim}": "Objetivo: {aim}",
+  Misconceptions: "Ideas erróneas",
+  "Claim: {claim}": "Afirmación: {claim}",
+  "Correction: {truth}": "Corrección: {truth}",
+  "Exit question": "Pregunta de salida",
+  "Answer: {number}. {explanation}": "Respuesta: {number}. {explanation}",
+  "The model helps explain a process. Use the linked sources when you need measurements from a particular place.":
+    "El modelo ayuda a explicar un proceso. Usa las fuentes enlazadas cuando necesites mediciones de un lugar concreto.",
+  "also {ideas}": "también {ideas}",
+  "Science practice": "Práctica científica",
+  "Crosscutting concept": "Concepto transversal",
+  "Core ideas": "Ideas centrales",
+  "{term}: ": "{term}: ",
 };

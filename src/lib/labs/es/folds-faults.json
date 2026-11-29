@@ -126,6 +126,18 @@
     "evidence": "En el anticlinal, las capas más antiguas están en el núcleo, y en el sinclinal, las más jóvenes. En una falla normal, el bloque de techo baja por el plano de falla de 60°; en una falla inversa, sube; en una falla de desgarre, los bloques se deslizan de lado. Los resultados separan el deslizamiento del salto vertical.",
     "reasoning": "Apretar acorta la corteza plegando las capas o empujando un bloque por encima de otro. Estirar la alarga, así que el bloque de techo baja. La cizalla lateral mueve los bloques en horizontal uno junto al otro, como a lo largo de la falla de San Andrés."
   },
+  "teacher": {
+    "script": "Elige Anticlinal y encuentra la capa más antigua. Luego elige Sinclinal y explica por qué la edad de las capas, y no solo la forma, define cada pliegue.\n\nElige Falla normal y nombra el bloque de techo antes de pulsar Reproducir. Elige Falla inversa para ver el deslizamiento opuesto y luego Falla de desgarre para ver el movimiento lateral.",
+    "pitfalls": [
+      "Identifica el bloque de techo y el bloque de piso por su posición respecto al plano de falla antes de describir el movimiento.",
+      "Explica cómo la roca puede deformarse a lo largo del tiempo geológico; un material blando en el salón solo ayuda a visualizar la forma resultante.",
+      "Distingue el movimiento horizontal a lo largo del sistema de San Andrés de la subducción en Cascadia."
+    ]
+  },
+  "modelNotes": [
+    "En las fallas, un plano inclinado 60° separa el bloque de piso, debajo, del bloque de techo, encima.",
+    "El desplazamiento relativo máximo de la falla es de 700 m, y la lectura separa ese desplazamiento de su salto vertical."
+  ],
   "controls": {
     "structure": {
       "label": "Estructura",

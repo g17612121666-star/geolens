@@ -121,6 +121,20 @@
     "evidence": "En Nueva York (40.7° N), la altura al mediodía es 90° − 40.7° = 49.3° en los equinoccios, unos 73° en junio y unos 26° en diciembre, con días que duran de unas 9 a 15 horas. Cerca del ecuador, la duración del día se mantiene cerca de 12 horas todo el año.",
     "reasoning": "La altura al mediodía es 90° menos la diferencia entre la latitud y la declinación solar. Como el eje de la Tierra está inclinado 23.44°, la declinación se mueve entre 23.44° N y S a lo largo del año, y cambia más la trayectoria del Sol en las latitudes altas."
   },
+  "teacher": {
+    "script": "Localiza el horizonte, la trayectoria del Sol y la posición elegida del Sol. Mueve la Hora solar local de la mañana a la tarde y sigue al Sol por el cielo.\n\nCambia la Latitud y el control Año, y luego compara la mayor altura del Sol y la duración de la luz del día. Encuentra los días más largos y más cortos que permite el modelo.",
+    "pitfalls": [
+      "Usa el norte y el sur geográficos al describir la trayectoria del Sol; una brújula magnética puede requerir una corrección local.",
+      "Explica que el Sol solo puede estar en el cenit al mediodía dentro de los trópicos.",
+      "Compara tanto la altura del Sol al mediodía como la duración de la luz del día al cambiar la latitud o la estación."
+    ]
+  },
+  "modelNotes": [
+    "Comparar 40.7° (Nueva York) con unos 0° (Nairobi) pone en duda la idea de que el Sol del mediodía está en el cenit en todas partes.",
+    "La altura al mediodía es 90° menos la diferencia absoluta entre la latitud y la declinación: 90° − |φ − δ|.",
+    "Hacia el ecuador, el Sol del mediodía sigue alto y la duración del día se mantiene cerca de 12 h.",
+    "Arrastra la Latitud a unos 0° para Nairobi, a 26° para Miami o por debajo de 0° para el hemisferio sur."
+  ],
   "controls": {
     "latitude": { "label": "Latitud" },
     "hour": { "label": "Hora solar local" }

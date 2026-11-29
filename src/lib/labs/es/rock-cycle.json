@@ -122,6 +122,17 @@
     "evidence": "Ruta del material ofrece rutas como Fusión: roca sedimentaria (directamente a magma), Metamorfismo: roca ígnea (sin fusión) y la meteorización de cualquier grupo de rocas hasta sedimento. Los resultados muestran que el metamorfismo necesita calor y presión por debajo del punto de fusión, mientras que la fusión necesita unos 650 °C o más.",
     "reasoning": "Cada cambio depende de las condiciones que encuentra la roca. El enterramiento y el calentamiento pueden transformar una roca en estado sólido o fundirla; el levantamiento expone cualquier roca a la meteorización. Por eso el ciclo es una red de rutas posibles, no un único circuito."
   },
+  "teacher": {
+    "script": "Pide a los estudiantes que identifiquen los tres grupos de rocas, el sedimento suelto y el magma, y que sigan la flecha de cada arco para ver en qué sentido ocurre cada cambio.\n\nCompara una ruta de metamorfismo con una ruta de fusión y luego ajusta la temperatura y la presión de cada una. Los estudiantes deberían descubrir que el metamorfismo necesita calor y presión por debajo del punto de fusión, mientras que las rutas de fusión necesitan unos 650 °C o más, según la roca y su contenido de agua.",
+    "pitfalls": [
+      "Distingue el material fundido de la roca ígnea, que se forma cuando ese material se enfría y se solidifica.",
+      "Explica que algunas rocas metamórficas son foliadas y otras no.",
+      "Ten en cuenta la composición y la historia geológica, además de la temperatura y la presión, al identificar una roca."
+    ]
+  },
+  "modelNotes": [
+    "La lectura de presión da una profundidad equivalente usando una carga uniforme de roca de 2800 kg/m³ y una gravedad de 9.81 m/s²."
+  ],
   "controls": {
     "view": { "label": "Vista", "options": ["Muestras de roca", "En el paisaje"] },
     "process": {

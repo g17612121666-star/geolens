@@ -1,4 +1,5 @@
-import { NGSS_DIMENSIONS, coreIdeaLabel } from "@/lib/labs/ngss";
+import { NGSS_DIMENSIONS, CORE_IDEAS } from "@/lib/labs/ngss";
+import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,18 +16,23 @@ export function NgssDimensions({
   detail?: boolean;
   className?: string;
 }) {
+  const t = useT();
   const d = NGSS_DIMENSIONS[id];
   if (!d) return null;
+  /** "ESS2.A Earth’s Materials and Systems", in the reader's language. */
+  const label = (code: string) => (CORE_IDEAS[code] ? `${code} ${t(CORE_IDEAS[code])}` : code);
   const ideas = detail
     ? [
-        d.coreIdeas.map(coreIdeaLabel).join("; "),
-        ...(d.secondary.length ? [`also ${d.secondary.map(coreIdeaLabel).join("; ")}`] : []),
+        d.coreIdeas.map(label).join("; "),
+        ...(d.secondary.length
+          ? [t("also {ideas}", { ideas: d.secondary.map(label).join("; ") })]
+          : []),
       ].join("; ")
     : d.coreIdeas.join(", ");
   const rows: [string, string][] = [
-    ["Practice", d.practice],
-    ...(d.concept ? [["Crosscutting concept", d.concept] as [string, string]] : []),
-    ["Core ideas", ideas],
+    [t("Science practice"), t(d.practice)],
+    ...(d.concept ? [[t("Crosscutting concept"), t(d.concept)] as [string, string]] : []),
+    [t("Core ideas"), ideas],
   ];
   return (
     <dl
@@ -38,7 +44,7 @@ export function NgssDimensions({
     >
       {rows.map(([term, value]) => (
         <div key={term}>
-          <dt className="inline">{`${term}: `}</dt>
+          <dt className="inline">{t("{term}: ", { term })}</dt>
           <dd className="inline text-chalk/85">{value}</dd>
         </div>
       ))}

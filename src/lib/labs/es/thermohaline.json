@@ -127,6 +127,21 @@
     "evidence": "En el Experimento de densidad, enfriar una parcela de 10 °C a 4 °C con 35 g/kg la hace unos 1.2 kg/m³ más densa que el agua de referencia, y se hunde. Bajar la salinidad de 35 a 32 g/kg la hace unos 2.3 kg/m³ menos densa, así que una parcela fría pero dulce se queda cerca de la superficie.",
     "reasoning": "La densidad depende de la temperatura y la salinidad. El agua más densa que la que la rodea se hunde. En latitudes altas, el agua dulce del hielo que se derrite, de la lluvia y de los ríos puede superar el efecto del enfriamiento, lo que reduce el hundimiento y frena la circulación de vuelco."
   },
+  "teacher": {
+    "script": "En la sección de la cuenca, sigue la rama superior cálida desde la costa tropical hasta la costa polar helada, el hundimiento allí, el retorno profundo y el afloramiento. Nombra los vientos y la mezcla como motores, además de la densidad.\n\nElige Experimento de densidad y compara la densidad de la parcela con la del agua de referencia. Con Proceso en 0, la parcela está a media profundidad; con 4 °C y 35 g/kg, pulsa Reproducir y observa cómo se hunde.",
+    "pitfalls": [
+      "Trata la imagen de la cinta transportadora como una representación simplificada de una circulación interconectada, no como un único tubo cerrado.",
+      "Relaciona la formación de aguas profundas con la densidad del agua de mar y las condiciones en latitudes altas.",
+      "Distingue las escalas de tiempo y las incertidumbres de los cambios reales en la circulación de los relatos de ficción dramáticos."
+    ]
+  },
+  "modelNotes": [
+    "El corte mide 6000 km de largo y 4 km de profundidad; Escala didáctica amplía la profundidad 500 veces.",
+    "El agua de referencia está a 10 °C, con 35 g/kg y 1027 kg/m³.",
+    "Una fórmula lineal sencilla usa un coeficiente de expansión térmica de 0.0002 por °C y un coeficiente de contracción salina de 0.00076 por g/kg, a una sola presión de referencia.",
+    "No es la ecuación de estado TEOS-10; los coeficientes reales y la compresibilidad varían.",
+    "Compara 4 °C con 35 g/kg y la misma temperatura con 32 g/kg: la parcela menos salada sube."
+  ],
   "controls": {
     "view": {
       "label": "Experimento",

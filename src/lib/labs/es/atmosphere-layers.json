@@ -121,6 +121,20 @@
     "evidence": "Con un gradiente térmico de 6.5 °C/km, una superficie a 15 °C da −63 °C a 12 km, la tropopausa del modelo. Por encima, el perfil se calienta hasta unos 50 km, se enfría hasta unos 85 km y luego vuelve a calentarse.",
     "reasoning": "La troposfera se calienta sobre todo desde el suelo, así que se enfría con la altura. El ozono absorbe la radiación ultravioleta en la estratosfera y la calienta. Unos pocos kilómetros no cambian realmente la distancia al Sol, así que el patrón lo determina la altura sobre el suelo, no la cercanía al Sol."
   },
+  "teacher": {
+    "script": "Abre Globo de capas y nombra las regiones 1–4 con la leyenda. Usa Separar capas para apartar las regiones y luego vuelve a ponerlo en 0 %. Cambia a la Escala real y compara el grosor de la atmósfera con el radio de la Tierra.\n\nAbre Perfil de temperatura. Con un gradiente térmico de 6.5 °C/km, el aire a 12 km está a 15 − 12 × 6.5 = −63 °C. Pon el Gradiente térmico en 4 °C/km y comprueba que pasa a 15 − 12 × 4 = −33 °C.",
+    "pitfalls": [
+      "Regresa Separar capas a 0% antes de comparar el espesor de las capas.",
+      "Explica que la tropopausa separa capas dentro de la atmósfera; el aire continúa por encima de ella.",
+      "Relaciona el calentamiento de la estratosfera con la absorción de radiación ultravioleta, no con la cercanía al Sol."
+    ]
+  },
+  "modelNotes": [
+    "El globo de referencia usa límites a 12, 50 y 85 km, y muestra la termosfera solo hasta 500 km; los límites reales varían.",
+    "La troposfera suele tener unos 8 km de espesor cerca de los polos y de 16 a 18 km en los trópicos.",
+    "A 6.5 °C/km, una superficie a 15 °C da −63 °C a 12 km.",
+    "Si el 3D no está disponible, usa la fotografía del limbo terrestre tomada desde la EEI, las definiciones y la nota para docentes."
+  ],
   "controls": {
     "lapse": {
       "label": "Gradiente térmico"

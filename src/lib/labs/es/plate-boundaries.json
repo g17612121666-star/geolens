@@ -122,6 +122,19 @@
     "evidence": "En Corte del límite, las placas divergentes se separan y se forma corteza nueva en la dorsal; en un límite convergente, una placa desciende bajo otra; en un límite transformante, las placas se deslizan una junto a otra. En el globo, la dorsal mesoatlántica es divergente, el límite a lo largo de los Andes y las Cascadas es convergente y la falla de San Andrés es transformante.",
     "reasoning": "La separación permite que la roca del manto ascienda y se funda en parte, lo que forma corteza nueva. La subducción lleva agua al manto, lo que ayuda a fundir la roca y alimenta los volcanes. Las placas que se deslizan crean o destruyen poca corteza, así que producen fallas y terremotos, pero poco magma."
   },
+  "teacher": {
+    "script": "Gira el globo actual. El verde azulado marca los límites divergentes; el coral, los convergentes, y el color arena, los transformantes. Activa Corte del límite y cambia Tipo de límite para comparar sus movimientos.\n\nAumenta Tiempo antes del presente para retroceder hacia Pangea en instantáneas de 10 Ma. Vuelve a 0 Ma y activa Punto caliente de Hawái para encontrar Hawái.",
+    "pitfalls": [
+      "Distingue los países de las placas tectónicas; el Reino Unido está sobre la placa euroasiática.",
+      "Comprueba que las flechas muestren el movimiento relativo de las placas, incluido el movimiento paralelo a un límite transformante.",
+      "Pide a los estudiantes que relacionen cada tipo de límite con sus formas del relieve antes de presentar un ejemplo concreto."
+    ]
+  },
+  "modelNotes": [
+    "El globo usa los límites actuales PB2002 de Bird; las vistas del pasado usan las costas MULLER2019 de GPlates, reconstruidas en un marco de referencia del manto.",
+    "Tiempo antes del presente avanza en instantáneas de 10 Ma.",
+    "Si el 3D no está disponible, usa las fotografías y el Estudio de mapamundi."
+  ],
   "controls": {
     "ageMa": { "label": "Tiempo antes del presente" },
     "boundary": {

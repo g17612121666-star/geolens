@@ -131,6 +131,17 @@
     "evidence": "Con Aplanar en 1.00, los círculos dorados iguales de Mercator siguen redondos, pero crecen mucho más a 60° N y S que en el ecuador. La proyección cilíndrica equivalente mantiene iguales las áreas de los círculos, pero los aplasta en latitudes altas. En el globo, Groenlandia es mucho más pequeña que África.",
     "reasoning": "Una esfera no se puede aplanar sin estirarla o aplastarla. Un mapa cilíndrico estira cada paralelo hasta la longitud del ecuador, lo que duplica la escala de este a oeste a 60°. Mercator estira de norte a sur en la misma medida para conservar las formas, así que allí las áreas aparecen unas cuatro veces más grandes."
   },
+  "teacher": {
+    "script": "Compara Groenlandia y África en el globo antes de aplanarlo. Predice qué propiedades pueden cambiar en el mapa.\n\nAplana por completo cada proyección. Compara los círculos del mismo tamaño en latitudes bajas y altas, y luego describe el compromiso entre el área y la forma.",
+    "pitfalls": [
+      "Compara las propiedades que una proyección conserva con las que distorsiona antes de elegirla para una tarea.",
+      "Usa el globo para comprobar las comparaciones de área, incluido el tamaño exagerado de Groenlandia en un mapa de Mercator.",
+      "Distingue lo que necesita un mapamundi de lo que necesita un mapa local que cubre una región mucho más pequeña."
+    ]
+  },
+  "modelNotes": [
+    "La superficie usa imágenes de la Tierra y las fórmulas de proyección, recortadas a 85° N y S porque Mercator estira los polos hasta el infinito."
+  ],
   "controls": {
     "morph": {
       "label": "Aplanar"

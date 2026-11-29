@@ -131,6 +131,17 @@
     "evidence": "Con la Dirección de los nodos en 0°, la luna llena atraviesa la umbra de la Tierra y los resultados muestran un eclipse lunar total. Con 60°, la luna llena pasa por encima o por debajo de la sombra y no entra en ella. Activar Alineación para eclipses elimina la inclinación, y entonces cada luna llena entra en la sombra.",
     "reasoning": "Una sombra solo puede caer sobre un cuerpo que está en la línea que viene del Sol. La órbita inclinada lleva a la Luna por encima o por debajo de esa línea la mayoría de los meses. Solo cerca de los dos lugares donde se cruzan las órbitas, los nodos, la alineación puede ser lo bastante exacta para un eclipse."
   },
+  "teacher": {
+    "script": "Predice si cada luna llena entra en la sombra de la Tierra. Mantén la inclinación real y pon la Dirección de los nodos en 60°. Observa cómo la Luna pasa de largo.\n\nCon Primer plano de la sombra activado, pon Primer plano del eclipse en Lunar y la Dirección de los nodos en 0°. Arrastra el control Tránsito a través de la sombra. Luego elige Solar y compara la distancia de la Luna más cercana y la más lejana.",
+    "pitfalls": [
+      "Distingue las fases lunares comunes de los eclipses, que ocurren cuando un cuerpo entra en la sombra de otro.",
+      "Usa la inclinación de unos 5° de la órbita lunar para explicar por qué no hay un eclipse cada mes.",
+      "Comprueba si la Luna está cerca de un nodo de su órbita al poner a prueba la alineación para un eclipse."
+    ]
+  },
+  "modelNotes": [
+    "La vista cercana abarca 8.5 horas alrededor de la luna llena o la luna nueva; Reproducir y el control Tránsito siguen ese intervalo."
+  ],
   "controls": {
     "node": { "label": "Dirección de los nodos" },
     "distance": { "label": "Distancia de la Luna" },

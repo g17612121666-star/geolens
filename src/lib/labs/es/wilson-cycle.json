@@ -127,6 +127,18 @@
     "evidence": "Las etapas van de Rift continental a Océano joven y Océano abierto, con una dorsal y una corteza oceánica delgada (de unos 7 km), y luego a Comienza la subducción y El océano se cierra. En Colisión continental, la corteza se engrosa hasta unos 65 km bajo picos de unos 5–6 km de altura.",
     "reasoning": "La expansión en la dorsal ensancha el océano. Con el tiempo, la corteza oceánica antigua y densa se hunde en una zona de subducción y el océano se cierra. La corteza continental es demasiado ligera para subducir, así que se pliega y se apila, y forma montañas altas con una raíz profunda, como en el Himalaya y en los antiguos Apalaches."
   },
+  "teacher": {
+    "script": "Elige Rift continental y luego Océano joven y Océano abierto. Encuentra la dorsal y la corteza oceánica delgada.\n\nCambia a Comienza la subducción y sigue la placa que se hunde. Compara El océano se cierra con Colisión continental y encuentra la raíz de la montaña.",
+    "pitfalls": [
+      "Usa Pangea como un ejemplo dentro de una historia más larga de unión y ruptura de continentes.",
+      "Ubica Islandia en un límite divergente, en lugar de usarla como ejemplo de colisión continental.",
+      "Relaciona el cierre de un océano con la formación posterior de montañas, pero deja lugar para historias más complejas en las regiones reales."
+    ]
+  },
+  "modelNotes": [
+    "El continente de referencia sin estirar tiene 35 km de espesor y la corteza oceánica unos 7 km; ambos están sobre manto sólido. La colisión engrosa la corteza hasta unos 65 km bajo cumbres de unos 5–6 km de altura. Los espesores de la litosfera y de la placa que se hunde están simplificados para que quepan en el corte.",
+    "Escala real quita la exageración vertical ×2. El corte de 300 km muestra solo una parte de una cuenca."
+  ],
   "controls": {
     "stage": {
       "label": "Etapa de formación",

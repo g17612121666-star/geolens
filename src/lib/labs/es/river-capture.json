@@ -127,6 +127,14 @@
     "evidence": "En Cuencas separadas, dos ríos drenan hacia salidas distintas. En Acercándose a la divisoria, el río que erosiona más rápido ha excavado hasta muy cerca del cauce del otro. Después de la captura, el río de arriba gira bruscamente en un codo de captura hacia la nueva ruta, y el río decapitado de abajo queda más pequeño, con una muesca seca llamada collado seco.",
     "reasoning": "La erosión remontante alarga un río en su nacimiento. Un río más empinado, o uno sobre roca más débil, erosiona hacia atrás más rápido; cuando rompe la divisoria, el agua toma la ruta más baja y empinada, así que el otro río pierde su cabecera."
   },
+  "teacher": {
+    "script": "Identifica las dos rutas del agua separadas y sus salidas.\n\nPon Etapa de formación en Acercándose a la divisoria y luego en Después de la captura, y reproduce la nueva ruta del agua.",
+    "pitfalls": [
+      "Presenta la captura fluvial como el resultado de la evolución del drenaje y de la erosión, no como un cambio instantáneo sin causa.",
+      "Explica cómo una divisoria de aguas puede desplazarse a medida que los sistemas fluviales vecinos erosionan sus cabeceras.",
+      "Usa rasgos como un collado seco para comentar la evidencia de un patrón de drenaje anterior."
+    ]
+  },
   "controls": {
     "stage": {
       "label": "Etapa de formación",

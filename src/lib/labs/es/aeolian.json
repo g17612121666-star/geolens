@@ -127,6 +127,18 @@
     "evidence": "El barján del modelo tiene una suave ladera de barlovento y una cara de avalancha empinada de 32° en su lado de sotavento, con los cuernos apuntando hacia donde sopla la flecha del viento. Reproducir muestra granos agrandados que rebotan por la ladera suave y pasan por encima de la cresta.",
     "reasoning": "El viento empuja la arena por la ladera de barlovento; en la cresta, los granos caen sobre el lado protegido de sotavento hasta que alcanza el ángulo de reposo y se desliza. Los bordes más delgados de la duna avanzan más rápido que su centro, así que se adelantan y forman los cuernos."
   },
+  "teacher": {
+    "script": "Encuentra la flecha del viento y los cuernos de la duna que apuntan a favor del viento.\n\nCambia Posición de la duna y luego compara Duna barjana con Crestas de yardang. Reproducir muestra granos agrandados que se mueven a favor del viento.",
+    "pitfalls": [
+      "Explica que los desiertos pueden tener superficies rocosas o de grava, además de zonas cubiertas de dunas.",
+      "Comprueba que los cuernos de una duna barjana apunten a favor del viento cuando los estudiantes describan su forma.",
+      "Distingue el movimiento de los granos individuales de la migración, más lenta, de toda la duna."
+    ]
+  },
+  "modelNotes": [
+    "La duna de ejemplo tiene una pendiente suave a barlovento y, a escala real, una cara de avalancha de 32° a sotavento.",
+    "La vista Real: Great Sand Dunes, CO usa datos de elevación e imágenes aéreas del USGS; su campo de dunas lo moldean vientos de dos direcciones, a diferencia del modelo de barjana con un solo viento."
+  ],
   "controls": {
     "feature": {
       "label": "Forma del relieve",

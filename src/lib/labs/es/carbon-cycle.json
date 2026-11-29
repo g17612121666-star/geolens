@@ -131,6 +131,21 @@
     "evidence": "Al principio, la fotosíntesis y la respiración mueven cada una 60 Pg C al año y las reservas se mantienen. Con Llave de combustibles fósiles abierta hasta el año 100 del modelo, la reserva de combustibles fósiles baja en la cantidad quemada, las reservas de la atmósfera, la biosfera y el océano suben, y cerca de la mitad del carbono quemado sigue en el aire. El total se mantiene en 12,000 Pg C.",
     "reasoning": "Una reserva solo se mantiene cuando sus entradas son iguales a sus salidas. El carbono fósil añade una entrada nueva al aire desde una reserva que no se rellena en escalas de tiempo humanas. La absorción por las plantas y el océano se acelera, pero no alcanza a compensarlo, así que la reserva de la atmósfera crece."
   },
+  "teacher": {
+    "script": "Identifica las cinco reservas de carbono y lee sus cantidades iniciales. Cierra la Llave de combustibles fósiles y presiona Reproducir: las reservas se mantienen estables porque los intercambios se equilibran, no porque nada se mueva.\n\nEn Sigue una transferencia, elige Fotosíntesis y luego Respiración / descomposición. Abre la Llave de combustibles fósiles, arrastra el control Proceso hacia el año 100 del modelo y compara la disminución de la reserva de combustibles fósiles con el total de carbono quemado.",
+    "pitfalls": [
+      "Mantén visibles las reservas de carbono mientras explicas cómo cambia cada transferencia su contenido.",
+      "Explica que la combustión mueve carbono que ya existe entre reservas; no crea átomos de carbono nuevos.",
+      "Usa las cantidades indicadas en el modelo al comprobar la conservación, y distingue la masa de carbono de la masa de dióxido de carbono."
+    ]
+  },
+  "modelNotes": [
+    "Reservas iniciales: atmósfera 600, biosfera 1200, océano 3000, sedimentos / rocas 6000 y combustibles fósiles 1200 Pg C.",
+    "Un petagramo de carbono equivale a 10¹² kg de carbono, no de CO₂.",
+    "En el estado inicial, la fotosíntesis y la respiración transfieren cada una 60 Pg C/año, el intercambio aire–océano 40 en cada sentido, y el ciclo de meteorización–enterramiento–desgasificación 0.2 en cada tramo.",
+    "La llave de combustibles fósiles añade de 0 a 10 Pg C/año al aire durante un máximo de 100 años del modelo.",
+    "Con la llave abierta, la reserva de combustibles fósiles baja y las reservas rápidas cambian, mientras el carbono total se mantiene en 12000 Pg C. El CO₂ adicional solo acelera en parte la absorción por las plantas y el océano, así que hacia el año 100 del modelo cerca de la mitad del carbono quemado sigue en el aire, parecido a lo que se observa hoy en la Tierra."
+  ],
   "controls": {
     "fossil": {
       "label": "Llave de combustibles fósiles"

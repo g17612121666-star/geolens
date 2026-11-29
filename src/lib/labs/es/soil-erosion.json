@@ -127,6 +127,22 @@
     "evidence": "A lo largo de 60 minutos del modelo, la parcela desnuda exporta mucho más sedimento que la cubierta, donde la cobertura vegetal multiplica el ritmo de desprendimiento por 0.15. Cada parcela empieza con 6,000 kg de suelo superficial, y las reservas en su lugar, en transporte y exportada siempre suman ese total.",
     "reasoning": "Las gotas de lluvia que golpean el suelo desnudo sueltan partículas, y la escorrentía rápida se las lleva. Las hojas y los restos de plantas absorben el impacto y las raíces sujetan el suelo, así que se desprenden menos partículas y se pierde menos. El valor 0.15 es una elección del modelo, no una constante medida."
   },
+  "teacher": {
+    "script": "Identifica la parcela desnuda y la cubierta, y luego encuentra las tres reservas de sedimento: en su lugar, en transporte y exportado.\n\nPulsa Reproducir o arrastra Proceso y compara las dos parcelas. Luego activa Transporte por viento seco.",
+    "pitfalls": [
+      "Trata los coeficientes elegidos como datos de entrada del modelo, no como mediciones de un terreno concreto.",
+      "Distingue el suelo desprendido en la superficie del sedimento que al final sale de la parcela.",
+      "Usa las lecturas numéricas para las cantidades; las gotas de lluvia y los granos agrandados ayudan a mostrar el proceso, no su tamaño real."
+    ]
+  },
+  "modelNotes": [
+    "La capa superficial del modelo en cada parcela tiene 20 mm de espesor y una densidad aparente seca de 1500 kg/m³, lo que da 6000 kg por parcela.",
+    "Cada transferencia se resta de una reserva y se suma a otra, así que el total se mantiene en 6000 kg.",
+    "Proceso abarca 60 minutos del modelo.",
+    "El coeficiente de desprendimiento elegido es de 0.004 por minuto para la lluvia y la escorrentía, o de 0.002 para el viento seco; la cobertura lo multiplica por 0.15.",
+    "El sedimento sale de la reserva en transporte a 0.15 por minuto con lluvia y escorrentía, o a 0.3 con viento.",
+    "La vista didáctica exagera 30 veces el descenso de la superficie; Comparar con la escala real muestra el descenso verdadero."
+  ],
   "controls": {
     "veg": {
       "label": "Parcela de comparación cubierta"

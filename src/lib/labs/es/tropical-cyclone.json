@@ -127,6 +127,20 @@
     "evidence": "El perfil del viento sube desde un centro en calma hasta su máximo a 30 km, en la pared del ojo, y luego baja hacia afuera. Al subir Intensidad, el viento máximo pasa de 38 a 80 m/s y baja la presión central del modelo.",
     "reasoning": "El aire entra en espiral y se acelera al acercarse al centro. Para mantener el aire que se mueve rápido en una trayectoria circular cerrada, la presión debe bajar mucho hacia el centro. El agua cálida del océano aporta la humedad cuya condensación libera el calor que alimenta la pared del ojo."
   },
+  "teacher": {
+    "script": "Encuentra el ojo, la pared del ojo y las bandas de lluvia. Sigue las flechas de la entrada de aire, el ascenso y la salida, y encuentra el aire que desciende en el ojo.\n\nLee el perfil del viento y encuentra su máximo a 30 km. Cambia Intensidad y observa la presión del centro: ¿por qué ese número es solo una estimación del modelo?",
+    "pitfalls": [
+      "Distingue un ciclón tropical de una tormenta de viento de latitudes medias y aplica las escalas de intensidad solo a las tormentas que describen.",
+      "Ubica los vientos más fuertes alrededor de la pared del ojo, no en el ojo, que está relativamente en calma.",
+      "Explica la marejada ciclónica como una subida del nivel del mar causada por la tormenta, distinta tanto de las olas de un tsunami como del oleaje común del viento."
+    ]
+  },
+  "modelNotes": [
+    "El perfil ideal del viento aumenta linealmente desde un centro en calma hasta un máximo a 30 km de radio y luego disminuye en proporción inversa al radio.",
+    "Intensidad elige el viento tangencial máximo, de 38 a 80 m/s.",
+    "La presión sale de un equilibrio estable de viento de gradiente con una densidad del aire de 1.15 kg/m³, un parámetro de Coriolis de 0.00005 por segundo y 101300 Pa a 300 km de radio.",
+    "Las nubes tienen 12 km de espesor y se dibujan cinco veces más altas en la vista didáctica (Escala real, o la tecla T, las muestra 1:1). Las cimas de las nubes son una imagen MODIS de la NASA del huracán Katrina (28 de agosto de 2005) a la escala del modelo; sus alturas son ilustrativas y las nubes no simulan gotas ni lluvia."
+  ],
   "controls": {
     "intensity": {
       "label": "Intensidad"

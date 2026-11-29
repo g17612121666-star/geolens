@@ -127,6 +127,20 @@
     "evidence": "Al reproducir un año, la capa activa se descongela hasta unos 0.7 m cada verano mientras el permafrost de abajo sigue congelado. Al subir Desarrollo de la cuña, una cuña de hielo que se adelgaza hacia abajo se ensancha de 0.1 m a 0.9 m arriba, y la vista Red de polígonos muestra cómo las cuñas se unen en polígonos.",
     "reasoning": "El terreno muy frío se contrae y se agrieta en invierno. El agua de deshielo se cuela en la grieta y se congela porque el permafrost de abajo se mantiene a 0 °C o menos. Cada año añade una delgada vena de hielo, así que la cuña se ensancha y las grietas se unen en un patrón de polígonos."
   },
+  "teacher": {
+    "script": "Define el permafrost y explica en qué se diferencia el hielo del suelo de un glaciar. Reproduce un año y observa cómo la capa activa se descongela hasta la línea discontinua.\n\nAumenta Desarrollo de la cuña y sigue la cuña de hielo que se adelgaza hacia abajo. Explica cómo la hacen crecer el agrietamiento invernal, el agua de deshielo y la recongelación, y luego pon Vista en Red de polígonos.",
+    "pitfalls": [
+      "Distingue los procesos del suelo frío de la erosión y el depósito causados por el hielo de un glaciar en movimiento.",
+      "Explica las cuñas de hielo con el agrietamiento y el congelamiento repetidos, en lugar de describirlas como cauces de río.",
+      "Considera si una forma del relieve registra condiciones frías del pasado al interpretar rasgos relictos en los Cairngorms."
+    ]
+  },
+  "modelNotes": [
+    "El permafrost es suelo que se mantiene a 0 °C o menos durante al menos dos años seguidos.",
+    "El corte mide 10 m de ancho y 5 m de profundidad, a una escala geométrica común.",
+    "Supone que el permafrost está debajo de una capa activa que se descongela hasta una profundidad máxima de 0.7 m cada verano.",
+    "Desarrollo de la cuña fija el ancho superior entre 0.1 y 0.9 m; no se traduce en un número de inviernos ni en una velocidad de crecimiento."
+  ],
   "controls": {
     "cycles": {
       "label": "Desarrollo de la cuña"

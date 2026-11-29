@@ -131,6 +131,18 @@
     "evidence": "Al pulsar Reproducir, los marcadores naranjas se mueven valle abajo desde la zona de acumulación, pasando por la línea de equilibrio, hasta el frente. Al bajar Extensión del hielo, el frente retrocede valle arriba, pero los marcadores siguen moviéndose valle abajo.",
     "reasoning": "Un glaciar es una cinta transportadora de hielo en movimiento. La posición de su borde depende del balance entre el hielo que llega y el hielo que se derrite en el frente, no de la dirección del flujo."
   },
+  "teacher": {
+    "script": "Pide a los estudiantes que señalen dónde gana hielo el glaciar y dónde lo pierde; luego presiona Reproducir y sigue un marcador naranja desde la zona de acumulación, más allá de la línea de equilibrio, hasta el frente.\n\nBaja la Extensión del hielo: el frente retrocede valle arriba, pero los marcadores siguen moviéndose valle abajo. Pregunta cómo pueden ser ciertas ambas cosas (el derretimiento en el frente supera al hielo que llega). Desactiva Hielo para mostrar la artesa en U y la morrena anterior.",
+    "pitfalls": [
+      "Compara la artesa glaciar de Yosemite con un cañón excavado sobre todo por un río para distinguir los procesos que los forman.",
+      "Explica que hay glaciares en las altas montañas, además de en las regiones polares.",
+      "Ten en cuenta el espesor y el movimiento del hielo al explicar la erosión y el depósito."
+    ]
+  },
+  "modelNotes": [
+    "El relieve predeterminado está ampliado 1.5 veces; Escala real restablece una escala común en kilómetros.",
+    "La vista Real: valle de Yosemite, CA usa datos de elevación e imágenes aéreas del USGS; su perfil norte–sur muestra la forma en U real. Las alturas están exageradas ×1.5 a menos que actives Comparar con la escala real."
+  ],
   "controls": {
     "view": {
       "label": "Vista del relieve",
