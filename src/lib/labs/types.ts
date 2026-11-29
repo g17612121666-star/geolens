@@ -104,6 +104,15 @@ export type LabSummary = Pick<
   preview: string;
 };
 
+/** A lab's summary in Spanish: what lists show, and its glossary terms in the English order. */
+export type LabSummarySpanish = {
+  title: string;
+  hook: string;
+  objective: string;
+  preview: string;
+  terms: string[];
+};
+
 export type RealmMeta = {
   slug: RealmSlug;
   title: string;

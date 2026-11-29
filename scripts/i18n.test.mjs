@@ -18,6 +18,7 @@ import { soilTexture } from "../src/lib/soil-science.ts";
 const json = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 /** Names a lab shows straight from its data files. */
 const DATA_NAMES = [
+  ...json("../src/lib/labs/realms.json").flatMap((r) => [r.title, r.kicker, r.blurb]),
   ...json("../src/labs/continental-drift/continent-labels.json").continents.flatMap((c) => [
     c.name,
     c.short,

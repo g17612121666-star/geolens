@@ -58,3 +58,27 @@ test("title matches rank above body matches", () => {
   assert.deepEqual(titles("plate"), ["Plate boundaries", "Coasts"]);
   assert.deepEqual(titles(""), []);
 });
+
+test("Spanish text is searched with Spanish plurals", async () => {
+  const { stemEs } = await import("../src/lib/site-search.ts");
+  for (const [plural, singular] of [
+    ["volcanes", "volcán"],
+    ["límites", "límite"],
+    ["glaciares", "glaciar"],
+    ["placas", "placa"],
+  ])
+    assert.equal(stemEs(normalize(plural)), stemEs(normalize(singular)), plural);
+  const index = buildIndex(
+    [{ title: "Los volcanes" }, { title: "Límites de placas" }],
+    (d) => [{ text: d.title, weight: 6 }],
+    stemEs,
+  );
+  assert.deepEqual(
+    searchIndex(index, "volcán").map((d) => d.title),
+    ["Los volcanes"],
+  );
+  assert.deepEqual(
+    searchIndex(index, "límite de las placas").map((d) => d.title),
+    ["Límites de placas"],
+  );
+});

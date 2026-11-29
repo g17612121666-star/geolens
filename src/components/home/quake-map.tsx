@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { mapPoint } from "@/lib/equal-earth";
 import { fetchQuakes, type Quake } from "@/lib/quakes";
 import { seasonWords } from "@/lib/enso-seasons";
+import { useLang, useT } from "@/lib/i18n";
 
 type WorldMap = {
   width: number;
@@ -14,9 +15,11 @@ type WorldMap = {
 };
 type Enso = { status: string | null; oni: { season: string; year: number; anomaly: number }[] };
 
-const ago = (time: number) => {
+const ago = (time: number, t: ReturnType<typeof useT>) => {
   const hours = Math.max(1, Math.round((Date.now() - time) / 3_600_000));
-  return hours < 48 ? `${hours} hours ago` : `${Math.round(hours / 24)} days ago`;
+  return hours < 48
+    ? t("{n} hours ago", { n: hours })
+    : t("{n} days ago", { n: Math.round(hours / 24) });
 };
 const radius = (mag: number) => 1.6 + Math.max(0, mag - 4.5) * 2.2;
 
@@ -26,6 +29,8 @@ const radius = (mag: number) => 1.6 + Math.max(0, mag - 4.5) * 2.2;
  * feeds the map still shows the plates.
  */
 export function QuakeMap() {
+  const t = useT();
+  const lang = useLang();
   const ref = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
   const [map, setMap] = useState<WorldMap | null>(null);
@@ -84,8 +89,11 @@ export function QuakeMap() {
                 role="img"
                 aria-label={
                   quakes
-                    ? `World map of ${quakes.length} earthquakes of magnitude 4.5 or more in the past 7 days, with plate boundaries`
-                    : "World map of plate boundaries"
+                    ? t(
+                        "World map of {count} earthquakes of magnitude 4.5 or more in the past 7 days, with plate boundaries",
+                        { count: quakes.length },
+                      )
+                    : t("World map of plate boundaries")
                 }
               >
                 <path d={map.outline} className="fill-[color:var(--map-ocean)]" />
@@ -145,43 +153,49 @@ export function QuakeMap() {
                 aria-hidden="true"
                 className="inline-block size-2.5 rounded-full bg-[color:var(--map-quake)]"
               />
-              Earthquake, sized by magnitude
+              {t("Earthquake, sized by magnitude")}
             </span>
             <span className="flex items-center gap-2">
               <span
                 aria-hidden="true"
                 className="inline-block h-0.5 w-5 bg-[color:var(--map-plate)]"
               />
-              Plate boundary
+              {t("Plate boundary")}
             </span>
-            <span>Equal Earth projection</span>
+            <span>{t("Equal Earth projection")}</span>
           </figcaption>
         </figure>
         <div>
           <h2 id="quakes-heading" className="font-display text-3xl text-chalk md:text-[2.5rem]">
-            Earthquakes this week
+            {t("Earthquakes this week")}
           </h2>
           <p className="mt-3 leading-7 text-mist">
-            Every earthquake of magnitude 4.5 or more that the US Geological Survey recorded in the
-            past 7 days. Most line up along plate boundaries, where plates pull apart, collide or
-            slide past each other.
+            {t(
+              "Every earthquake of magnitude 4.5 or more that the US Geological Survey recorded in the past 7 days. Most line up along plate boundaries, where plates pull apart, collide or slide past each other.",
+            )}
           </p>
           <div className="mt-5 border-t border-white/10 pt-4" aria-live="polite">
             {quakes ? (
               <>
                 <p className="font-display text-4xl text-chalk">{quakes.length}</p>
-                <p className="text-sm text-mist">earthquakes of M4.5 or more</p>
+                <p className="text-sm text-mist">{t("earthquakes of M4.5 or more")}</p>
                 {strongest && (
                   <p className="mt-3 text-sm leading-6 text-chalk">
-                    {`Strongest: M${strongest.mag.toFixed(1)}, ${strongest.place}, ${ago(strongest.time)}.`}
+                    {t("Strongest: M{mag}, {place}, {ago}.", {
+                      mag: strongest.mag.toFixed(1),
+                      place: strongest.place,
+                      ago: ago(strongest.time, t),
+                    })}
                   </p>
                 )}
               </>
             ) : (
               <p className="text-sm text-mist">
                 {failed
-                  ? "The live earthquake feed didn’t load. The map still shows the plate boundaries."
-                  : "Loading the past week’s earthquakes…"}
+                  ? t(
+                      "The live earthquake feed didn’t load. The map still shows the plate boundaries.",
+                    )
+                  : t("Loading the past week’s earthquakes…")}
               </p>
             )}
           </div>
@@ -190,30 +204,45 @@ export function QuakeMap() {
               to="/tools/earthquakes"
               className="text-glacier underline decoration-glacier/40 underline-offset-4 hover:decoration-glacier"
             >
-              Live earthquakes on a 3D globe
+              {t("Live earthquakes on a 3D globe")}
             </Link>
             <Link
               to="/lab/$slug"
               params={{ slug: "plate-boundaries" }}
               className="text-glacier underline decoration-glacier/40 underline-offset-4 hover:decoration-glacier"
             >
-              Plate boundaries lab
+              {t("Plate boundaries lab")}
             </Link>
           </p>
           {enso?.status && (
             <div className="mt-6 border-t border-white/10 pt-4">
-              <h3 className="text-sm font-semibold text-chalk">El Niño and La Niña now</h3>
+              <h3 className="text-sm font-semibold text-chalk">{t("El Niño and La Niña now")}</h3>
               <p className="mt-1 text-sm leading-6 text-mist">
-                {`NOAA: ${enso.status}.`}
+                {/* NOAA's own words, in English. */}
+                NOAA: <span lang="en">{enso.status}</span>.
                 {latestOni &&
-                  ` The tropical Pacific was ${Math.abs(latestOni.anomaly).toFixed(1)} °C ${latestOni.anomaly >= 0 ? "warmer" : "cooler"} than normal from ${seasonWords(latestOni.season, latestOni.year)} (the Oceanic Niño Index).`}
+                  (latestOni.anomaly >= 0
+                    ? t(
+                        " The tropical Pacific was {value} °C warmer than normal from {season} (the Oceanic Niño Index).",
+                        {
+                          value: latestOni.anomaly.toFixed(1),
+                          season: seasonWords(latestOni.season, latestOni.year, lang),
+                        },
+                      )
+                    : t(
+                        " The tropical Pacific was {value} °C cooler than normal from {season} (the Oceanic Niño Index).",
+                        {
+                          value: Math.abs(latestOni.anomaly).toFixed(1),
+                          season: seasonWords(latestOni.season, latestOni.year, lang),
+                        },
+                      ))}
               </p>
               <Link
                 to="/lab/$slug"
                 params={{ slug: "enso" }}
                 className="mt-1 inline-block text-sm text-glacier underline decoration-glacier/40 underline-offset-4 hover:decoration-glacier"
               >
-                ENSO lab
+                {t("ENSO lab")}
               </Link>
             </div>
           )}

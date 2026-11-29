@@ -16,6 +16,12 @@ declare module "virtual:lab-search" {
   export const TEACHER_ARTICLES: Record<string, ReturnType<typeof teacherArticle>>;
 }
 
+declare module "virtual:lab-index-es" {
+  import type { LabSummarySpanish } from "@/lib/labs/types";
+  const LAB_INDEX_ES: Record<string, LabSummarySpanish>;
+  export default LAB_INDEX_ES;
+}
+
 declare module "virtual:lab-quiz" {
   import type { QuizLab } from "@/lib/daily-questions";
   export const QUIZ: QuizLab[];

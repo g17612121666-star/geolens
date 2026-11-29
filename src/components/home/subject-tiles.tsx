@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { LABS, REALMS, labsInRealm } from "@/lib/labs/catalog";
 import { labThumbSrc, labThumbSrcSet } from "@/lib/lab-thumbs";
+import { useT } from "@/lib/i18n";
 
 /**
  * The lab whose model stands for each subject on the home page. Every one of these pictures has
@@ -22,19 +23,20 @@ const COVER: Record<string, string> = {
  * foot of the hero's ink band and the first row of cards rises over the band's edge.
  */
 export function SubjectTiles() {
+  const t = useT();
   return (
     <section aria-labelledby="subjects-heading">
       <div className="ink-band" data-ink-top="">
         <div className="mx-auto max-w-[1280px] px-5 pb-28 md:pb-40">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-white/10 pt-8 md:pt-10">
             <h2 id="subjects-heading" className="font-display text-3xl text-chalk md:text-[2.5rem]">
-              Explore by subject
+              {t("Explore by subject")}
             </h2>
             <Link
               to="/explore"
               className="text-sm text-glacier underline decoration-glacier/40 underline-offset-4 hover:decoration-glacier"
             >
-              {`Search and filter all ${LABS.length} labs`}
+              {t("Search and filter all {count} labs", { count: LABS.length })}
             </Link>
           </div>
         </div>
@@ -67,12 +69,14 @@ export function SubjectTiles() {
                 </span>
                 <span className="flex flex-1 flex-col px-4 pb-4 pt-3.5 md:px-5 md:pb-5">
                   <span className="font-display text-xl leading-snug text-chalk md:text-2xl">
-                    {realm.title}
+                    {t(realm.title)}
                   </span>
                   <span className="mt-1 hidden text-sm leading-6 text-mist sm:block">
-                    {realm.kicker}
+                    {t(realm.kicker)}
                   </span>
-                  <span className="mt-auto pt-2 text-sm text-mist">{`${count} labs`}</span>
+                  <span className="mt-auto pt-2 text-sm text-mist">
+                    {t("{count} labs", { count })}
+                  </span>
                 </span>
               </Link>
             </li>

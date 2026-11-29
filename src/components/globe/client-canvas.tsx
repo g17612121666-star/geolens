@@ -14,6 +14,7 @@ import { LoadingProgress } from "@/components/loading-progress";
 import * as THREE from "three";
 import { pageScrollUnlessCtrl } from "@/lib/embedded-wheel";
 import { usePreferences } from "@/lib/preferences";
+import { useT } from "@/lib/i18n";
 import { useWebGL } from "./use-webgl";
 
 export function ClientCanvas({
@@ -44,6 +45,7 @@ export function ClientCanvas({
   /** Told when the first frame has been drawn, and again if the scene starts loading anew. */
   onReady?: (ready: boolean) => void;
 }) {
+  const t = useT();
   const theme = usePreferences((s) => s.resolvedTheme);
   const [mounted, setMounted] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
@@ -70,7 +72,7 @@ export function ClientCanvas({
         role="status"
       >
         <div className="w-64">
-          <LoadingProgress label={"Checking 3D support"} />
+          <LoadingProgress label={t("Checking 3D support")} />
         </div>
       </div>
     );
@@ -81,20 +83,28 @@ export function ClientCanvas({
         className={`${className ?? "absolute inset-0"} flex items-center justify-center p-8 text-center text-sm text-mist`}
         role="status"
       >
-        {
-          "This browser cannot open a 3D view. The calculations, photographs and teaching notes remain available."
-        }
+        {t(
+          "This browser cannot open a 3D view. The calculations, photographs and teaching notes remain available.",
+        )}
       </div>
     );
 
   return (
-    <CanvasBoundary className={className} quiet={quiet} onFailure={() => entryReady?.(true)}>
+    <CanvasBoundary
+      className={className}
+      quiet={quiet}
+      onFailure={() => entryReady?.(true)}
+      failedText={t(
+        "The 3D scene could not load. Your teaching controls and notes are still available.",
+      )}
+      retryText={t("Retry 3D view")}
+    >
       <div className={`${className ?? "absolute inset-0"} overflow-hidden`}>
         <Canvas
           data-scene-ready={sceneReady ? "true" : "false"}
           data-wheel-zoom="ctrl"
           onWheelCapture={pageScrollUnlessCtrl}
-          title={"Drag to rotate · Ctrl + scroll to zoom · pinch on touch screens"}
+          title={t("Drag to rotate · Ctrl + scroll to zoom · pinch on a touch screen")}
           aria-busy={!sceneReady}
           className="absolute inset-0"
           dpr={dpr ?? [1, 1.75]}
@@ -175,7 +185,14 @@ function SceneReady({ set }: { set: (ready: boolean) => void }) {
 }
 
 class CanvasBoundary extends Component<
-  { children: ReactNode; className?: string; quiet?: boolean; onFailure: () => void },
+  {
+    children: ReactNode;
+    className?: string;
+    quiet?: boolean;
+    onFailure: () => void;
+    failedText: string;
+    retryText: string;
+  },
   { failed: boolean; attempt: number }
 > {
   state = { failed: false, attempt: 0 };
@@ -192,14 +209,12 @@ class CanvasBoundary extends Component<
         className={`${this.props.className ?? "absolute inset-0"} flex flex-col items-center justify-center gap-4 p-8 text-center text-sm text-mist`}
         role="alert"
       >
-        <p>
-          {"The 3D scene could not load. Your teaching controls and notes are still available."}
-        </p>
+        <p>{this.props.failedText}</p>
         <button
           className="min-h-11 rounded-full border border-white/20 px-5 text-chalk"
           onClick={() => window.location.reload()}
         >
-          {"Retry 3D view"}
+          {this.props.retryText}
         </button>
       </div>
     ) : (

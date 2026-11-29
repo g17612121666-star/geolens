@@ -75,11 +75,16 @@ export function useLang(): Lang {
  * Components re-render when the Spanish strings arrive.
  */
 export function useTranslator(lang: Lang) {
-  const ready = useSyncExternalStore(subscribe, spanishLoaded, onServer);
+  const ready = useSpanishReady();
   return useCallback(
     (text: string, vars?: Vars) => translate(ready ? lang : "en", text, vars),
     [lang, ready],
   );
+}
+
+/** Whether the Spanish interface strings have arrived (always false on the server). */
+export function useSpanishReady(): boolean {
+  return useSyncExternalStore(subscribe, spanishLoaded, onServer);
 }
 
 /** `t(english, vars)` in the reader's language. */

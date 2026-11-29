@@ -1,7 +1,9 @@
+import { useCallback } from "react";
 import { LAB_INDEX } from "virtual:lab-index";
 import { LESSONS } from "virtual:lab-lessons";
-import type { LabMeta, LabSummary, RealmMeta } from "./types";
+import type { LabMeta, LabSummary, LabSummarySpanish, RealmMeta } from "./types";
 import { REALMS } from "./realms";
+import { useSpanishContent } from "../spanish-content";
 
 /**
  * Reviewed content lives in content.json. Pages that list labs get these summaries; a lab's full
@@ -19,6 +21,31 @@ export function labsInRealm(realm: RealmMeta["slug"]): LabSummary[] {
 }
 
 export const AGE_BANDS = ["KS3", "GCSE", "A-level", "NGSS MS", "HS Earth Sci", "APES"] as const;
+
+const loadSpanishIndex = () =>
+  import("virtual:lab-index-es") as Promise<{ default: Record<string, LabSummarySpanish> }>;
+
+/** Every lab's summary in Spanish, by slug, for Spanish readers once it has loaded; else null. */
+export function useSpanishLabIndex(): Record<string, LabSummarySpanish> | null {
+  return useSpanishContent(loadSpanishIndex);
+}
+
+/**
+ * A lab summary in the reader's language: for Spanish readers, the title, hook, objective and
+ * preview from the lab's Spanish file once the Spanish index has loaded.
+ */
+export function useLabSummary(): (lab: LabSummary) => LabSummary {
+  const es = useSpanishLabIndex();
+  return useCallback(
+    (lab: LabSummary) => {
+      const s = es?.[lab.slug];
+      return s
+        ? { ...lab, title: s.title, hook: s.hook, objective: s.objective, preview: s.preview }
+        : lab;
+    },
+    [es],
+  );
+}
 
 const lessons = new Map<string, Promise<LabMeta>>();
 

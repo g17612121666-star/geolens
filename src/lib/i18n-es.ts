@@ -2738,4 +2738,421 @@ export const ES: Record<string, string> = {
   // Footer: school pages
   "Student data": "Datos de estudiantes",
   Accessibility: "Accesibilidad",
+
+  // Home page
+  "3D labs for Earth science and geography": "Laboratorios 3D de ciencias de la Tierra y geografía",
+  "{count} models you can turn and change, from plate boundaries to hurricanes. Each lab has steps for students, five check questions, a printable worksheet and teacher notes aligned to NGSS, AP and GCSE. Free to use, with no accounts or ads.":
+    "{count} modelos que puedes girar y cambiar, desde los límites de placas hasta los huracanes. Cada laboratorio tiene pasos para estudiantes, cinco preguntas de comprobación, una hoja de trabajo para imprimir y notas para docentes alineadas con NGSS, AP y GCSE. Es gratis, sin cuentas ni anuncios.",
+  "Browse the labs": "Explora los laboratorios",
+  "Courses for teachers": "Cursos para docentes",
+  "Drag to turn the globe. The clouds are illustrative, not today’s weather.":
+    "Arrastra para girar el globo. Las nubes son ilustrativas, no el tiempo de hoy.",
+  "All {count} case studies": "Los {count} estudios de caso",
+  "Continue where you left off": "Continúa donde lo dejaste",
+  Clear: "Borrar",
+
+  // Home page: subjects
+  "Explore by subject": "Explora por tema",
+  "Search and filter all {count} labs": "Busca y filtra los {count} laboratorios",
+  "{count} labs": "{count} laboratorios",
+
+  // Home page: today
+  " · {count}-day streak": " · racha de {count} días",
+  "Place of the day": "Lugar del día",
+  "Field trip · continue at stop {stop} of {total}":
+    "Salida de campo · continúa en la parada {stop} de {total}",
+  "Field trip · {count} stops": "Salida de campo · {count} paradas",
+  "Daily practice": "Práctica diaria",
+  "Daily 5": "Las 5 del día",
+  "Done today": "Hecho hoy",
+  "Five questions from across the labs, new each day":
+    "Cinco preguntas de todos los laboratorios, nuevas cada día",
+  "Where on Earth?": "¿En qué parte del mundo?",
+  "Find five landscape photographs on a world map":
+    "Ubica cinco fotografías de paisajes en un mapamundi",
+  "World landforms": "Relieve del mundo",
+  "Mountain ranges, deserts, rivers and ocean features on the map":
+    "Cordilleras, desiertos, ríos y relieve oceánico en el mapa",
+  "All practice": "Toda la práctica",
+
+  // 3D views
+  "Checking 3D support": "Comprobando la compatibilidad con 3D",
+  "This browser cannot open a 3D view. The calculations, photographs and teaching notes remain available.":
+    "Este navegador no puede abrir una vista 3D. Los cálculos, las fotografías y las notas de enseñanza siguen disponibles.",
+  "The 3D scene could not load. Your teaching controls and notes are still available.":
+    "No se pudo cargar la escena 3D. Tus controles y notas de enseñanza siguen disponibles.",
+  "Retry 3D view": "Reintentar la vista 3D",
+  "Earth seen from space, as a globe you can drag to turn":
+    "La Tierra vista desde el espacio, como un globo que puedes arrastrar para girarlo",
+
+  // Home page: real places
+  Yosemite: "Yosemite",
+  "Lab model, built from USGS elevation data and aerial photographs":
+    "Modelo del laboratorio, hecho con datos de elevación del USGS y fotografías aéreas",
+  "Yosemite Valley's forested floor between steep granite walls, viewed from Tunnel View.":
+    "El fondo boscoso del valle de Yosemite entre empinadas paredes de granito, visto desde Tunnel View.",
+  "Glaciers deepened and widened a river valley cut in granite, leaving sheer walls and a flat floor. Turn the model to compare it with the photograph, then switch the lab to a valley glacier to watch ice at work.":
+    "Los glaciares ahondaron y ensancharon un valle fluvial excavado en granito, y dejaron paredes verticales y un fondo plano. Gira el modelo para compararlo con la fotografía y luego cambia el laboratorio a un glaciar de valle para ver el hielo en acción.",
+  "Grand Canyon": "Gran Cañón",
+  "Grand Canyon, Arizona": "Gran Cañón, Arizona",
+  "Layered cliffs, mesas and deeply incised valleys of the Grand Canyon in evening light.":
+    "Acantilados en capas, mesetas y valles profundamente encajados del Gran Cañón con la luz del atardecer.",
+  "The Colorado River cut down through layered rock as the land rose. Hard beds stand as cliffs and soft beds wear back into slopes.":
+    "El río Colorado se fue encajando en las rocas en capas a medida que el terreno se elevaba. Las capas duras forman acantilados y las blandas retroceden en laderas.",
+  "The Hawaiian Islands": "Las islas de Hawái",
+  "Lab model, schematic and not to scale": "Modelo del laboratorio, esquemático y sin escala",
+  "Hawaiian islands with greener windward slopes, drier leeward slopes and silvery sunglint on the Pacific.":
+    "Islas de Hawái con laderas de barlovento más verdes, laderas de sotavento más secas y el brillo plateado del sol sobre el Pacífico.",
+  "The Pacific Plate carries each volcano away from a plume of hot mantle, so the islands are older and more worn down toward the northwest.":
+    "La placa del Pacífico aleja cada volcán de una pluma de manto caliente, así que las islas son más antiguas y están más desgastadas hacia el noroeste.",
+  "Real places, rebuilt in 3D": "Lugares reales, reconstruidos en 3D",
+  "Several labs open on real landscapes in the United States. Compare the model with a photograph of the place, then change the model to see how the landscape formed.":
+    "Varios laboratorios se abren en paisajes reales de Estados Unidos. Compara el modelo con una fotografía del lugar y luego cambia el modelo para ver cómo se formó el paisaje.",
+  Places: "Lugares",
+  "3D model in the {lab} lab: {place}": "Modelo 3D del laboratorio {lab}: {place}",
+  Photograph: "Fotografía",
+  "Open {lab}": "Abrir {lab}",
+  "Read the case study": "Lee el estudio de caso",
+
+  // Home page: earthquakes and ENSO
+  "{n} hours ago": "hace {n} horas",
+  "{n} days ago": "hace {n} días",
+  "World map of {count} earthquakes of magnitude 4.5 or more in the past 7 days, with plate boundaries":
+    "Mapamundi con {count} sismos de magnitud 4.5 o más de los últimos 7 días y los límites de placas",
+  "World map of plate boundaries": "Mapamundi de los límites de placas",
+  "Earthquake, sized by magnitude": "Sismo, de tamaño según la magnitud",
+  "Plate boundary": "Límite de placa",
+  "Equal Earth projection": "Proyección Equal Earth",
+  "Earthquakes this week": "Sismos de esta semana",
+  "Every earthquake of magnitude 4.5 or more that the US Geological Survey recorded in the past 7 days. Most line up along plate boundaries, where plates pull apart, collide or slide past each other.":
+    "Todos los sismos de magnitud 4.5 o más que el Servicio Geológico de Estados Unidos registró en los últimos 7 días. La mayoría se alinean a lo largo de los límites de placas, donde las placas se separan, chocan o se deslizan una junto a otra.",
+  "earthquakes of M4.5 or more": "sismos de M4.5 o más",
+  "Strongest: M{mag}, {place}, {ago}.": "El más fuerte: M{mag}, {place}, {ago}.",
+  "The live earthquake feed didn’t load. The map still shows the plate boundaries.":
+    "No se cargó el registro de sismos en vivo. El mapa sigue mostrando los límites de placas.",
+  "Loading the past week’s earthquakes…": "Cargando los sismos de la última semana…",
+  "Live earthquakes on a 3D globe": "Sismos en vivo en un globo 3D",
+  "Plate boundaries lab": "Laboratorio de límites de placas",
+  "El Niño and La Niña now": "El Niño y La Niña ahora",
+  " The tropical Pacific was {value} °C warmer than normal from {season} (the Oceanic Niño Index).":
+    " El Pacífico tropical estuvo {value} °C más cálido de lo normal de {season} (Índice Oceánico de El Niño).",
+  " The tropical Pacific was {value} °C cooler than normal from {season} (the Oceanic Niño Index).":
+    " El Pacífico tropical estuvo {value} °C más frío de lo normal de {season} (Índice Oceánico de El Niño).",
+  "ENSO lab": "Laboratorio de ENOS",
+
+  // Home page: for teachers
+  "Courses by standard": "Cursos por estándar",
+  "Every lab by standard": "Todos los laboratorios por estándar",
+  "Check hand-in codes": "Revisa los códigos de entrega",
+  "Step {n} of {total}": "Paso {n} de {total}",
+  "Every lab can run in Guided mode: students predict, test the idea in the model, explain what happened and answer five questions, then hand in a short code. Here is the {lab} lab.":
+    "Cada laboratorio puede usarse en modo guiado: los estudiantes predicen, ponen a prueba la idea en el modelo, explican lo que pasó y responden cinco preguntas; luego entregan un código corto. Este es el laboratorio {lab}.",
+  "A Guided lab, step by step": "Un laboratorio guiado, paso a paso",
+  "Written before the model opens.": "Se escribe antes de abrir el modelo.",
+  Explore: "Explorar",
+  "The {lab} model": "El modelo de {lab}",
+  "Students change the model to test their prediction.":
+    "Los estudiantes cambian el modelo para poner a prueba su predicción.",
+  Explain: "Explicar",
+  "A claim, the evidence from the model and the reasoning.":
+    "Una afirmación, la evidencia del modelo y el razonamiento.",
+  "Hand in": "Entregar",
+  "Example code: {correct} of {total} correct, prediction and explanation written.":
+    "Código de ejemplo: {correct} de {total} correctas, con la predicción y la explicación escritas.",
+  "No accounts: the code carries the answers, and the checker decodes it.":
+    "Sin cuentas: el código lleva las respuestas y el verificador lo descifra.",
+
+  // Explore
+  "How landscapes change": "Cómo cambian los paisajes",
+  "Read the terrain, follow a river, then explore the work of waves and ice.":
+    "Lee el terreno, sigue un río y luego explora el trabajo de las olas y el hielo.",
+  "Why natural hazards happen": "Por qué ocurren los riesgos naturales",
+  "Start with moving plates, then investigate the processes behind earthquakes, volcanoes and other hazards.":
+    "Empieza con las placas en movimiento y luego investiga los procesos que hay detrás de los sismos, los volcanes y otros riesgos.",
+  "Follow water through a system": "Sigue el agua a través de un sistema",
+  "Connect the water cycle to catchments, river flow and groundwater.":
+    "Relaciona el ciclo del agua con las cuencas, el caudal de los ríos y el agua subterránea.",
+  "Earth, Sun and Moon": "La Tierra, el Sol y la Luna",
+  "Use rotation, tilt and orbital motion to explain patterns in the sky.":
+    "Usa la rotación, la inclinación y el movimiento orbital para explicar los patrones del cielo.",
+  "Labs and case studies": "Laboratorios y estudios de caso",
+  "Find a lab by subject, curriculum or topic, or switch to case studies of real places. Every lab is free to use in class or on your own.":
+    "Encuentra un laboratorio por tema, plan de estudios o asunto, o cambia a los estudios de caso de lugares reales. Todos los laboratorios son gratis, en clase o por tu cuenta.",
+  "Explore collection": "Colección para explorar",
+  "3D labs": "Laboratorios 3D",
+  "Suggested teaching sequence": "Secuencia de enseñanza sugerida",
+  "Browse all labs": "Ver todos los laboratorios",
+  "The labs below follow this teaching order.":
+    "Los laboratorios de abajo siguen este orden de enseñanza.",
+  "Search this collection": "Busca en esta colección",
+  "Search a topic or place": "Busca un tema o un lugar",
+  Subject: "Tema",
+  "All subjects": "Todos los temas",
+  Curriculum: "Plan de estudios",
+  "All curricula": "Todos los planes de estudio",
+  Region: "Región",
+  "All regions": "Todas las regiones",
+  UK: "Reino Unido",
+  Shared: "Otros lugares",
+  "East Asia": "Asia oriental",
+  "South Asia": "Asia meridional",
+  Pacific: "Pacífico",
+  "{count} lab": "{count} laboratorio",
+  "{count} case study": "{count} estudio de caso",
+  "{count} case studies": "{count} estudios de caso",
+  " matching “{query}”": " que coinciden con “{query}”",
+  "Your quiz score {correct}/{total}": "Tu puntuación en el cuestionario: {correct}/{total}",
+  "No matches for these filters.": "No hay resultados con estos filtros.",
+  "Clear filters": "Borrar filtros",
+
+  // Search page
+  seasons: "estaciones",
+  hurricanes: "huracanes",
+  "Search labs, case studies, places, glossary terms and teacher notes, or type a standard such as MS-ESS2-2 or APES 4.1 to find the labs for it. Press / to focus the search box.":
+    "Busca laboratorios, estudios de caso, lugares, términos del glosario y notas para docentes, o escribe un estándar como MS-ESS2-2 o APES 4.1 para encontrar sus laboratorios. Pulsa / para ir al cuadro de búsqueda.",
+  "Seasons, Grand Canyon, Coriolis, San Andreas…": "Estaciones, Gran Cañón, Coriolis, San Andrés…",
+  "No results found.": "No se encontraron resultados.",
+  "Try a subject, landform or place name.":
+    "Prueba con un tema, una forma del relieve o el nombre de un lugar.",
+  "Explore labs": "Explorar laboratorios",
+  "Capital {city}. ": "Capital: {city}. ",
+  Tools: "Herramientas",
+  "Full expectation on nextgenscience.org": "La expectativa completa en nextgenscience.org",
+
+  // Not found and subject pages
+  "Earth from space: the sunlit Blue Marble behind empty ocean.":
+    "La Tierra desde el espacio: la Canica Azul iluminada por el Sol detrás de un océano vacío.",
+  "This coordinate is empty ocean.": "En esta coordenada solo hay océano.",
+  "We couldn’t find that page. It may have moved, or the link may have a typo. Pick a lab or go back to the home page.":
+    "No encontramos esa página. Puede que se haya movido o que el enlace tenga un error. Elige un laboratorio o vuelve a la página de inicio.",
+  Home: "Inicio",
+  "Explore how Earth’s motion and its relationship with the Sun and Moon produce days, seasons, phases and eclipses.":
+    "Explora cómo el movimiento de la Tierra y su relación con el Sol y la Luna producen los días, las estaciones, las fases y los eclipses.",
+  "Look inside Earth and follow the movement of tectonic plates to understand how oceans open and mountain belts form.":
+    "Mira el interior de la Tierra y sigue el movimiento de las placas tectónicas para entender cómo se abren los océanos y se forman las cordilleras.",
+  "Investigate how sunlight, air pressure and circulation shape weather and the world’s broad climate patterns.":
+    "Investiga cómo la luz solar, la presión del aire y la circulación dan forma al tiempo y a los grandes patrones del clima mundial.",
+  "Trace water and carbon through connected stores, then compare the behavior of rivers, oceans and catchments.":
+    "Sigue el agua y el carbono a través de reservas conectadas y luego compara el comportamiento de ríos, océanos y cuencas.",
+  "Examine how rivers, waves, glaciers and rock deformation shape the land around us.":
+    "Examina cómo los ríos, las olas, los glaciares y la deformación de las rocas modelan el terreno que nos rodea.",
+  "Inspect rock textures and soil profiles, and compare the processes that break down, transport and transform their material.":
+    "Observa las texturas de las rocas y los perfiles de suelo, y compara los procesos que descomponen, transportan y transforman su material.",
+  "Explore what drives earthquakes, eruptions, tsunamis and storms, and separate the physical process from its local impacts.":
+    "Explora qué provoca los sismos, las erupciones, los tsunamis y las tormentas, y distingue el proceso físico de sus efectos locales.",
+  "Build confidence with contours, coordinates and projections by comparing each map with the terrain or globe it represents.":
+    "Gana confianza con las curvas de nivel, las coordenadas y las proyecciones al comparar cada mapa con el terreno o el globo que representa.",
+  "{count} interactive lab": "{count} laboratorio interactivo",
+  "{count} interactive labs": "{count} laboratorios interactivos",
+  "There are no labs in this subject yet. Try Explore to find another topic.":
+    "Todavía no hay laboratorios en este tema. Prueba Explorar para encontrar otro.",
+  "Labs in {subject}": "Laboratorios de {subject}",
+
+  // Page tips
+  "Field trip": "Salida de campo",
+  "Press Next or the → key to fly to the next stop; ← goes back.":
+    "Pulsa Siguiente o la tecla → para volar a la siguiente parada; ← regresa.",
+  "The colored box is the one fact to remember from each stop.":
+    "El recuadro de color es el dato que debes recordar de cada parada.",
+  "Open the lab to see the process at work, set up for that place.":
+    "Abre el laboratorio para ver el proceso en acción, preparado para ese lugar.",
+  "Your progress is kept on this device, so you can continue later.":
+    "Tu avance se guarda en este dispositivo, así que puedes continuar más tarde.",
+  "Pick a trip, or search for a place or word to jump straight to a stop.":
+    "Elige una salida, o busca un lugar o una palabra para ir directo a una parada.",
+  "The bar on each card shows how far along you are.":
+    "La barra de cada tarjeta muestra cuánto has avanzado.",
+  "Look for clues in the photo: rock, ice, plants, coast and sky.":
+    "Busca pistas en la foto: rocas, hielo, plantas, costa y cielo.",
+  "Click the map to place a guess; you can move it before locking it in.":
+    "Haz clic en el mapa para marcar tu respuesta; puedes moverla antes de confirmarla.",
+  "Only your first game each day counts toward your streak.":
+    "Solo tu primer juego de cada día cuenta para tu racha.",
+  "Study first: click a name to fly to it on the map.":
+    "Primero estudia: haz clic en un nombre para volar hasta él en el mapa.",
+  "In Quiz and Speed round, click where the named feature is. Large features accept a wide area.":
+    "En Cuestionario y Ronda rápida, haz clic donde está el elemento nombrado. Los elementos grandes aceptan un área amplia.",
+  "Use the filters to practice one type of feature or an easier level.":
+    "Usa los filtros para practicar un tipo de elemento o un nivel más fácil.",
+  "The Daily 5 and Where on Earth? are the same for everyone each day.":
+    "Las 5 del día y ¿En qué parte del mundo? son iguales para todos cada día.",
+  "Do either one each day to keep your streak going.":
+    "Haz cualquiera de los dos cada día para mantener tu racha.",
+  "Points, levels and streaks stay in this browser only.":
+    "Los puntos, niveles y rachas se quedan solo en este navegador.",
+  "Open ‘Basemap and optional teaching layers’ to add plates, rivers, currents or live day and night.":
+    "Abre «Mapa base y capas didácticas opcionales» para añadir placas, ríos, corrientes o el día y la noche en vivo.",
+  "Use Measure km or Measure km² and click points on the map.":
+    "Usa Medir km o Medir km² y haz clic en puntos del mapa.",
+  "Copy view link to share exactly what you see, including layers.":
+    "Copia el enlace de la vista para compartir exactamente lo que ves, con las capas.",
+  "Search for a place, then compare it with another side by side.":
+    "Busca un lugar y luego compáralo con otro lado a lado.",
+  "Open a lab from ‘Read the evidence’ to explain what the place shows.":
+    "Abre un laboratorio desde «Lee la evidencia» para explicar lo que muestra el lugar.",
+  "Filter the labs by subject or age, or search by topic.":
+    "Filtra los laboratorios por tema o edad, o busca por asunto.",
+  "New here? Start with a field trip, then open the labs it links to.":
+    "¿Eres nuevo? Empieza con una salida de campo y luego abre los laboratorios que enlaza.",
+  "Try today’s Daily 5 to keep a streak going.":
+    "Prueba Las 5 del día de hoy para mantener una racha.",
+  "Every lab has its own keyboard shortcuts: press ? inside a lab.":
+    "Cada laboratorio tiene sus propios atajos de teclado: pulsa ? dentro de un laboratorio.",
+  "Open or close this help": "Abrir o cerrar esta ayuda",
+  "Previous or next stop on a field trip": "Parada anterior o siguiente en una salida de campo",
+  "Close this panel": "Cerrar este panel",
+  "Tips for this page": "Consejos para esta página",
+  "Tips: {page}": "Consejos: {page}",
+  "Close tips": "Cerrar consejos",
+  "New to Geolens? ": "¿Eres nuevo en Geolens? ",
+  "Start with a field trip": "Empieza con una salida de campo",
+
+  // Page tips
+  "Keyboard shortcuts": "Atajos de teclado",
+
+  // Map skills page
+  "Map skills": "Destrezas cartográficas",
+  "Practice map skills in 3D: contours, latitude and longitude, map projections and grid references, then a hydrograph and a soil texture triangle. Many map questions in Earth-science and geography tests start with contours, so begin there. To browse with photos, open the ":
+    "Practica destrezas cartográficas en 3D: curvas de nivel, latitud y longitud, proyecciones y coordenadas de cuadrícula, y luego un hidrograma y un triángulo de textura del suelo. Muchas preguntas de mapas en los exámenes de ciencias de la Tierra y geografía empiezan con las curvas de nivel, así que comienza por ahí. Para explorar con fotos, abre la ",
+  "Skills subject page": "página del tema Destrezas",
+  "Skills labs in other subjects": "Laboratorios de destrezas en otros temas",
+
+  // About page
+  "About Geolens": "Acerca de Geolens",
+  "Geolens is a free collection of interactive 3D models for learning geography and Earth science. Students can examine a process from different angles, change its conditions and connect what they see to a real landscape.":
+    "Geolens es una colección gratuita de modelos 3D interactivos para aprender geografía y ciencias de la Tierra. Los estudiantes pueden observar un proceso desde distintos ángulos, cambiar sus condiciones y relacionar lo que ven con un paisaje real.",
+  "Teachers and school geography clubs can use the models with teaching notes, case studies and discussion questions. Everything is free, with no account, ads or paywall.":
+    "Los docentes y los clubes escolares de geografía pueden usar los modelos con notas de enseñanza, estudios de caso y preguntas para debatir. Todo es gratis, sin cuenta, anuncios ni pagos.",
+  "Li Zeyu examining a rock outcrop in the field.":
+    "Li Zeyu examina un afloramiento rocoso en el campo.",
+  "Creator and educator": "Creador y educador",
+  "Earth science educator and science communication enthusiast":
+    "Educador de ciencias de la Tierra y entusiasta de la divulgación científica",
+  "Li Zeyu is the founder and president of the geography club at Shanghai Pinghe School and a member of the IB Class of 2028. Through Geolens, he works to make Earth processes easier for students to investigate and explain.":
+    "Li Zeyu es el fundador y presidente del club de geografía de Shanghai Pinghe School y estudiante de la promoción IB de 2028. Con Geolens trabaja para que a los estudiantes les resulte más fácil investigar y explicar los procesos de la Tierra.",
+  "As a student docent at the Shanghai Natural History Museum, he also shares science with museum visitors. Geolens turns that interest in teaching and public science into something students, teachers and geography clubs can use together.":
+    "Como guía estudiantil del Museo de Historia Natural de Shanghái, también comparte la ciencia con los visitantes. Geolens convierte ese interés por la enseñanza y la divulgación en algo que estudiantes, docentes y clubes de geografía pueden usar juntos.",
+  "Each lab pairs an interactive model with explanations, photographs and teaching prompts, so an unfamiliar process becomes something a student can investigate and describe.":
+    "Cada laboratorio combina un modelo interactivo con explicaciones, fotografías y sugerencias para enseñar, para que un proceso desconocido se convierta en algo que un estudiante pueda investigar y describir.",
+  "Personal website": "Sitio web personal",
+  "Using Geolens in a lesson": "Geolens en una clase",
+  "Start with something students can see, then use a model to test their explanation. Curriculum filters help teachers find topics, and the teaching notes offer prompts to adapt for a class or a geography club meeting.":
+    "Empieza con algo que los estudiantes puedan ver y luego usa un modelo para poner a prueba su explicación. Los filtros por plan de estudios ayudan a encontrar temas, y las notas de enseñanza ofrecen sugerencias para adaptar a una clase o a una reunión del club de geografía.",
+  "Browse teaching resources →": "Ver recursos para enseñar →",
+  "Sources and reuse": "Fuentes y reutilización",
+  "The labs draw on resources from NASA, USGS, the British Geological Survey, NOAA and the Met Office. Original models, text and diagrams are shared under":
+    "Los laboratorios se basan en recursos de la NASA, el USGS, el Servicio Geológico Británico, la NOAA y la Met Office. Los modelos, textos y diagramas originales se comparten con la licencia",
+  ", so they can be used for non-commercial teaching with attribution.":
+    ", así que pueden usarse para enseñar sin fines comerciales, citando la fuente.",
+  "Photographs and datasets keep their own credits and licenses.":
+    "Las fotografías y los conjuntos de datos conservan sus propios créditos y licencias.",
+  "collects those details in one place. Read our": "reúne esos datos en un solo lugar. Lee nuestra",
+  "privacy information": "información de privacidad",
+  "for details about external maps, weather and video services.":
+    "para saber más sobre los servicios externos de mapas, tiempo y video.",
+
+  // Privacy page
+  "How Geolens handles your data": "Cómo trata Geolens tus datos",
+  "Geolens is free to use. There is no login, paywall, advertising or sponsorship. We do not keep student work, scores or class lists.":
+    "Geolens es gratis. No hay inicio de sesión, pagos, publicidad ni patrocinio. No guardamos trabajos de estudiantes, puntuaciones ni listas de clase.",
+  "Lab settings (such as tilt, date, viscosity or labels) are kept only in the page address and in your browser. Copy the link to share a setup. None of it is sent to a server.":
+    "Los ajustes de los laboratorios (como la inclinación, la fecha, la viscosidad o las etiquetas) se guardan solo en la dirección de la página y en tu navegador. Copia el enlace para compartir una configuración. Nada de eso se envía a un servidor.",
+  "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, glossary practice marks and the labs you opened recently are saved only in this browser, so a student can pick up where they left off on the same device. They are never sent to a server. Pages and files you open are also kept by your browser so they still work without a connection. Start again in a lab’s Check tab clears the visible answers but keeps the first answer to each question, which the hand-in code records; clearing the site’s data removes everything.":
+    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, el nombre que un estudiante escribe en una ficha de entrega, las marcas de práctica del glosario y los laboratorios que abriste hace poco se guardan solo en este navegador, para que un estudiante pueda continuar donde lo dejó en el mismo dispositivo. Nunca se envían a un servidor. Tu navegador también guarda las páginas y los archivos que abres para que funcionen sin conexión. «Empezar de nuevo» en la pestaña Comprobar de un laboratorio borra las respuestas visibles, pero conserva la primera respuesta de cada pregunta, que registra el código de entrega; al borrar los datos del sitio se elimina todo.",
+  "We do not track what students do. There is no analytics software recording clicks.":
+    "No rastreamos lo que hacen los estudiantes. No hay ningún programa de analítica que registre los clics.",
+  "A hand-in code is made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and explanation were written, but no name and no written text. It reaches a teacher only if the student hands it over, and the teacher’s checker decodes it in the teacher’s own browser.":
+    "El código de entrega se crea en el dispositivo del estudiante. Registra el laboratorio, la fecha, la primera respuesta a cada pregunta de Comprobar y si se escribieron una predicción y una explicación, pero ningún nombre ni texto escrito. Solo llega a un docente si el estudiante se lo entrega, y el verificador del docente lo descifra en el propio navegador del docente.",
+  "The site is hosted on Vercel, which handles each request and may keep short-lived server logs to run and protect the service. Geolens itself sets no tracking cookies.":
+    "El sitio está alojado en Vercel, que atiende cada solicitud y puede conservar registros breves del servidor para operar y proteger el servicio. Geolens no instala cookies de rastreo.",
+  "Maps load tiles from OpenFreeMap / OpenStreetMap, and relief and ocean-depth maps load elevation tiles from the Terrain Tiles open dataset on Amazon Web Services. The live-weather tool loads forecasts from the National Weather Service for places in the United States and from Open-Meteo elsewhere. When you open a live-data panel in a lab, tide predictions come from NOAA Tides & Currents and river readings from USGS Water Data; the ENSO update is fetched from NOAA by Geolens itself. Like any web request, these share your IP address with those services. If the map tiles fail to load, the atlas shows a simple Natural Earth coastline built into the site.":
+    "Los mapas cargan teselas de OpenFreeMap / OpenStreetMap, y los mapas de relieve y de profundidad del océano cargan teselas de elevación del conjunto de datos abiertos Terrain Tiles en Amazon Web Services. La herramienta de El tiempo en vivo carga pronósticos del Servicio Meteorológico Nacional para lugares de Estados Unidos y de Open-Meteo para el resto. Cuando abres un panel de datos en vivo en un laboratorio, las predicciones de mareas vienen de NOAA Tides & Currents y las lecturas de los ríos de USGS Water Data; la actualización de ENOS la obtiene de la NOAA el propio Geolens. Como cualquier solicitud web, estas comparten tu dirección IP con esos servicios. Si las teselas del mapa no cargan, el atlas muestra una costa sencilla de Natural Earth incluida en el sitio.",
+  "Fonts (Fraunces, Geist and Geist Mono) are served by Geolens itself, so they still load where Google Fonts is blocked.":
+    "Las fuentes tipográficas (Fraunces, Geist y Geist Mono) las sirve el propio Geolens, así que cargan aunque Google Fonts esté bloqueado.",
+  "Some labs include a film from youtube-nocookie.com, YouTube’s privacy-enhanced mode. Until you press play, a film is a plain panel: nothing is requested from YouTube or Google. Pressing play loads YouTube’s player, and Google’s privacy terms apply to it. You do not need a YouTube account.":
+    "Algunos laboratorios incluyen un video de youtube-nocookie.com, el modo de privacidad mejorada de YouTube. Hasta que pulsas reproducir, el video es un panel sencillo: no se pide nada a YouTube ni a Google. Al pulsar reproducir se carga el reproductor de YouTube, al que se aplican las condiciones de privacidad de Google. No necesitas una cuenta de YouTube.",
+  "“Share to Google Classroom” is an ordinary link to Google Classroom’s share page. Geolens loads no Google code for it, and nothing goes to Google unless you follow the link; Google then receives the address of the page you are sharing, and Google’s own privacy terms apply there.":
+    "«Compartir en Google Classroom» es un enlace normal a la página para compartir de Google Classroom. Geolens no carga ningún código de Google para ello, y nada llega a Google a menos que sigas el enlace; entonces Google recibe la dirección de la página que compartes y se aplican allí sus propias condiciones de privacidad.",
+  "Questions:": "Preguntas:",
+  "Write to": "Escribe a",
+  ", or": " o",
+  "See also": "Consulta también",
+  and: "y",
+
+  // Accessibility statement
+  "Accessibility statement": "Declaración de accesibilidad",
+  "Geolens aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, the standard most US school districts use when they review a website. This page says what works today, what does not work yet, and how to tell us about a problem.":
+    "Geolens busca cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 en el nivel AA, el estándar que usan la mayoría de los distritos escolares de Estados Unidos al revisar un sitio web. Esta página explica qué funciona hoy, qué todavía no y cómo avisarnos de un problema.",
+  "What works": "Qué funciona",
+  "Links, buttons and other controls can be reached and used with a keyboard, and a Skip to content link comes first on each page.":
+    "Los enlaces, botones y demás controles se pueden alcanzar y usar con el teclado, y cada página empieza con un enlace para saltar al contenido.",
+  "In every lab the 3D view takes keyboard focus. The arrow keys turn and tilt the model, + and − zoom, and 0 resets the view. Each model has a short text description that a screen reader reads when the view takes focus, and the numbers a lab calculates appear as text, not only in the picture.":
+    "En cada laboratorio, la vista 3D recibe el foco del teclado. Las flechas giran e inclinan el modelo, + y − acercan y alejan, y 0 restablece la vista. Cada modelo tiene una breve descripción en texto que el lector de pantalla lee cuando la vista recibe el foco, y los números que calcula un laboratorio aparecen como texto, no solo en la imagen.",
+  "Text and controls are checked against the AA color contrast levels in both the dark and the light theme.":
+    "El texto y los controles se comprueban con los niveles de contraste de color AA en el tema oscuro y en el claro.",
+  "Labs start paused. When a device asks for reduced motion, the site’s animations and transitions are cut back.":
+    "Los laboratorios empiezan en pausa. Cuando un dispositivo pide menos movimiento, el sitio reduce sus animaciones y transiciones.",
+  "Photographs have text descriptions. Pages mark their language, so a screen reader reads a lab in Spanish with a Spanish voice.":
+    "Las fotografías tienen descripciones en texto. Las páginas indican su idioma, así que un lector de pantalla lee un laboratorio en español con una voz en español.",
+  "Pages adapt to phone and tablet screens.":
+    "Las páginas se adaptan a las pantallas de teléfonos y tabletas.",
+  "Known limits": "Limitaciones conocidas",
+  "A 3D model is a picture. Its description and the numbers give the main points, but some patterns are easier to see than to read.":
+    "Un modelo 3D es una imagen. Su descripción y los números dan las ideas principales, pero algunos patrones son más fáciles de ver que de leer.",
+  "The interactive maps (the Atlas, the World map studio and the earthquake globe) are hard to use without a mouse or without sight. The earthquake tool also lists its events as text.":
+    "Los mapas interactivos (el Atlas, el Estudio de mapamundi y el globo de sismos) son difíciles de usar sin ratón o sin la vista. La herramienta de sismos también presenta sus eventos como texto.",
+  "Films are YouTube videos made by other producers. They are in English, and their captions are YouTube’s.":
+    "Los videos son de YouTube y los hicieron otros productores. Están en inglés, y sus subtítulos son los de YouTube.",
+  "Spanish covers the labs and the site’s menus. Other pages, photo descriptions and captions are in English.":
+    "El español cubre los laboratorios y los menús del sitio. Las demás páginas, las descripciones de las fotos y los pies de foto están en inglés.",
+  "How we check": "Cómo lo comprobamos",
+  "We run automated checks (axe-core, with the WCAG 2.1 A and AA rules) on the main pages in both themes, use the site with a keyboard alone, and check color contrast. We have not yet tested with a screen reader on a Chromebook (ChromeVox) or an iPad (VoiceOver), the devices most students use.":
+    "Hacemos pruebas automáticas (axe-core, con las reglas A y AA de WCAG 2.1) en las páginas principales con ambos temas, usamos el sitio solo con el teclado y comprobamos el contraste de color. Todavía no lo hemos probado con un lector de pantalla en una Chromebook (ChromeVox) ni en un iPad (VoiceOver), los dispositivos que usan la mayoría de los estudiantes.",
+  "Tell us about a problem": "Avísanos de un problema",
+  "If something does not work for you or your students, write to":
+    "Si algo no funciona para ti o para tus estudiantes, escribe a",
+  "with the page address and what happened.": "con la dirección de la página y lo que pasó.",
+  "Last reviewed November 28, 2026. See also":
+    "Última revisión: 28 de noviembre de 2026. Consulta también",
+  "Student data, COPPA and FERPA": "Datos de estudiantes, COPPA y FERPA",
+  "Geolens is built so that a school can use it without sharing student data. Students do not create accounts or log in, and Geolens has no database: nothing a student types or answers is sent to Geolens.":
+    "Geolens está hecho para que una escuela pueda usarlo sin compartir datos de estudiantes. Los estudiantes no crean cuentas ni inician sesión, y Geolens no tiene base de datos: nada de lo que un estudiante escribe o responde se envía a Geolens.",
+  "What stays on the student’s device": "Qué se queda en el dispositivo del estudiante",
+  "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, practice results, field-trip progress and recently opened labs are saved only in that browser, so the student can carry on later on the same device. Clearing the site’s data in the browser removes them.":
+    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, el nombre que un estudiante escribe en una ficha de entrega, los resultados de práctica, el avance en las salidas de campo y los laboratorios abiertos hace poco se guardan solo en ese navegador, para que el estudiante pueda seguir más tarde en el mismo dispositivo. Al borrar los datos del sitio en el navegador, se eliminan.",
+  "A hand-in code is also made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and an explanation were written. It contains no name and no written text. The student gives it to the teacher, and the teacher decodes it in the teacher’s own browser; Geolens never receives it.":
+    "El código de entrega también se crea en el dispositivo del estudiante. Registra el laboratorio, la fecha, la primera respuesta a cada pregunta de Comprobar y si se escribieron una predicción y una explicación. No contiene ningún nombre ni texto escrito. El estudiante se lo da al docente, y el docente lo descifra en su propio navegador; Geolens nunca lo recibe.",
+  "The Children’s Online Privacy Protection Act covers websites that collect personal information from children under 13. Geolens does not collect names, email addresses, photos, voice recordings or any other personal information from students; a name typed on a hand-in slip stays in that browser. Geolens uses no advertising, no analytics and no tracking cookies.":
+    "La Ley de Protección de la Privacidad Infantil en Internet (COPPA) se aplica a los sitios web que recopilan información personal de menores de 13 años. Geolens no recopila nombres, direcciones de correo, fotos, grabaciones de voz ni ninguna otra información personal de los estudiantes; un nombre escrito en una ficha de entrega se queda en ese navegador. Geolens no usa publicidad, analítica ni cookies de rastreo.",
+  "Like any website, a device’s IP address reaches the host (Vercel), and reaches an outside service such as a map or weather service when a page uses it. Geolens does not use IP addresses to identify or follow anyone. The":
+    "Como en cualquier sitio web, la dirección IP de un dispositivo llega al servicio de alojamiento (Vercel), y llega a un servicio externo, como uno de mapas o del tiempo, cuando una página lo usa. Geolens no usa las direcciones IP para identificar ni seguir a nadie. La",
+  "privacy page": "página de privacidad",
+  "lists every outside service. Films load nothing from YouTube until someone presses play.":
+    "enumera todos los servicios externos. Los videos no cargan nada de YouTube hasta que alguien pulsa reproducir.",
+  "The Family Educational Rights and Privacy Act protects students’ education records. Geolens does not receive, keep or have access to education records: it stores no grades, no names and no student work. Hand-in codes, worksheets or screenshots that a teacher collects stay in the school’s own systems, under the school’s own policies.":
+    "La Ley de Derechos Educativos y Privacidad Familiar (FERPA) protege los expedientes educativos de los estudiantes. Geolens no recibe ni guarda expedientes educativos, ni tiene acceso a ellos: no almacena calificaciones, nombres ni trabajos de estudiantes. Los códigos de entrega, las hojas de trabajo o las capturas de pantalla que reúne un docente se quedan en los sistemas de la escuela, bajo sus propias políticas.",
+  "For a district review": "Para una revisión del distrito",
+  "If your district needs this information in its own form or questionnaire, write to":
+    "Si tu distrito necesita esta información en su propio formulario o cuestionario, escribe a",
+  "This page describes how Geolens works; it is not legal advice. Last reviewed November 28, 2026. See also":
+    "Esta página describe cómo funciona Geolens; no es asesoría legal. Última revisión: 28 de noviembre de 2026. Consulta también",
+
+  // Image credits page
+  "These photographs and scientific images help connect the models to real places and observations. Their original authors, source pages and reuse terms are collected here. Cropping and resizing are recorded in each credit.":
+    "Estas fotografías e imágenes científicas ayudan a relacionar los modelos con lugares y observaciones reales. Aquí se reúnen sus autores originales, las páginas de origen y las condiciones de reutilización. Cada crédito indica si la imagen se recortó o se redimensionó.",
+  "The creator portrait is supplied by Li Zeyu. Earth surface textures use NASA Blue Marble imagery; other dataset and texture sources are included in the relevant lab references. Relief and ocean-depth maps use the":
+    "El retrato del creador lo proporciona Li Zeyu. Las texturas de la superficie terrestre usan imágenes Blue Marble de la NASA; las demás fuentes de datos y texturas aparecen en las referencias de cada laboratorio. Los mapas de relieve y de profundidad del océano usan los",
+  "elevation data listed below": "datos de elevación que se indican abajo",
+  "Find an image credit": "Busca un crédito de imagen",
+  "Find a subject, place or photographer": "Busca un tema, un lugar o un fotógrafo",
+  "{count} image records": "{count} registros de imágenes",
+  "View image": "Ver imagen",
+  "Original source": "Fuente original",
+  "Reuse terms": "Condiciones de reutilización",
+  "Map elevation data": "Datos de elevación de los mapas",
+  "The shaded relief and the ocean-depth colors on Geolens maps are drawn in the browser from the":
+    "El relieve sombreado y los colores de profundidad del océano de los mapas de Geolens se dibujan en el navegador a partir del conjunto de datos abiertos",
+  " open dataset, made by Mapzen’s Joerd project and hosted by the Amazon Web Services Open Data program. Ocean depths come mainly from ETOPO1, a global model with a point about every 2 km, so they show the main shapes of the sea floor but not the detail a navigation chart needs. The dataset’s sources ask for this":
+    ", creado por el proyecto Joerd de Mapzen y alojado por el programa de datos abiertos de Amazon Web Services. Las profundidades del océano vienen sobre todo de ETOPO1, un modelo global con un punto cada 2 km aproximadamente, así que muestran las formas principales del fondo marino, pero no el detalle que necesita una carta náutica. Las fuentes del conjunto de datos piden esta",
+  attribution: "atribución",
 };

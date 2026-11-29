@@ -4,7 +4,18 @@ import { Header } from "./header";
 import { Footer } from "./footer";
 import { PageHelp } from "./page-help";
 import { initialisePreferences } from "@/lib/preferences";
-import { useLang, useT } from "@/lib/i18n";
+import { useLang, useSpanishReady, useT } from "@/lib/i18n";
+
+/**
+ * Pages whose own text is translated into Spanish. While a Spanish reader is on one of them the
+ * document is marked lang="es"; elsewhere the page keeps lang="en", as its text is English. Labs
+ * set their own language (LabPlayer).
+ */
+const SPANISH_PAGES: RegExp[] = [
+  /^\/$/,
+  /^\/(explore|search|skills|about|privacy|accessibility|student-data|image-credits)$/,
+  /^\/realms\/[^/]+$/,
+];
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   useEffect(initialisePreferences, []);
@@ -45,6 +56,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
   const isLab = pathname.startsWith("/lab/");
+  const spanishPage =
+    useSpanishReady() && lang === "es" && !isLab && SPANISH_PAGES.some((p) => p.test(pathname));
+  useEffect(() => {
+    if (!spanishPage) return;
+    const root = document.documentElement;
+    root.lang = "es";
+    return () => {
+      root.lang = "en";
+    };
+  }, [spanishPage]);
   return (
     <div className={isLab ? "min-h-dvh bg-void text-chalk" : "site-bg min-h-dvh text-chalk"}>
       <a

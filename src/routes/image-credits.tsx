@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { headFor } from "@/lib/seo";
 import manifest from "../../public/photos/manifest.json";
+import { useLang, useT } from "@/lib/i18n";
 export const Route = createFileRoute("/image-credits")({
   component: ImageCredits,
   head: () =>
@@ -28,6 +29,8 @@ const ELEVATION_SOURCES = [
   "United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
 ];
 function ImageCredits() {
+  const t = useT();
+  const lang = useLang();
   const [query, setQuery] = useState("");
   const filtered = useMemo(
     () =>
@@ -38,51 +41,52 @@ function ImageCredits() {
   );
   return (
     <main id="main" className="mx-auto max-w-[1280px] px-5 pb-16 pt-24">
-      <h1 className="font-display text-5xl">Image credits</h1>
+      <h1 className="font-display text-5xl">{t("Image credits")}</h1>
       <p className="mt-5 max-w-3xl leading-7 text-mist">
-        These photographs and scientific images help connect the models to real places and
-        observations. Their original authors, source pages and reuse terms are collected here.
-        Cropping and resizing are recorded in each credit.
+        {t(
+          "These photographs and scientific images help connect the models to real places and observations. Their original authors, source pages and reuse terms are collected here. Cropping and resizing are recorded in each credit.",
+        )}
       </p>
       <p className="mt-3 text-sm leading-6 text-mist">
-        The creator portrait is supplied by Li Zeyu. Earth surface textures use NASA Blue Marble
-        imagery; other dataset and texture sources are included in the relevant lab references.
-        Relief and ocean-depth maps use the{" "}
+        {t(
+          "The creator portrait is supplied by Li Zeyu. Earth surface textures use NASA Blue Marble imagery; other dataset and texture sources are included in the relevant lab references. Relief and ocean-depth maps use the",
+        )}{" "}
         <a href="#elevation" className="text-ice underline decoration-ice/40 underline-offset-4">
-          elevation data listed below
+          {t("elevation data listed below")}
         </a>
         .
       </p>
       <label className="mt-6 block">
-        <span className="sr-only">Find an image credit</span>
+        <span className="sr-only">{t("Find an image credit")}</span>
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           type="search"
-          placeholder="Find a subject, place or photographer"
+          placeholder={t("Find a subject, place or photographer")}
           className="min-h-12 w-full rounded-xl border border-white/20 bg-basalt px-4"
         />
       </label>
       <p className="my-5 text-sm text-mist" role="status">
-        {filtered.length} image records
+        {t("{count} image records", { count: filtered.length })}
       </p>
-      <div className="divide-y divide-white/15">
+      {/* Credits and descriptions are kept as recorded, in English. */}
+      <div className="divide-y divide-white/15" lang="en">
         {filtered.map((i) => (
           <article key={i.path} className="py-5">
             <h2 className="font-medium">{i.alt}</h2>
             <p className="mt-2 text-sm leading-6 text-mist">{i.credit}</p>
             <div className="mt-2 flex flex-wrap gap-5 text-sm text-ice">
-              <a href={i.path} target="_blank" rel="noreferrer">
-                View image
+              <a href={i.path} target="_blank" rel="noreferrer" lang={lang}>
+                {t("View image")}
               </a>
               {i.sourceUrl && (
-                <a href={i.sourceUrl} target="_blank" rel="noreferrer">
-                  Original source
+                <a href={i.sourceUrl} target="_blank" rel="noreferrer" lang={lang}>
+                  {t("Original source")}
                 </a>
               )}
               {i.licenseUrl && (
-                <a href={i.licenseUrl} target="_blank" rel="noreferrer">
-                  Reuse terms
+                <a href={i.licenseUrl} target="_blank" rel="noreferrer" lang={lang}>
+                  {t("Reuse terms")}
                 </a>
               )}
             </div>
@@ -93,10 +97,11 @@ function ImageCredits() {
         id="elevation"
         className="mt-12 max-w-3xl scroll-mt-24 border-t border-white/15 pt-8"
       >
-        <h2 className="font-display text-3xl">Map elevation data</h2>
+        <h2 className="font-display text-3xl">{t("Map elevation data")}</h2>
         <p className="mt-4 leading-7 text-mist">
-          The shaded relief and the ocean-depth colors on Geolens maps are drawn in the browser from
-          the{" "}
+          {t(
+            "The shaded relief and the ocean-depth colors on Geolens maps are drawn in the browser from the",
+          )}{" "}
           <a
             href="https://registry.opendata.aws/terrain-tiles/"
             target="_blank"
@@ -104,22 +109,22 @@ function ImageCredits() {
             className="text-ice underline decoration-ice/40 underline-offset-4"
           >
             Terrain Tiles
-          </a>{" "}
-          open dataset, made by Mapzen’s Joerd project and hosted by the Amazon Web Services Open
-          Data program. Ocean depths come mainly from ETOPO1, a global model with a point about
-          every 2 km, so they show the main shapes of the sea floor but not the detail a navigation
-          chart needs. The dataset’s sources ask for this{" "}
+          </a>
+          {t(
+            " open dataset, made by Mapzen’s Joerd project and hosted by the Amazon Web Services Open Data program. Ocean depths come mainly from ETOPO1, a global model with a point about every 2 km, so they show the main shapes of the sea floor but not the detail a navigation chart needs. The dataset’s sources ask for this",
+          )}{" "}
           <a
             href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
             target="_blank"
             rel="noreferrer"
             className="text-ice underline decoration-ice/40 underline-offset-4"
           >
-            attribution
+            {t("attribution")}
           </a>
           :
         </p>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-mist">
+        {/* The attribution as the dataset words it. */}
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-mist" lang="en">
           {ELEVATION_SOURCES.map((line) => (
             <li key={line}>{line}</li>
           ))}

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 const HeroEarth = lazy(() => import("./hero-earth").then((m) => ({ default: m.HeroEarth })));
 
@@ -9,6 +10,7 @@ const HeroEarth = lazy(() => import("./hero-earth").then((m) => ({ default: m.He
  * Without WebGL the picture simply stays.
  */
 export function HomeHero({ className }: { className?: string }) {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
@@ -24,7 +26,7 @@ export function HomeHero({ className }: { className?: string }) {
       ref={ref}
       className={cn("relative aspect-square", className)}
       role="img"
-      aria-label="Earth seen from space, as a globe you can drag to turn"
+      aria-label={t("Earth seen from space, as a globe you can drag to turn")}
       data-home-earth=""
     >
       <img
