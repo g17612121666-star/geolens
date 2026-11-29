@@ -9,6 +9,7 @@ import { useLabControls } from "@/lib/store/lab-controls";
 import { useIsCompact } from "@/hooks/use-media";
 import { SpaceScene, useInkTheme } from "./ink";
 import { useT } from "@/lib/i18n";
+import { TrialButtons } from "@/components/lab/trial-recorder";
 
 export function ScienceStudio({
   slug,
@@ -122,7 +123,9 @@ export function ScienceReadout({ children }: { children: ReactNode }) {
   const layout = useLabControls((s) => s.layout);
   const compact = useIsCompact();
   const ref = useRef<HTMLDivElement>(null),
+    status = useRef<HTMLDivElement>(null),
     playing = useLabControls((s) => s.playing);
+
   const content = Children.toArray(children);
   const t = useT();
   const breakAt = content.findIndex((child) => isValidElement(child) && child.type === "br");
@@ -150,8 +153,16 @@ export function ScienceReadout({ children }: { children: ReactNode }) {
       style={compact ? undefined : { bottom: "calc(var(--lab-controls-height, 130px) + 1.5rem)" }}
       className={`pointer-events-auto absolute ${compact || layout === "projector" ? "inset-x-3 mx-auto max-w-3xl" : "left-6 right-[25rem]"} rounded-xl border border-white/15 bg-basalt/95 px-4 py-3 text-chalk ${layout === "projector" ? "text-base" : "text-sm"} ${compact ? "bottom-3" : ""}`}
     >
-      <div role="status" aria-live={playing ? "off" : "polite"}>
-        <ScientificText>{main}</ScientificText>
+      <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
+        <div
+          ref={status}
+          role="status"
+          aria-live={playing ? "off" : "polite"}
+          className="min-w-0 flex-1 basis-64"
+        >
+          <ScientificText>{main}</ScientificText>
+        </div>
+        <TrialButtons result={status} />
       </div>
       {detail.length > 0 && (
         <details className="mt-2 border-t border-white/10 pt-2 text-mist">

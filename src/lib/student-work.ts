@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
+import { MAX_TRIALS, type Trial } from "./labs/trials.ts";
 
 /**
- * A student's written work for each lab (prediction and claim–evidence–reasoning), kept only in
- * this browser. Nothing is sent anywhere; the hand-in slip and code are made from it on demand.
+ * A student's work for each lab (prediction, claim–evidence–reasoning and recorded trials), kept
+ * only in this browser. Nothing is sent anywhere; the hand-in slip and code are made from it on
+ * demand.
  */
 const KEY = "geolens-work-v1";
 const NAME_KEY = "geolens-student-name";
@@ -12,6 +14,7 @@ export type LabWork = {
   claim?: string;
   evidence?: string;
   reasoning?: string;
+  trials?: Trial[];
 };
 type Store = Record<string, LabWork>;
 const listeners = new Set<() => void>();
@@ -58,6 +61,27 @@ export function useStudentWork(slug: string) {
     write(store);
   }, [slug]);
   return { work, update, clear };
+}
+
+/** A lab's recorded trials, oldest first, and ways to add, remove and clear them. */
+export function useTrials(slug: string) {
+  const { work } = useStudentWork(slug);
+  const change = useCallback(
+    (edit: (trials: Trial[]) => Trial[]) => {
+      const store = read();
+      const lab = store[slug] ?? {};
+      const trials = edit(Array.isArray(lab.trials) ? lab.trials : []).slice(-MAX_TRIALS);
+      store[slug] = { ...lab, trials: trials.length ? trials : undefined };
+      write(store);
+    },
+    [slug],
+  );
+  return {
+    trials: Array.isArray(work.trials) ? work.trials : [],
+    add: useCallback((trial: Trial) => change((all) => [...all, trial]), [change]),
+    remove: useCallback((i: number) => change((all) => all.filter((_, j) => j !== i)), [change]),
+    clear: useCallback(() => change(() => []), [change]),
+  };
 }
 
 /** The name a student types for their slip; stored on this device only, never in the code. */

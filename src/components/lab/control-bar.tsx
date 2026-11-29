@@ -17,6 +17,7 @@ import type { LabMeta, ShowWhen } from "@/lib/labs/types";
 import { useLabControls } from "@/lib/store/lab-controls";
 import { defaultParams } from "@/lib/labs/defaults";
 import { labShareUrl } from "@/labs/shared/url-state";
+import { controlShown, sliderText, timeLabel, timeText } from "@/lib/labs/trials";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 import { useState } from "react";
@@ -51,27 +52,8 @@ export function ControlBar({
 
   const playback = hasPlayback(lab, params, explode);
   // Hide controls that do nothing in the current view (for example a slider for one experiment).
-  const shown = (c: { showWhen?: ShowWhen }) => {
-    if (!c.showWhen) return true;
-    const ref = lab.controls.extra?.find((e) => e.key === c.showWhen!.key);
-    return c.showWhen.values.includes(params[c.showWhen.key] ?? ref?.default ?? ref?.min ?? 0);
-  };
-  const timeLabel = !playback
-    ? null
-    : lab.slug === "groundwater"
-      ? "Tracer progress"
-      : lab.controls.time === "year"
-        ? "Year"
-        : lab.controls.time === "day"
-          ? "Day"
-          : lab.controls.time === "month"
-            ? lab.slug === "eclipses" && params.shadow > 0.5
-              ? "Transit"
-              : "Month"
-            : // In these labs, time only animates the flow; nothing physical changes.
-              lab.slug === "energy-budget" || lab.slug === "river-erosion"
-              ? "Animation"
-              : "Process";
+  const shown = (c: { showWhen?: ShowWhen }) => controlShown(lab, params, c);
+  const clock = timeLabel(lab, params, explode);
 
   return (
     <div
@@ -109,7 +91,7 @@ export function ControlBar({
         </IconBtn>
       </div>
 
-      {timeLabel && <TimeSlider lab={lab} label={timeLabel} />}
+      {clock && <TimeSlider lab={lab} label={clock} />}
 
       {lab.controls.extra?.filter(shown).map((ex) =>
         ex.options ? (
@@ -141,16 +123,11 @@ export function ControlBar({
               className="h-2 w-28 shrink-0 accent-sandstone"
               aria-label={ex.label}
               aria-valuenow={Number(params[ex.key] ?? ex.default ?? ex.min)}
-              aria-valuetext={`${Number(params[ex.key] ?? ex.default ?? ex.min).toFixed(
-                Math.min(6, (String(ex.step).split(".")[1] ?? "").length),
-              )}${ex.unit ?? ""}`}
+              aria-valuetext={sliderText(params[ex.key] ?? ex.default ?? ex.min, ex.step, ex.unit)}
               suppressHydrationWarning
             />
             <span className="min-w-12 shrink-0 whitespace-nowrap text-[13px] tabular-nums text-chalk">
-              {Number(params[ex.key] ?? ex.default ?? ex.min).toFixed(
-                Math.min(6, (String(ex.step).split(".")[1] ?? "").length),
-              )}
-              {ex.unit ?? ""}
+              {sliderText(params[ex.key] ?? ex.default ?? ex.min, ex.step, ex.unit)}
             </span>
           </label>
         ),
@@ -400,7 +377,7 @@ function TimeSlider({ lab, label: timeLabel }: { lab: LabMeta; label: string }) 
         )}
       >
         {/* A day runs from 0 to 24 hours, so show hours rather than a 0–1 fraction. */}
-        {lab.controls.time === "day" ? `${(t * 24).toFixed(1)} h` : t.toFixed(2)}
+        {timeText(lab, t)}
       </span>
     </label>
   );

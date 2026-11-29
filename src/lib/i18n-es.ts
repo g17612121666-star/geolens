@@ -3052,8 +3052,8 @@ export const ES: Record<string, string> = {
     "Geolens es gratis. No hay inicio de sesión, pagos, publicidad ni patrocinio. No guardamos trabajos de estudiantes, puntuaciones ni listas de clase.",
   "Lab settings (such as tilt, date, viscosity or labels) are kept only in the page address and in your browser. Copy the link to share a setup. None of it is sent to a server.":
     "Los ajustes de los laboratorios (como la inclinación, la fecha, la viscosidad o las etiquetas) se guardan solo en la dirección de la página y en tu navegador. Copia el enlace para compartir una configuración. Nada de eso se envía a un servidor.",
-  "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, glossary practice marks and the labs you opened recently are saved only in this browser, so a student can pick up where they left off on the same device. They are never sent to a server. Pages and files you open are also kept by your browser so they still work without a connection. Start again in a lab’s Check tab clears the visible answers but keeps the first answer to each question, which the hand-in code records; clearing the site’s data removes everything.":
-    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, el nombre que un estudiante escribe en una ficha de entrega, las marcas de práctica del glosario y los laboratorios que abriste hace poco se guardan solo en este navegador, para que un estudiante pueda continuar donde lo dejó en el mismo dispositivo. Nunca se envían a un servidor. Tu navegador también guarda las páginas y los archivos que abres para que funcionen sin conexión. «Empezar de nuevo» en la pestaña Comprobar de un laboratorio borra las respuestas visibles, pero conserva la primera respuesta de cada pregunta, que registra el código de entrega; al borrar los datos del sitio se elimina todo.",
+  "Quiz answers, written predictions and explanations, trials recorded in a lab’s data table, the name a student types on a hand-in slip, glossary practice marks and the labs you opened recently are saved only in this browser, so a student can pick up where they left off on the same device. They are never sent to a server. Pages and files you open are also kept by your browser so they still work without a connection. Start again in a lab’s Check tab clears the visible answers but keeps the first answer to each question, which the hand-in code records; clearing the site’s data removes everything.":
+    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, los ensayos registrados en la tabla de datos de un laboratorio, el nombre que un estudiante escribe en una ficha de entrega, las marcas de práctica del glosario y los laboratorios que abriste hace poco se guardan solo en este navegador, para que un estudiante pueda continuar donde lo dejó en el mismo dispositivo. Nunca se envían a un servidor. Tu navegador también guarda las páginas y los archivos que abres para que funcionen sin conexión. «Empezar de nuevo» en la pestaña Comprobar de un laboratorio borra las respuestas visibles, pero conserva la primera respuesta de cada pregunta, que registra el código de entrega; al borrar los datos del sitio se elimina todo.",
   "We do not track what students do. There is no analytics software recording clicks.":
     "No rastreamos lo que hacen los estudiantes. No hay ningún programa de analítica que registre los clics.",
   "A hand-in code is made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and explanation were written, but no name and no written text. It reaches a teacher only if the student hands it over, and the teacher’s checker decodes it in the teacher’s own browser.":
@@ -3111,8 +3111,8 @@ export const ES: Record<string, string> = {
   "Geolens is built so that a school can use it without sharing student data. Students do not create accounts or log in, and Geolens has no database: nothing a student types or answers is sent to Geolens.":
     "Geolens está hecho para que una escuela pueda usarlo sin compartir datos de estudiantes. Los estudiantes no crean cuentas ni inician sesión, y Geolens no tiene base de datos: nada de lo que un estudiante escribe o responde se envía a Geolens.",
   "What stays on the student’s device": "Qué se queda en el dispositivo del estudiante",
-  "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, practice results, field-trip progress and recently opened labs are saved only in that browser, so the student can carry on later on the same device. Clearing the site’s data in the browser removes them.":
-    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, el nombre que un estudiante escribe en una ficha de entrega, los resultados de práctica, el avance en las salidas de campo y los laboratorios abiertos hace poco se guardan solo en ese navegador, para que el estudiante pueda seguir más tarde en el mismo dispositivo. Al borrar los datos del sitio en el navegador, se eliminan.",
+  "Quiz answers, written predictions and explanations, trials recorded in a lab’s data table, the name a student types on a hand-in slip, practice results, field-trip progress and recently opened labs are saved only in that browser, so the student can carry on later on the same device. Clearing the site’s data in the browser removes them.":
+    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, los ensayos registrados en la tabla de datos de un laboratorio, el nombre que un estudiante escribe en una ficha de entrega, los resultados de práctica, el avance en las salidas de campo y los laboratorios abiertos hace poco se guardan solo en ese navegador, para que el estudiante pueda seguir más tarde en el mismo dispositivo. Al borrar los datos del sitio en el navegador, se eliminan.",
   "A hand-in code is also made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and an explanation were written. It contains no name and no written text. The student gives it to the teacher, and the teacher decodes it in the teacher’s own browser; Geolens never receives it.":
     "El código de entrega también se crea en el dispositivo del estudiante. Registra el laboratorio, la fecha, la primera respuesta a cada pregunta de Comprobar y si se escribieron una predicción y una explicación. No contiene ningún nombre ni texto escrito. El estudiante se lo da al docente, y el docente lo descifra en su propio navegador; Geolens nunca lo recibe.",
   "The Children’s Online Privacy Protection Act covers websites that collect personal information from children under 13. Geolens does not collect names, email addresses, photos, voice recordings or any other personal information from students; a name typed on a hand-in slip stays in that browser. Geolens uses no advertising, no analytics and no tracking cookies.":
@@ -4318,6 +4318,25 @@ export const ES: Record<string, string> = {
     "Grados: el norte y el este son positivos; el sur y el oeste, negativos. Los extremos deben estar separados entre {min} y {max}.",
   "Show this section": "Mostrar esta sección",
 
+  // Recorded trials (trial-recorder.tsx, slip.$slug.tsx)
+  "Trial {n} recorded.": "Ensayo {n} registrado.",
+  "Record this result in your data table": "Registra este resultado en tu tabla de datos",
+  Record: "Registrar",
+  "Table ({n})": "Tabla ({n})",
+  "Recorded trials": "Ensayos registrados",
+  "Your data": "Tus datos",
+  "Saved in this browser only.": "Se guardan solo en este navegador.",
+  "Copy failed": "No se pudo copiar",
+  "Copy for a spreadsheet": "Copiar para una hoja de cálculo",
+  "Select again to clear": "Selecciona otra vez para borrar",
+  "Close the table": "Cerrar la tabla",
+  Remove: "Quitar",
+  "Remove trial {n}": "Quitar el ensayo {n}",
+  Trial: "Ensayo",
+  Result: "Resultado",
+  "Data I recorded": "Datos que registré",
+  "Each row is one run of the model, oldest first.":
+    "Cada fila es una ejecución del modelo, de la más antigua a la más reciente.",
   "Smallest magnitude": "Magnitud mínima",
   "M{mag} and larger": "M{mag} o más",
   "Below magnitude 4.5 the catalog is complete only where seismometers are close together, as in much of the United States.":
