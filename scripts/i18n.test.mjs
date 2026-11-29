@@ -15,10 +15,15 @@ import { CARBON_STORES, carbonFluxes } from "../src/lib/carbon-science.ts";
 import { NAMES as LANDFORMS } from "../src/labs/landform-types/shapes.ts";
 import { SOIL_PROFILES } from "../src/lib/soil-profile-science.ts";
 import { soilTexture } from "../src/lib/soil-science.ts";
+import { LEVEL_NAMES } from "../src/lib/daily.ts";
+import { KIND_LABEL, WORLD_FEATURES } from "../src/lib/world-features.ts";
 const json = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 /** Names a lab shows straight from its data files. */
 const DATA_NAMES = [
   ...json("../src/lib/labs/realms.json").flatMap((r) => [r.title, r.kicker, r.blurb]),
+  ...LEVEL_NAMES,
+  ...WORLD_FEATURES.flatMap((f) => [f.name, f.note, f.region]),
+  ...Object.values(KIND_LABEL),
   ...json("../src/labs/continental-drift/continent-labels.json").continents.flatMap((c) => [
     c.name,
     c.short,

@@ -6,6 +6,7 @@ import { tripCard } from "@/lib/photo-cards";
 import { photoSrcSet } from "@/lib/responsive-image";
 import { useToday } from "@/lib/use-today";
 import { useLang, useT } from "@/lib/i18n";
+import { useLocalTrips } from "@/lib/field-trips-es";
 
 const DATE = (lang: "en" | "es") =>
   new Intl.DateTimeFormat(lang === "es" ? "es-US" : "en-US", {
@@ -22,6 +23,7 @@ const card =
 /** Today's place, the next field trip and the daily practice, as three photo-led cards. */
 export function TodayCards() {
   const t = useT();
+  const local = useLocalTrips();
   const lang = useLang();
   const day = useToday();
   const [s, setS] = useState({
@@ -43,9 +45,10 @@ export function TodayCards() {
       nextStop: Math.max(1, trips[open.slug]?.seen ?? 1),
     });
   }, [day]);
-  const place = placeOfTheDay(day),
+  const today = placeOfTheDay(day),
+    place = local.stop(today, today.trip, today.stop),
     placePhoto = tripCard(place.photo),
-    trip = FIELD_TRIPS.find((t) => t.slug === s.next) ?? FIELD_TRIPS[0],
+    trip = local.trip(FIELD_TRIPS.find((x) => x.slug === s.next) ?? FIELD_TRIPS[0]),
     tripPhoto = tripCard(trip.stops[Math.min(s.nextStop, trip.stops.length) - 1].photo);
   const photo = (p: { src: string; alt: string } | undefined) =>
     p && (

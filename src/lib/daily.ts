@@ -94,6 +94,8 @@ const LEVELS = [
   { xp: 2000, name: "Mountain" },
   { xp: 4000, name: "Continent" },
 ];
+/** Level names, for translation. */
+export const LEVEL_NAMES = LEVELS.map((l) => l.name);
 export function level(xp: number) {
   let i = 0;
   while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1].xp) i++;

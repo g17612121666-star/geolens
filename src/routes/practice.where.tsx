@@ -15,6 +15,8 @@ import { haversineKm } from "@/lib/geo";
 import { headFor } from "@/lib/seo";
 import { useToday } from "@/lib/use-today";
 import { photoSrcSet } from "@/lib/responsive-image";
+import { useT } from "@/lib/i18n";
+import { useLocalTrips } from "@/lib/field-trips-es";
 
 export const Route = createFileRoute("/practice/where")({
   component: WhereOnEarth,
@@ -30,6 +32,8 @@ export const Route = createFileRoute("/practice/where")({
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 function WhereOnEarth() {
+  const t = useT();
+  const local = useLocalTrips();
   const day = useToday();
   const [daily, setDaily] = useState(true);
   const [rounds, setRounds] = useState<PhotoRound[]>(() => dailyPhotoRounds(day));
@@ -48,8 +52,10 @@ function WhereOnEarth() {
   }, [day]);
   const [earlier, setEarlier] = useState<number | undefined>();
   useEffect(() => setEarlier(readDaily().days[day]?.where), [day]);
+  // The rounds in the reader's language; the same objects between renders, for the map overlay.
+  const shown = useMemo(() => rounds.map((x) => local.stop(x, x.trip, x.stop)), [rounds, local]);
   const done = i >= rounds.length,
-    r = rounds[Math.min(i, rounds.length - 1)],
+    r = shown[Math.min(i, shown.length - 1)],
     photo = tripPhoto(r.photo),
     total = scores.reduce((a, b) => a + b, 0),
     km = guess ? haversineKm(guess[1], guess[0], r.lat, r.lon) : 0;
@@ -93,15 +99,19 @@ function WhereOnEarth() {
     <main id="main" className="mx-auto max-w-[1440px] px-4 pb-16 pt-20 md:px-5">
       <div className="mb-3 flex flex-wrap items-baseline gap-3">
         <Link to="/practice" className="text-sm text-mist hover:text-chalk">
-          {"← Practice"}
+          {t("← Practice")}
         </Link>
-        <h1 className="font-display text-3xl text-chalk">{"Where on Earth?"}</h1>
+        <h1 className="font-display text-3xl text-chalk">{t("Where on Earth?")}</h1>
         <span className="text-sm text-mist">
           {done
             ? daily
-              ? "Today's photos"
-              : "Practice round"
-            : `Photo ${i + 1} of ${rounds.length} · ${fmt(total)} points`}
+              ? t("Today's photos")
+              : t("Practice round")
+            : t("Photo {n} of {total} · {points} points", {
+                n: i + 1,
+                total: rounds.length,
+                points: fmt(total),
+              })}
         </span>
       </div>
       {done ? (
@@ -109,15 +119,15 @@ function WhereOnEarth() {
           className="mx-auto mt-6 max-w-[760px] rounded-2xl border border-white/10 bg-white/[0.04] p-6"
           aria-live="polite"
         >
-          <p className="section-label">{daily ? "Today's score" : "Practice score"}</p>
+          <p className="section-label">{daily ? t("Today's score") : t("Practice score")}</p>
           <p className="mt-2 font-display text-5xl text-chalk">{`${fmt(total)} / 25,000`}</p>
           {daily && earlier != null && (
             <p className="mt-2 text-sm text-mist">
-              {"Only your first score each day counts toward points and your streak."}
+              {t("Only your first score each day counts toward points and your streak.")}
             </p>
           )}
           <ul className="mt-5 grid gap-3">
-            {rounds.map((x, k) => (
+            {shown.map((x, k) => (
               <li key={x.title} className="flex items-center gap-3 border-t border-white/10 pt-3">
                 <img
                   src={tripPhoto(x.photo)?.src}
@@ -135,10 +145,12 @@ function WhereOnEarth() {
                     search={{ stop: x.stop }}
                     className="text-sm text-glacier hover:underline"
                   >
-                    {`See it on the field trip: ${x.title}`}
+                    {t("See it on the field trip: {stop}", { stop: x.title })}
                   </Link>
                 </span>
-                <span className="text-sm text-mist">{`${fmt(scores[k] ?? 0)} pts`}</span>
+                <span className="text-sm text-mist">
+                  {t("{points} pts", { points: fmt(scores[k] ?? 0) })}
+                </span>
               </li>
             ))}
           </ul>
@@ -148,7 +160,7 @@ function WhereOnEarth() {
             className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-glacier px-4 font-semibold text-basalt"
           >
             <RotateCcw className="size-4" aria-hidden="true" />
-            {"Play five more (practice)"}
+            {t("Play five more (practice)")}
           </button>
         </section>
       ) : (
@@ -159,15 +171,22 @@ function WhereOnEarth() {
                 src={photo.src}
                 srcSet={photoSrcSet(photo.src)}
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                alt="A landscape photograph to locate"
+                alt={t("A landscape photograph to locate")}
                 className="aspect-[4/3] w-full object-cover"
               />
             )}
             <div className="flex flex-1 flex-col p-5" aria-live="polite">
               {locked ? (
                 <>
-                  <p className="font-display text-3xl text-chalk">{`${fmt(roundScore(km))} points`}</p>
-                  <p className="mt-1 text-mist">{`${fmt(Math.round(km))} km away. This is ${r.place}.`}</p>
+                  <p className="font-display text-3xl text-chalk">
+                    {t("{points} points", { points: fmt(roundScore(km)) })}
+                  </p>
+                  <p className="mt-1 text-mist">
+                    {t("{km} km away. This is {place}.", {
+                      km: fmt(Math.round(km)),
+                      place: r.place,
+                    })}
+                  </p>
                   <p className="mt-3 font-semibold leading-6 text-chalk">{r.fact}</p>
                   <button
                     type="button"
@@ -179,16 +198,16 @@ function WhereOnEarth() {
                     className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-glacier px-5 font-semibold text-basalt"
                     autoFocus
                   >
-                    {i === rounds.length - 1 ? "See my score" : "Next photo"}
+                    {i === rounds.length - 1 ? t("See my score") : t("Next photo")}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </button>
                 </>
               ) : (
                 <>
                   <p className="leading-7 text-mist">
-                    {
-                      "Look for clues: rock, ice, vegetation, coast or sky. Then click the map where you think the photo was taken."
-                    }
+                    {t(
+                      "Look for clues: rock, ice, vegetation, coast or sky. Then click the map where you think the photo was taken.",
+                    )}
                   </p>
                   <button
                     type="button"
@@ -199,7 +218,7 @@ function WhereOnEarth() {
                     }}
                     className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-glacier px-5 font-semibold text-basalt disabled:opacity-40"
                   >
-                    {guess ? "Lock in my guess" : "Click the map to guess"}
+                    {guess ? t("Lock in my guess") : t("Click the map to guess")}
                   </button>
                 </>
               )}
@@ -214,7 +233,7 @@ function WhereOnEarth() {
             overlays={answerOverlay}
             onClick={(c) => !locked && setGuess([c.lon, c.lat])}
             inspectFeatures={false}
-            label="World map: click to place your guess"
+            label={t("World map: click to place your guess")}
             className="h-[52vh] w-full overflow-hidden rounded-2xl border border-white/10 bg-trench lg:h-[calc(100vh-9rem)]"
           />
         </div>

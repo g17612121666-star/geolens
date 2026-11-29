@@ -3155,4 +3155,287 @@ export const ES: Record<string, string> = {
   " open dataset, made by Mapzen’s Joerd project and hosted by the Amazon Web Services Open Data program. Ocean depths come mainly from ETOPO1, a global model with a point about every 2 km, so they show the main shapes of the sea floor but not the detail a navigation chart needs. The dataset’s sources ask for this":
     ", creado por el proyecto Joerd de Mapzen y alojado por el programa de datos abiertos de Amazon Web Services. Las profundidades del océano vienen sobre todo de ETOPO1, un modelo global con un punto cada 2 km aproximadamente, así que muestran las formas principales del fondo marino, pero no el detalle que necesita una carta náutica. Las fuentes del conjunto de datos piden esta",
   attribution: "atribución",
+
+  // Practice: Daily 5
+  "← Practice": "← Practicar",
+  "You scored {score} / 5 earlier today. Play again for fun: points only count once a day.":
+    "Hoy ya obtuviste {score} / 5. Juega otra vez por diversión: los puntos solo cuentan una vez al día.",
+  "Five questions from across the labs, the same for everyone today.":
+    "Cinco preguntas de todos los laboratorios, las mismas para todos hoy.",
+  Progress: "Avance",
+  "Question {n}": "Pregunta {n}",
+  "Question {n}: correct": "Pregunta {n}: correcta",
+  "Question {n}: incorrect": "Pregunta {n}: incorrecta",
+  "Today's result": "Resultado de hoy",
+  "A perfect score. Come back tomorrow for five more.":
+    "¡Puntuación perfecta! Vuelve mañana para cinco más.",
+  "Open a lab below to see why, then come back tomorrow for five new questions.":
+    "Abre un laboratorio de abajo para ver por qué y vuelve mañana para cinco preguntas nuevas.",
+  "Next: Where on Earth?": "Siguiente: ¿En qué parte del mundo?",
+  "Question {n} of {total} · from {lab}": "Pregunta {n} de {total} · de {lab}",
+  "Answer choices": "Opciones de respuesta",
+  "Correct. ": "Correcto. ",
+  "Not quite. ": "No exactamente. ",
+  "See my result": "Ver mi resultado",
+  "Next question": "Siguiente pregunta",
+
+  // Practice hub
+  "Everyone gets the same challenges each day. Your streak and points stay on this device: there is no account and nothing is sent anywhere.":
+    "Todos reciben los mismos retos cada día. Tu racha y tus puntos se quedan en este dispositivo: no hay cuenta y no se envía nada a ningún lado.",
+  "Your progress": "Tu avance",
+  "Level {n}": "Nivel {n}",
+  "Grain of sand": "Grano de arena",
+  Pebble: "Guijarro",
+  Cobble: "Canto rodado",
+  Boulder: "Bloque",
+  Outcrop: "Afloramiento",
+  Continent: "Continente",
+  "Points toward the next level": "Puntos para el siguiente nivel",
+  "{xp} / {next} points": "{xp} / {next} puntos",
+  "{xp} points": "{xp} puntos",
+  "day streak": "días de racha",
+  "of 2 done today": "de 2 hechos hoy",
+  "Five quick questions from across the labs, new every day.":
+    "Cinco preguntas rápidas de todos los laboratorios, nuevas cada día.",
+  "Done today: {score} / 5": "Hecho hoy: {score} / 5",
+  "New today": "Nuevo hoy",
+  "Five landscape photos. Pin each one on the map: the closer you are, the more points.":
+    "Cinco fotos de paisajes. Marca cada una en el mapa: cuanto más cerca, más puntos.",
+  "Done today: {points} points": "Hecho hoy: {points} puntos",
+  "Learn and test the world's great mountain ranges, deserts, rivers and ocean features on the map.":
+    "Aprende y pon a prueba en el mapa las grandes cordilleras, desiertos, ríos y formas del relieve oceánico del mundo.",
+  "Practice any time": "Practica cuando quieras",
+  "Visit it on its field trip": "Visítalo en su salida de campo",
+
+  // Field trips list
+  "Each stop flies you to a real place, shows it in a photograph and explains what you see. Then open the 3D lab, already set up for that place, to see the process at work.":
+    "Cada parada te lleva volando a un lugar real, te lo muestra en una fotografía y explica lo que ves. Luego abre el laboratorio 3D, ya preparado para ese lugar, para ver el proceso en acción.",
+  "Search field trips and stops": "Busca salidas de campo y paradas",
+  "Search trips and stops: a place, a landform or a word (e.g. delta, Iceland)":
+    "Busca salidas y paradas: un lugar, una forma del relieve o una palabra (p. ej., delta, Islandia)",
+  "{count} matching stops": "{count} paradas coinciden",
+  "No stops match that search.": "Ninguna parada coincide con esa búsqueda.",
+  "{place} · {trip}, stop {n}": "{place} · {trip}, parada {n}",
+  Completed: "Completada",
+  "+ {count} more stops": "+ {count} paradas más",
+  "{trip}: {seen} of {total} stops visited": "{trip}: {seen} de {total} paradas visitadas",
+  "{count} stops": "{count} paradas",
+  Continue: "Continuar",
+  Start: "Empezar",
+
+  // Field trip page
+  "← All field trips": "← Todas las salidas de campo",
+  "Check your understanding": "Comprueba lo que aprendiste",
+  "Stop {n} of {total}": "Parada {n} de {total}",
+  "Map of {trip}": "Mapa de {trip}",
+  "Open the lab: {lab}": "Abre el laboratorio: {lab}",
+  "Field trip stops": "Paradas de la salida de campo",
+  Back: "Atrás",
+  "← → keys": "teclas ← →",
+  Finish: "Terminar",
+  Next: "Siguiente",
+  "Look back at the stops and try again.": "Repasa las paradas e inténtalo de nuevo.",
+  "Back to the last stop": "Volver a la última parada",
+  "Choose another trip": "Elige otra salida",
+
+  // Practice: Where on Earth?
+  "Today's photos": "Fotos de hoy",
+  "Practice round": "Ronda de práctica",
+  "Photo {n} of {total} · {points} points": "Foto {n} de {total} · {points} puntos",
+  "Today's score": "Puntuación de hoy",
+  "Practice score": "Puntuación de práctica",
+  "Only your first score each day counts toward points and your streak.":
+    "Solo tu primera puntuación de cada día cuenta para los puntos y la racha.",
+  "See it on the field trip: {stop}": "Míralo en la salida de campo: {stop}",
+  "{points} pts": "{points} pts",
+  "Play five more (practice)": "Juega cinco más (práctica)",
+  "A landscape photograph to locate": "Una fotografía de paisaje para ubicar",
+  "{points} points": "{points} puntos",
+  "{km} km away. This is {place}.": "A {km} km. Este lugar es {place}.",
+  "See my score": "Ver mi puntuación",
+  "Next photo": "Siguiente foto",
+  "Look for clues: rock, ice, vegetation, coast or sky. Then click the map where you think the photo was taken.":
+    "Busca pistas: rocas, hielo, vegetación, costa o cielo. Luego haz clic en el mapa donde crees que se tomó la foto.",
+  "Lock in my guess": "Confirmar mi respuesta",
+  "Click the map to guess": "Haz clic en el mapa para responder",
+  "World map: click to place your guess": "Mapamundi: haz clic para marcar tu respuesta",
+
+  // Practice: World landforms
+  Easy: "Fácil",
+  Medium: "Media",
+  Hard: "Difícil",
+  Mode: "Modo",
+  Study: "Estudiar",
+  Quiz: "Cuestionario",
+  "Speed round": "Ronda rápida",
+  "Feature types": "Tipos de elementos",
+  Difficulty: "Dificultad",
+  "Open the related lab": "Abre el laboratorio relacionado",
+  "World map of physical features": "Mapamundi de elementos físicos",
+  "No features match these filters.": "Ningún elemento coincide con estos filtros.",
+  "Time's up": "Se acabó el tiempo",
+  Finished: "Terminado",
+  "found in 60 seconds": "encontrados en 60 segundos",
+  "found on the map": "encontrados en el mapa",
+  "Play again": "Jugar otra vez",
+  "{count} found": "{count} encontrados",
+  "Question {n} of {total} · {right} right": "Pregunta {n} de {total} · {right} correctas",
+  "Click on the map: {kind}": "Haz clic en el mapa: {kind}",
+  "Correct!": "¡Correcto!",
+  "Not quite: about {km} km from its center.": "No exactamente: a unos {km} km de su centro.",
+  "World map: click where the named feature is":
+    "Mapamundi: haz clic donde está el elemento nombrado",
+  "Mountain ranges": "Cordilleras",
+  Deserts: "Desiertos",
+  "Rivers and deltas": "Ríos y deltas",
+  "Ocean features": "Relieve oceánico",
+  Lakes: "Lagos",
+  "Plateaus and rifts": "Mesetas y rifts",
+  "Volcanoes and hotspots": "Volcanes y puntos calientes",
+  Asia: "Asia",
+  Europe: "Europa",
+  Oceania: "Oceanía",
+  Oceans: "Océanos",
+  "Raised by India's collision with Asia; home to Everest.":
+    "Levantado por el choque de la India con Asia; allí está el Everest.",
+  Andes: "Andes",
+  "The longest continental mountain range, above an ocean plate sinking beneath South America.":
+    "La cordillera continental más larga, sobre una placa oceánica que se hunde bajo Sudamérica.",
+  "Rocky Mountains": "Montañas Rocosas",
+  "A long chain running from Canada to New Mexico.":
+    "Una larga cadena que va de Canadá a Nuevo México.",
+  Alps: "Alpes",
+  "Folded and thrust as Africa pushed into Europe; carved by glaciers.":
+    "Plegados y cabalgados cuando África empujó contra Europa; tallados por los glaciares.",
+  "Ural Mountains": "Montes Urales",
+  "An old range, often taken as the boundary between Europe and Asia.":
+    "Una cordillera antigua que suele tomarse como límite entre Europa y Asia.",
+  "Atlas Mountains": "Cordillera del Atlas",
+  "Folded mountains across Morocco, Algeria and Tunisia.":
+    "Montañas de plegamiento que cruzan Marruecos, Argelia y Túnez.",
+  "Appalachian Mountains": "Montes Apalaches",
+  "Very old, worn-down fold mountains in the eastern USA.":
+    "Montañas de plegamiento muy antiguas y desgastadas en el este de Estados Unidos.",
+  "Great Dividing Range": "Gran Cordillera Divisoria",
+  "Runs down eastern Australia, separating coastal rivers from inland basins.":
+    "Recorre el este de Australia y separa los ríos costeros de las cuencas del interior.",
+  Drakensberg: "Drakensberg",
+  "The high eastern edge of the southern African plateau.":
+    "El alto borde oriental de la meseta del sur de África.",
+  "Scandinavian Mountains": "Alpes Escandinavos",
+  "Deeply carved by ice, leaving fjords along the Norwegian coast.":
+    "Tallados a fondo por el hielo, que dejó fiordos a lo largo de la costa noruega.",
+  Caucasus: "Cáucaso",
+  "Between the Black Sea and the Caspian Sea; Elbrus is its highest peak.":
+    "Entre el mar Negro y el mar Caspio; el Elbrús es su cumbre más alta.",
+  Sahara: "Sahara",
+  "The largest hot desert, under sinking subtropical air.":
+    "El desierto cálido más grande, bajo aire subtropical que desciende.",
+  "Arabian Desert": "Desierto de Arabia",
+  "Covers most of the Arabian Peninsula, including the vast sand sea of the Rub' al Khali.":
+    "Cubre casi toda la península arábiga, incluido el enorme mar de arena del Rub al-Jali.",
+  "Gobi Desert": "Desierto de Gobi",
+  "A cold desert far from the sea, in the rain shadow of the Himalaya and Tibetan Plateau.":
+    "Un desierto frío lejos del mar, en la sombra pluviométrica del Himalaya y la meseta del Tíbet.",
+  "Kalahari Desert": "Desierto de Kalahari",
+  "A semi-arid basin of red sand in southern Africa.":
+    "Una cuenca semiárida de arena roja en el sur de África.",
+  "Namib Desert": "Desierto del Namib",
+  "A coastal desert kept dry by the cold Benguela Current.":
+    "Un desierto costero que la fría corriente de Benguela mantiene seco.",
+  "Atacama Desert": "Desierto de Atacama",
+  "One of the driest places on Earth, between the cold Humboldt Current and the Andes.":
+    "Uno de los lugares más secos de la Tierra, entre la fría corriente de Humboldt y los Andes.",
+  "Great Victoria Desert": "Gran Desierto de Victoria",
+  "Australia's largest desert, of dunes and sandy plains.":
+    "El desierto más grande de Australia, de dunas y llanuras arenosas.",
+  "Patagonian Desert": "Desierto de la Patagonia",
+  "A cold desert in the rain shadow of the southern Andes.":
+    "Un desierto frío en la sombra pluviométrica de los Andes del sur.",
+  "Thar Desert": "Desierto de Thar",
+  "A hot desert on the border of India and Pakistan.":
+    "Un desierto cálido en la frontera entre la India y Pakistán.",
+  Amazon: "Amazonas",
+  "Carries more water than any other river.": "Lleva más agua que cualquier otro río.",
+  Nile: "Nilo",
+  "Flows north through the desert to a delta on the Mediterranean.":
+    "Fluye hacia el norte a través del desierto hasta un delta en el Mediterráneo.",
+  Yangtze: "Yangtsé",
+  "Asia's longest river, flowing from Tibet to Shanghai.":
+    "El río más largo de Asia, que va del Tíbet a Shanghái.",
+  Mississippi: "Misisipi",
+  "Drains much of the central USA into the Gulf of Mexico.":
+    "Drena buena parte del centro de Estados Unidos hacia el golfo de México.",
+  Congo: "Congo",
+  "Crosses the equator twice; one of the world's deepest rivers.":
+    "Cruza el ecuador dos veces; es uno de los ríos más profundos del mundo.",
+  Ganges: "Ganges",
+  "Joins the Brahmaputra to build the world's largest delta.":
+    "Se une al Brahmaputra para formar el delta más grande del mundo.",
+  Danube: "Danubio",
+  "Flows through ten countries to the Black Sea.": "Atraviesa diez países hasta el mar Negro.",
+  Mekong: "Mekong",
+  "Fed by monsoon rain and Tibetan snowmelt; ends in a large delta in Vietnam.":
+    "Lo alimentan la lluvia del monzón y el deshielo del Tíbet; termina en un gran delta en Vietnam.",
+  Murray: "Murray",
+  "Australia's longest river, heavily used for irrigation.":
+    "El río más largo de Australia, muy usado para el riego.",
+  Lena: "Lena",
+  "Flows north through Siberia to a vast Arctic delta.":
+    "Fluye hacia el norte por Siberia hasta un enorme delta en el Ártico.",
+  "A spreading ridge down the middle of the Atlantic, where new ocean floor forms.":
+    "Una dorsal de expansión que recorre el centro del Atlántico, donde se forma fondo oceánico nuevo.",
+  "Mariana Trench": "Fosa de las Marianas",
+  "The deepest part of the ocean, about 11 km down, where one plate sinks beneath another.":
+    "La parte más profunda del océano, a unos 11 km, donde una placa se hunde bajo otra.",
+  "Great Barrier Reef": "Gran Barrera de Coral",
+  "The largest coral reef system, off north-eastern Australia.":
+    "El mayor sistema de arrecifes de coral, frente al noreste de Australia.",
+  "A warm current that carries tropical heat up the US East Coast and, through the North Atlantic Current, toward Europe.":
+    "Una corriente cálida que lleva calor tropical a lo largo de la costa este de Estados Unidos y, por la corriente del Atlántico Norte, hacia Europa.",
+  "Where the Nazca Plate sinks beneath South America.":
+    "Donde la placa de Nazca se hunde bajo Sudamérica.",
+  "Caspian Sea": "Mar Caspio",
+  "The largest lake on Earth by area, with slightly salty water.":
+    "El lago más grande de la Tierra por superficie, de agua ligeramente salada.",
+  "Lake Baikal": "Lago Baikal",
+  "The deepest lake, in a continental rift in Siberia.":
+    "El lago más profundo, en un rift continental de Siberia.",
+  "Lake Victoria": "Lago Victoria",
+  "Africa's largest lake, a source of the White Nile.":
+    "El lago más grande de África, una de las fuentes del Nilo Blanco.",
+  "Great Lakes": "Grandes Lagos",
+  "Five linked lakes in basins deepened by ice sheets.":
+    "Cinco lagos conectados en cuencas que ahondaron los mantos de hielo.",
+  "Dead Sea": "Mar Muerto",
+  "The lowest land surface on Earth, in a valley along a plate boundary.":
+    "La superficie terrestre más baja de la Tierra, en un valle a lo largo de un límite de placas.",
+  "Greenland Ice Sheet": "Manto de hielo de Groenlandia",
+  "The largest ice mass in the Northern Hemisphere.":
+    "La mayor masa de hielo del hemisferio norte.",
+  "Antarctic Ice Sheet": "Manto de hielo de la Antártida",
+  "Holds most of the world's fresh water.": "Guarda la mayor parte del agua dulce del mundo.",
+  "Tibetan Plateau": "Meseta del Tíbet",
+  "The highest and largest plateau, lifted by the collision of India and Asia.":
+    "La meseta más alta y extensa, levantada por el choque de la India con Asia.",
+  "Great Rift Valley": "Gran Valle del Rift",
+  "Where East Africa is slowly being pulled apart.":
+    "Donde África oriental se está separando lentamente.",
+  Altiplano: "Altiplano",
+  "A high plateau in the Andes, with Lake Titicaca at its northern end.":
+    "Una meseta alta de los Andes, con el lago Titicaca en su extremo norte.",
+  Iceland: "Islandia",
+  "An island on the Mid-Atlantic Ridge, where a hotspot adds extra magma.":
+    "Una isla sobre la dorsal mesoatlántica, donde un punto caliente aporta magma adicional.",
+  "Hawaiian Islands": "Islas de Hawái",
+  "A chain of volcanoes built as the Pacific Plate moves over a hotspot.":
+    "Una cadena de volcanes formada a medida que la placa del Pacífico se mueve sobre un punto caliente.",
+  "A hotspot beneath North America, with geysers and hot springs.":
+    "Un punto caliente bajo Norteamérica, con géiseres y aguas termales.",
+  "Mount Kilimanjaro": "Monte Kilimanjaro",
+  "Africa's highest mountain, a volcano near the East African Rift.":
+    "La montaña más alta de África, un volcán cerca del rift de África oriental.",
+  "Mount Fuji": "Monte Fuji",
+  "A stratovolcano above Japan's subduction zones.":
+    "Un estratovolcán sobre las zonas de subducción de Japón.",
 };

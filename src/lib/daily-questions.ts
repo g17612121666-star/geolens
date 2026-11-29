@@ -3,6 +3,8 @@ import { dayKey, pick, seeded } from "./daily.ts";
 /** Daily 5: the same five Check questions for everyone on a given day, drawn from every lab. */
 export type DailyQuestion = {
   lab: string;
+  /** The question's place among its lab's Check questions (for its Spanish text). */
+  index: number;
   labTitle: string;
   prompt: string;
   choices: string[];
@@ -24,16 +26,21 @@ const NEEDS_LAB =
 /** Every question that makes sense without its lab, in lab order. */
 export function questionPool(labs: QuizLab[]): DailyQuestion[] {
   return labs.flatMap((l) =>
-    l.questions
-      .filter((q) => !NEEDS_LAB.test(q.prompt) && !q.choices.some((c) => NEEDS_LAB.test(c)))
-      .map((q) => ({
-        lab: l.slug,
-        labTitle: l.title,
-        prompt: q.prompt,
-        choices: q.choices,
-        answer: q.answer,
-        explain: q.explain ?? "",
-      })),
+    l.questions.flatMap((q, index) =>
+      NEEDS_LAB.test(q.prompt) || q.choices.some((c) => NEEDS_LAB.test(c))
+        ? []
+        : [
+            {
+              lab: l.slug,
+              index,
+              labTitle: l.title,
+              prompt: q.prompt,
+              choices: q.choices,
+              answer: q.answer,
+              explain: q.explain ?? "",
+            },
+          ],
+    ),
   );
 }
 

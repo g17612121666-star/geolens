@@ -32,6 +32,10 @@ export const hasSpanish = (slug: string) => file(slug) in FILES;
 /** The slugs of the labs translated into Spanish. */
 export const SPANISH_LABS = Object.keys(FILES).map((path) => path.slice(5, -5));
 
+/** A lab's Spanish text, or null if it has none. */
+export const loadSpanishLab = (slug: string): Promise<LabSpanish | null> =>
+  FILES[file(slug)]?.().then((m) => m.default) ?? Promise.resolve(null);
+
 /** Loads a lab's Spanish text when it is wanted; null until it arrives, or if there is none. */
 export function useSpanishLab(slug: string, wanted: boolean): LabSpanish | null {
   const [loaded, setLoaded] = useState<{ slug: string; text: LabSpanish } | null>(null);

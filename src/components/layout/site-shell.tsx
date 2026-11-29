@@ -15,6 +15,8 @@ const SPANISH_PAGES: RegExp[] = [
   /^\/$/,
   /^\/(explore|search|skills|about|privacy|accessibility|student-data|image-credits)$/,
   /^\/realms\/[^/]+$/,
+  /^\/practice(\/(daily|where|landforms))?$/,
+  /^\/trips(\/[^/]+)?$/,
 ];
 
 export function SiteShell({ children }: { children: React.ReactNode }) {

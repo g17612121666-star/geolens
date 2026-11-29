@@ -6,6 +6,8 @@ import { findTrip, saveTripProgress, type FieldTrip } from "@/lib/field-trips";
 import { tripPhoto } from "@/lib/trip-photos";
 import { headFor } from "@/lib/seo";
 import { photoSrcSet } from "@/lib/responsive-image";
+import { useT } from "@/lib/i18n";
+import { useLocalTrips } from "@/lib/field-trips-es";
 
 type TripSearch = { stop?: number };
 export const Route = createFileRoute("/trips/$slug")({
@@ -30,12 +32,18 @@ export const Route = createFileRoute("/trips/$slug")({
 
 function TripPlayer() {
   const { slug } = Route.useParams();
-  const trip = findTrip(slug);
+  const local = useLocalTrips();
+  // The same object between renders, so the map keeps its overlays.
+  const trip = useMemo(() => {
+    const english = findTrip(slug);
+    return english && local.trip(english);
+  }, [slug, local]);
   if (!trip) throw notFound();
   return <Player key={slug} trip={trip} />;
 }
 
 function Player({ trip }: { trip: FieldTrip }) {
+  const t = useT();
   const { stop } = Route.useSearch();
   const navigate = useNavigate({ from: "/trips/$slug" });
   const n = trip.stops.length;
@@ -101,11 +109,13 @@ function Player({ trip }: { trip: FieldTrip }) {
     <main id="main" className="mx-auto max-w-[1440px] px-4 pb-16 pt-20 md:px-5">
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <Link to="/trips" className="text-sm text-mist hover:text-chalk">
-          {"← All field trips"}
+          {t("← All field trips")}
         </Link>
         <h1 className="font-display text-2xl text-chalk md:text-3xl">{trip.title}</h1>
         <span className="text-sm text-mist">
-          {atEnd ? "Check your understanding" : `Stop ${index + 1} of ${n}`}
+          {atEnd
+            ? t("Check your understanding")
+            : t("Stop {n} of {total}", { n: index + 1, total: n })}
         </span>
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_26rem]">
@@ -116,7 +126,7 @@ function Player({ trip }: { trip: FieldTrip }) {
           overlays={overlays}
           baseMap="relief"
           inspectFeatures={false}
-          label={`Map of ${trip.title}`}
+          label={t("Map of {trip}", { trip: trip.title })}
           className="h-[46vh] w-full overflow-hidden rounded-2xl border border-white/10 bg-trench lg:h-[calc(100vh-9rem)]"
         />
         <section
@@ -154,12 +164,12 @@ function Player({ trip }: { trip: FieldTrip }) {
                   className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-glacier/40 px-4 text-glacier hover:bg-glacier/10"
                 >
                   <FlaskConical className="size-4" aria-hidden="true" />
-                  {`Open the lab: ${s.labLabel}`}
+                  {t("Open the lab: {lab}", { lab: s.labLabel })}
                 </a>
               </div>
               <nav
                 className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3"
-                aria-label="Field trip stops"
+                aria-label={t("Field trip stops")}
               >
                 <button
                   type="button"
@@ -168,10 +178,10 @@ function Player({ trip }: { trip: FieldTrip }) {
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-chalk disabled:opacity-40"
                 >
                   <ArrowLeft className="size-4" aria-hidden="true" />
-                  {"Back"}
+                  {t("Back")}
                 </button>
                 <span className="text-sm text-mist" aria-hidden="true">
-                  {"← → keys"}
+                  {t("← → keys")}
                 </span>
                 <button
                   type="button"
@@ -179,7 +189,7 @@ function Player({ trip }: { trip: FieldTrip }) {
                   className="inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-semibold text-basalt"
                   style={{ background: trip.color }}
                 >
-                  {index === n - 1 ? "Finish" : "Next"}
+                  {index === n - 1 ? t("Finish") : t("Next")}
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </button>
               </nav>
@@ -192,6 +202,7 @@ function Player({ trip }: { trip: FieldTrip }) {
 }
 
 function Check({ trip, onBack }: { trip: FieldTrip; onBack: () => void }) {
+  const t = useT();
   const [pick, setPick] = useState<number | null>(null);
   const right = pick === trip.check.answer;
   useEffect(() => {
@@ -199,9 +210,9 @@ function Check({ trip, onBack }: { trip: FieldTrip; onBack: () => void }) {
   }, [right, trip]);
   return (
     <div className="flex flex-1 flex-col p-5">
-      <p className="section-label">{"Check your understanding"}</p>
+      <p className="section-label">{t("Check your understanding")}</p>
       <h2 className="mt-2 font-display text-2xl text-chalk">{trip.check.prompt}</h2>
-      <div className="mt-4 grid gap-2" role="group" aria-label="Answer choices">
+      <div className="mt-4 grid gap-2" role="group" aria-label={t("Answer choices")}>
         {trip.check.choices.map((c, i) => (
           <button
             key={c}
@@ -222,8 +233,10 @@ function Check({ trip, onBack }: { trip: FieldTrip; onBack: () => void }) {
       </div>
       {pick !== null && (
         <p className="mt-4 leading-7 text-mist" aria-live="polite">
-          <span className="font-semibold text-chalk">{right ? "Correct. " : "Not quite. "}</span>
-          {right ? trip.check.why : "Look back at the stops and try again."}
+          <span className="font-semibold text-chalk">
+            {right ? t("Correct. ") : t("Not quite. ")}
+          </span>
+          {right ? trip.check.why : t("Look back at the stops and try again.")}
         </p>
       )}
       <div className="mt-auto flex flex-wrap gap-3 pt-6">
@@ -233,14 +246,14 @@ function Check({ trip, onBack }: { trip: FieldTrip; onBack: () => void }) {
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-chalk"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
-          {"Back to the last stop"}
+          {t("Back to the last stop")}
         </button>
         <Link
           to="/trips"
           className="inline-flex min-h-11 items-center gap-2 rounded-full bg-glacier px-4 font-semibold text-basalt"
         >
           <X className="size-4" aria-hidden="true" />
-          {"Choose another trip"}
+          {t("Choose another trip")}
         </Link>
       </div>
     </div>
