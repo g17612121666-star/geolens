@@ -81,7 +81,7 @@ function Accessibility() {
           </li>
           <li>
             {t(
-              "Spanish covers the labs and the site’s menus. Other pages, photo descriptions and captions are in English.",
+              "Spanish covers every page, lab, photo description and caption. Credits, source titles and data names from other organizations stay as written, and pages mark them as English.",
             )}
           </li>
         </ul>

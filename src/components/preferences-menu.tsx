@@ -127,7 +127,9 @@ export function PreferencesMenu() {
               ))}
             </div>
             <p className="mt-2 text-xs leading-5 text-mist">
-              {t("Spanish covers the labs translated so far; the rest stay in English.")}
+              {t(
+                "Spanish covers the whole site. Credits, source titles and films stay in their own language.",
+              )}
             </p>
           </fieldset>
         </div>

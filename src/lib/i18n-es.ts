@@ -92,8 +92,6 @@ export const ES: Record<string, string> = {
   "For Live weather and earthquake depths. Labs stay metric, as in science class.":
     "Para El tiempo en vivo y la profundidad de los sismos. Los laboratorios usan el sistema métrico, como en la clase de ciencias.",
   Language: "Idioma",
-  "Spanish covers the labs translated so far; the rest stay in English.":
-    "El español cubre los laboratorios traducidos hasta ahora; los demás siguen en inglés.",
 
   // Lab page
   "Teacher notes and worksheets": "Notas para docentes y hojas de trabajo",
@@ -3100,8 +3098,6 @@ export const ES: Record<string, string> = {
     "Los mapas interactivos (el Atlas, el Estudio de mapamundi y el globo de sismos) son difíciles de usar sin ratón o sin la vista. La herramienta de sismos también presenta sus eventos como texto.",
   "Films are YouTube videos made by other producers. They are in English, and their captions are YouTube’s.":
     "Los videos son de YouTube y los hicieron otros productores. Están en inglés, y sus subtítulos son los de YouTube.",
-  "Spanish covers the labs and the site’s menus. Other pages, photo descriptions and captions are in English.":
-    "El español cubre los laboratorios y los menús del sitio. Las demás páginas, las descripciones de las fotos y los pies de foto están en inglés.",
   "How we check": "Cómo lo comprobamos",
   "We run automated checks (axe-core, with the WCAG 2.1 A and AA rules) on the main pages in both themes, use the site with a keyboard alone, and check color contrast. We have not yet tested with a screen reader on a Chromebook (ChromeVox) or an iPad (VoiceOver), the devices most students use.":
     "Hacemos pruebas automáticas (axe-core, con las reglas A y AA de WCAG 2.1) en las páginas principales con ambos temas, usamos el sitio solo con el teclado y comprobamos el contraste de color. Todavía no lo hemos probado con un lector de pantalla en una Chromebook (ChromeVox) ni en un iPad (VoiceOver), los dispositivos que usan la mayoría de los estudiantes.",
@@ -5071,4 +5067,10 @@ export const ES: Record<string, string> = {
   "Crosscutting concept": "Concepto transversal",
   "Core ideas": "Ideas centrales",
   "{term}: ": "{term}: ",
+
+  // Spanish coverage notes
+  "Spanish covers the whole site. Credits, source titles and films stay in their own language.":
+    "El español cubre todo el sitio. Los créditos, los títulos de las fuentes y los videos se quedan en su idioma original.",
+  "Spanish covers every page, lab, photo description and caption. Credits, source titles and data names from other organizations stay as written, and pages mark them as English.":
+    "El español cubre todas las páginas, los laboratorios, las descripciones de las fotos y los pies de foto. Los créditos, los títulos de las fuentes y los nombres de datos de otras organizaciones se quedan como están escritos, y las páginas los marcan como inglés.",
 };
