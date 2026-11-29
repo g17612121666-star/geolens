@@ -34,7 +34,7 @@ function StudentData() {
         <h2 className={heading}>{t("What stays on the student’s device")}</h2>
         <p className="mt-4">
           {t(
-            "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, practice results, field-trip progress and recently opened labs are saved only in that browser, so the student can carry on later on the same device. Clearing the site’s data in the browser removes them.",
+            "Quiz answers, written predictions and explanations, trials recorded in a lab’s data table, the name a student types on a hand-in slip, practice results, field-trip progress and recently opened labs are saved only in that browser, so the student can carry on later on the same device. Clearing the site’s data in the browser removes them.",
           )}
         </p>
         <p className="mt-4">

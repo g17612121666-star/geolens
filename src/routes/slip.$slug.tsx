@@ -5,7 +5,8 @@ import { LAB_SCENES } from "@/labs/registry";
 import { isListed } from "@/lib/labs/status";
 import { encodeHandIn } from "@/lib/hand-in";
 import { useQuizAnswers } from "@/lib/quiz-progress";
-import { useStudentName, useStudentWork, written } from "@/lib/student-work";
+import { useStudentName, useStudentWork, useTrials, written } from "@/lib/student-work";
+import { trialTable } from "@/lib/labs/trials";
 import { headFor } from "@/lib/seo";
 import { labCard } from "@/lib/photo-cards";
 import { isUsStandard, standardLabel } from "@/lib/labs/standards";
@@ -44,6 +45,8 @@ function SlipPage() {
   const lab = useMemo(() => (es ? inSpanish(english, es) : english), [english, es]);
   const { first } = useQuizAnswers(slug);
   const { work } = useStudentWork(slug);
+  const { trials } = useTrials(slug);
+  const table = trialTable(trials, t);
   const [name, setName] = useStudentName();
   const correct = lab.questions.filter((q, i) => first[i] === q.answer).length;
   const answered = lab.questions.filter((_, i) => first[i] !== undefined).length;
@@ -116,6 +119,45 @@ function SlipPage() {
           {answerBlock(t("Claim"), work.claim)}
           {answerBlock(t("Evidence from the model"), work.evidence)}
           {answerBlock(t("Reasoning"), work.reasoning)}
+        </section>
+      )}
+
+      {trials.length > 0 && (
+        <section className="mt-6">
+          <h2 className="font-display text-xl">{t("Data I recorded")}</h2>
+          <p className="mt-1 text-sm text-mist">
+            {t("Each row is one run of the model, oldest first.")}
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-white/20 text-mist">
+                  {table[0].map((head, i) => (
+                    <th key={i} scope="col" className="px-2 py-1.5 font-medium">
+                      {head}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.slice(1).map((row, i) => (
+                  <tr key={i} className="border-b border-white/10 align-top">
+                    {row.map((cell, j) =>
+                      j === 0 ? (
+                        <th key={j} scope="row" className="px-2 py-1.5 font-medium">
+                          {cell}
+                        </th>
+                      ) : (
+                        <td key={j} className="px-2 py-1.5 text-chalk/90">
+                          {cell}
+                        </td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
 

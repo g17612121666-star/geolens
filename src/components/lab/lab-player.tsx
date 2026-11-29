@@ -18,6 +18,7 @@ import { MODEL_DESCRIPTION_ID, MODEL_LABEL_ID, ORBIT_KEYS } from "@/labs/shared/
 import { LangScope, useT, type Lang } from "@/lib/i18n";
 import { usePreferences } from "@/lib/preferences";
 import { hasSpanish, inSpanish, useSpanishLab } from "@/lib/labs/spanish";
+import { LabContext } from "./lab-context";
 
 const KEYS: { key: string; does: string }[] = [
   { key: "Space", does: "Play / pause" },
@@ -55,12 +56,14 @@ export function LabPlayer({ lab: source, scene }: { lab: LabMeta; scene: ReactNo
   }, [lang]);
   return (
     <LangScope value={lang}>
-      <LabPlayerView
-        lab={lab}
-        scene={scene}
-        lang={lang}
-        untranslated={preferred === "es" && !hasSpanish(source.slug)}
-      />
+      <LabContext.Provider value={lab}>
+        <LabPlayerView
+          lab={lab}
+          scene={scene}
+          lang={lang}
+          untranslated={preferred === "es" && !hasSpanish(source.slug)}
+        />
+      </LabContext.Provider>
     </LangScope>
   );
 }

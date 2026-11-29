@@ -3052,8 +3052,8 @@ export const ES: Record<string, string> = {
     "Geolens es gratis. No hay inicio de sesión, pagos, publicidad ni patrocinio. No guardamos trabajos de estudiantes, puntuaciones ni listas de clase.",
   "Lab settings (such as tilt, date, viscosity or labels) are kept only in the page address and in your browser. Copy the link to share a setup. None of it is sent to a server.":
     "Los ajustes de los laboratorios (como la inclinación, la fecha, la viscosidad o las etiquetas) se guardan solo en la dirección de la página y en tu navegador. Copia el enlace para compartir una configuración. Nada de eso se envía a un servidor.",
-  "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, glossary practice marks and the labs you opened recently are saved only in this browser, so a student can pick up where they left off on the same device. They are never sent to a server. Pages and files you open are also kept by your browser so they still work without a connection. Start again in a lab’s Check tab clears the visible answers but keeps the first answer to each question, which the hand-in code records; clearing the site’s data removes everything.":
-    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, el nombre que un estudiante escribe en una ficha de entrega, las marcas de práctica del glosario y los laboratorios que abriste hace poco se guardan solo en este navegador, para que un estudiante pueda continuar donde lo dejó en el mismo dispositivo. Nunca se envían a un servidor. Tu navegador también guarda las páginas y los archivos que abres para que funcionen sin conexión. «Empezar de nuevo» en la pestaña Comprobar de un laboratorio borra las respuestas visibles, pero conserva la primera respuesta de cada pregunta, que registra el código de entrega; al borrar los datos del sitio se elimina todo.",
+  "Quiz answers, written predictions and explanations, trials recorded in a lab’s data table, the name a student types on a hand-in slip, glossary practice marks and the labs you opened recently are saved only in this browser, so a student can pick up where they left off on the same device. They are never sent to a server. Pages and files you open are also kept by your browser so they still work without a connection. Start again in a lab’s Check tab clears the visible answers but keeps the first answer to each question, which the hand-in code records; clearing the site’s data removes everything.":
+    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, los ensayos registrados en la tabla de datos de un laboratorio, el nombre que un estudiante escribe en una ficha de entrega, las marcas de práctica del glosario y los laboratorios que abriste hace poco se guardan solo en este navegador, para que un estudiante pueda continuar donde lo dejó en el mismo dispositivo. Nunca se envían a un servidor. Tu navegador también guarda las páginas y los archivos que abres para que funcionen sin conexión. «Empezar de nuevo» en la pestaña Comprobar de un laboratorio borra las respuestas visibles, pero conserva la primera respuesta de cada pregunta, que registra el código de entrega; al borrar los datos del sitio se elimina todo.",
   "We do not track what students do. There is no analytics software recording clicks.":
     "No rastreamos lo que hacen los estudiantes. No hay ningún programa de analítica que registre los clics.",
   "A hand-in code is made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and explanation were written, but no name and no written text. It reaches a teacher only if the student hands it over, and the teacher’s checker decodes it in the teacher’s own browser.":
@@ -3111,8 +3111,8 @@ export const ES: Record<string, string> = {
   "Geolens is built so that a school can use it without sharing student data. Students do not create accounts or log in, and Geolens has no database: nothing a student types or answers is sent to Geolens.":
     "Geolens está hecho para que una escuela pueda usarlo sin compartir datos de estudiantes. Los estudiantes no crean cuentas ni inician sesión, y Geolens no tiene base de datos: nada de lo que un estudiante escribe o responde se envía a Geolens.",
   "What stays on the student’s device": "Qué se queda en el dispositivo del estudiante",
-  "Quiz answers, written predictions and explanations, the name a student types on a hand-in slip, practice results, field-trip progress and recently opened labs are saved only in that browser, so the student can carry on later on the same device. Clearing the site’s data in the browser removes them.":
-    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, el nombre que un estudiante escribe en una ficha de entrega, los resultados de práctica, el avance en las salidas de campo y los laboratorios abiertos hace poco se guardan solo en ese navegador, para que el estudiante pueda seguir más tarde en el mismo dispositivo. Al borrar los datos del sitio en el navegador, se eliminan.",
+  "Quiz answers, written predictions and explanations, trials recorded in a lab’s data table, the name a student types on a hand-in slip, practice results, field-trip progress and recently opened labs are saved only in that browser, so the student can carry on later on the same device. Clearing the site’s data in the browser removes them.":
+    "Las respuestas de los cuestionarios, las predicciones y explicaciones escritas, los ensayos registrados en la tabla de datos de un laboratorio, el nombre que un estudiante escribe en una ficha de entrega, los resultados de práctica, el avance en las salidas de campo y los laboratorios abiertos hace poco se guardan solo en ese navegador, para que el estudiante pueda seguir más tarde en el mismo dispositivo. Al borrar los datos del sitio en el navegador, se eliminan.",
   "A hand-in code is also made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and an explanation were written. It contains no name and no written text. The student gives it to the teacher, and the teacher decodes it in the teacher’s own browser; Geolens never receives it.":
     "El código de entrega también se crea en el dispositivo del estudiante. Registra el laboratorio, la fecha, la primera respuesta a cada pregunta de Comprobar y si se escribieron una predicción y una explicación. No contiene ningún nombre ni texto escrito. El estudiante se lo da al docente, y el docente lo descifra en su propio navegador; Geolens nunca lo recibe.",
   "The Children’s Online Privacy Protection Act covers websites that collect personal information from children under 13. Geolens does not collect names, email addresses, photos, voice recordings or any other personal information from students; a name typed on a hand-in slip stays in that browser. Geolens uses no advertising, no analytics and no tracking cookies.":
@@ -4206,6 +4206,141 @@ export const ES: Record<string, string> = {
     "Límites de placas: modelo PB2002 de Bird (2003). Las distancias se miden hasta la línea de límite más cercana.",
   "Explore the processes: ": "Explora los procesos: ",
   "Earthquakes lab": "Laboratorio de terremotos",
+
+  // Depth cross-sections (tools.earthquakes.tsx, quake-section.tsx, quake-section.ts)
+  "Depth (km)": "Profundidad (km)",
+  "Distance from A (km)": "Distancia desde A (km)",
+  "M{mag} · depth {depth}": "M{mag} · profundidad {depth}",
+  "{distance} from A · {date}": "a {distance} de A · {date}",
+  "Drawn to scale: depth and distance share one scale.":
+    "Dibujado a escala: la profundidad y la distancia usan la misma escala.",
+  "Depth is stretched: 100 km down is drawn as long as {n} km across, so slopes look steeper than they are.":
+    "La profundidad está estirada: 100 km hacia abajo se dibujan tan largos como {n} km en horizontal, así que las pendientes parecen más empinadas de lo que son.",
+  "Depth is squeezed: 100 km down is drawn as long as {n} km across, so slopes look gentler than they are.":
+    "La profundidad está comprimida: 100 km hacia abajo se dibujan tan largos como {n} km en horizontal, así que las pendientes parecen más suaves de lo que son.",
+  "Southern Alaska": "Sur de Alaska",
+  "Gulf of Alaska": "Golfo de Alaska",
+  "Interior Alaska": "Interior de Alaska",
+  "The Pacific Plate sinks northwestward beneath southern Alaska. The line crosses the Aleutian Trench, passes Anchorage and ends beyond the Alaska Range.":
+    "La placa del Pacífico se hunde hacia el noroeste bajo el sur de Alaska. La línea cruza la fosa de las Aleutianas, pasa por Anchorage y termina más allá de la cordillera de Alaska.",
+  "Northern Japan": "Norte de Japón",
+  "Pacific Ocean": "Océano Pacífico",
+  "Northeast China": "Noreste de China",
+  "The Pacific Plate sinks westward beneath Japan. The line crosses the Japan Trench and northern Honshu, then the Sea of Japan, and ends in northeast China.":
+    "La placa del Pacífico se hunde hacia el oeste bajo Japón. La línea cruza la fosa de Japón y el norte de Honshu, luego el mar de Japón, y termina en el noreste de China.",
+  "Tonga and Fiji": "Tonga y Fiyi",
+  Fiji: "Fiyi",
+  "The Pacific Plate sinks westward beneath the Tonga Islands, where more deep earthquakes happen than anywhere else. The line crosses the Tonga Trench and ends near Fiji.":
+    "La placa del Pacífico se hunde hacia el oeste bajo las islas Tonga, donde ocurren más sismos profundos que en ningún otro lugar. La línea cruza la fosa de Tonga y termina cerca de Fiyi.",
+  "Chile and Argentina": "Chile y Argentina",
+  "Northern Argentina": "Norte de Argentina",
+  "The Nazca Plate sinks eastward beneath South America. The line crosses the Peru–Chile Trench and the Andes and ends on the plains of northern Argentina.":
+    "La placa de Nazca se hunde hacia el este bajo Sudamérica. La línea cruza la fosa de Perú-Chile y los Andes y termina en las llanuras del norte de Argentina.",
+  "Java, Indonesia": "Java, Indonesia",
+  Borneo: "Borneo",
+  "The Australian Plate sinks northward beneath Indonesia. The line crosses the Java Trench and central Java, then the Java Sea, and ends on Borneo.":
+    "La placa australiana se hunde hacia el norte bajo Indonesia. La línea cruza la fosa de Java y el centro de Java, luego el mar de Java, y termina en Borneo.",
+  "The earthquake catalog returned unexpected data.":
+    "El catálogo de sismos devolvió datos inesperados.",
+  "The USGS earthquake catalog could not be reached. Check the connection and try again.":
+    "No se pudo conectar con el catálogo de sismos del USGS. Revisa la conexión e inténtalo de nuevo.",
+  "The USGS earthquake catalog is unavailable ({status}).":
+    "El catálogo de sismos del USGS no está disponible ({status}).",
+  "The earthquake catalog is unavailable.": "El catálogo de sismos no está disponible.",
+  "time (UTC)": "fecha y hora (UTC)",
+  magnitude: "magnitud",
+  "depth (km)": "profundidad (km)",
+  "distance from A (km)": "distancia desde A (km)",
+  "distance from the line (km)": "distancia a la línea (km)",
+  latitude: "latitud",
+  longitude: "longitud",
+  place: "lugar",
+  "USGS event id": "identificador del evento (USGS)",
+  "No earthquakes of magnitude {mag} or more in the past {years} years lie within {width} of this line.":
+    "Ningún sismo de magnitud {mag} o más de los últimos {years} años está a menos de {width} de esta línea.",
+  "{n} earthquake of magnitude {mag} or more in the past {years} years, within {width} of the line.":
+    "{n} sismo de magnitud {mag} o más en los últimos {years} años, a menos de {width} de la línea.",
+  "{n} earthquakes of magnitude {mag} or more in the past {years} years, within {width} of the line.":
+    "{n} sismos de magnitud {mag} o más en los últimos {years} años, a menos de {width} de la línea.",
+  "The deepest is {depth} down, {distance} from A.":
+    "El más profundo está a {depth} de profundidad y a {distance} de A.",
+  "Now select the end of the line (B).": "Ahora selecciona el final de la línea (B).",
+  "Select the start of the line (A) on the globe.":
+    "Selecciona en el globo el inicio de la línea (A).",
+  "Choose two points between {min} and {max} apart.":
+    "Elige dos puntos separados entre {min} y {max}.",
+  Cancel: "Cancelar",
+  "Depth cross-section": "Sección transversal de profundidad",
+  "Slice through the Earth along a line and see the earthquakes beneath it from the side. Where one plate sinks beneath another, they form a sloping band that traces the sinking plate.":
+    "Corta la Tierra a lo largo de una línea y mira de lado los sismos que hay debajo. Donde una placa se hunde bajo otra, forman una banda inclinada que dibuja la placa que se hunde.",
+  "Choose a section": "Elige una sección",
+  "Your line": "Tu línea",
+  "Draw your own line": "Dibuja tu propia línea",
+  "Your line runs {length} from A to B. It is drawn on the globe above.":
+    "Tu línea mide {length} de A a B. Está dibujada en el globo de arriba.",
+  "It is drawn on the globe above.": "Está dibujada en el globo de arriba.",
+  "Depth cross-section from A ({from}) to B ({to}).":
+    "Sección transversal de profundidad de A ({from}) a B ({to}).",
+  "Loading {years} years of earthquakes along the line…":
+    "Cargando {years} años de sismos a lo largo de la línea…",
+  "This area has more earthquakes than one request returns, so only the {limit} strongest were loaded.":
+    "Esta zona tiene más sismos de los que devuelve una sola consulta, así que solo se cargaron los {limit} más fuertes.",
+  Shallow: "Someros",
+  Intermediate: "Intermedios",
+  Deep: "Profundos",
+  "Larger dot: higher magnitude": "Punto más grande: mayor magnitud",
+  "Trench (subduction boundary)": "Fosa (límite de subducción)",
+  "Other plate boundary": "Otro límite de placas",
+  "Each dot is the focus of one earthquake, the place underground where it started, seen from the side. Point at a dot to see its details.":
+    "Cada punto es el foco de un sismo, el lugar bajo tierra donde comenzó, visto de lado. Señala un punto para ver sus datos.",
+  "Distances run along Earth’s surface from A. The section is drawn flat, without Earth’s curve.":
+    "Las distancias se miden sobre la superficie de la Tierra desde A. La sección se dibuja plana, sin la curvatura de la Tierra.",
+  "When the depth of a shallow earthquake cannot be measured, USGS gives it a standard depth, often 10 km. A straight row of dots at that depth comes from this practice, not from the rock.":
+    "Cuando no se puede medir la profundidad de un sismo somero, el USGS le asigna una profundidad estándar, a menudo 10 km. Una fila recta de puntos a esa profundidad se debe a esta práctica, no a la roca.",
+  "Data: USGS earthquake catalog (public domain), magnitude {mag} and larger in the past {years} years, up to {width} either side of the line. Trenches and plate boundaries: Bird (2003) PB2002 model.":
+    "Datos: catálogo de sismos del USGS (dominio público), magnitud {mag} o más en los últimos {years} años, hasta {width} a cada lado de la línea. Fosas y límites de placas: modelo PB2002 de Bird (2003).",
+  "Download these earthquakes (CSV)": "Descargar estos sismos (CSV)",
+  "Questions to explore": "Preguntas para explorar",
+  "Which way does the band of earthquakes slope? That is the way the plate is sinking.":
+    "¿Hacia dónde se inclina la banda de sismos? Esa es la dirección en que se hunde la placa.",
+  "How deep does the band reach, and how far is that from the trench?":
+    "¿Hasta qué profundidad llega la banda y a qué distancia de la fosa?",
+  "Compare two sections. Where does the plate sink most steeply, and where does it reach deepest?":
+    "Compara dos secciones. ¿Dónde se hunde la placa con más pendiente y dónde llega más hondo?",
+  "Draw a line across a mid-ocean ridge, such as the Mid-Atlantic Ridge. How deep are its earthquakes, and why?":
+    "Dibuja una línea que cruce una dorsal oceánica, como la dorsal mesoatlántica. ¿Qué tan profundos son sus sismos y por qué?",
+  "Enter the ends as coordinates": "Escribe los extremos como coordenadas",
+  "Start (A)": "Inicio (A)",
+  "End (B)": "Final (B)",
+  Latitude: "Latitud",
+  Longitude: "Longitud",
+  "Degrees: north and east are positive, south and west negative. The ends must be {min} to {max} apart.":
+    "Grados: el norte y el este son positivos; el sur y el oeste, negativos. Los extremos deben estar separados entre {min} y {max}.",
+  "Show this section": "Mostrar esta sección",
+
+  // Recorded trials (trial-recorder.tsx, slip.$slug.tsx)
+  "Trial {n} recorded.": "Ensayo {n} registrado.",
+  "Record this result in your data table": "Registra este resultado en tu tabla de datos",
+  Record: "Registrar",
+  "Table ({n})": "Tabla ({n})",
+  "Recorded trials": "Ensayos registrados",
+  "Your data": "Tus datos",
+  "Saved in this browser only.": "Se guardan solo en este navegador.",
+  "Copy failed": "No se pudo copiar",
+  "Copy for a spreadsheet": "Copiar para una hoja de cálculo",
+  "Select again to clear": "Selecciona otra vez para borrar",
+  "Close the table": "Cerrar la tabla",
+  Remove: "Quitar",
+  "Remove trial {n}": "Quitar el ensayo {n}",
+  Trial: "Ensayo",
+  Result: "Resultado",
+  "Data I recorded": "Datos que registré",
+  "Each row is one run of the model, oldest first.":
+    "Cada fila es una ejecución del modelo, de la más antigua a la más reciente.",
+  "Smallest magnitude": "Magnitud mínima",
+  "M{mag} and larger": "M{mag} o más",
+  "Below magnitude 4.5 the catalog is complete only where seismometers are close together, as in much of the United States.":
+    "Por debajo de la magnitud 4.5, el catálogo solo está completo donde hay muchos sismómetros cerca unos de otros, como en gran parte de los Estados Unidos.",
 
   // Earth-motion calculator (tools.earth-motion.tsx)
   "No crossing": "Sin cruce",

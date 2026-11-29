@@ -130,7 +130,10 @@ export function cardData() {
         return `export const CARDS = ${JSON.stringify(photoCards())};`;
       }
       if (id === `\0${CASES_ES}`) {
-        this.addWatchFile(SPANISH_CASES);
+        // Watch the files, not the folder: Vite reads a watched path as an import.
+        if (existsSync(SPANISH_CASES))
+          for (const f of readdirSync(SPANISH_CASES))
+            if (f.endsWith(".json")) this.addWatchFile(SPANISH_CASES + f);
         return `export default ${JSON.stringify(caseIndexSpanish())};`;
       }
       if (id === `\0${CASES}`) {
