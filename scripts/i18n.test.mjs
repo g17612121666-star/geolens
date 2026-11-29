@@ -4,7 +4,7 @@ import { join } from "node:path";
 import test from "node:test";
 import ts from "typescript";
 import { ES } from "../src/lib/i18n-es.ts";
-import { translate } from "../src/lib/i18n.ts";
+import { loadSpanish, translate } from "../src/lib/i18n.ts";
 import { PHASE_NAMES, lunarEclipse, lunarPosition } from "../src/lib/lunar-science.ts";
 import { PLANETS } from "../src/lib/planet-science.ts";
 import { DISTANCE_STOPS } from "../src/lib/distance-science.ts";
@@ -81,9 +81,12 @@ test("names computed by the science modules have Spanish", () => {
     assert.ok(name in ES, name);
 });
 
-test("Spanish keeps each string's placeholders, and English stays as written", () => {
+test("Spanish keeps each string's placeholders, and English stays as written", async () => {
   const holes = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
   for (const [en, es] of Object.entries(ES)) assert.deepEqual(holes(es), holes(en), en);
+  // Until the Spanish strings have loaded, Spanish readers see English rather than nothing.
+  assert.equal(translate("es", "Note {n}", { n: 2 }), "Note 2");
+  await loadSpanish();
   assert.equal(translate("en", "Note {n}", { n: 2 }), "Note 2");
   assert.equal(translate("es", "Note {n}", { n: 2 }), "Nota 2");
   assert.equal(translate("es", "A string nobody translated"), "A string nobody translated");
@@ -124,4 +127,12 @@ test("every t() and tr() call passes exactly the placeholders its text uses", ()
     visit(sf);
   }
   assert.deepEqual(problems, []);
+});
+
+test("the Spanish strings load on demand, so English readers never download them", () => {
+  const importsSpanish = /^\s*import\s[^;]*?from\s+["'][^"']*i18n-es(?:\.ts)?["']/m;
+  for (const file of files(ROOT))
+    if (!file.endsWith("i18n-es.ts"))
+      assert.ok(!importsSpanish.test(readFileSync(file, "utf8")), file.slice(ROOT.length));
+  assert.match(readFileSync(`${ROOT}lib/i18n.ts`, "utf8"), /import\("\.\/i18n-es\.ts"\)/);
 });
