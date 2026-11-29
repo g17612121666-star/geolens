@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Search } from "lucide-react";
 import { LABS, REALMS, useLabSummary, useSpanishLabIndex } from "@/lib/labs/catalog";
+import { useCaseSummary, useSpanishCaseIndex } from "@/lib/cases-es";
 import { LAB_SCENES } from "@/labs/registry";
 import { isListed } from "@/lib/labs/status";
 import {
@@ -118,6 +119,23 @@ function Explore() {
         : LAB_INDEX,
     [spanish],
   );
+  const caseSummary = useCaseSummary();
+  const spanishCases = useSpanishCaseIndex();
+  const caseIndex = useMemo(
+    () =>
+      spanishCases
+        ? buildIndex(
+            CASES_BY_REGION.map(caseSummary),
+            (c) => [
+              { text: c.title, weight: 6 },
+              { text: c.place, weight: 4 },
+              { text: c.lede, weight: 2 },
+            ],
+            stemEs,
+          )
+        : CASE_INDEX,
+    [spanishCases, caseSummary],
+  );
   const scores = useQuizScores(ANSWER_KEYS);
   const search = Route.useSearch(),
     navigate = Route.useNavigate();
@@ -160,7 +178,7 @@ function Explore() {
         (!selected || selected.labs.includes(l.slug)),
     );
   }, [realm, stage, selected, needle, labIndex, summary, lang]);
-  const cases = (needle ? searchIndex(CASE_INDEX, needle) : CASES_BY_REGION).filter(
+  const cases = (needle ? searchIndex(caseIndex, needle) : CASES_BY_REGION.map(caseSummary)).filter(
     (c) => region === "all" || region === c.region,
   );
   return (

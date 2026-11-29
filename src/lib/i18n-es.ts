@@ -2732,9 +2732,6 @@ export const ES: Record<string, string> = {
   // Films
   "The film is in English.": "El video está en inglés.",
 
-  // Case studies
-  "Case studies are in English.": "Los estudios de caso están en inglés.",
-
   // Footer: school pages
   "Student data": "Datos de estudiantes",
   Accessibility: "Accesibilidad",
@@ -3438,4 +3435,21 @@ export const ES: Record<string, string> = {
   "Mount Fuji": "Monte Fuji",
   "A stratovolcano above Japan's subduction zones.":
     "Un estratovolcán sobre las zonas de subducción de Japón.",
+
+  // Case study page
+  "Case study": "Estudio de caso",
+  "Location: ": "Ubicación: ",
+  " · second marker: ": " · segundo marcador: ",
+  " · outlined: {area}": " · área marcada: {area}",
+  "More from this case": "Más de este caso",
+  "Open this setup in the lab": "Abre esta configuración en el laboratorio",
+  "Exam-style question": "Pregunta tipo examen",
+  "Teacher hint: ": "Pista para docentes: ",
+  "Related labs": "Laboratorios relacionados",
+  Sources: "Fuentes",
+
+  // Locator map
+  "Locator map for {place} and {second}": "Mapa de ubicación de {place} y {second}",
+  "Locator map for {place}": "Mapa de ubicación de {place}",
+  "Locator map": "Mapa de ubicación",
 };

@@ -1,0 +1,13 @@
+{
+  "title": "La costa de Holderness",
+  "place": "East Yorkshire",
+  "lede": "Las olas erosionan los acantilados blandos de till glaciar de Holderness, mientras la deriva litoral lleva el sedimento hacia el sur, hacia Spurn. Las defensas costeras cambian cómo se reparte ese sedimento a lo largo de la costa.",
+  "body": [
+    "Los acantilados de Holderness son sobre todo de till glaciar y no de roca dura y bien cementada. La erosión de las olas al pie se combina con la meteorización y los desprendimientos de la ladera de arriba. El retroceso varía a lo largo de la costa y de un año a otro, así que una sola tasa media no describe cada acantilado ni cada invierno.",
+    "Las olas que llegan en ángulo mueven el sedimento a lo largo de la costa. Los espigones atrapan material en su lado de barlovento de la deriva y reducen el aporte más adelante. Usa el modelo de costas para seguir esta transferencia y luego ubica Mappleton y Spurn para debatir cómo una defensa local afecta al balance de sedimentos de toda la costa."
+  ],
+  "exam": {
+    "prompt": "Explica cómo la deriva litoral y los espigones cambian juntos el balance de sedimentos de Holderness, usando Mappleton y Spurn Head.",
+    "hint": "Sigue el movimiento del sedimento hacia el sur, explica cómo queda atrapado antes de los espigones y considera el aporte que llega después a las playas y a Spurn."
+  }
+}

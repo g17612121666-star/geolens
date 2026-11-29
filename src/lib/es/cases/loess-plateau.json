@@ -1,0 +1,13 @@
+{
+  "title": "La meseta de Loess",
+  "place": "La meseta entre Shaanxi, Shanxi y Gansu",
+  "lede": "El viento depositó el sedimento fino de la meseta de Loess, y más tarde el agua corriente excavó muchas de sus cárcavas. Distinguir el depósito de la erosión hace más fácil explicar este paisaje.",
+  "body": [
+    "El loess es sobre todo limo depositado por el viento. Una vez expuesto en las laderas, la lluvia y la escorrentía concentrada pueden desprenderlo y transportarlo. Por eso las cárcavas profundas registran la erosión por agua de un material que llegó primero por otro proceso.",
+    "Compara los modelos de relieve eólico y de erosión del suelo para seguir el sedimento en las dos etapas. Luego contrasta la meseta con el Dust Bowl, donde el viento se llevó la capa superficial del suelo expuesta."
+  ],
+  "exam": {
+    "prompt": "Explica cómo la meseta de Loess registra tanto el depósito por el viento como la erosión por el agua. Compárala con el Dust Bowl.",
+    "hint": "Separa el depósito eólico del limo, anterior, de su eliminación posterior por la escorrentía y la erosión en cárcavas."
+  }
+}

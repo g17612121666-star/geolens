@@ -1,0 +1,13 @@
+{
+  "title": "Los husos horarios de los 48 estados contiguos",
+  "place": "Del este al oeste de Estados Unidos",
+  "lede": "Los husos horarios de Estados Unidos siguen más o menos el cambio de la hora solar con la longitud, pero sus límites se trazan alrededor de comunidades y estados. El límite entre el día y la noche simplemente sigue la geometría de la Tierra.",
+  "body": [
+    "Los lugares más al oeste llegan más tarde al mediodía solar local porque la Tierra gira hacia el este. Una diferencia de 15 grados de longitud corresponde a una hora de hora solar, aproximadamente. Los husos horarios civiles agrupan lugares bajo un mismo reloj en vez de cambiar de forma continua con la longitud.",
+    "Usa el modelo de la rotación para seguir dos lugares y luego compara ese avance gradual con un mapa de husos horarios. Al comprobar una diferencia real entre relojes, fíjate en la fecha, porque las reglas del horario de verano pueden cambiar la respuesta."
+  ],
+  "exam": {
+    "prompt": "Si acaba de llegar el mediodía solar a Nueva York, ¿cuánto falta, más o menos, para el mediodía solar en un lugar 45° de longitud más al oeste?",
+    "hint": "Divide 45° entre 15° por hora para obtener unas tres horas de hora solar. La hora del reloj puede ser distinta por las reglas de los husos horarios."
+  }
+}

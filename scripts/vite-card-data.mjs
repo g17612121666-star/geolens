@@ -7,12 +7,14 @@
  *   virtual:photo-cards  CARDS: image address and alt text for each lab, realm, teacher-note and
  *                        case cover, and for each field-trip photo
  *   virtual:case-index   CASE_SUMMARIES (and by region) and REGIONS, without the case texts
+ *   virtual:case-index-es  each case's Spanish title, place and lede (src/lib/es/cases/), which
+ *                        lists load only for readers who pick Spanish
  *
  * The bundled photo register also drops each record's download `url`, which only the download
  * scripts use.
  */
 import ts from "typescript";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,6 +30,8 @@ const SOURCES = [
 ];
 const CARDS = "virtual:photo-cards";
 const CASES = "virtual:case-index";
+const CASES_ES = "virtual:case-index-es";
+const SPANISH_CASES = at("src/lib/es/cases/");
 
 /**
  * Evaluates a TypeScript data module and what it imports, the way the tests load them: types are
@@ -95,12 +99,25 @@ export function caseIndex() {
   };
 }
 
+/** Each case's Spanish title, place and lede, by slug. */
+export function caseIndexSpanish() {
+  if (!existsSync(SPANISH_CASES)) return {};
+  return Object.fromEntries(
+    readdirSync(SPANISH_CASES)
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => {
+        const { title, place, lede } = JSON.parse(readFileSync(SPANISH_CASES + f, "utf8"));
+        return [f.slice(0, -5), { title, place, lede }];
+      }),
+  );
+}
+
 export function cardData() {
   return {
     name: "geolens-card-data",
     enforce: "pre",
     resolveId(id) {
-      if (id === CARDS || id === CASES) return `\0${id}`;
+      if (id === CARDS || id === CASES || id === CASES_ES) return `\0${id}`;
     },
     load(id) {
       if (id.split("?")[0] === REGISTER && !/[?&](raw|url)\b/.test(id)) {
@@ -112,6 +129,10 @@ export function cardData() {
         for (const file of SOURCES) this.addWatchFile(file);
         return `export const CARDS = ${JSON.stringify(photoCards())};`;
       }
+      if (id === `\0${CASES_ES}`) {
+        this.addWatchFile(SPANISH_CASES);
+        return `export default ${JSON.stringify(caseIndexSpanish())};`;
+      }
       if (id === `\0${CASES}`) {
         this.addWatchFile(at("src/lib/cases.ts"));
         return Object.entries(caseIndex())
@@ -121,10 +142,10 @@ export function cardData() {
       return null;
     },
     hotUpdate({ file, modules }) {
-      if (!SOURCES.includes(file)) return;
+      if (!SOURCES.includes(file) && !file.startsWith(SPANISH_CASES)) return;
       const graph = this.environment.moduleGraph,
         derived = [...modules];
-      for (const id of [`\0${CARDS}`, `\0${CASES}`]) {
+      for (const id of [`\0${CARDS}`, `\0${CASES}`, `\0${CASES_ES}`]) {
         const mod = graph.getModuleById(id);
         if (mod) {
           graph.invalidateModule(mod);

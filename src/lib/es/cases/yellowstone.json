@@ -1,0 +1,13 @@
+{
+  "title": "Yellowstone",
+  "place": "Wyoming",
+  "lede": "Las aguas termales y la caldera de Yellowstone están sobre un sistema volcánico de larga vida. Los centros volcánicos más antiguos de la llanura del río Snake ayudan a seguir su relación con el movimiento de la placa.",
+  "body": [
+    "Yellowstone está dentro de la placa norteamericana, no en su borde. El calor alimenta un gran sistema hidrotermal, mientras que los centros volcánicos más antiguos se extienden hacia el suroeste por la llanura del río Snake. Sus edades y posiciones registran cómo se ha movido la placa sobre la fuente de calor que hay debajo.",
+    "Usa el modelo de puntos calientes para comparar una traza continental de edades progresivas con la cadena de islas oceánicas de Hawái. Una fuente termal muestra que el sistema está activo, pero el magma almacenado a más profundidad solo puede estudiarse con mediciones geofísicas y geológicas."
+  ],
+  "exam": {
+    "prompt": "¿Cómo apoya el patrón de edades de las calderas de la llanura del río Snake la idea de un punto caliente bajo una placa en movimiento?",
+    "hint": "Relaciona el aumento de la edad volcánica hacia el suroeste con el movimiento de la placa sobre una fuente de larga vida, y ten en cuenta que la fuente también puede moverse."
+  }
+}

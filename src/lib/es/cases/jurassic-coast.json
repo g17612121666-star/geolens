@@ -1,0 +1,13 @@
+{
+  "title": "La Costa Jurásica",
+  "place": "Dorset y East Devon",
+  "lede": "Las rocas cambiantes de la costa de Dorset y East Devon producen acantilados, bahías y arcos contrastados. Durdle Door y Old Harry Rocks muestran cómo la erosión costera actúa junto con la estructura geológica.",
+  "body": [
+    "La resistencia de las rocas y la orientación de los estratos ayudan a decidir dónde se forman cabos y bahías. Durdle Door es un arco de caliza, mientras que Old Harry Rocks son farallones de creta. Son formas distintas que ilustran etapas diferentes de la erosión, no un mismo elemento observado a lo largo del tiempo.",
+    "Las olas aprovechan las diaclasas y otros puntos débiles, mientras la meteorización y la gravedad también debilitan los acantilados. Compara la secuencia cueva–arco–farallón–tocón del modelo con las fotografías y pregunta qué evidencia haría falta para reconstruir la historia de un solo cabo."
+  ],
+  "exam": {
+    "prompt": "Con referencia a un ejemplo concreto de la Costa Jurásica, explica cómo un cabo puede erosionarse desde una cueva hasta un tocón.",
+    "hint": "Explica cómo la erosión agranda los puntos débiles hasta formar una cueva y un arco, y luego cómo el derrumbe puede dejar un farallón y al final un tocón."
+  }
+}

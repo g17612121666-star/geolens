@@ -6,6 +6,11 @@ declare module "virtual:photo-cards" {
   export const CARDS: { lab: Cards; case: Cards; photo: Cards };
 }
 
+declare module "virtual:case-index-es" {
+  const CASE_INDEX_ES: Record<string, { title: string; place: string; lede: string }>;
+  export default CASE_INDEX_ES;
+}
+
 declare module "virtual:case-index" {
   import type { CaseSummary } from "@/lib/case-index";
   import type { CaseStudy } from "@/lib/cases";

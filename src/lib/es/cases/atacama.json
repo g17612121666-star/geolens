@@ -1,0 +1,13 @@
+{
+  "title": "El desierto de Atacama",
+  "place": "Norte de Chile",
+  "lede": "Atacama es uno de los lugares más secos de la Tierra fuera de las regiones polares. Tres procesos distintos mantienen alejada su lluvia.",
+  "body": [
+    "Primero, la región está bajo el anticiclón subtropical, donde el aire que desciende en la celda de Hadley se calienta y se seca. Segundo, la fría corriente de Humboldt, frente a la costa, enfría el aire desde abajo y lo vuelve estable, así que se forma niebla costera, pero casi nunca nubes de lluvia. Tercero, los Andes bloquean el aire húmedo del este y dejan el desierto en una sombra pluviométrica.",
+    "Algunas estaciones meteorológicas de Atacama han registrado en promedio apenas unos pocos milímetros de lluvia al año, con muchos años sin nada. Usa los modelos de la circulación de tres celdas, las corrientes oceánicas y la sombra pluviométrica para construir una explicación en tres partes, y pon a prueba cada parte con un mapa."
+  ],
+  "exam": {
+    "prompt": "Explica tres razones por las que el desierto de Atacama recibe tan poca lluvia.",
+    "hint": "Usa el aire que desciende en el anticiclón subtropical, el efecto estabilizador de la fría corriente de Humboldt y la sombra pluviométrica de los Andes."
+  }
+}

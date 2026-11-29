@@ -1,0 +1,13 @@
+{
+  "title": "Los embalses del río Colorado",
+  "place": "Lagos Powell y Mead",
+  "lede": "El nivel de los embalses de la cuenca del río Colorado responde al equilibrio entre las entradas, las extracciones, las descargas y la evaporación. Las orillas expuestas hacen visibles los cambios del agua almacenada.",
+  "body": [
+    "Un embalse almacena agua cuando las entradas superan a las descargas y otras pérdidas. Su nivel baja cuando ese equilibrio se invierte. El clima influye en la lluvia, la nieve y la escorrentía, mientras que la gestión decide cómo se reparte y se descarga el agua para los distintos usos.",
+    "Las franjas claras alrededor de los embalses marcan niveles anteriores del agua, pero no explican por qué bajó el nivel. Usa el modelo del ciclo del agua para separar entradas, salidas y cambio de almacenamiento, y luego consulta registros con fecha antes de hablar de un periodo concreto."
+  ],
+  "exam": {
+    "prompt": "Usando las ideas de reservas y transferencias, explica por qué el nivel del agua del lago Mead puede bajar aunque el ciclo global del agua sea un sistema cerrado.",
+    "hint": "Sigue las entradas, las descargas, las extracciones y la evaporación. Una reserva regional puede disminuir mientras la cantidad total de agua de la Tierra se mantiene casi igual."
+  }
+}

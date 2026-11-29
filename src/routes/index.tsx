@@ -15,6 +15,7 @@ import { caseCard } from "@/lib/photo-cards";
 import { useRecentLabs } from "@/lib/recent-labs";
 import { photoSrcSet } from "@/lib/responsive-image";
 import { headFor } from "@/lib/seo";
+import { useCaseSummary } from "@/lib/cases-es";
 
 /** The lab whose Guided flow the teacher section shows. */
 const EXAMPLE_LAB = "glaciers";
@@ -89,9 +90,10 @@ function Home() {
 
 function CaseStudies() {
   const t = useT();
+  const local = useCaseSummary();
   const [lead, ...rest] = FEATURED.flatMap((slug) => {
     const c = CASE_SUMMARIES.find((x) => x.slug === slug);
-    return c ? [{ ...c, photo: caseCard(slug) }] : [];
+    return c ? [{ ...local(c), photo: caseCard(slug) }] : [];
   });
   if (!lead) return null;
   return (

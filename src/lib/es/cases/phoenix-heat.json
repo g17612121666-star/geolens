@@ -1,0 +1,13 @@
+{
+  "title": "El calor urbano de Phoenix",
+  "place": "Arizona",
+  "lede": "Phoenix muestra cómo los edificios, el pavimento y el suelo seco influyen en la temperatura urbana. El calor almacenado durante el día mantiene calientes las superficies construidas después de la puesta del sol.",
+  "body": [
+    "Las superficies urbanas se diferencian del terreno que las rodea en su capacidad de reflejar, en el calor que almacenan, en la sombra y en la evaporación. El pavimento y los edificios pueden almacenar mucha energía, mientras que la poca humedad del suelo reduce el enfriamiento por evaporación. El equilibrio cambia a lo largo del día y de un barrio a otro.",
+    "Usa el ajuste de calor urbano del modelo de circulación térmica y el control de albedo del modelo del balance de energía. Pide a los estudiantes que distingan una imagen térmica de la temperatura de la superficie de una lectura de la temperatura del aire, y luego debatan cómo los árboles, la sombra y los materiales de construcción cambian las condiciones locales."
+  ],
+  "exam": {
+    "prompt": "Explica por qué Phoenix puede mantenerse más caliente que el desierto que la rodea durante la noche.",
+    "hint": "Explica cómo el concreto, el asfalto y los edificios absorben y almacenan calor de día y lo liberan despacio de noche, y cómo los árboles regados y la sombra pueden reducir el efecto."
+  }
+}

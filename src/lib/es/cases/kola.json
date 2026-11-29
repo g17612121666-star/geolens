@@ -1,0 +1,13 @@
+{
+  "title": "El pozo superprofundo de Kola",
+  "place": "Distrito de Pechenga, óblast de Múrmansk, Rusia (península de Kola)",
+  "lede": "El pozo superprofundo de Kola llegó a unos 12 km dentro de la corteza terrestre. Comparar esa profundidad con las capas de la Tierra muestra por qué los científicos dependen de la evidencia sísmica para investigar el interior.",
+  "body": [
+    "Aunque llegó a unos 12 km, el pozo de Kola no atravesó la corteza continental. El manto y el núcleo están mucho más allá de nuestro alcance directo, así que las muestras de roca responden preguntas locales, pero no pueden dar un corte de todo el planeta.",
+    "Abre el modelo del interior de la Tierra y compara la profundidad del pozo con la corteza y el manto. Debate cómo las ondas sísmicas, la gravedad y otras evidencias nos informan sobre regiones a las que nunca se podrá ir ni perforar."
+  ],
+  "exam": {
+    "prompt": "¿Por qué el pozo de Kola no es una evidencia de la composición del núcleo externo?",
+    "hint": "Compara unos 12 km de perforación con unos 2,900 km hasta el límite entre el núcleo y el manto, y explica el papel de la evidencia sísmica indirecta."
+  }
+}

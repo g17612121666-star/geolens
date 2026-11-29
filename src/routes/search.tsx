@@ -13,6 +13,7 @@ import { CASES_BY_REGION as CASES } from "@/lib/cases";
 import { expandSearchNeedle } from "@/lib/search-aliases";
 import { buildIndex, searchIndex, stemEs } from "@/lib/site-search";
 import { msg, useT } from "@/lib/i18n";
+import { useCaseSummary, useSpanishCaseIndex } from "@/lib/cases-es";
 import { STANDARD_BY_ID, matchStandards, standardLabel } from "@/lib/labs/standards";
 import { ngssUrl } from "@/lib/labs/ngss";
 import { NgssDimensions } from "@/components/ngss-dimensions";
@@ -145,6 +146,24 @@ function SearchPage() {
         : LAB_INDEX,
     [spanish],
   );
+  const caseSummary = useCaseSummary();
+  const spanishCases = useSpanishCaseIndex();
+  // Spanish readers search the Spanish case titles, places and summaries.
+  const caseIndex = useMemo(
+    () =>
+      spanishCases
+        ? buildIndex(
+            CASES.map(caseSummary),
+            (c) => [
+              { text: c.title, weight: 6 },
+              { text: `${c.place} ${t(c.region)}`, weight: 4 },
+              { text: c.lede, weight: 2 },
+            ],
+            stemEs,
+          )
+        : CASE_INDEX,
+    [spanishCases, caseSummary, t],
+  );
   const toolIndex = useMemo(
     () =>
       spanish
@@ -234,12 +253,13 @@ function SearchPage() {
 
   const caseHits = useMemo(
     () =>
-      needle
-        ? searchIndex(CASE_INDEX, needle).slice(0, 8)
+      (needle
+        ? searchIndex(caseIndex, needle).slice(0, 8)
         : CASES.filter((c) =>
             /grand canyon|san andreas|katrina|st\. helens/i.test(`${c.title} ${c.place}`),
-          ),
-    [needle],
+          )
+      ).map(caseSummary),
+    [needle, caseIndex, caseSummary],
   );
 
   const empty =

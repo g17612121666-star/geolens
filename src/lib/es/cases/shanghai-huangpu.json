@@ -1,0 +1,13 @@
+{
+  "title": "Shanghái, el Meiyu y el Huangpu",
+  "place": "El río Huangpu en el delta del Yangtsé",
+  "lede": "El río Huangpu de Shanghái conecta el drenaje urbano con un río de marea en un delta bajo. Durante una inundación, la lluvia, el caudal del río y el nivel del agua en la costa pueden actuar juntos.",
+  "body": [
+    "Al Huangpu le afectan las mareas además del caudal que llega de su cuenca. La lluvia intensa aumenta la escorrentía, mientras que el agua alta río abajo frena el drenaje. Los muros contra inundaciones reducen el riesgo, pero no lo eliminan.",
+    "Compara Shanghái con el bajo Misisipi. Ambos ocupan paisajes fluviales bajos, pero sus cuencas, sus sistemas de sedimentos y la influencia de las mareas son distintos. Usa los modelos del hidrograma y de la marejada ciclónica para seguir por dónde entra el agua y qué controla cómo sale."
+  ],
+  "exam": {
+    "prompt": "Explica por qué la lluvia del Meiyu que llega con la marea alta puede inundar Shanghái, y en qué se diferencia de un desbordamiento del Misisipi.",
+    "hint": "Explica cómo la escorrentía de la cuenca se combina con el nivel alto de la marea río abajo, en vez de tratar la inundación como si fuera solo lluvia."
+  }
+}

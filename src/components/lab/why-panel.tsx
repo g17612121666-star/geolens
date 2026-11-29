@@ -14,6 +14,7 @@ import { LAB_GALLERY } from "@/lib/media-galleries";
 import { SpeakButton } from "@/components/speak-button";
 import { HandInPanel } from "./hand-in-panel";
 import { useLang, useT } from "@/lib/i18n";
+import { useSpanishCaseIndex } from "@/lib/cases-es";
 
 const WHY_LABELS = ["Why it happens", "Try a comparison", "Reading the result"] as const;
 
@@ -29,6 +30,7 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
   const seenTermSrc = new Set<string>();
   const t = useT();
   const lang = useLang();
+  const spanishCases = useSpanishCaseIndex();
 
   return (
     <aside
@@ -104,11 +106,7 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
             {lab.cases.length > 0 && (
               <div>
                 <p className="section-label mb-2">{t("Cases")}</p>
-                {lang === "es" && (
-                  <p className="mb-2 text-sm text-mist">{t("Case studies are in English.")}</p>
-                )}
-                {/* Case studies are written in English only. */}
-                <ul className="space-y-1" lang="en">
+                <ul className="space-y-1">
                   {lab.cases.map((c) => (
                     <li key={c.slug}>
                       <Link
@@ -116,7 +114,7 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
                         params={{ slug: c.slug }}
                         className="text-ice hover:underline"
                       >
-                        {c.label}
+                        {spanishCases?.[c.slug]?.title ?? c.label}
                       </Link>
                     </li>
                   ))}

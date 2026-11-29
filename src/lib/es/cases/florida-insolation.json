@@ -1,0 +1,14 @@
+{
+  "title": "La luz del sol en invierno en Miami y Minneapolis",
+  "place": "Miami, Florida, y Minneapolis, Minnesota",
+  "lede": "En diciembre, el Sol del mediodía está más alto en Miami que en Minneapolis. Comparar sus ángulos solares ayuda a explicar por qué una misma estación aporta cantidades distintas de energía solar.",
+  "body": [
+    "Cerca del solsticio de diciembre, el Sol del mediodía está a unos 41° sobre el horizonte en Miami y a unos 22° en Minneapolis, que está unos 19° más al norte. Un haz más vertical reparte su energía sobre un área horizontal menor. Miami también tiene un día de invierno más largo, de unas 10½ horas frente a menos de 9, lo que alarga el tiempo en que recibe luz solar. Londres, a 51.5° N, tiene un Sol de mediodía de apenas unos 15°.",
+    "Compara las dos ciudades en el modelo de la altura del Sol y luego usa el modelo del balance de energía para introducir la reflexión de las nubes y del suelo. El ángulo solar explica buena parte del contraste, pero la energía que llega a la superficie también depende de las nubes, la bruma y el tipo de suelo."
+  ],
+  "exam": {
+    "prompt": "Usando la altura del Sol al mediodía, explica por qué Miami recibe más energía solar que Minneapolis en diciembre, incluso en un día despejado.",
+    "hint": "Compara el ángulo solar y la duración del día. Un Sol más alto reparte el haz que llega sobre menos terreno."
+  },
+  "also": "Minneapolis, Minnesota"
+}

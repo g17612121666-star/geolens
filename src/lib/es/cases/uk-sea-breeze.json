@@ -1,0 +1,13 @@
+{
+  "title": "La brisa marina en el Reino Unido",
+  "place": "Costa sur de Gran Bretaña",
+  "lede": "Una tarde soleada puede traer aire más fresco del mar hacia el interior, porque la tierra se calienta más rápido que el agua cercana. La brisa marina es una respuesta local a un calentamiento desigual.",
+  "body": [
+    "Al calentarse la tierra, el aire de encima se calienta y sube, y la presión más baja cerca de la superficie atrae aire marino más fresco hacia el interior. Un flujo de retorno hacia el mar, más arriba, completa la circulación.",
+    "Usa el modelo de circulación térmica para comparar el calentamiento de día y de noche. Luego considera por qué un viento dominante fuerte, las nubes o una costa irregular pueden estropear la circulación ordenada que muestra el modelo."
+  ],
+  "exam": {
+    "prompt": "Dibuja y rotula la circulación de una brisa marina en una tarde tranquila y soleada en la costa sur.",
+    "hint": "Muestra la tierra caliente con aire que sube y presión más baja en la superficie, una brisa del mar hacia tierra a ras del suelo y un flujo de retorno hacia el mar más arriba."
+  }
+}

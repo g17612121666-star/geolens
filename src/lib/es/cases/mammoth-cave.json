@@ -1,0 +1,13 @@
+{
+  "title": "Mammoth Cave",
+  "place": "Kentucky",
+  "lede": "Mammoth Cave se formó a medida que el agua disolvía la caliza y agrandaba las rutas subterráneas. Sus galerías permiten comparar con el drenaje kárstico de los Yorkshire Dales.",
+  "body": [
+    "El agua con dióxido de carbono disuelto reacciona con la caliza y, durante largos periodos, agranda las fracturas hasta convertirlas en galerías. Los niveles de la cueva y su altura sobre los ríos actuales ayudan a reconstruir los cambios pasados del drenaje y del nivel de base.",
+    "Usa el modelo de karst para seguir el agua desde que se infiltra hasta un conducto subterráneo y un manantial. Contrasta la disolución de la caliza con la meteorización de rocas menos solubles, y recuerda que la mayoría de las galerías subterráneas no se ven desde la superficie."
+  ],
+  "exam": {
+    "prompt": "¿Por qué las dolinas y las cuevas se concentran en rocas carbonatadas y no en el granito?",
+    "hint": "Explica cómo el agua ligeramente ácida disuelve la calcita a lo largo de las fracturas. Los minerales del granito se disuelven mucho más despacio, así que no forma cuevas ni dolinas de la misma manera."
+  }
+}

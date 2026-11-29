@@ -1,0 +1,13 @@
+{
+  "title": "Salida de la Luna en Snowdonia",
+  "place": "Eryri",
+  "lede": "La fase de la Luna depende de la geometría Sol–Tierra–Luna. Los observadores de Eryri y de California ven casi la misma fase aunque sus relojes y sus horizontes sean distintos.",
+  "body": [
+    "La Luna siempre está iluminada del lado que mira al Sol. Su fase describe cuánto de esa mitad iluminada podemos ver desde la Tierra. En luna llena, la Luna está más o menos opuesta al Sol en nuestro cielo; las fases no se deben a la sombra de la Tierra.",
+    "Usa el modelo de las fases de la Luna para comparar la fase con la posición de la Luna en su órbita. La rotación de la Tierra y la longitud del observador deciden cuándo se ve la Luna, mientras que la fase cambia despacio a lo largo del mes."
+  ],
+  "exam": {
+    "prompt": "¿Por qué dos observadores, uno en Snowdonia y otro en Yosemite, pueden ver la misma fase lunar en la misma fecha, pero a horas de reloj distintas?",
+    "hint": "Separa la geometría Sol–Tierra–Luna, que fija la fase, de la rotación de la Tierra y la longitud, que fijan la hora local en que se ve."
+  }
+}

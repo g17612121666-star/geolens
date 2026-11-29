@@ -1,0 +1,13 @@
+{
+  "title": "La costa de Luisiana que desaparece",
+  "place": "Costa de Luisiana",
+  "lede": "La costa de Luisiana perdió unos 5,180 km² (2,000 millas cuadradas) de tierra entre 1932 y 2016, cerca de una cuarta parte de su superficie, a medida que las marismas se convertían en aguas abiertas. La pérdida se ha frenado desde 2010, pero no se ha detenido.",
+  "body": [
+    "El Misisipi construyó esta costa durante miles de años al repartir sedimento por su delta. Hoy los diques mantienen la mayor parte de ese sedimento dentro del cauce y lo envían a aguas profundas, así que la marisma ya no recibe el lodo nuevo que necesita. Mientras tanto, el sedimento blando del delta se compacta y se hunde, los canales atraviesan la marisma, el nivel del mar sube y los huracanes la destrozan.",
+    "La pérdida de tierra importa para las marejadas ciclónicas: las marismas y las islas barrera frenan y reducen una marejada antes de que llegue a los pueblos. Usa el laboratorio de depósito fluvial para ver dónde dejan los ríos su sedimento, y el de marejada ciclónica para ver cómo una plataforma poco profunda y el agua abierta cambian la subida en la costa."
+  ],
+  "exam": {
+    "prompt": "Explica por qué el delta del Misisipi pierde tierra aunque el río todavía lleva una gran carga de sedimento.",
+    "hint": "Los diques desvían el sedimento más allá de la marisma, hacia aguas profundas; el hundimiento, la subida del nivel del mar, los canales y las tormentas eliminan o anegan la marisma más rápido de lo que el sedimento nuevo la construye."
+  }
+}

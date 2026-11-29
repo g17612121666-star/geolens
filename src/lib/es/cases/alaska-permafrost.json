@@ -1,0 +1,13 @@
+{
+  "title": "El permafrost que se deshiela en el Ártico de Alaska",
+  "place": "Norte de Alaska",
+  "lede": "Gran parte del norte de Alaska está sobre permafrost, un suelo que permanece congelado todo el año. A medida que el Ártico se calienta, el suelo se deshiela, lo que cambia los paisajes y libera carbono almacenado.",
+  "body": [
+    "Por encima del permafrost, una delgada capa activa se deshiela cada verano. Las heladas y las grietas repetidas forman cuñas de hielo que dibujan polígonos visibles desde el aire. Donde el hielo del suelo se derrite, la superficie puede hundirse en hondonadas y lagos, y dañar carreteras, oleoductos y edificios.",
+    "El Ártico se ha calentado mucho más rápido que el promedio mundial. El permafrost guarda una gran reserva de restos vegetales congelados; cuando se deshiela, los microbios pueden descomponerlos y liberar dióxido de carbono y metano. Usa el modelo periglaciar para ver cómo se forman las cuñas de hielo, y el del ciclo del carbono para situar el permafrost entre las reservas de carbono de la Tierra."
+  ],
+  "exam": {
+    "prompt": "Explica cómo el deshielo del permafrost puede cambiar tanto el paisaje como el ciclo del carbono.",
+    "hint": "Relaciona el derretimiento del hielo del suelo con el hundimiento y los lagos nuevos, y luego explica cómo la materia orgánica que se descompone libera gases de efecto invernadero."
+  }
+}

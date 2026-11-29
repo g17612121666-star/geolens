@@ -1,0 +1,13 @@
+{
+  "title": "El delta del Ganges y el Brahmaputra",
+  "place": "Bangladés y Bengala Occidental",
+  "lede": "Los ríos Ganges, Brahmaputra y Meghna han formado el delta más grande del mundo. Su tierra baja y plana es fértil, pero está expuesta a las crecidas del monzón y a las marejadas ciclónicas de la bahía de Bengala.",
+  "body": [
+    "Los ríos drenan el Himalaya y arrastran una carga enorme de sedimento, gran parte del cual se deposita en el delta y en la bahía de Bengala. Gran parte de Bangladés está a solo unos pocos metros sobre el nivel del mar, y partes del delta se hunden a medida que los sedimentos se compactan.",
+    "La bahía de Bengala, poco profunda y con forma de embudo, puede acumular marejadas ciclónicas muy grandes cuando los ciclones tropicales tocan tierra; el ciclón Bhola de 1970 fue uno de los desastres naturales más mortíferos registrados. Desde entonces, los refugios contra ciclones y las alertas tempranas han reducido mucho las muertes. Usa los modelos de depósito fluvial, marejada ciclónica y ciclón tropical para relacionar la formación del delta con sus riesgos."
+  ],
+  "exam": {
+    "prompt": "Explica por qué el delta del Ganges y el Brahmaputra corre riesgo tanto por las crecidas de los ríos como por las marejadas ciclónicas.",
+    "hint": "Relaciona el depósito de sedimento con una tierra baja y plana, y luego explica cómo el caudal del monzón y las marejadas que empujan los ciclones sobre una bahía poco profunda pueden elevar el nivel del agua."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "El Dust Bowl",
+  "place": "Sur de las Grandes Llanuras",
+  "lede": "El Dust Bowl muestra cómo la sequía y la pérdida de la vegetación que protege el suelo pueden dejarlo expuesto a la erosión del viento. El manejo de la tierra cambió lo fácil que era arrancar las partículas secas.",
+  "body": [
+    "Durante el Dust Bowl, una sequía grave coincidió con suelos expuestos y removidos en partes de las Grandes Llanuras. El viento desprendió y transportó partículas, y a veces llevó el polvo fino muy lejos de su origen. La pérdida de vegetación quitó la protección frente al viento directo y eliminó las raíces que ayudaban a sujetar el suelo.",
+    "Usa el modelo de erosión del suelo para comparar un terreno desnudo con uno cubierto. Pide a los estudiantes que separen el desencadenante climático (la sequía) del uso de la tierra que dejó vulnerables los suelos, y luego que comparen la erosión del viento con las cárcavas excavadas por el agua en la meseta de Loess.",
+    "Bajo esas mismas llanuras está el acuífero de las Altas Llanuras (Ogallala). Después de la década de 1930, los pozos de riego que lo aprovechan ayudaron a las granjas a pasar sequías posteriores, pero en partes del oeste de Kansas y del Texas Panhandle el bombeo ha superado con creces la recarga y el nivel freático ha bajado decenas de metros. Usa el modelo de agua subterránea para ver cómo el bombeo hace descender el nivel freático alrededor de un pozo."
+  ],
+  "exam": {
+    "prompt": "Explica cómo la eliminación de la vegetación dejó los suelos de las Grandes Llanuras expuestos a la erosión del viento en la década de 1930.",
+    "hint": "Explica cómo las raíces, la cubierta de la superficie y un terreno rugoso reducen el movimiento del suelo, y por qué el viento levanta con facilidad la capa superficial seca y expuesta."
+  }
+}

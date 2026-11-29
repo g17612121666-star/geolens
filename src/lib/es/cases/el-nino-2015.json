@@ -1,0 +1,14 @@
+{
+  "title": "El Niño de 2015–16",
+  "place": "Océano Pacífico tropical",
+  "lede": "El Niño de 2015–16 fue uno de los más fuertes registrados. El agua cálida se extendió por el Pacífico tropical central y oriental, y los patrones de lluvia cambiaron en todo el mundo.",
+  "body": [
+    "Durante El Niño, los alisios del Pacífico se debilitan, así que el agua cálida de superficie que suele acumularse en el oeste se extiende hacia el este. El aire que sube y las lluvias intensas siguen al agua cálida. En 2015–16 esto trajo inundaciones a partes de Perú y Ecuador, mientras que Indonesia y partes de Australia se volvieron más secas, y los incendios de Indonesia extendieron humo por el sureste de Asia.",
+    "Usa el modelo de ENOS para comparar las condiciones normales con El Niño, y luego el modelo de corrientes oceánicas para ver cómo los vientos mueven el agua de superficie. Recuerda que ENOS cambia la probabilidad de cierto tiempo: no hay dos eventos de El Niño, ni dos lugares, que respondan exactamente igual."
+  ],
+  "exam": {
+    "prompt": "Explica cómo el debilitamiento de los alisios del Pacífico durante El Niño puede traer inundaciones a Perú y sequía a Indonesia.",
+    "hint": "Relaciona los alisios más débiles con la expansión del agua cálida hacia el este, y luego relaciona el agua cálida con la posición del aire que sube y de la lluvia, y con su ausencia en el oeste."
+  },
+  "area": "Región Niño 3.4"
+}
