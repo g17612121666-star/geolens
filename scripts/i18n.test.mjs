@@ -18,6 +18,7 @@ import { soilTexture } from "../src/lib/soil-science.ts";
 import { LEVEL_NAMES } from "../src/lib/daily.ts";
 import { KIND_LABEL, WORLD_FEATURES } from "../src/lib/world-features.ts";
 import * as OVERLAYS from "../src/lib/map-overlays.ts";
+import { CITIES } from "../src/lib/geo.ts";
 const json = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 /** Names a lab shows straight from its data files. */
 const DATA_NAMES = [
@@ -34,6 +35,8 @@ const DATA_NAMES = [
   ...OVERLAYS.SEARCH_POI.flatMap((p) => [p.name, p.note]),
   ...OVERLAYS.TEACHING_PRESETS.flatMap((p) => [p.name, p.note]),
   ...OVERLAYS.PLATE_LEGEND.flatMap((p) => [p.label, p.note]),
+  // The Earth-motion calculator's preset places.
+  ...Object.values(CITIES).map((city) => city.name),
   ...json("../src/labs/continental-drift/continent-labels.json").continents.flatMap((c) => [
     c.name,
     c.short,

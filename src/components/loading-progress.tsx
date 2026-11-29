@@ -1,6 +1,8 @@
+import { useT } from "@/lib/i18n";
+
 /** Percentages are used only when the caller knows the actual work total. */
 export function LoadingProgress({
-  label = "Loading…",
+  label: given,
   value,
   detail,
   compact = false,
@@ -10,6 +12,8 @@ export function LoadingProgress({
   detail?: string;
   compact?: boolean;
 }) {
+  const t = useT();
+  const label = given ?? t("Loading…");
   const percent = value === undefined ? undefined : Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div

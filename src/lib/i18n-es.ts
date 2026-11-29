@@ -4147,4 +4147,390 @@ export const ES: Record<string, string> = {
   "Zoom in": "Acercar",
   "Zoom out": "Alejar",
   "Close popup": "Cerrar la ventana emergente",
+
+  // Tools page
+  "Maps and data": "Mapas y datos",
+  "Use these free tools to investigate a question about a place. Compare observations, adjust a calculation or add a map layer to see what changes.":
+    "Usa estas herramientas gratuitas para investigar una pregunta sobre un lugar. Compara observaciones, ajusta un cálculo o agrega una capa al mapa para ver qué cambia.",
+  "Choose a place and date to calculate daylight and the Sun’s height. Compare two locations on a 3D Earth, or change its tilt to investigate the seasons.":
+    "Elige un lugar y una fecha para calcular las horas de luz y la altura del Sol. Compara dos lugares en una Tierra 3D o cambia su inclinación para investigar las estaciones.",
+  "Compare current modeled weather in two places, then follow both forecasts along the same 72-hour timeline. Investigate differences in temperature, rain, wind and cloud cover.":
+    "Compara el tiempo actual modelado en dos lugares y sigue ambos pronósticos en la misma línea de tiempo de 72 horas. Investiga las diferencias de temperatura, lluvia, viento y nubosidad.",
+  "See the past day, week or month of earthquakes from the USGS on a 3D globe with plate boundaries. Compare depths and magnitudes, and test how closely earthquakes follow plate edges.":
+    "Mira los sismos del último día, semana o mes según el USGS en un globo 3D con los límites de placas. Compara profundidades y magnitudes, y comprueba qué tanto siguen los sismos los bordes de las placas.",
+  "Explore relief, rivers and plate boundaries on an interactive map. Add teaching layers, compare two views or measure distances between places.":
+    "Explora el relieve, los ríos y los límites de placas en un mapa interactivo. Agrega capas didácticas, compara dos vistas o mide distancias entre lugares.",
+  "Explore real landscapes and their climate and tectonic settings. Compare places side by side, then follow the evidence into a related 3D lab.":
+    "Explora paisajes reales con su clima y su contexto tectónico. Compara lugares lado a lado y luego sigue la evidencia hasta un laboratorio 3D relacionado.",
+
+  // Live earthquakes (tools.earthquakes.tsx, quakes.ts)
+  "M4.5+ · past day": "M4.5+ · último día",
+  "M4.5+ · past 7 days": "M4.5+ · últimos 7 días",
+  "M4.5+ · past 30 days": "M4.5+ · últimos 30 días",
+  "Significant · past 30 days": "Significativos · últimos 30 días",
+  "The earthquake feed returned unexpected data.":
+    "La fuente de sismos devolvió datos inesperados.",
+  "The USGS earthquake feed could not be reached. Check the connection and try again.":
+    "No se pudo conectar con la fuente de sismos del USGS. Revisa la conexión e inténtalo de nuevo.",
+  "The USGS earthquake feed is unavailable ({status}).":
+    "La fuente de sismos del USGS no está disponible ({status}).",
+  "The earthquake feed is unavailable.": "La fuente de sismos no está disponible.",
+  "Recent earthquakes recorded by the US Geological Survey, plotted on a 3D globe with today’s plate boundaries. Look for where they cluster, and how deep they are.":
+    "Sismos recientes registrados por el Servicio Geológico de los Estados Unidos (USGS), en un globo 3D con los límites de placas actuales. Observa dónde se agrupan y qué tan profundos son.",
+  "Earthquake globe": "Globo de sismos",
+  "Loading recent earthquakes…": "Cargando los sismos recientes…",
+  Key: "Leyenda",
+  "Shallow focus: under {depth}": "Foco somero: menos de {depth}",
+  "Intermediate: {top} to {bottom}": "Intermedio: de {top} a {bottom}",
+  "Deep: over {depth}": "Profundo: más de {depth}",
+  "Lines: plate boundaries · larger dot: higher magnitude":
+    "Líneas: límites de placas · punto más grande: mayor magnitud",
+  "Dots mark epicenters and are enlarged to be visible; they are not to scale. Drag to rotate the globe and select a dot or a row in the list to focus on it.":
+    "Los puntos marcan epicentros y están agrandados para que se vean; no están a escala. Arrastra para girar el globo y selecciona un punto o una fila de la lista para centrarte en él.",
+  "Earthquake data": "Datos de sismos",
+  Show: "Mostrar",
+  "{n} earthquake": "{n} sismo",
+  "{n} earthquakes": "{n} sismos",
+  "({near} of {total}) lie within {distance} of a plate boundary.":
+    "({near} de {total}) están a menos de {distance} de un límite de placas.",
+  "{shallow} shallow · {intermediate} intermediate · {deep} deep":
+    "{shallow} someros · {intermediate} intermedios · {deep} profundos",
+  "Deep earthquakes happen only where a cold oceanic plate sinks into the mantle at a subduction zone. Find them, then look at which side of the trench they lie.":
+    "Los sismos profundos solo ocurren donde una placa oceánica fría se hunde en el manto en una zona de subducción. Encuéntralos y fíjate de qué lado de la fosa están.",
+  "Strongest in this period": "Los más fuertes de este periodo",
+  "Unnamed location": "Lugar sin nombre",
+  "{time} · depth {depth}": "{time} · profundidad {depth}",
+  " · {distance} from a boundary": " · a {distance} de un límite",
+  " · tsunami alert issued": " · se emitió alerta de tsunami",
+  "USGS event page for the selected earthquake": "Página del USGS sobre el sismo seleccionado",
+  "Data: USGS Earthquake Hazards Program (public domain), refreshed by USGS every minute. Magnitudes and locations can be revised after an event.":
+    "Datos: Programa de Amenazas Sísmicas del USGS (dominio público), actualizados por el USGS cada minuto. Las magnitudes y ubicaciones pueden corregirse después de un evento.",
+  " Loaded {time}.": " Cargado: {time}.",
+  "Plate boundaries: Bird (2003) PB2002 model. Distances are measured to the nearest boundary line.":
+    "Límites de placas: modelo PB2002 de Bird (2003). Las distancias se miden hasta la línea de límite más cercana.",
+  "Explore the processes: ": "Explora los procesos: ",
+  "Earthquakes lab": "Laboratorio de terremotos",
+
+  // Earth-motion calculator (tools.earth-motion.tsx)
+  "No crossing": "Sin cruce",
+  "{clock} ({offset} day)": "{clock} ({offset} día)",
+  date: "fecha",
+  "place A": "lugar A",
+  "place B": "lugar B",
+  tilt: "inclinación",
+  "UTC time": "hora UTC",
+  "sunrise angle": "ángulo de salida del Sol",
+  "equation of time": "ecuación del tiempo",
+  "Invalid shared {fields}. Default values are shown for those fields.":
+    "Valores compartidos no válidos: {fields}. Esos campos muestran los valores predeterminados.",
+  "Classroom link copied.": "Se copió el enlace para la clase.",
+  "The address bar now contains your classroom link.":
+    "La barra de direcciones ya tiene tu enlace para la clase.",
+  "Calculations prepared for download, including the selected UTC time.":
+    "Cálculos listos para descargar, incluida la hora UTC seleccionada.",
+  "Move through the year, compare two latitudes, then change the time of day. The readings and the lit half of the globe come from the same solar geometry.":
+    "Recorre el año, compara dos latitudes y luego cambia la hora del día. Las lecturas y la mitad iluminada del globo salen de la misma geometría solar.",
+  "Share this setup": "Compartir esta configuración",
+  "Download calculations (CSV)": "Descargar los cálculos (CSV)",
+  "Open the seasons lab →": "Abrir el laboratorio de las estaciones →",
+  "Calculation parameters": "Parámetros del cálculo",
+  "Date (UTC)": "Fecha (UTC)",
+  "Choose a valid date between 1901 and 2099.": "Elige una fecha válida entre 1901 y 2099.",
+  "Day {day} of {days} · {year}": "Día {day} de {days} · {year}",
+  March: "Marzo",
+  June: "Junio",
+  September: "Septiembre",
+  December: "Diciembre",
+  "These dates provide seasonal reference points. The exact equinox and solstice times vary by year.":
+    "Estas fechas sirven de referencia para las estaciones. El momento exacto de los equinoccios y solsticios varía cada año.",
+  "Remove comparison": "Quitar la comparación",
+  "Compare a second place": "Comparar un segundo lugar",
+  "Axial tilt": "Inclinación del eje",
+  "0° (experiment)": "0° (experimento)",
+  "Include equation of time": "Incluir la ecuación del tiempo",
+  "Use the conventional sunrise angle (−0.833°)":
+    "Usar el ángulo convencional de salida del Sol (−0.833°)",
+  "By default, sunrise occurs when the Sun’s center crosses a level horizon. The −0.833° option accounts approximately for atmospheric refraction and the Sun’s visible disc; the globe still shows the geometric day–night boundary.":
+    "De forma predeterminada, el Sol sale cuando su centro cruza un horizonte plano. La opción de −0.833° toma en cuenta, de forma aproximada, la refracción atmosférica y el disco visible del Sol; el globo sigue mostrando el límite geométrico entre el día y la noche.",
+  "Earth illumination and readings": "Iluminación de la Tierra y lecturas",
+  "Subsolar latitude {lat}°": "Latitud subsolar {lat}°",
+  "Time of day: {clock} UTC": "Hora del día: {clock} UTC",
+  "Drag to rotate the globe. Use Ctrl + scroll or pinch to zoom, and click Earth to move place A.":
+    "Arrastra para girar el globo. Usa Ctrl + rueda o pellizca para acercar, y haz clic en la Tierra para mover el lugar A.",
+  "Globe legend": "Leyenda del globo",
+  "Place A": "Lugar A",
+  "Place B": "Lugar B",
+  "Day–night boundary": "Límite entre el día y la noche",
+  "Difference (A − B): daylight {daylight}; noon solar altitude {altitude}°. Longitude changes the UTC time of noon; latitude and declination control the daylight span.":
+    "Diferencia (A − B): horas de luz {daylight}; altura del Sol al mediodía {altitude}°. La longitud cambia la hora UTC del mediodía; la latitud y la declinación controlan la duración de la luz del día.",
+  undefined: "no definida",
+  "Choose a valid date to calculate illumination.":
+    "Elige una fecha válida para calcular la iluminación.",
+  "Read the geometry": "Lee la geometría",
+  "Noon altitude = 90° − |latitude − declination|.":
+    "Altura al mediodía = 90° − |latitud − declinación|.",
+  "Negative altitude means the Sun remains below the horizon at noon. At 0° tilt, almost every latitude gets twelve hours of geometric daylight; at the poles the Sun circles along the horizon.":
+    "Una altura negativa significa que el Sol sigue bajo el horizonte al mediodía. Con 0° de inclinación, casi todas las latitudes reciben doce horas de luz geométrica; en los polos el Sol da vueltas a lo largo del horizonte.",
+  "Solar noon in UTC = 12 h − longitude/15 − equation of time/60.":
+    "Mediodía solar en UTC = 12 h − longitud/15 − ecuación del tiempo/60.",
+  "Positive equation of time means the apparent Sun is ahead of mean solar time. All event times here are UTC, with day offsets shown; civil time zones and daylight saving are not applied.":
+    "Una ecuación del tiempo positiva significa que el Sol aparente va adelantado respecto a la hora solar media. Todas las horas de los eventos están en UTC, con el cambio de día indicado; no se aplican husos horarios civiles ni el horario de verano.",
+  "Calculations cover 1901–2099 and use daily declination at 12:00 UTC. Local hills, observer height and weather are not included. ":
+    "Los cálculos abarcan de 1901 a 2099 y usan la declinación diaria a las 12:00 UTC. No incluyen las colinas locales, la altura del observador ni el tiempo atmosférico. ",
+  "Read the NOAA / Meeus method": "Lee el método de la NOAA / Meeus",
+  "Explore solar altitude →": "Explorar la altura del Sol →",
+  Preset: "Lugar predefinido",
+  "Custom point": "Punto personalizado",
+  "Latitude °N": "Latitud °N",
+  "Longitude °E": "Longitud °E",
+  Daylight: "Horas de luz",
+  "Sun altitude now": "Altura del Sol ahora",
+  "Noon altitude": "Altura al mediodía",
+  "Solar noon (UTC)": "Mediodía solar (UTC)",
+  "Sunrise (UTC)": "Salida del Sol (UTC)",
+  "Sunset (UTC)": "Puesta del Sol (UTC)",
+  "Equation of time": "Ecuación del tiempo",
+  "Sun on the geometric horizon all day; no ordinary sunrise or sunset.":
+    "El Sol está en el horizonte geométrico todo el día; no hay salida ni puesta del Sol normales.",
+  "Polar day: no sunrise or sunset on this modeled day.":
+    "Día polar: no hay salida ni puesta del Sol en este día modelado.",
+  "Polar night: no sunrise or sunset on this modeled day.":
+    "Noche polar: no hay salida ni puesta del Sol en este día modelado.",
+  "Daylight during {year} (hours)": "Duración de la luz del día en {year} (horas)",
+  "Annual daylight curve for {a} and {b}; selected day {day}":
+    "Curva anual de horas de luz para {a} y {b}; día seleccionado {day}",
+  "Annual daylight curve for {a}; selected day {day}":
+    "Curva anual de horas de luz para {a}; día seleccionado {day}",
+  "Annual daylight chart legend": "Leyenda de la gráfica anual de horas de luz",
+  "Selected date": "Fecha seleccionada",
+  "At a pole with zero axial tilt, the Sun remains on the geometric horizon, so a daylight duration is undefined.":
+    "En un polo, sin inclinación del eje, el Sol se queda en el horizonte geométrico, así que la duración de la luz del día no está definida.",
+  Ushuaia: "Ushuaia",
+  Taipei: "Taipéi",
+  Macau: "Macao",
+  Miami: "Miami",
+
+  // Live weather (tools.live-weather.tsx)
+  "Air temperature is the model value 2 m (about 6 ft) above the ground.":
+    "La temperatura del aire es el valor del modelo a 2 m (unos 6 ft) sobre el suelo.",
+  "Precipitation is the water equivalent of rain or snow accumulated in the preceding hour.":
+    "La precipitación es el equivalente en agua de la lluvia o la nieve acumulada en la hora anterior.",
+  "Wind speed is the model value 10 m (about 33 ft) above the ground; the direction is where the wind comes from.":
+    "La velocidad del viento es el valor del modelo a 10 m (unos 33 ft) sobre el suelo; la dirección indica de dónde viene el viento.",
+  "Cloud cover": "Nubosidad",
+  "Cloud cover ranges from a clear sky at 0% to complete cover at 100%.":
+    "La nubosidad va de un cielo despejado (0%) a un cielo totalmente cubierto (100%).",
+  "Weather unavailable. Please try again.": "El tiempo no está disponible. Inténtalo de nuevo.",
+  "Map point": "Punto del mapa",
+  "Comparison link copied. Weather values refresh when it is opened.":
+    "Se copió el enlace de la comparación. Los valores del tiempo se actualizan al abrirlo.",
+  "Your browser could not copy the link. Select and copy it below.":
+    "Tu navegador no pudo copiar el enlace. Selecciónalo y cópialo abajo.",
+  "Compare the weather in two places, then follow the next three days together. Start with New York’s temperate setting and Singapore’s position near the equator.":
+    "Compara el tiempo en dos lugares y sigue juntos los próximos tres días. Empieza con el clima templado de Nueva York y la posición de Singapur cerca del ecuador.",
+  Units: "Unidades",
+  " and other US customary units": " y otras unidades usuales de EE. UU.",
+  " and other metric units": " y otras unidades métricas",
+  "Share comparison": "Compartir la comparación",
+  "Comparison link": "Enlace de la comparación",
+  "Choose two places": "Elige dos lugares",
+  "Swap the two places": "Intercambiar los dos lugares",
+  "Current model conditions": "Condiciones actuales del modelo",
+  "These are forecast-model estimates, not readings from a weather station: from the National Weather Service for places in the United States, and from Open-Meteo elsewhere.":
+    "Son estimaciones de un modelo de pronóstico, no lecturas de una estación meteorológica: del Servicio Nacional de Meteorología para lugares de los Estados Unidos y de Open-Meteo para el resto.",
+  "Compare the hourly forecast": "Compara el pronóstico por hora",
+  "The next 72 hours": "Las próximas 72 horas",
+  "Weather variable": "Variable meteorológica",
+  "Compare at": "Comparar en",
+  "the selected hour": "la hora seleccionada",
+  "Forecast hour": "Hora del pronóstico",
+  "Loading the shared forecast": "Cargando el pronóstico compartido",
+  "Both places will use the same UTC timeline.":
+    "Ambos lugares usarán la misma línea de tiempo UTC.",
+  "The forecast didn’t load. Try either place again above; the map and related labs still work.":
+    "El pronóstico no se cargó. Vuelve a intentarlo con cualquiera de los dos lugares de arriba; el mapa y los laboratorios relacionados siguen funcionando.",
+  "Both series use UTC, so the same hour can fall at different times of day locally.":
+    "Ambas series usan UTC, así que la misma hora puede caer en distintos momentos del día en cada lugar.",
+  "Read or download the hourly values": "Lee o descarga los valores por hora",
+  "{place} CSV": "CSV de {place}",
+  "{variable} in {unit}; a dash means the provider supplied no value. Downloads keep the provider’s metric units.":
+    "{variable} en {unit}; un guion significa que el proveedor no dio ningún valor. Las descargas conservan las unidades métricas del proveedor.",
+  "Time (UTC)": "Hora (UTC)",
+  "Locate the comparison": "Ubica la comparación",
+  "On the map": "En el mapa",
+  "Choose the place to move": "Elige el lugar que quieres mover",
+  "Move place {id}": "Mover el lugar {id}",
+  "Choose which place to move, then click the map. Pin readings follow the selected forecast hour above.":
+    "Elige qué lugar mover y luego haz clic en el mapa. Las lecturas de los marcadores siguen la hora del pronóstico seleccionada arriba.",
+  "Live weather comparison map": "Mapa de comparación del tiempo en vivo",
+  "Connect the observations": "Relaciona las observaciones",
+  "What would you investigate next?": "¿Qué investigarías ahora?",
+  "Choose a difference in the forecast and suggest a cause. Use a model to test your explanation, then decide what other evidence you would need.":
+    "Elige una diferencia en el pronóstico y propón una causa. Usa un modelo para poner a prueba tu explicación y luego decide qué otra evidencia necesitarías.",
+  "Why does the wind move?": "¿Por qué se mueve el viento?",
+  "Explore pressure gradients and Earth’s rotation.":
+    "Explora los gradientes de presión y la rotación de la Tierra.",
+  "What brings changing weather?": "¿Qué trae los cambios de tiempo?",
+  "Follow warm and cold air at a front.": "Sigue el aire cálido y el aire frío en un frente.",
+  "How is this different from climate?": "¿En qué se diferencia esto del clima?",
+  "Compare long-term temperature and rainfall patterns.":
+    "Compara los patrones de temperatura y lluvia a largo plazo.",
+  "About the forecast data": "Sobre los datos del pronóstico",
+  "For places in the United States, the forecast comes from the National Weather Service’s forecast grid, whose cells are about 2.5 km (1.5 mi) across. The NWS forecasts rain and snow as totals over several hours, so each hour shows an equal share of its total, and its grid has no air pressure. Everywhere else, and whenever the NWS does not answer, Open-Meteo supplies the forecast: it combines numerical weather models and chooses a suitable model grid cell near each pin.":
+    "Para lugares de los Estados Unidos, el pronóstico viene de la cuadrícula de pronóstico del Servicio Nacional de Meteorología, cuyas celdas miden unos 2.5 km (1.5 mi) de lado. El NWS pronostica la lluvia y la nieve como totales de varias horas, así que cada hora muestra una parte igual de su total, y su cuadrícula no incluye la presión del aire. En todos los demás lugares, y siempre que el NWS no responde, Open-Meteo da el pronóstico: combina modelos numéricos del tiempo y elige una celda adecuada del modelo cerca de cada marcador.",
+  "The terrain height and location of a grid cell can differ from your selected coordinates. A dash means no value was supplied. Requests are cached for ten minutes in this tab.":
+    "La altura del terreno y la ubicación de una celda pueden diferir de las coordenadas que elegiste. Un guion significa que no se dio ningún valor. Las solicitudes se guardan diez minutos en esta pestaña.",
+  "Use these forecasts to investigate patterns in class. For decisions about severe weather, consult the relevant local weather service.":
+    "Usa estos pronósticos para investigar patrones en clase. Para tomar decisiones ante el tiempo severo, consulta el servicio meteorológico local correspondiente.",
+  "Weather data by the ": "Datos del tiempo del ",
+  "National Weather Service": "Servicio Nacional de Meteorología",
+  " for US places and by ": " para lugares de EE. UU. y de ",
+  " elsewhere. ": " para el resto. ",
+  "Explore the Atlas": "Explora el Atlas",
+  " to connect today’s weather with longer-term climate and landscapes.":
+    " para relacionar el tiempo de hoy con el clima y los paisajes a largo plazo.",
+  "Map point ({point})": "Punto del mapa ({point})",
+  "Place {id} weather": "El tiempo en el lugar {id}",
+  "Loading weather for {place}": "Cargando el tiempo de {place}",
+  "Contacting the National Weather Service…":
+    "Conectando con el Servicio Nacional de Meteorología…",
+  "Contacting Open-Meteo…": "Conectando con Open-Meteo…",
+  "Retry in {seconds} seconds": "Reintentar en {seconds} segundos",
+  "Retry weather": "Volver a cargar el tiempo",
+  "Feels like {value}": "Sensación térmica: {value}",
+  "Model time: {time} · {source}": "Hora del modelo: {time} · {source}",
+  "Wind at 10 m": "Viento a 10 m",
+  "Rain / snow in {minutes} min": "Lluvia / nieve en {minutes} min",
+  "More readings and data source": "Más lecturas y fuente de los datos",
+  "Relative humidity": "Humedad relativa",
+  "Mean sea-level pressure": "Presión media al nivel del mar",
+  "Wind gust at 10 m": "Ráfaga de viento a 10 m",
+  Visibility: "Visibilidad",
+  "The wind is calm.": "No hay viento (calma).",
+  "The wind comes from {direction} ({degrees}°).": "El viento viene del {direction} ({degrees}°).",
+  "The NWS forecast grid cell is at {point}, with an elevation of {height}. Retrieved at {time} UTC.":
+    "La celda de la cuadrícula de pronóstico del NWS está en {point}, a una altitud de {height}. Consultado: {time} UTC.",
+  "The model grid cell is at {point}, with an elevation of {height}. Retrieved at {time} UTC.":
+    "La celda del modelo está en {point}, a una altitud de {height}. Consultado: {time} UTC.",
+  "Open the data request": "Abrir la solicitud de datos",
+  "Download CSV": "Descargar CSV",
+  "Compare the temperature, cloud cover and wind, then look for changes along the forecast.":
+    "Compara la temperatura, la nubosidad y el viento, y luego busca cambios a lo largo del pronóstico.",
+  "{a} and {b} have the same modeled temperature at this time.":
+    "{a} y {b} tienen la misma temperatura modelada en este momento.",
+  "{b} is {difference} warmer than {a} at the same model time.":
+    "En {b}, la temperatura es {difference} más alta que en {a} a la misma hora del modelo.",
+  "{b} is {difference} cooler than {a} at the same model time.":
+    "En {b}, la temperatura es {difference} más baja que en {a} a la misma hora del modelo.",
+  "Read the comparison": "Lee la comparación",
+  "Notice and explain": "Observa y explica",
+  "Both pins are at the same location. Choose a different second place to investigate a contrast.":
+    "Los dos marcadores están en el mismo lugar. Elige otro segundo lugar para investigar un contraste.",
+  "The current model times differ; use the shared forecast timeline for a comparison at the same UTC hour.":
+    "Las horas actuales de los modelos no coinciden; usa la línea de tiempo compartida del pronóstico para comparar a la misma hora UTC.",
+  "New York and Singapore differ in latitude and local time. Follow their daily temperature cycles before deciding how much a single reading can tell you about climate.":
+    "Nueva York y Singapur difieren en latitud y en hora local. Sigue sus ciclos diarios de temperatura antes de decidir cuánto puede decirte una sola lectura sobre el clima.",
+  "Consider latitude, elevation, distance from the sea and local time when proposing an explanation. One forecast does not establish a place’s climate.":
+    "Toma en cuenta la latitud, la altitud, la distancia al mar y la hora local al proponer una explicación. Un solo pronóstico no establece el clima de un lugar.",
+  "From {direction}": "Del {direction}",
+  "{variable} forecast for {a} and {b}. Both use the same UTC timeline. An accessible data table follows.":
+    "{variable}: pronóstico para {a} y {b}. Ambos usan la misma línea de tiempo UTC. A continuación hay una tabla de datos accesible.",
+
+  // Weather words and messages (src/lib/weather.ts)
+  "Choose a valid latitude and longitude.": "Elige una latitud y una longitud válidas.",
+  "The weather response was incomplete. Please try again.":
+    "La respuesta del servicio meteorológico llegó incompleta. Inténtalo de nuevo.",
+  "The weather response used unexpected units.":
+    "La respuesta del servicio meteorológico usó unidades inesperadas.",
+  "The forecast contained an invalid timestamp.":
+    "El pronóstico tenía una marca de tiempo no válida.",
+  "The model grid location was missing.": "Faltaba la ubicación de la celda del modelo.",
+  "The National Weather Service has no forecast grid for this place.":
+    "El Servicio Nacional de Meteorología no tiene una cuadrícula de pronóstico para este lugar.",
+  "The National Weather Service forecast does not cover this hour.":
+    "El pronóstico del Servicio Nacional de Meteorología no cubre esta hora.",
+  "The weather service is rate-limited. Please wait before retrying.":
+    "El servicio meteorológico está limitando las solicitudes. Espera un poco antes de volver a intentarlo.",
+  "The weather request timed out. Please try again.":
+    "La solicitud al servicio meteorológico tardó demasiado. Inténtalo de nuevo.",
+  "The weather service could not be reached. Check the connection and try again.":
+    "No se pudo conectar con el servicio meteorológico. Revisa la conexión e inténtalo de nuevo.",
+  "The weather service could not complete this request ({status}). The map is still available.":
+    "El servicio meteorológico no pudo completar esta solicitud ({status}). El mapa sigue disponible.",
+  "Sky cover unavailable": "Nubosidad no disponible",
+  "Clear sky": "Cielo despejado",
+  "Mostly clear": "Mayormente despejado",
+  "Partly cloudy": "Parcialmente nublado",
+  "Mostly cloudy": "Mayormente nublado",
+  Overcast: "Cielo cubierto",
+  "blowing dust": "polvo levantado por el viento",
+  "blowing sand": "arena levantada por el viento",
+  "blowing snow": "nieve levantada por el viento",
+  drizzle: "llovizna",
+  fog: "niebla",
+  "freezing drizzle": "llovizna helada",
+  "freezing fog": "niebla helada",
+  "freezing rain": "lluvia helada",
+  "freezing spray": "rocío marino helado",
+  frost: "escarcha",
+  hail: "granizo",
+  haze: "bruma",
+  "ice crystals": "cristales de hielo",
+  "ice fog": "niebla de hielo",
+  rain: "lluvia",
+  "rain showers": "chubascos",
+  sleet: "aguanieve",
+  smoke: "humo",
+  snow: "nieve",
+  "snow showers": "chubascos de nieve",
+  thunderstorms: "tormentas eléctricas",
+  "volcanic ash": "ceniza volcánica",
+  "water spouts": "trombas marinas",
+  "very light {weather}": "{weather} de intensidad muy ligera",
+  "light {weather}": "{weather} de intensidad ligera",
+  "heavy {weather}": "{weather} de intensidad fuerte",
+  "areas of {weather}": "{weather} en algunas áreas",
+  "brief {weather}": "{weather} de corta duración",
+  "chance of {weather}": "posibilidad de {weather}",
+  "few {weather}": "{weather} en pocos lugares",
+  "frequent {weather}": "{weather} con frecuencia",
+  "intermittent {weather}": "{weather} a ratos",
+  "isolated {weather}": "{weather} en puntos aislados",
+  "{weather} likely": "alta probabilidad de {weather}",
+  "numerous {weather}": "{weather} en muchos lugares",
+  "occasional {weather}": "{weather} de vez en cuando",
+  "patchy {weather}": "{weather} en algunos puntos",
+  "periods of {weather}": "{weather} por momentos",
+  "scattered {weather}": "{weather} en algunas zonas",
+  "slight chance of {weather}": "ligera posibilidad de {weather}",
+  "widespread {weather}": "{weather} en gran parte de la zona",
+  "{first} and {second}": "{first} y {second}",
+  "Mainly clear": "Mayormente despejado",
+  Fog: "Niebla",
+  "Depositing rime fog": "Niebla con depósito de escarcha",
+  "Light drizzle": "Llovizna ligera",
+  Drizzle: "Llovizna",
+  "Dense drizzle": "Llovizna densa",
+  "Light freezing drizzle": "Llovizna helada ligera",
+  "Dense freezing drizzle": "Llovizna helada densa",
+  "Light rain": "Lluvia ligera",
+  Rain: "Lluvia",
+  "Heavy rain": "Lluvia fuerte",
+  "Light freezing rain": "Lluvia helada ligera",
+  "Heavy freezing rain": "Lluvia helada fuerte",
+  "Light snow": "Nevada ligera",
+  Snow: "Nevada",
+  "Heavy snow": "Nevada fuerte",
+  "Snow grains": "Granos de nieve",
+  "Rain showers": "Chubascos",
+  "Violent rain showers": "Chubascos violentos",
+  "Snow showers": "Chubascos de nieve",
+  "Heavy snow showers": "Chubascos de nieve fuertes",
+  Thunderstorm: "Tormenta eléctrica",
+  "Thunderstorm with hail": "Tormenta eléctrica con granizo",
+  "Weather code unavailable": "Código meteorológico no disponible",
+  "Weather code {code}": "Código meteorológico {code}",
+
+  // Loading bar
+  "Loading…": "Cargando…",
 };

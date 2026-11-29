@@ -16,6 +16,7 @@ import { OrbitControls, Line, Html } from "@react-three/drei";
 import { headFor } from "@/lib/seo";
 import { Figure } from "@/components/figure";
 import { VERIFIED_PHOTOS } from "@/lib/verified-photos";
+import { msg, useLang, useT, type Vars } from "@/lib/i18n";
 
 export const Route = createFileRoute("/tools/earth-motion")({
   component: EarthMotion,
@@ -32,12 +33,20 @@ const PRESETS = Object.values(CITIES);
 const button =
   "min-h-11 rounded-full border border-white/15 px-4 py-2 text-sm hover:bg-white/10 disabled:opacity-40";
 const field = "mt-1 h-11 w-full rounded-xl border border-white/15 bg-basalt px-3 text-chalk";
-function utcLabel(value: number | null) {
-  if (value === null) return "No crossing";
+type Translate = (text: string, vars?: Vars) => string;
+/** A notice for the status line, translated when shown. */
+type Notice = { text: string; fields?: string[] };
+function utcLabel(value: number | null, t: Translate) {
+  if (value === null) return t("No crossing");
   const offset = Math.floor(value / 24);
-  return `${fmtClock(value)}${offset ? ` (${offset > 0 ? "+" : ""}${offset} day)` : ""}`;
+  if (!offset) return fmtClock(value);
+  return t("{clock} ({offset} day)", {
+    clock: fmtClock(value),
+    offset: `${offset > 0 ? "+" : ""}${offset}`,
+  });
 }
 function EarthMotion() {
+  const t = useT();
   const [date, setDate] = useState("2026-06-21");
   const [a, setA] = useState<Site>({ ...CITIES.newYork });
   const [b, setB] = useState<Site | null>({ ...CITIES.sydney });
@@ -46,13 +55,13 @@ function EarthMotion() {
   const [equationOn, setEquationOn] = useState(true);
   const [refraction, setRefraction] = useState(false);
   const [projector, setProjector] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<Notice | null>(null);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const ignored: string[] = [];
     if (q.has("date")) {
       if (validSolarDate(q.get("date")!)) setDate(q.get("date")!);
-      else ignored.push("date");
+      else ignored.push(msg("date"));
     }
     const read = (key: string): Site | null => {
       const raw = q.get(key)?.split(",");
@@ -62,7 +71,7 @@ function EarthMotion() {
         Number.isFinite(lon) &&
         Math.abs(lat) <= 90 &&
         Math.abs(lon) <= 180
-        ? { name: `Place ${key.toUpperCase()}`, lat, lon }
+        ? { name: key === "a" ? "Place A" : "Place B", lat, lon }
         : null;
     };
     const pa = read("a"),
@@ -70,22 +79,26 @@ function EarthMotion() {
     if (pa) setA(pa);
     if (pb) setB(pb);
     else if (q.get("b") === "off") setB(null);
-    if (q.has("a") && !pa) ignored.push("place A");
-    if (q.has("b") && !pb && q.get("b") !== "off") ignored.push("place B");
+    if (q.has("a") && !pa) ignored.push(msg("place A"));
+    if (q.has("b") && !pb && q.get("b") !== "off") ignored.push(msg("place B"));
     if (q.get("tilt") === "0") setTilt(0);
-    else if (q.has("tilt") && q.get("tilt") !== "23.44") ignored.push("tilt");
+    else if (q.has("tilt") && q.get("tilt") !== "23.44") ignored.push(msg("tilt"));
     if (q.has("hour")) {
       const value = Number(q.get("hour"));
       if (q.get("hour")?.trim() && Number.isFinite(value) && value >= 0 && value < 24)
         setHour(value);
-      else ignored.push("UTC time");
+      else ignored.push(msg("UTC time"));
     }
     setRefraction(q.get("refraction") === "1");
     setEquationOn(q.get("eot") !== "0");
-    for (const key of ["refraction", "eot"])
-      if (q.has(key) && !["0", "1"].includes(q.get(key)!)) ignored.push(key);
+    const named = { refraction: msg("sunrise angle"), eot: msg("equation of time") };
+    for (const key of ["refraction", "eot"] as const)
+      if (q.has(key) && !["0", "1"].includes(q.get(key)!)) ignored.push(named[key]);
     if (ignored.length)
-      setNotice(`Invalid shared ${ignored.join(", ")}. Default values are shown for those fields.`);
+      setNotice({
+        text: msg("Invalid shared {fields}. Default values are shown for those fields."),
+        fields: ignored,
+      });
   }, []);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -130,9 +143,9 @@ function EarthMotion() {
     window.history.replaceState(null, "", url);
     try {
       await navigator.clipboard.writeText(url);
-      setNotice("Classroom link copied.");
+      setNotice({ text: msg("Classroom link copied.") });
     } catch {
-      setNotice("The address bar now contains your classroom link.");
+      setNotice({ text: msg("The address bar now contains your classroom link.") });
     }
   }
   function download() {
@@ -192,7 +205,9 @@ function EarthMotion() {
     link.download = `geolens-solar-${date}.csv`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNotice("Calculations prepared for download, including the selected UTC time.");
+    setNotice({
+      text: msg("Calculations prepared for download, including the selected UTC time."),
+    });
   }
   return (
     <main
@@ -201,38 +216,39 @@ function EarthMotion() {
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl">{"Earth-motion calculator"}</h1>
+          <h1 className="font-display text-4xl">{t("Earth-motion calculator")}</h1>
         </div>
         <button className={button} aria-pressed={projector} onClick={() => setProjector((v) => !v)}>
-          {projector ? "Projector on" : "Projector off"}
+          {projector ? t("Projector on") : t("Projector off")}
         </button>
       </div>
       <p className="mt-4 max-w-3xl text-mist">
-        {
-          "Move through the year, compare two latitudes, then change the time of day. The readings and the lit half of the globe come from the same solar geometry."
-        }
+        {t(
+          "Move through the year, compare two latitudes, then change the time of day. The readings and the lit half of the globe come from the same solar geometry.",
+        )}
       </p>
       <div className="mt-5 flex flex-wrap gap-2">
         <button className={button} onClick={share}>
-          {"Share this setup"}
+          {t("Share this setup")}
         </button>
         <button className={button} onClick={download} disabled={!outA}>
-          {"Download calculations (CSV)"}
+          {t("Download calculations (CSV)")}
         </button>
         <Link to="/lab/$slug" params={{ slug: "seasons" }} className={button}>
-          {"Open the seasons lab →"}
+          {t("Open the seasons lab →")}
         </Link>
       </div>
       <p role="status" className="mt-2 text-sm text-glacier">
-        {notice}
+        {notice &&
+          t(notice.text, { fields: (notice.fields ?? []).map((field) => t(field)).join(", ") })}
       </p>
       <div className="mt-6 grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <section
-          aria-label={"Calculation parameters"}
+          aria-label={t("Calculation parameters")}
           className="rounded-2xl border border-white/10 bg-white/[.025] p-5"
         >
           <label className="block text-sm text-mist">
-            {"Date (UTC)"}
+            {t("Date (UTC)")}
             <input
               type="date"
               min="1901-01-01"
@@ -244,13 +260,11 @@ function EarthMotion() {
           </label>
           {!parsed && (
             <p role="alert" className="mt-2 text-sandstone">
-              {"Choose a valid date between 1901 and 2099."}
+              {t("Choose a valid date between 1901 and 2099.")}
             </p>
           )}
           <label className="mt-4 block text-sm text-mist">
-            {"Day "}
-            {doy} {"of "}
-            {daysInYear(year)} · {year}
+            {t("Day {day} of {days} · {year}", { day: doy, days: daysInYear(year), year })}
             <input
               type="range"
               min="1"
@@ -262,50 +276,52 @@ function EarthMotion() {
             />
           </label>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            {[
-              ["March", 3, 20],
-              ["June", 6, 21],
-              ["September", 9, 22],
-              ["December", 12, 21],
-            ].map(([name, month, day]) => (
+            {(
+              [
+                [msg("March"), 3, 20],
+                [msg("June"), 6, 21],
+                [msg("September"), 9, 22],
+                [msg("December"), 12, 21],
+              ] as const
+            ).map(([name, month, day]) => (
               <button
                 key={name}
                 className={button}
                 onClick={() => setDate(`${year}-${String(month).padStart(2, "0")}-${day}`)}
               >
-                {name}
+                {t(name)}
               </button>
             ))}
           </div>
           <p className="mt-2 text-xs leading-5 text-mist">
-            {
-              "These dates provide seasonal reference points. The exact equinox and solstice times vary by year."
-            }
+            {t(
+              "These dates provide seasonal reference points. The exact equinox and solstice times vary by year.",
+            )}
           </p>
-          <SiteFields label={"Place A"} site={a} set={setA} />
+          <SiteFields letter="A" site={a} set={setA} />
           {b ? (
             <>
-              <SiteFields label={"Place B"} site={b} set={setB} />
+              <SiteFields letter="B" site={b} set={setB} />
               <button className={`${button} mt-3`} onClick={() => setB(null)}>
-                {"Remove comparison"}
+                {t("Remove comparison")}
               </button>
             </>
           ) : (
             <button className={`${button} mt-4`} onClick={() => setB({ ...CITIES.sydney })}>
-              {"Compare a second place"}
+              {t("Compare a second place")}
             </button>
           )}
           <fieldset className="mt-6">
-            <legend className="text-sm text-mist">{"Axial tilt"}</legend>
+            <legend className="text-sm text-mist">{t("Axial tilt")}</legend>
             <div className="mt-2 flex gap-2">
-              {[23.44, 0].map((t) => (
+              {[23.44, 0].map((value) => (
                 <button
-                  key={t}
-                  aria-pressed={tilt === t}
-                  className={`${button} ${tilt === t ? "bg-glacier/15 text-glacier" : ""}`}
-                  onClick={() => setTilt(t)}
+                  key={value}
+                  aria-pressed={tilt === value}
+                  className={`${button} ${tilt === value ? "bg-glacier/15 text-glacier" : ""}`}
+                  onClick={() => setTilt(value)}
                 >
-                  {t}°{t === 0 ? " (experiment)" : ""}
+                  {value === 0 ? t("0° (experiment)") : `${value}°`}
                 </button>
               ))}
             </div>
@@ -316,7 +332,7 @@ function EarthMotion() {
               checked={equationOn}
               onChange={(e) => setEquationOn(e.target.checked)}
             />
-            {"Include equation of time"}
+            {t("Include equation of time")}
           </label>
           <label className="mt-2 flex min-h-11 items-center gap-3 text-sm">
             <input
@@ -324,15 +340,15 @@ function EarthMotion() {
               checked={refraction}
               onChange={(e) => setRefraction(e.target.checked)}
             />
-            {"Use the conventional sunrise angle (−0.833°)"}
+            {t("Use the conventional sunrise angle (−0.833°)")}
           </label>
           <p className="mt-2 text-xs leading-5 text-mist">
-            {
-              "By default, sunrise occurs when the Sun’s center crosses a level horizon. The −0.833° option accounts approximately for atmospheric refraction and the Sun’s visible disc; the globe still shows the geometric day–night boundary."
-            }
+            {t(
+              "By default, sunrise occurs when the Sun’s center crosses a level horizon. The −0.833° option accounts approximately for atmospheric refraction and the Sun’s visible disc; the globe still shows the geometric day–night boundary.",
+            )}
           </p>
         </section>
-        <section aria-label={"Earth illumination and readings"} className="min-w-0">
+        <section aria-label={t("Earth illumination and readings")} className="min-w-0">
           {outA ? (
             <>
               <div className="overflow-hidden rounded-2xl border border-white/10 bg-void">
@@ -344,7 +360,7 @@ function EarthMotion() {
                     subLon={subLon}
                     site={a}
                     other={b}
-                    onPick={(lat, lon) => setA({ name: "Dropped point", lat, lon })}
+                    onPick={(lat, lon) => setA({ name: msg("Dropped point"), lat, lon })}
                   />
                   <div className="pointer-events-none absolute left-4 top-4 rounded-xl bg-basalt/85 px-3 py-2 text-sm">
                     <p className="font-mono text-glacier">
@@ -352,15 +368,15 @@ function EarthMotion() {
                       {date}
                     </p>
                     <p className="mt-1 text-mist">
-                      {"Subsolar latitude "}
-                      {((outA.declination * 180) / Math.PI).toFixed(2)}°
+                      {t("Subsolar latitude {lat}°", {
+                        lat: ((outA.declination * 180) / Math.PI).toFixed(2),
+                      })}
                     </p>
                   </div>
                 </div>
                 <div className="border-t border-white/10 p-4">
                   <label className="block text-sm">
-                    {"Time of day: "}
-                    {fmtClock(hour)} {"UTC"}
+                    {t("Time of day: {clock} UTC", { clock: fmtClock(hour) })}
                     <input
                       className="mt-2 min-h-8 w-full accent-glacier"
                       type="range"
@@ -372,26 +388,27 @@ function EarthMotion() {
                     />
                   </label>
                   <p className="mt-2 text-sm leading-6 text-mist">
-                    Drag to rotate the globe. Use Ctrl + scroll or pinch to zoom, and click Earth to
-                    move place A.
+                    {t(
+                      "Drag to rotate the globe. Use Ctrl + scroll or pinch to zoom, and click Earth to move place A.",
+                    )}
                   </p>
                   <ul
                     className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm"
-                    aria-label="Globe legend"
+                    aria-label={t("Globe legend")}
                   >
                     <li className="flex items-center gap-2">
                       <span className="size-2 rounded-full bg-glacier" aria-hidden="true" />
-                      Place A
+                      {t("Place A")}
                     </li>
                     {b && (
                       <li className="flex items-center gap-2">
                         <span className="size-2 rounded-full bg-sandstone" aria-hidden="true" />
-                        Place B
+                        {t("Place B")}
                       </li>
                     )}
                     <li className="flex items-center gap-2">
                       <span className="h-px w-4 bg-chalk" aria-hidden="true" />
-                      Day–night boundary
+                      {t("Day–night boundary")}
                     </li>
                   </ul>
                 </div>
@@ -414,54 +431,55 @@ function EarthMotion() {
               </div>
               {outB && (
                 <p className="mt-4 rounded-xl border border-glacier/20 bg-glacier/5 p-4 text-sm">
-                  {"Difference (A − B): daylight "}
-                  {outA.polar === "horizon" || outB.polar === "horizon"
-                    ? "undefined"
-                    : `${(outA.hours - outB.hours).toFixed(2)} h`}{" "}
-                  {"; noon solar altitude "}
-                  {(outA.noonAltitude - outB.noonAltitude).toFixed(1)}
-                  {
-                    "°. Longitude changes the UTC time of noon; latitude and declination control the daylight span."
-                  }
+                  {t(
+                    "Difference (A − B): daylight {daylight}; noon solar altitude {altitude}°. Longitude changes the UTC time of noon; latitude and declination control the daylight span.",
+                    {
+                      daylight:
+                        outA.polar === "horizon" || outB.polar === "horizon"
+                          ? t("undefined")
+                          : `${(outA.hours - outB.hours).toFixed(2)} h`,
+                      altitude: (outA.noonAltitude - outB.noonAltitude).toFixed(1),
+                    },
+                  )}
                 </p>
               )}
               <YearChart year={year} day={doy} a={a} b={b} tilt={tilt} refraction={refraction} />
             </>
           ) : (
             <div className="flex min-h-96 items-center justify-center rounded-2xl border border-white/10 p-8 text-mist">
-              {"Choose a valid date to calculate illumination."}
+              {t("Choose a valid date to calculate illumination.")}
             </div>
           )}
         </section>
       </div>
       <section className="mt-8 grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-white/10 p-6">
-          <h2 className="font-display text-2xl">{"Read the geometry"}</h2>
+          <h2 className="font-display text-2xl">{t("Read the geometry")}</h2>
           <p className="mt-3 leading-7 text-mist">
-            <span className="formula">{"Noon altitude = 90° − |latitude − declination|."}</span>{" "}
-            {
-              "Negative altitude means the Sun remains below the horizon at noon. At 0° tilt, almost every latitude gets twelve hours of geometric daylight; at the poles the Sun circles along the horizon."
-            }
+            <span className="formula">{t("Noon altitude = 90° − |latitude − declination|.")}</span>{" "}
+            {t(
+              "Negative altitude means the Sun remains below the horizon at noon. At 0° tilt, almost every latitude gets twelve hours of geometric daylight; at the poles the Sun circles along the horizon.",
+            )}
           </p>
           <p className="mt-3 leading-7 text-mist">
             <span className="formula">
-              {"Solar noon in UTC = 12 h − longitude/15 − equation of time/60."}
+              {t("Solar noon in UTC = 12 h − longitude/15 − equation of time/60.")}
             </span>{" "}
-            {
-              "Positive equation of time means the apparent Sun is ahead of mean solar time. All event times here are UTC, with day offsets shown; civil time zones and daylight saving are not applied."
-            }
+            {t(
+              "Positive equation of time means the apparent Sun is ahead of mean solar time. All event times here are UTC, with day offsets shown; civil time zones and daylight saving are not applied.",
+            )}
           </p>
           <p className="mt-3 text-sm leading-6 text-mist">
-            {
-              "Calculations cover 1901–2099 and use daily declination at 12:00 UTC. Local hills, observer height and weather are not included. "
-            }
+            {t(
+              "Calculations cover 1901–2099 and use daily declination at 12:00 UTC. Local hills, observer height and weather are not included. ",
+            )}
             <a
               href="https://gml.noaa.gov/grad/solcalc/calcdetails.html"
               target="_blank"
               rel="noreferrer"
               className="text-ice underline"
             >
-              {"Read the NOAA / Meeus method"}
+              {t("Read the NOAA / Meeus method")}
             </a>
             .{" "}
             <Link
@@ -469,7 +487,7 @@ function EarthMotion() {
               params={{ slug: "solar-altitude" }}
               className="text-ice underline"
             >
-              {"Explore solar altitude →"}
+              {t("Explore solar altitude →")}
             </Link>
           </p>
         </div>
@@ -481,14 +499,23 @@ function EarthMotion() {
     </main>
   );
 }
-function SiteFields({ label, site, set }: { label: string; site: Site; set: (s: Site) => void }) {
+function SiteFields({
+  letter,
+  site,
+  set,
+}: {
+  letter: "A" | "B";
+  site: Site;
+  set: (s: Site) => void;
+}) {
+  const t = useT();
   return (
     <fieldset className="mt-5 grid grid-cols-2 gap-3">
-      <legend className={`text-sm ${label === "Place A" ? "text-glacier" : "text-sandstone"}`}>
-        {label} · {site.name}
+      <legend className={`text-sm ${letter === "A" ? "text-glacier" : "text-sandstone"}`}>
+        {letter === "A" ? t("Place A") : t("Place B")} · {t(site.name)}
       </legend>
       <label className="col-span-2 text-sm text-mist">
-        {"Preset"}
+        {t("Preset")}
         <select
           className={field}
           value={PRESETS.find((p) => p.lat === site.lat && p.lon === site.lon)?.name ?? ""}
@@ -498,18 +525,18 @@ function SiteFields({ label, site, set }: { label: string; site: Site; set: (s: 
           }}
         >
           <option value="" disabled>
-            {"Custom point"}
+            {t("Custom point")}
           </option>
           {PRESETS.map((p) => (
             <option key={p.name} value={p.name}>
-              {p.name}
+              {t(p.name)}
             </option>
           ))}
         </select>
       </label>
       {(["lat", "lon"] as const).map((k) => (
         <label key={k} className="text-sm text-mist">
-          {k === "lat" ? "Latitude °N" : "Longitude °E"}
+          {k === "lat" ? t("Latitude °N") : t("Longitude °E")}
           <input
             type="number"
             min={k === "lat" ? -90 : -180}
@@ -522,7 +549,7 @@ function SiteFields({ label, site, set }: { label: string; site: Site; set: (s: 
               if (Number.isFinite(n))
                 set({
                   ...site,
-                  name: "Custom point",
+                  name: msg("Custom point"),
                   [k]: Math.max(k === "lat" ? -90 : -180, Math.min(k === "lat" ? 90 : 180, n)),
                 });
             }}
@@ -543,32 +570,34 @@ function OutCard({
   out: ReturnType<typeof solarReading>;
   altitude: number;
 }) {
+  const t = useT();
+  const lang = useLang();
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[.025] p-5">
       <p className={`font-mono text-xs ${label === "A" ? "text-glacier" : "text-sandstone"}`}>
-        {label} · {fmtLatLon(site.lat, site.lon)}
+        {label} · {fmtLatLon(site.lat, site.lon, 2, lang)}
       </p>
-      <h2 className="mt-2 font-display text-2xl">{site.name}</h2>
+      <h2 className="mt-2 font-display text-2xl">{t(site.name)}</h2>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
         <div>
           <p className="font-mono text-3xl">
             {out.polar === "horizon" ? "—" : out.hours.toFixed(2)}
             <span className="text-base text-mist"> {"h"}</span>
           </p>
-          <p className="mt-1 text-sm text-mist">{"Daylight"}</p>
+          <p className="mt-1 text-sm text-mist">{t("Daylight")}</p>
         </div>
         <div>
           <p className="font-mono text-3xl">{altitude.toFixed(1)}°</p>
-          <p className="mt-1 text-sm text-mist">{"Sun altitude now"}</p>
+          <p className="mt-1 text-sm text-mist">{t("Sun altitude now")}</p>
         </div>
       </div>
       <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
         {[
-          ["Noon altitude", `${out.noonAltitude.toFixed(1)}°`],
-          ["Solar noon (UTC)", utcLabel(out.noonUTC)],
-          ["Sunrise (UTC)", utcLabel(out.sunriseUTC)],
-          ["Sunset (UTC)", utcLabel(out.sunsetUTC)],
-          ["Equation of time", `${out.equationOfTime.toFixed(2)} min`],
+          [t("Noon altitude"), `${out.noonAltitude.toFixed(1)}°`],
+          [t("Solar noon (UTC)"), utcLabel(out.noonUTC, t)],
+          [t("Sunrise (UTC)"), utcLabel(out.sunriseUTC, t)],
+          [t("Sunset (UTC)"), utcLabel(out.sunsetUTC, t)],
+          [t("Equation of time"), `${out.equationOfTime.toFixed(2)} min`],
         ].map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="text-mist">{k}</dt>
@@ -579,8 +608,10 @@ function OutCard({
       {out.polar !== "none" && (
         <p className="mt-3 text-sm text-glacier">
           {out.polar === "horizon"
-            ? "Sun on the geometric horizon all day; no ordinary sunrise or sunset."
-            : `Polar ${out.polar}: no sunrise or sunset on this modeled day.`}
+            ? t("Sun on the geometric horizon all day; no ordinary sunrise or sunset.")
+            : out.polar === "day"
+              ? t("Polar day: no sunrise or sunset on this modeled day.")
+              : t("Polar night: no sunrise or sunset on this modeled day.")}
         </p>
       )}
     </div>
@@ -690,6 +721,7 @@ function YearChart({
   tilt: number;
   refraction: boolean;
 }) {
+  const t = useT();
   const n = daysInYear(year);
   const paths = useMemo(
     () =>
@@ -719,14 +751,19 @@ function YearChart({
   );
   return (
     <div className="mt-5 rounded-2xl border border-white/10 p-4">
-      <h2 className="text-sm text-mist">
-        {"Daylight during "}
-        {year} {"(hours)"}
-      </h2>
+      <h2 className="text-sm text-mist">{t("Daylight during {year} (hours)", { year })}</h2>
       <svg
         viewBox="0 0 600 182"
         role="img"
-        aria-label={`Annual daylight curve for ${a.name}${b ? ` and ${b.name}` : ""}; selected day ${day}`}
+        aria-label={
+          b
+            ? t("Annual daylight curve for {a} and {b}; selected day {day}", {
+                a: t(a.name),
+                b: t(b.name),
+                day,
+              })
+            : t("Annual daylight curve for {a}; selected day {day}", { a: t(a.name), day })
+        }
         className="mt-3 w-full"
       >
         {[0, 6, 12, 18, 24].map((h) => (
@@ -758,38 +795,39 @@ function YearChart({
           strokeDasharray="4 4"
         />
         <text x="40" y="177" fill="#9daead" fontSize="12">
-          {"Jan"}
+          {t("Jan")}
         </text>
         <text x="302" y="177" fill="#9daead" fontSize="12">
-          {"Jul"}
+          {t("Jul")}
         </text>
         <text x="557" y="177" fill="#9daead" fontSize="12">
-          {"Dec"}
+          {t("Dec")}
         </text>
       </svg>
       <ul
         className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm"
-        aria-label="Annual daylight chart legend"
+        aria-label={t("Annual daylight chart legend")}
       >
         <li className="flex items-center gap-2">
           <span className="h-0.5 w-4 bg-glacier" aria-hidden="true" />
-          A: {a.name}
+          A: {t(a.name)}
         </li>
         {b && (
           <li className="flex items-center gap-2">
             <span className="h-0.5 w-4 bg-sandstone" aria-hidden="true" />
-            B: {b.name}
+            B: {t(b.name)}
           </li>
         )}
         <li className="flex items-center gap-2">
           <span className="h-4 border-l border-dashed border-chalk" aria-hidden="true" />
-          Selected date
+          {t("Selected date")}
         </li>
       </ul>
       {tilt === 0 && (Math.abs(a.lat) === 90 || (b && Math.abs(b.lat) === 90)) && (
         <p className="mt-3 text-sm text-mist">
-          At a pole with zero axial tilt, the Sun remains on the geometric horizon, so a daylight
-          duration is undefined.
+          {t(
+            "At a pole with zero axial tilt, the Sun remains on the geometric horizon, so a daylight duration is undefined.",
+          )}
         </p>
       )}
     </div>

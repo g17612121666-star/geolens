@@ -4,7 +4,12 @@
  * forecast grid (api.weather.gov, public domain); everywhere else, and any US place the NWS
  * cannot serve at the moment, uses Open-Meteo's free API, which allows non-commercial use.
  */
+import { msg, translate, type Vars } from "./i18n.ts";
+
 export type WeatherSource = "nws" | "open-meteo";
+/** Puts English text into the reader's language: the page's t(), or English by default. */
+type Translate = (text: string, vars?: Vars) => string;
+const english: Translate = (text, vars) => translate("en", text, vars);
 export type WeatherPoint = { lat: number; lon: number; name: string };
 export type WeatherHour = {
   time: string;
@@ -30,7 +35,9 @@ export type WeatherReading = {
   humidity: number | null;
   visibility: number | null;
   code: number | null;
-  /** The conditions in words, such as "Partly cloudy" or "Chance of light rain showers". */
+  /** The NWS grid's weather conditions for the hour, kept to word them in the reader's language. */
+  conditions?: unknown;
+  /** The conditions in English words, such as "Partly cloudy" or "Chance of light rain showers". */
   summary: string;
 };
 export type WeatherResult = {
@@ -41,12 +48,15 @@ export type WeatherResult = {
   grid: { lat: number; lon: number; elevation: number | null };
   url: string;
 };
+/** A problem to show the reader: English text for t(), with any values it names. */
 export class WeatherError extends Error {
   retryAt: number;
-  constructor(message: string, retryAt = 0) {
+  vars?: Vars;
+  constructor(message: string, retryAt = 0, vars?: Vars) {
     super(message);
     this.name = "WeatherError";
     this.retryAt = retryAt;
+    this.vars = vars;
   }
 }
 
@@ -73,7 +83,7 @@ function checkPoint(point: Pick<WeatherPoint, "lat" | "lon">) {
     Math.abs(point.lat) > 90 ||
     Math.abs(point.lon) > 180
   )
-    throw new WeatherError("Choose a valid latitude and longitude.");
+    throw new WeatherError(msg("Choose a valid latitude and longitude."));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -103,15 +113,16 @@ export function parseWeather(payload: unknown, url: string, fetchedAt = Date.now
   const c = json?.current,
     h = json?.hourly;
   if (!c || !timestamp(c.time) || !h || !Array.isArray(h.time) || h.time.length === 0)
-    throw new WeatherError("The weather response was incomplete. Please try again.");
+    throw new WeatherError(msg("The weather response was incomplete. Please try again."));
   if (
     json?.current_units?.temperature_2m !== "°C" ||
     json?.current_units?.wind_speed_10m !== "m/s" ||
     json?.hourly_units?.precipitation !== "mm"
   )
-    throw new WeatherError("The weather response used unexpected units.");
+    throw new WeatherError(msg("The weather response used unexpected units."));
   const hours: WeatherHour[] = h.time.slice(0, 72).map((time: unknown, i: number) => {
-    if (!timestamp(time)) throw new WeatherError("The forecast contained an invalid timestamp.");
+    if (!timestamp(time))
+      throw new WeatherError(msg("The forecast contained an invalid timestamp."));
     return {
       time: time as string,
       temperature: numeric(h.temperature_2m?.[i]),
@@ -124,7 +135,7 @@ export function parseWeather(payload: unknown, url: string, fetchedAt = Date.now
   const gridLat = numeric(json?.latitude),
     gridLon = numeric(json?.longitude);
   if (gridLat === null || gridLon === null)
-    throw new WeatherError("The model grid location was missing.");
+    throw new WeatherError(msg("The model grid location was missing."));
   const code = numeric(c.weather_code);
   return {
     source: "open-meteo",
@@ -182,7 +193,9 @@ export function nwsGridUrl(payload: unknown): string {
   const url = (payload as { properties?: { forecastGridData?: unknown } } | null)?.properties
     ?.forecastGridData;
   if (typeof url !== "string" || !url.startsWith("https://api.weather.gov/gridpoints/"))
-    throw new WeatherError("The National Weather Service has no forecast grid for this place.");
+    throw new WeatherError(
+      msg("The National Weather Service has no forecast grid for this place."),
+    );
   return url;
 }
 
@@ -219,7 +232,7 @@ function byHour<T>(layer: Layer | undefined, read: (value: unknown, hours: numbe
  */
 function numericLayer(layer: Layer | undefined, uom: string, scale = 1, total = false) {
   if (layer?.values?.length && layer.uom !== uom)
-    throw new WeatherError("The weather response used unexpected units.");
+    throw new WeatherError(msg("The weather response used unexpected units."));
   return byHour(layer, (value, hours) => {
     const v = numeric(value);
     return v === null ? null : (total ? v / hours : v) * scale;
@@ -228,38 +241,98 @@ function numericLayer(layer: Layer | undefined, uom: string, scale = 1, total = 
 
 const SKY = (cover: number | null) =>
   cover === null
-    ? "Sky cover unavailable"
+    ? msg("Sky cover unavailable")
     : cover < 12.5
-      ? "Clear sky"
+      ? msg("Clear sky")
       : cover < 37.5
-        ? "Mostly clear"
+        ? msg("Mostly clear")
         : cover < 62.5
-          ? "Partly cloudy"
+          ? msg("Partly cloudy")
           : cover < 87.5
-            ? "Mostly cloudy"
-            : "Overcast";
+            ? msg("Mostly cloudy")
+            : msg("Overcast");
 
 type Condition = { coverage?: unknown; weather?: unknown; intensity?: unknown };
 
-/** The NWS grid's weather words, such as "Chance of light rain showers", or else the sky cover. */
-export function nwsSummary(conditions: unknown, cover: number | null): string {
+/** The NWS grid's weather types in words; any other type reads as its name. */
+const NWS_WEATHER: Record<string, string> = {
+  blowing_dust: msg("blowing dust"),
+  blowing_sand: msg("blowing sand"),
+  blowing_snow: msg("blowing snow"),
+  drizzle: msg("drizzle"),
+  fog: msg("fog"),
+  fog_mist: msg("fog"),
+  freezing_drizzle: msg("freezing drizzle"),
+  freezing_fog: msg("freezing fog"),
+  freezing_rain: msg("freezing rain"),
+  freezing_spray: msg("freezing spray"),
+  frost: msg("frost"),
+  hail: msg("hail"),
+  haze: msg("haze"),
+  ice_crystals: msg("ice crystals"),
+  ice_fog: msg("ice fog"),
+  rain: msg("rain"),
+  rain_showers: msg("rain showers"),
+  sleet: msg("sleet"),
+  smoke: msg("smoke"),
+  snow: msg("snow"),
+  snow_showers: msg("snow showers"),
+  thunderstorms: msg("thunderstorms"),
+  volcanic_ash: msg("volcanic ash"),
+  water_spouts: msg("water spouts"),
+};
+/** Intensities other than moderate, which goes unsaid. */
+const NWS_INTENSITY: Record<string, string> = {
+  very_light: msg("very light {weather}"),
+  light: msg("light {weather}"),
+  heavy: msg("heavy {weather}"),
+};
+/** How likely or widespread the weather is; definite goes unsaid. */
+const NWS_COVERAGE: Record<string, string> = {
+  areas: msg("areas of {weather}"),
+  brief: msg("brief {weather}"),
+  chance: msg("chance of {weather}"),
+  few: msg("few {weather}"),
+  frequent: msg("frequent {weather}"),
+  intermittent: msg("intermittent {weather}"),
+  isolated: msg("isolated {weather}"),
+  likely: msg("{weather} likely"),
+  numerous: msg("numerous {weather}"),
+  occasional: msg("occasional {weather}"),
+  patchy: msg("patchy {weather}"),
+  periods: msg("periods of {weather}"),
+  scattered: msg("scattered {weather}"),
+  slight_chance: msg("slight chance of {weather}"),
+  widespread: msg("widespread {weather}"),
+};
+const words = (code: string) => code.replaceAll("_", " ");
+
+/**
+ * The NWS grid's weather words, such as "Chance of light rain showers", or else the sky cover;
+ * in English unless the page passes its translator.
+ */
+export function nwsSummary(conditions: unknown, cover: number | null, tr = english): string {
   const phrases = (Array.isArray(conditions) ? (conditions as Condition[]) : []).flatMap((c) => {
     if (typeof c?.weather !== "string") return [];
-    const kind = c.weather === "fog_mist" ? "fog" : c.weather.replaceAll("_", " ");
-    const strength =
-      typeof c.intensity === "string" && c.intensity !== "moderate"
-        ? c.intensity.replaceAll("_", " ") + " "
-        : "";
-    const what = strength + kind;
-    if (c.coverage === "chance") return [`chance of ${what}`];
-    if (c.coverage === "slight_chance") return [`slight chance of ${what}`];
-    if (c.coverage === "likely") return [`${what} likely`];
-    if (typeof c.coverage === "string" && c.coverage !== "definite")
-      return [`${c.coverage.replaceAll("_", " ")} ${what}`];
-    return [what];
+    const kind = c.weather in NWS_WEATHER ? tr(NWS_WEATHER[c.weather]) : words(c.weather);
+    const intensity = typeof c.intensity === "string" ? c.intensity : "moderate";
+    const what =
+      intensity === "moderate"
+        ? kind
+        : intensity in NWS_INTENSITY
+          ? tr(NWS_INTENSITY[intensity], { weather: kind })
+          : `${words(intensity)} ${kind}`;
+    const coverage = typeof c.coverage === "string" ? c.coverage : "definite";
+    if (coverage === "definite") return [what];
+    return [
+      coverage in NWS_COVERAGE
+        ? tr(NWS_COVERAGE[coverage], { weather: what })
+        : `${words(coverage)} ${what}`,
+    ];
   });
-  if (phrases.length === 0) return SKY(cover);
-  const text = [...new Set(phrases)].slice(0, 2).join(" and ");
+  if (phrases.length === 0) return tr(SKY(cover));
+  const [first, second] = [...new Set(phrases)];
+  const text = second ? tr("{first} and {second}", { first, second }) : first;
   return text[0].toUpperCase() + text.slice(1);
 }
 
@@ -277,7 +350,7 @@ export function parseNwsGrid(
   const json = payload as Record<string, any> | null;
   const p = json?.properties;
   if (!p || typeof p !== "object")
-    throw new WeatherError("The weather response was incomplete. Please try again.");
+    throw new WeatherError(msg("The weather response was incomplete. Please try again."));
   const temperature = numericLayer(p.temperature, "wmoUnit:degC"),
     apparent = numericLayer(p.apparentTemperature, "wmoUnit:degC"),
     humidity = numericLayer(p.relativeHumidity, "wmoUnit:percent"),
@@ -290,7 +363,7 @@ export function parseNwsGrid(
     weather = byHour(p.weather, (value) => (Array.isArray(value) ? value : null));
   const start = Math.floor(now / HOUR) * HOUR;
   if (!temperature.has(start))
-    throw new WeatherError("The National Weather Service forecast does not cover this hour.");
+    throw new WeatherError(msg("The National Weather Service forecast does not cover this hour."));
   const at = (layer: Map<number, number>, t: number) => layer.get(t) ?? null;
   const hours: WeatherHour[] = Array.from({ length: 72 }, (_, i) => {
     const t = start + i * HOUR;
@@ -312,7 +385,7 @@ export function parseNwsGrid(
     (c): c is [number, number] =>
       Array.isArray(c) && numeric(c[0]) !== null && numeric(c[1]) !== null,
   );
-  if (corners.length < 3) throw new WeatherError("The model grid location was missing.");
+  if (corners.length < 3) throw new WeatherError(msg("The model grid location was missing."));
   const mean = (i: 0 | 1) => corners.reduce((sum, c) => sum + c[i], 0) / corners.length;
   return {
     source: "nws",
@@ -330,6 +403,7 @@ export function parseNwsGrid(
       humidity: at(humidity, start),
       visibility: at(visibility, start),
       code: null,
+      conditions: weather.get(start),
       summary: nwsSummary(weather.get(start), at(cloud, start)),
     },
     hours,
@@ -359,7 +433,7 @@ export function createWeatherClient(fetcher: typeof fetch = fetch, now = Date.no
   async function getJson(source: WeatherSource, url: string, signal?: AbortSignal, wait = 12_000) {
     if (now() < retryAt[source])
       throw new WeatherError(
-        "The weather service is rate-limited. Please wait before retrying.",
+        msg("The weather service is rate-limited. Please wait before retrying."),
         retryAt[source],
       );
     const timeout = AbortSignal.timeout(wait);
@@ -371,8 +445,8 @@ export function createWeatherClient(fetcher: typeof fetch = fetch, now = Date.no
       if (signal?.aborted) throw canceled();
       throw new WeatherError(
         timeout.aborted
-          ? "The weather request timed out. Please try again."
-          : "The weather service could not be reached. Check the connection and try again.",
+          ? msg("The weather request timed out. Please try again.")
+          : msg("The weather service could not be reached. Check the connection and try again."),
       );
     }
     if (response.status === 429) {
@@ -383,19 +457,23 @@ export function createWeatherClient(fetcher: typeof fetch = fetch, now = Date.no
         seconds ? now() + seconds * 1000 : header ? Date.parse(header) || 0 : 0,
       );
       throw new WeatherError(
-        "The weather service is rate-limited. Please wait before retrying.",
+        msg("The weather service is rate-limited. Please wait before retrying."),
         retryAt[source],
       );
     }
     if (!response.ok)
       throw new WeatherError(
-        `The weather service could not complete this request (${response.status}). The map is still available.`,
+        msg(
+          "The weather service could not complete this request ({status}). The map is still available.",
+        ),
+        0,
+        { status: response.status },
       );
     try {
       return (await response.json()) as unknown;
     } catch {
       if (signal?.aborted) throw canceled();
-      throw new WeatherError("The weather response was incomplete. Please try again.");
+      throw new WeatherError(msg("The weather response was incomplete. Please try again."));
     }
   }
 
@@ -431,8 +509,9 @@ export const fetchWeather = createWeatherClient();
 
 export const weatherNumber = (value: number | null | undefined, unit: string, digits = 1) =>
   value == null ? "—" : `${value.toFixed(digits)} ${unit}`;
-export function compass(deg: number) {
-  return [
+/** A 16-point compass direction; Spanish writes west as O (oeste). */
+export function compass(deg: number, lang: "en" | "es" = "en") {
+  const point = [
     "N",
     "NNE",
     "NE",
@@ -450,40 +529,51 @@ export function compass(deg: number) {
     "NW",
     "NNW",
   ][Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
+  return lang === "es" ? point.replaceAll("W", "O") : point;
 }
 const WMO: Record<number, string> = {
-  0: "Clear sky",
-  1: "Mainly clear",
-  2: "Partly cloudy",
-  3: "Overcast",
-  45: "Fog",
-  48: "Depositing rime fog",
-  51: "Light drizzle",
-  53: "Drizzle",
-  55: "Dense drizzle",
-  56: "Light freezing drizzle",
-  57: "Dense freezing drizzle",
-  61: "Light rain",
-  63: "Rain",
-  65: "Heavy rain",
-  66: "Light freezing rain",
-  67: "Heavy freezing rain",
-  71: "Light snow",
-  73: "Snow",
-  75: "Heavy snow",
-  77: "Snow grains",
-  80: "Rain showers",
-  81: "Rain showers",
-  82: "Violent rain showers",
-  85: "Snow showers",
-  86: "Heavy snow showers",
-  95: "Thunderstorm",
-  96: "Thunderstorm with hail",
-  99: "Thunderstorm with hail",
+  0: msg("Clear sky"),
+  1: msg("Mainly clear"),
+  2: msg("Partly cloudy"),
+  3: msg("Overcast"),
+  45: msg("Fog"),
+  48: msg("Depositing rime fog"),
+  51: msg("Light drizzle"),
+  53: msg("Drizzle"),
+  55: msg("Dense drizzle"),
+  56: msg("Light freezing drizzle"),
+  57: msg("Dense freezing drizzle"),
+  61: msg("Light rain"),
+  63: msg("Rain"),
+  65: msg("Heavy rain"),
+  66: msg("Light freezing rain"),
+  67: msg("Heavy freezing rain"),
+  71: msg("Light snow"),
+  73: msg("Snow"),
+  75: msg("Heavy snow"),
+  77: msg("Snow grains"),
+  80: msg("Rain showers"),
+  81: msg("Rain showers"),
+  82: msg("Violent rain showers"),
+  85: msg("Snow showers"),
+  86: msg("Heavy snow showers"),
+  95: msg("Thunderstorm"),
+  96: msg("Thunderstorm with hail"),
+  99: msg("Thunderstorm with hail"),
 };
-/** Words for an Open-Meteo (WMO) weather code. */
-export const weatherDescription = (code: number | null) =>
-  code === null ? "Weather code unavailable" : (WMO[code] ?? `Weather code ${code}`);
+/** Words for an Open-Meteo (WMO) weather code; in English unless the page passes its translator. */
+export const weatherDescription = (code: number | null, tr = english) =>
+  code === null
+    ? tr("Weather code unavailable")
+    : code in WMO
+      ? tr(WMO[code])
+      : tr("Weather code {code}", { code });
+
+/** A reading's conditions in words, in the language of the translator passed. */
+export const readingSummary = (source: WeatherSource, reading: WeatherReading, tr = english) =>
+  source === "nws"
+    ? nwsSummary(reading.conditions, reading.cloud, tr)
+    : weatherDescription(reading.code, tr);
 
 const CSV_SOURCE: Record<WeatherSource, string> = {
   nws: "# National Weather Service forecast grid (api.weather.gov); educational; not a warning service",

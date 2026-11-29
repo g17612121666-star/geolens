@@ -28,6 +28,7 @@ import {
   compass,
   fetchWeather,
   inNwsArea,
+  readingSummary,
   WEATHER_SOURCE,
   WeatherError,
   weatherCsv,
@@ -37,6 +38,7 @@ import {
 } from "@/lib/weather";
 import { usePreferences } from "@/lib/preferences";
 import { convert, display, formatQuantity, type Quantity, type UnitSystem } from "@/lib/units";
+import { msg, useLang, useT } from "@/lib/i18n";
 import "@/components/atlas-weather.css";
 
 export const Route = createFileRoute("/tools/live-weather")({
@@ -67,27 +69,31 @@ type Layer = "temperature" | "precipitation" | "wind" | "cloud";
 const LAYERS: { id: Layer; label: string; quantity: Quantity; note: string }[] = [
   {
     id: "temperature",
-    label: "Temperature",
+    label: msg("Temperature"),
     quantity: "temperature",
-    note: "Air temperature is the model value 2 m (about 6 ft) above the ground.",
+    note: msg("Air temperature is the model value 2 m (about 6 ft) above the ground."),
   },
   {
     id: "precipitation",
-    label: "Precipitation",
+    label: msg("Precipitation"),
     quantity: "precipitation",
-    note: "Precipitation is the water equivalent of rain or snow accumulated in the preceding hour.",
+    note: msg(
+      "Precipitation is the water equivalent of rain or snow accumulated in the preceding hour.",
+    ),
   },
   {
     id: "wind",
-    label: "Wind",
+    label: msg("Wind"),
     quantity: "speed",
-    note: "Wind speed is the model value 10 m (about 33 ft) above the ground; the direction is where the wind comes from.",
+    note: msg(
+      "Wind speed is the model value 10 m (about 33 ft) above the ground; the direction is where the wind comes from.",
+    ),
   },
   {
     id: "cloud",
-    label: "Cloud cover",
+    label: msg("Cloud cover"),
     quantity: "percent",
-    note: "Cloud cover ranges from a clear sky at 0% to complete cover at 100%.",
+    note: msg("Cloud cover ranges from a clear sky at 0% to complete cover at 100%."),
   },
 ];
 type ReadingState = {
@@ -116,7 +122,7 @@ function useWeather(point: WeatherPoint) {
               error:
                 error instanceof WeatherError
                   ? error
-                  : new WeatherError("Weather unavailable. Please try again."),
+                  : new WeatherError(msg("Weather unavailable. Please try again.")),
               key,
             });
         });
@@ -136,6 +142,7 @@ const utc = (time: string) => `${time.replace("T", " ")} UTC`;
 const samePoint = (a: WeatherPoint, b: WeatherPoint) =>
   Math.abs(a.lat - b.lat) < 0.005 && Math.abs(a.lon - b.lon) < 0.005;
 function LiveWeather() {
+  const t = useT();
   const [a, setA] = useState<WeatherPoint>(PRESETS[0]),
     [b, setB] = useState<WeatherPoint>(PRESETS[11]);
   const [target, setTarget] = useState<"A" | "B">("A"),
@@ -166,7 +173,7 @@ function LiveWeather() {
         return null;
       return {
         ...(PRESETS.find((p) => Math.abs(p.lat - lat) < 0.005 && Math.abs(p.lon - lon) < 0.005) ?? {
-          name: "Map point",
+          name: msg("Map point"),
         }),
         lat,
         lon,
@@ -212,9 +219,9 @@ function LiveWeather() {
     url.searchParams.set("layer", layer);
     try {
       await navigator.clipboard.writeText(url.toString());
-      setShare("Comparison link copied. Weather values refresh when it is opened.");
+      setShare(msg("Comparison link copied. Weather values refresh when it is opened."));
     } catch {
-      setShare("Your browser could not copy the link. Select and copy it below.");
+      setShare(msg("Your browser could not copy the link. Select and copy it below."));
     }
     setShareUrl(url.toString());
   }
@@ -225,14 +232,15 @@ function LiveWeather() {
     >
       <header className="field-page-heading">
         <div>
-          <h1>Live weather</h1>
+          <h1>{t("Live weather")}</h1>
           <p className="field-intro">
-            Compare the weather in two places, then follow the next three days together. Start with
-            New York’s temperate setting and Singapore’s position near the equator.
+            {t(
+              "Compare the weather in two places, then follow the next three days together. Start with New York’s temperate setting and Singapore’s position near the equator.",
+            )}
           </p>
         </div>
         <div className="field-actions">
-          <div role="group" aria-label="Units" className="weather-units">
+          <div role="group" aria-label={t("Units")} className="weather-units">
             {(
               [
                 ["metric", "°C"],
@@ -247,30 +255,32 @@ function LiveWeather() {
               >
                 {label}
                 <span className="sr-only">
-                  {value === "us" ? " and other US customary units" : " and other metric units"}
+                  {value === "us"
+                    ? t(" and other US customary units")
+                    : t(" and other metric units")}
                 </span>
               </button>
             ))}
           </div>
           <button className="field-button" onClick={() => void copyView()}>
-            Share comparison
+            {t("Share comparison")}
           </button>
           <button
             className="field-button"
             aria-pressed={projector}
             onClick={() => setProjector((v) => !v)}
           >
-            Projector {projector ? "on" : "off"}
+            {projector ? t("Projector on") : t("Projector off")}
           </button>
         </div>
       </header>
       {share && (
         <div className="field-notice" role="status">
-          <p>{share}</p>
+          <p>{t(share)}</p>
           {shareUrl && (
             <input
               className="weather-share-link"
-              aria-label="Comparison link"
+              aria-label={t("Comparison link")}
               value={shareUrl}
               readOnly
               onFocus={(e) => e.currentTarget.select()}
@@ -278,11 +288,11 @@ function LiveWeather() {
           )}
         </div>
       )}
-      <section className="weather-places" aria-label="Choose two places">
+      <section className="weather-places" aria-label={t("Choose two places")}>
         <PlacePicker id="A" point={a} onChoose={(p) => choose(p, "A")} />
         <button
           className="field-button weather-swap"
-          aria-label="Swap the two places"
+          aria-label={t("Swap the two places")}
           onClick={() => {
             setA(b);
             setB(a);
@@ -294,10 +304,11 @@ function LiveWeather() {
         <PlacePicker id="B" point={b} onChoose={(p) => choose(p, "B")} />
       </section>
       <div className="weather-current-heading">
-        <h2>Current model conditions</h2>
+        <h2>{t("Current model conditions")}</h2>
         <p>
-          These are forecast-model estimates, not readings from a weather station: from the National
-          Weather Service for places in the United States, and from Open-Meteo elsewhere.
+          {t(
+            "These are forecast-model estimates, not readings from a weather station: from the National Weather Service for places in the United States, and from Open-Meteo elsewhere.",
+          )}
         </p>
       </div>
       <div className="weather-current-grid">
@@ -307,17 +318,17 @@ function LiveWeather() {
       <Comparison
         a={wa.data}
         b={wb.data}
-        names={[a.name, b.name]}
+        names={[t(a.name), t(b.name)]}
         defaultPair={defaultPair}
         sameLocation={samePoint(a, b)}
         units={units}
       />
-      <section className="weather-forecast" aria-label="Compare the hourly forecast">
+      <section className="weather-forecast" aria-label={t("Compare the hourly forecast")}>
         <div className="weather-section-heading">
           <div>
-            <h2>The next 72 hours</h2>
+            <h2>{t("The next 72 hours")}</h2>
           </div>
-          <div className="weather-layer-buttons" role="group" aria-label="Weather variable">
+          <div className="weather-layer-buttons" role="group" aria-label={t("Weather variable")}>
             {LAYERS.map((l) => (
               <button
                 key={l.id}
@@ -325,7 +336,7 @@ function LiveWeather() {
                 aria-pressed={layer === l.id}
                 onClick={() => setLayer(l.id)}
               >
-                {l.label}
+                {t(l.label)}
               </button>
             ))}
           </div>
@@ -333,11 +344,11 @@ function LiveWeather() {
         <div className="weather-forecast-legend">
           <span>
             <i className="weather-key-a" />
-            A: {a.name}
+            A: {t(a.name)}
           </span>
           <span>
             <i className="weather-key-b" />
-            B: {b.name}
+            B: {t(b.name)}
           </span>
           <span>{shown.unit}</span>
         </div>
@@ -346,18 +357,19 @@ function LiveWeather() {
             <Forecast
               rows={forecast}
               layer={layer}
-              names={[a.name, b.name]}
+              names={[t(a.name), t(b.name)]}
               selectedTime={selectedTime}
               unit={shown.unit}
               digits={shown.digits}
             />
             <div className="weather-timeline">
               <label htmlFor="weather-hour">
-                Compare at <strong>{selectedTime ? utc(selectedTime) : "the selected hour"}</strong>
+                {t("Compare at")}{" "}
+                <strong>{selectedTime ? utc(selectedTime) : t("the selected hour")}</strong>
               </label>
               <input
                 id="weather-hour"
-                aria-label="Forecast hour"
+                aria-label={t("Forecast hour")}
                 type="range"
                 min={0}
                 max={timeline.length - 1}
@@ -367,12 +379,12 @@ function LiveWeather() {
               <div className="weather-hour-values" aria-live="polite">
                 <span>
                   <span className="field-letter">A</span>
-                  {a.name}
+                  {t(a.name)}
                   <strong>{formatQuantity(ha?.[layer], quantity, units)}</strong>
                 </span>
                 <span>
                   <span className="field-letter field-letter--b">B</span>
-                  {b.name}
+                  {t(b.name)}
                   <strong>{formatQuantity(hb?.[layer], quantity, units)}</strong>
                 </span>
               </div>
@@ -382,49 +394,52 @@ function LiveWeather() {
           <div className="weather-forecast-empty">
             {wa.busy || wb.busy ? (
               <LoadingProgress
-                label="Loading the shared forecast"
-                detail="Both places will use the same UTC timeline."
+                label={t("Loading the shared forecast")}
+                detail={t("Both places will use the same UTC timeline.")}
               />
             ) : (
               <p>
-                The forecast didn’t load. Try either place again above; the map and related labs
-                still work.
+                {t(
+                  "The forecast didn’t load. Try either place again above; the map and related labs still work.",
+                )}
               </p>
             )}
           </div>
         )}
         <p className="weather-chart-note">
-          {selected.note} Both series use UTC, so the same hour can fall at different times of day
-          locally.
+          {t(selected.note)}{" "}
+          {t("Both series use UTC, so the same hour can fall at different times of day locally.")}
         </p>
         {forecast.length > 0 && (
           <details className="weather-table">
-            <summary>Read or download the hourly values</summary>
+            <summary>{t("Read or download the hourly values")}</summary>
             <div className="field-actions">
               {wa.data && (
                 <button className="field-button" onClick={() => downloadCsv(wa.data!, a)}>
                   <Download size={15} aria-hidden="true" />
-                  {a.name} CSV
+                  {t("{place} CSV", { place: t(a.name) })}
                 </button>
               )}
               {wb.data && (
                 <button className="field-button" onClick={() => downloadCsv(wb.data!, b)}>
                   <Download size={15} aria-hidden="true" />
-                  {b.name} CSV
+                  {t("{place} CSV", { place: t(b.name) })}
                 </button>
               )}
             </div>
             <div className="weather-table-scroll">
               <table>
                 <caption>
-                  {selected.label} in {shown.unit}; a dash means the provider supplied no value.
-                  Downloads keep the provider’s metric units.
+                  {t(
+                    "{variable} in {unit}; a dash means the provider supplied no value. Downloads keep the provider’s metric units.",
+                    { variable: t(selected.label), unit: shown.unit },
+                  )}
                 </caption>
                 <thead>
                   <tr>
-                    <th scope="col">Time (UTC)</th>
-                    <th scope="col">A: {a.name}</th>
-                    <th scope="col">B: {b.name}</th>
+                    <th scope="col">{t("Time (UTC)")}</th>
+                    <th scope="col">A: {t(a.name)}</th>
+                    <th scope="col">B: {t(b.name)}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -441,12 +456,12 @@ function LiveWeather() {
           </details>
         )}
       </section>
-      <section className="weather-map-section" aria-label="Locate the comparison">
+      <section className="weather-map-section" aria-label={t("Locate the comparison")}>
         <div className="weather-section-heading">
           <div>
-            <h2>On the map</h2>
+            <h2>{t("On the map")}</h2>
           </div>
-          <div className="field-actions" role="group" aria-label="Choose the place to move">
+          <div className="field-actions" role="group" aria-label={t("Choose the place to move")}>
             {(["A", "B"] as const).map((id) => (
               <button
                 key={id}
@@ -454,14 +469,15 @@ function LiveWeather() {
                 aria-pressed={target === id}
                 onClick={() => setTarget(id)}
               >
-                Move place {id}
+                {t("Move place {id}", { id })}
               </button>
             ))}
           </div>
         </div>
         <p className="weather-chart-note">
-          Choose which place to move, then click the map. Pin readings follow the selected forecast
-          hour above.
+          {t(
+            "Choose which place to move, then click the map. Pin readings follow the selected forecast hour above.",
+          )}
         </p>
         <LibreMap
           center={[a.lon, a.lat]}
@@ -472,76 +488,77 @@ function LiveWeather() {
           markerBContent={<WeatherMapPin id="B" hour={hb} layer={layer} units={units} />}
           draggableMarker
           fitMarkers
-          onClick={(p) => choose({ ...p, name: "Map point" })}
-          onMarkerDrag={(p) => choose({ ...p, name: "Map point" }, "A")}
-          label="Live weather comparison map"
+          onClick={(p) => choose({ ...p, name: msg("Map point") })}
+          onMarkerDrag={(p) => choose({ ...p, name: msg("Map point") }, "A")}
+          label={t("Live weather comparison map")}
           className="weather-comparison-map"
         />
       </section>
-      <section className="weather-learning" aria-label="Connect the observations">
+      <section className="weather-learning" aria-label={t("Connect the observations")}>
         <div>
-          <h2>What would you investigate next?</h2>
+          <h2>{t("What would you investigate next?")}</h2>
           <p>
-            Choose a difference in the forecast and suggest a cause. Use a model to test your
-            explanation, then decide what other evidence you would need.
+            {t(
+              "Choose a difference in the forecast and suggest a cause. Use a model to test your explanation, then decide what other evidence you would need.",
+            )}
           </p>
         </div>
         <div className="weather-learning-links">
           <Link to="/lab/$slug" params={{ slug: "wind" }}>
             <Wind size={21} aria-hidden="true" />
             <span>
-              <strong>Why does the wind move?</strong>
-              <small>Explore pressure gradients and Earth’s rotation.</small>
+              <strong>{t("Why does the wind move?")}</strong>
+              <small>{t("Explore pressure gradients and Earth’s rotation.")}</small>
             </span>
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
           <Link to="/lab/$slug" params={{ slug: "fronts" }}>
             <Cloud size={21} aria-hidden="true" />
             <span>
-              <strong>What brings changing weather?</strong>
-              <small>Follow warm and cold air at a front.</small>
+              <strong>{t("What brings changing weather?")}</strong>
+              <small>{t("Follow warm and cold air at a front.")}</small>
             </span>
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
           <Link to="/lab/$slug" params={{ slug: "climate-types" }}>
             <Thermometer size={21} aria-hidden="true" />
             <span>
-              <strong>How is this different from climate?</strong>
-              <small>Compare long-term temperature and rainfall patterns.</small>
+              <strong>{t("How is this different from climate?")}</strong>
+              <small>{t("Compare long-term temperature and rainfall patterns.")}</small>
             </span>
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </section>
       <details className="field-methods">
-        <summary>About the forecast data</summary>
+        <summary>{t("About the forecast data")}</summary>
         <p>
-          For places in the United States, the forecast comes from the National Weather Service’s
-          forecast grid, whose cells are about 2.5 km (1.5 mi) across. The NWS forecasts rain and
-          snow as totals over several hours, so each hour shows an equal share of its total, and its
-          grid has no air pressure. Everywhere else, and whenever the NWS does not answer,
-          Open-Meteo supplies the forecast: it combines numerical weather models and chooses a
-          suitable model grid cell near each pin.
+          {t(
+            "For places in the United States, the forecast comes from the National Weather Service’s forecast grid, whose cells are about 2.5 km (1.5 mi) across. The NWS forecasts rain and snow as totals over several hours, so each hour shows an equal share of its total, and its grid has no air pressure. Everywhere else, and whenever the NWS does not answer, Open-Meteo supplies the forecast: it combines numerical weather models and chooses a suitable model grid cell near each pin.",
+          )}
         </p>
         <p>
-          The terrain height and location of a grid cell can differ from your selected coordinates.
-          A dash means no value was supplied. Requests are cached for ten minutes in this tab.
+          {t(
+            "The terrain height and location of a grid cell can differ from your selected coordinates. A dash means no value was supplied. Requests are cached for ten minutes in this tab.",
+          )}
         </p>
         <p>
-          Use these forecasts to investigate patterns in class. For decisions about severe weather,
-          consult the relevant local weather service.
+          {t(
+            "Use these forecasts to investigate patterns in class. For decisions about severe weather, consult the relevant local weather service.",
+          )}
         </p>
         <p>
-          Weather data by the{" "}
+          {t("Weather data by the ")}
           <a href={WEATHER_SOURCE.nws.href} target="_blank" rel="noreferrer">
-            National Weather Service
-          </a>{" "}
-          for US places and by{" "}
+            {t("National Weather Service")}
+          </a>
+          {t(" for US places and by ")}
           <a href={WEATHER_SOURCE["open-meteo"].href} target="_blank" rel="noreferrer">
             Open-Meteo
-          </a>{" "}
-          elsewhere. <Link to="/atlas">Explore the Atlas</Link> to connect today’s weather with
-          longer-term climate and landscapes.
+          </a>
+          {t(" elsewhere. ")}
+          <Link to="/atlas">{t("Explore the Atlas")}</Link>
+          {t(" to connect today’s weather with longer-term climate and landscapes.")}
         </p>
       </details>
     </main>
@@ -556,15 +573,18 @@ function PlacePicker({
   point: WeatherPoint;
   onChoose: (p: WeatherPoint) => void;
 }) {
+  const t = useT();
+  const lang = useLang();
   const selected = PRESETS.find((p) => samePoint(p, point));
+  const name = id === "A" ? t("Place A") : t("Place B");
   return (
     <label className="field-label weather-place-picker">
       <span>
-        <span className={`field-letter ${id === "B" ? "field-letter--b" : ""}`}>{id}</span>Place{" "}
-        {id}
+        <span className={`field-letter ${id === "B" ? "field-letter--b" : ""}`}>{id}</span>
+        {name}
       </span>
       <select
-        aria-label={`Place ${id}`}
+        aria-label={name}
         value={selected?.name ?? "custom"}
         onChange={(e) => {
           const p = PRESETS.find((item) => item.name === e.target.value);
@@ -572,11 +592,13 @@ function PlacePicker({
         }}
       >
         {!selected && (
-          <option value="custom">Map point ({fmtLatLon(point.lat, point.lon, 2)})</option>
+          <option value="custom">
+            {t("Map point ({point})", { point: fmtLatLon(point.lat, point.lon, 2, lang) })}
+          </option>
         )}
         {PRESETS.map((p) => (
           <option key={p.name} value={p.name}>
-            {p.name}
+            {t(p.name)}
           </option>
         ))}
       </select>
@@ -594,6 +616,8 @@ function WeatherCard({
   state: ReadingState & { retry: () => void };
   units: UnitSystem;
 }) {
+  const t = useT();
+  const lang = useLang();
   const q = (value: number | null | undefined, quantity: Quantity) =>
     formatQuantity(value, quantity, units);
   const temperature = display("temperature", units);
@@ -608,32 +632,36 @@ function WeatherCard({
     c = data?.current;
   return (
     <section
-      aria-label={`Place ${id} weather`}
+      aria-label={t("Place {id} weather", { id })}
       aria-busy={state.busy}
       className={`weather-current-card ${id === "B" ? "weather-current-card--b" : ""}`}
     >
       <div className="weather-card-title">
-        <h3>{point.name}</h3>
+        <h3>{t(point.name)}</h3>
         <span className={`field-letter ${id === "B" ? "field-letter--b" : ""}`}>{id}</span>
       </div>
       <p className="weather-coordinates">
         <MapPin size={13} aria-hidden="true" />
-        {fmtLatLon(point.lat, point.lon, 2)}
+        {fmtLatLon(point.lat, point.lon, 2, lang)}
       </p>
       <div role="status">
         {state.busy && (
           <div className="weather-card-loading">
             <LoadingProgress
-              label={`Loading weather for ${point.name}`}
-              detail={`Contacting ${inNwsArea(point) ? "the National Weather Service" : "Open-Meteo"}…`}
+              label={t("Loading weather for {place}", { place: t(point.name) })}
+              detail={
+                inNwsArea(point)
+                  ? t("Contacting the National Weather Service…")
+                  : t("Contacting Open-Meteo…")
+              }
             />
           </div>
         )}
         {state.error && (
           <div className="weather-card-error">
-            <p>{state.error.message}</p>
+            <p>{t(state.error.message, state.error.vars)}</p>
             <button disabled={wait > 0} className="field-button" onClick={state.retry}>
-              {wait > 0 ? `Retry in ${wait} seconds` : "Retry weather"}
+              {wait > 0 ? t("Retry in {seconds} seconds", { seconds: wait }) : t("Retry weather")}
             </button>
           </div>
         )}
@@ -648,53 +676,69 @@ function WeatherCard({
               <span>{temperature.unit}</span>
             </p>
             <div>
-              <span>{c.summary}</span>
-              <small>Feels like {q(c.apparent, "temperature")}</small>
+              <span>{readingSummary(data.source, c, t)}</span>
+              <small>{t("Feels like {value}", { value: q(c.apparent, "temperature") })}</small>
             </div>
           </div>
           <p className="weather-model-time">
-            Model time: {utc(c.time)} · {WEATHER_SOURCE[data.source].name}
+            {t("Model time: {time} · {source}", {
+              time: utc(c.time),
+              source: t(WEATHER_SOURCE[data.source].name),
+            })}
           </p>
           <dl className="weather-main-metrics">
-            <Metric label="Wind at 10 m" value={q(c.wind, "speed")} />
-            <Metric label="Cloud cover" value={q(c.cloud, "percent")} />
+            <Metric label={t("Wind at 10 m")} value={q(c.wind, "speed")} />
+            <Metric label={t("Cloud cover")} value={q(c.cloud, "percent")} />
             <Metric
-              label={`Rain / snow in ${c.interval / 60} min`}
+              label={t("Rain / snow in {minutes} min", { minutes: c.interval / 60 })}
               value={q(c.precip, "precipitation")}
             />
           </dl>
           <details className="weather-more-readings">
-            <summary>More readings and data source</summary>
+            <summary>{t("More readings and data source")}</summary>
             <dl className="weather-extra-metrics">
-              <Metric label="Relative humidity" value={q(c.humidity, "percent")} />
+              <Metric label={t("Relative humidity")} value={q(c.humidity, "percent")} />
               {data.source !== "nws" && (
-                <Metric label="Mean sea-level pressure" value={q(c.pressure, "pressure")} />
+                <Metric label={t("Mean sea-level pressure")} value={q(c.pressure, "pressure")} />
               )}
-              <Metric label="Wind gust at 10 m" value={q(c.gust, "speed")} />
+              <Metric label={t("Wind gust at 10 m")} value={q(c.gust, "speed")} />
               <Metric
-                label="Visibility"
+                label={t("Visibility")}
                 value={q(c.visibility === null ? null : c.visibility / 1000, "distance")}
               />
             </dl>
             {c.wind !== null && c.windDir !== null && (
               <p className="weather-chart-note">
                 {c.wind < 0.3
-                  ? "The wind is calm."
-                  : `The wind comes from ${compass(c.windDir)} (${c.windDir.toFixed(0)}°).`}
+                  ? t("The wind is calm.")
+                  : t("The wind comes from {direction} ({degrees}°).", {
+                      direction: compass(c.windDir, lang),
+                      degrees: c.windDir.toFixed(0),
+                    })}
               </p>
             )}
             <p className="weather-chart-note">
-              The {data.source === "nws" ? "NWS forecast" : "model"} grid cell is at{" "}
-              {fmtLatLon(data.grid.lat, data.grid.lon, 3)}, with an elevation of{" "}
-              {q(data.grid.elevation, "height")}. Retrieved at{" "}
-              {new Date(data.fetchedAt).toISOString().replace("T", " ").slice(0, 19)} UTC.
+              {t(
+                data.source === "nws"
+                  ? msg(
+                      "The NWS forecast grid cell is at {point}, with an elevation of {height}. Retrieved at {time} UTC.",
+                    )
+                  : msg(
+                      "The model grid cell is at {point}, with an elevation of {height}. Retrieved at {time} UTC.",
+                    ),
+                {
+                  point: fmtLatLon(data.grid.lat, data.grid.lon, 3, lang),
+                  height: q(data.grid.elevation, "height"),
+                  time: new Date(data.fetchedAt).toISOString().replace("T", " ").slice(0, 19),
+                },
+              )}
             </p>
             <div className="field-actions">
               <a className="field-text-button" href={data.url} target="_blank" rel="noreferrer">
-                Open the data request <ArrowRight size={15} aria-hidden="true" />
+                {t("Open the data request")} <ArrowRight size={15} aria-hidden="true" />
               </a>
               <button className="field-text-button" onClick={() => downloadCsv(data, point)}>
-                Download CSV
+                {t("Download CSV")}
               </button>
             </div>
           </details>
@@ -726,31 +770,52 @@ function Comparison({
   sameLocation: boolean;
   units: UnitSystem;
 }) {
+  const t = useT();
   const same = a && b && a.current.time === b.current.time;
   const delta =
     same && a.current.temperature !== null && b.current.temperature !== null
       ? b.current.temperature - a.current.temperature
       : null;
+  const vars = {
+    a: names[0],
+    b: names[1],
+    difference: delta === null ? "" : formatQuantity(Math.abs(delta), "temperatureChange", units),
+  };
   const sentence =
     delta === null
-      ? "Compare the temperature, cloud cover and wind, then look for changes along the forecast."
+      ? t(
+          "Compare the temperature, cloud cover and wind, then look for changes along the forecast.",
+        )
       : Math.abs(delta) < 0.05
-        ? `${names[0]} and ${names[1]} have the same modeled temperature at this time.`
-        : `${names[1]} is ${formatQuantity(Math.abs(delta), "temperatureChange", units)} ${delta > 0 ? "warmer" : "cooler"} than ${names[0]} at the same model time.`;
+        ? t("{a} and {b} have the same modeled temperature at this time.", {
+            a: vars.a,
+            b: vars.b,
+          })
+        : delta > 0
+          ? t("{b} is {difference} warmer than {a} at the same model time.", vars)
+          : t("{b} is {difference} cooler than {a} at the same model time.", vars);
   return (
-    <aside className="weather-comparison-note" aria-label="Read the comparison">
-      <p className="section-label">Notice and explain</p>
+    <aside className="weather-comparison-note" aria-label={t("Read the comparison")}>
+      <p className="section-label">{t("Notice and explain")}</p>
       <p>
         {sameLocation
-          ? "Both pins are at the same location. Choose a different second place to investigate a contrast."
+          ? t(
+              "Both pins are at the same location. Choose a different second place to investigate a contrast.",
+            )
           : sentence}
       </p>
       <p>
         {a && b && !same
-          ? "The current model times differ; use the shared forecast timeline for a comparison at the same UTC hour."
+          ? t(
+              "The current model times differ; use the shared forecast timeline for a comparison at the same UTC hour.",
+            )
           : defaultPair
-            ? "New York and Singapore differ in latitude and local time. Follow their daily temperature cycles before deciding how much a single reading can tell you about climate."
-            : "Consider latitude, elevation, distance from the sea and local time when proposing an explanation. One forecast does not establish a place’s climate."}
+            ? t(
+                "New York and Singapore differ in latitude and local time. Follow their daily temperature cycles before deciding how much a single reading can tell you about climate.",
+              )
+            : t(
+                "Consider latitude, elevation, distance from the sea and local time when proposing an explanation. One forecast does not establish a place’s climate.",
+              )}
       </p>
     </aside>
   );
@@ -766,6 +831,8 @@ function WeatherMapPin({
   layer: Layer;
   units: UnitSystem;
 }) {
+  const t = useT();
+  const lang = useLang();
   const quantity = LAYERS.find((l) => l.id === layer)!.quantity;
   return (
     <div
@@ -774,7 +841,9 @@ function WeatherMapPin({
     >
       <strong>{id}</strong>
       <span>{formatQuantity(hour?.[layer], quantity, units)}</span>
-      {layer === "wind" && hour?.windDir != null && <small>From {compass(hour.windDir)}</small>}
+      {layer === "wind" && hour?.windDir != null && (
+        <small>{t("From {direction}", { direction: compass(hour.windDir, lang) })}</small>
+      )}
     </div>
   );
 }
@@ -793,11 +862,15 @@ function Forecast({
   unit: string;
   digits: number;
 }) {
+  const t = useT();
   return (
     <div
       className="weather-chart"
       role="img"
-      aria-label={`${LAYERS.find((l) => l.id === layer)!.label} forecast for ${names[0]} and ${names[1]}. Both use the same UTC timeline. An accessible data table follows.`}
+      aria-label={t(
+        "{variable} forecast for {a} and {b}. Both use the same UTC timeline. An accessible data table follows.",
+        { variable: t(LAYERS.find((l) => l.id === layer)!.label), a: names[0], b: names[1] },
+      )}
     >
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={rows} margin={{ top: 16, right: 12, bottom: 8, left: 0 }}>

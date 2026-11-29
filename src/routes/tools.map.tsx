@@ -21,7 +21,7 @@ import { fmtLatLon, haversineKm } from "@/lib/geo";
 import { sphericalAreaKm2, geodesicCoordinates } from "@/lib/map-measure";
 import { headFor } from "@/lib/seo";
 import { nightPolygon, subsolarPoint } from "@/lib/solar";
-import { msg, useT } from "@/lib/i18n";
+import { msg, useLang, useT } from "@/lib/i18n";
 import { useLocalAtlas } from "@/lib/atlas-es";
 
 export const Route = createFileRoute("/tools/map")({
@@ -104,6 +104,7 @@ function localizeOverlay<T extends { features: unknown[] }>(fc: T, t: (text: str
 
 function MapStudio() {
   const t = useT();
+  const lang = useLang();
   const local = useLocalAtlas();
   const [baseMap, setBaseMap] = useState<BaseMap>("vector");
   const [layers, setLayers] = useState<Layers>(LAYER_OFF);
@@ -931,7 +932,7 @@ function MapStudio() {
       {cursor && (
         <p className="mt-2 font-mono text-xs text-mist">
           {t("Cursor ")}
-          {fmtLatLon(cursor.lat, cursor.lon, 2)}
+          {fmtLatLon(cursor.lat, cursor.lon, 2, lang)}
         </p>
       )}
       {split && (
@@ -1000,7 +1001,7 @@ function MapStudio() {
             t(" · area ~{km2} km²", { km2: areaKm2.toFixed(0) })}
           {path[0] &&
             t(" · last {point}", {
-              point: fmtLatLon(path[path.length - 1]!.lat, path[path.length - 1]!.lon),
+              point: fmtLatLon(path[path.length - 1]!.lat, path[path.length - 1]!.lon, 2, lang),
             })}
           {" · "}
           <button type="button" className="underline" onClick={() => setPath([])}>
@@ -1014,7 +1015,9 @@ function MapStudio() {
             {hit?.kind ? t(hit.kind) : land.kind}
           </p>
           <h2 className="mt-1 font-display text-2xl text-chalk">{land.name}</h2>
-          <p className="mt-1 font-mono text-sm text-ice">{fmtLatLon(land.lat, land.lon, 2)}</p>
+          <p className="mt-1 font-mono text-sm text-ice">
+            {fmtLatLon(land.lat, land.lon, 2, lang)}
+          </p>
           <div className="mt-3 space-y-2 leading-7 text-chalk/90">
             {land.notes.filter(Boolean).map((n) => (
               <p key={n.slice(0, 48)}>{n}</p>

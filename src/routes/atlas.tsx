@@ -609,7 +609,7 @@ function PlaceCard({
         <p className="atlas-reference">
           <MapPin size={15} aria-hidden="true" />{" "}
           {p.capital === "—" ? t("Teaching location") : p.capital}
-          <span>{fmtLatLon(p.lat, p.lon)}</span>
+          <span>{fmtLatLon(p.lat, p.lon, 2, lang)}</span>
         </p>
         <div className="atlas-badges">
           <span>
