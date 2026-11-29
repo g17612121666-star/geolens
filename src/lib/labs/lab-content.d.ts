@@ -22,6 +22,11 @@ declare module "virtual:lab-index-es" {
   export default LAB_INDEX_ES;
 }
 
+declare module "virtual:lab-glossary-es" {
+  const GLOSSARY_ES: Record<string, { term: string; def: string }>;
+  export default GLOSSARY_ES;
+}
+
 declare module "virtual:lab-quiz" {
   import type { QuizLab } from "@/lib/daily-questions";
   export const QUIZ: QuizLab[];

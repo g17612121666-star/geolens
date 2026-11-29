@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GLOSSARY, type GlossaryEntry } from "@/lib/glossary-data";
-import { LABS, REALMS } from "@/lib/labs/catalog";
+import { LABS, REALMS, useLabSummary } from "@/lib/labs/catalog";
 import { headFor } from "@/lib/seo";
 import { Figure } from "@/components/figure";
 import { termFigure } from "@/lib/figures";
 import { SpeakButton } from "@/components/speak-button";
-import { buildIndex, searchIndex } from "@/lib/site-search";
+import { buildIndex, searchIndex, stemEs } from "@/lib/site-search";
+import { useLang, useT } from "@/lib/i18n";
+import { useSpanishContent } from "@/lib/spanish-content";
 
 type GlossarySearch = { q?: string; letter?: string; realm?: string; term?: string };
 export const Route = createFileRoute("/glossary")({
@@ -43,7 +45,17 @@ const button =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-4 py-2 text-sm hover:bg-white/10 disabled:opacity-40";
 const field = "h-12 w-full rounded-xl border border-white/15 bg-basalt px-4 text-chalk";
 const PAGE_SIZE = 12;
+const loadSpanish = () =>
+  import("virtual:lab-glossary-es") as Promise<{
+    default: Record<string, { term: string; def: string }>;
+  }>;
+/** A glossary entry as shown: `term` stays the English key for links and progress. */
+type Shown = GlossaryEntry & { name: string; related: typeof LABS };
 function Glossary() {
+  const t = useT();
+  const lang = useLang();
+  const summary = useLabSummary();
+  const spanish = useSpanishContent(loadSpanish);
   const search = Route.useSearch(),
     navigate = Route.useNavigate();
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -76,10 +88,12 @@ function Glossary() {
         localStorage.setItem("geolens-glossary-known-v1", JSON.stringify(known));
       } catch {
         setNotice(
-          "Progress cannot be saved in this browser. Recall practice still works for this visit.",
+          t(
+            "Progress cannot be saved in this browser. Recall practice still works for this visit.",
+          ),
         );
       }
-  }, [known, storageReady]);
+  }, [known, storageReady, t]);
   useEffect(() => {
     setPage(0);
     setIndex(0);
@@ -88,23 +102,41 @@ function Glossary() {
   function update(changes: Partial<GlossarySearch>) {
     void navigate({ search: (prev) => ({ ...prev, ...changes }), replace: true });
   }
-  const all = useMemo(() => GLOSSARY.map((g) => ({ ...g, related: related(g) })), []);
+  // In Spanish, each term shows its Spanish name and definition (exam wording is for England's
+  // exams, so it is left out) and the list follows Spanish alphabetical order.
+  const all = useMemo((): Shown[] => {
+    const es = spanish
+      ? new Map(Object.entries(spanish).map(([k, v]) => [k.toLowerCase(), v]))
+      : null;
+    const entries = GLOSSARY.map((g) => {
+      const s = es?.get(g.term.toLowerCase());
+      const labs = related(g).map(summary);
+      return s
+        ? { ...g, name: s.term, def: s.def, exam: undefined, related: labs }
+        : { ...g, name: g.term, related: labs };
+    });
+    return es ? entries.sort((a, b) => a.name.localeCompare(b.name, "es")) : entries;
+  }, [spanish, summary]);
   // Term names first, then exam wording, definitions and the labs that use the word.
   const searchable = useMemo(
     () =>
-      buildIndex(all, (g) => [
-        { text: g.term, weight: 6 },
-        { text: g.exam ?? "", weight: 4 },
-        { text: g.def, weight: 2 },
-        { text: g.related.map((l) => l.title).join(" "), weight: 1 },
-      ]),
-    [all],
+      buildIndex(
+        all,
+        (g) => [
+          { text: g.name, weight: 6 },
+          { text: g.exam ?? (spanish ? g.term : ""), weight: 4 },
+          { text: g.def, weight: 2 },
+          { text: g.related.map((l) => l.title).join(" "), weight: 1 },
+        ],
+        spanish ? stemEs : undefined,
+      ),
+    [all, spanish],
   );
   const list = useMemo(() => {
     const needle = q.trim();
     return (needle ? searchIndex(searchable, needle) : all).filter(
       (g) =>
-        (needle || letter === "all" || fold(g.term).charAt(0).toUpperCase() === letter) &&
+        (needle || letter === "all" || fold(g.name).charAt(0).toUpperCase() === letter) &&
         (realm === "all" || g.related.some((l) => l.realm === realm)) &&
         (!onlyPractice || !known.includes(key(g.term))),
     );
@@ -123,10 +155,10 @@ function Glossary() {
     if (term) url.searchParams.set("term", term);
     try {
       await navigator.clipboard.writeText(url.toString());
-      setNotice("Glossary link copied.");
+      setNotice(t("Glossary link copied."));
     } catch {
       if (term) update({ term });
-      setNotice("Copy the link from the address bar to share this view.");
+      setNotice(t("Copy the link from the address bar to share this view."));
     }
   }
   function mark(remembered: boolean) {
@@ -140,8 +172,12 @@ function Glossary() {
     <main id="main" className="mx-auto max-w-[1280px] px-5 pb-24 pt-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl">{"Glossary"}</h1>
-          <p className="mt-2 text-mist">{`${GLOSSARY.length} terms used in the labs, each with a plain definition.`}</p>
+          <h1 className="font-display text-4xl">{t("Glossary")}</h1>
+          <p className="mt-2 text-mist">
+            {t("{count} terms used in the labs, each with a plain definition.", {
+              count: GLOSSARY.length,
+            })}
+          </p>
         </div>
         <button
           className={`${button} ${revision ? "bg-glacier/15 text-glacier" : ""}`}
@@ -152,13 +188,13 @@ function Glossary() {
             update({ term: undefined });
           }}
         >
-          {revision ? "Return to reading" : "Practice recall"}
+          {revision ? t("Return to reading") : t("Practice recall")}
         </button>
       </div>
       <p className="mt-4 max-w-3xl text-mist">
-        {
-          "Find a term from the labs, understand the process behind it, and see how it appears in the landscape. Each entry connects an explanation with a real observation and a model you can explore."
-        }
+        {t(
+          "Find a term from the labs, understand the process behind it, and see how it appears in the landscape. Each entry connects an explanation with a real observation and a model you can explore.",
+        )}
       </p>
       <p role="status" className="mt-2 text-sm text-glacier">
         {notice}
@@ -167,26 +203,27 @@ function Glossary() {
         <section className="mt-6">
           <div className="flex flex-wrap gap-2">
             <button className={button} onClick={() => update({ term: undefined })}>
-              {"← Back to results"}
+              {t("← Back to results")}
             </button>
             <button className={button} onClick={() => share(selected.term)}>
-              {"Share this term"}
+              {t("Share this term")}
             </button>
           </div>
           <article className="mt-5 grid gap-6 rounded-2xl border border-white/10 bg-white/[.025] p-5 md:grid-cols-2">
             <div>
-              <p className="section-label">{"Term"}</p>
+              <p className="section-label">{t("Term")}</p>
               <div className="mt-3 flex items-center gap-3">
-                <h2 className="font-display text-4xl">{selected.term}</h2>
+                <h2 className="font-display text-4xl">{selected.name}</h2>
                 <SpeakButton
-                  text={`${selected.term}. ${selected.def}`}
-                  label={`Read ${selected.term} and its definition aloud`}
+                  text={`${selected.name}. ${selected.def}`}
+                  label={t("Read {term} and its definition aloud", { term: selected.name })}
+                  lang={lang}
                   showLabel
                 />
               </div>
               {selected.exam && (
                 <p className="mt-2 text-sm text-glacier">
-                  {"Also written: "}
+                  {t("Also written: ")}
                   {selected.exam}
                 </p>
               )}
@@ -203,8 +240,8 @@ function Glossary() {
                 }
               >
                 {known.includes(key(selected.term))
-                  ? "Marked understood · practice again"
-                  : "Mark understood"}
+                  ? t("Marked understood · practice again")
+                  : t("Mark understood")}
               </button>
             </div>
             <div>
@@ -216,45 +253,45 @@ function Glossary() {
         <>
           {search.term && (
             <p className="mt-3 text-sm text-mist">
-              {"That term link is not recognized. Search the glossary below."}
+              {t("That term link is not recognized. Search the glossary below.")}
             </p>
           )}
           <section
-            aria-label={"Find terms"}
+            aria-label={t("Find terms")}
             className="mt-6 rounded-2xl border border-white/10 p-5"
           >
             <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_16rem]">
               <label>
                 <span className="mb-2 block text-sm text-mist">
-                  {"Search terms and definitions"}
+                  {t("Search terms and definitions")}
                 </span>
                 <input
                   className={field}
                   value={q}
-                  placeholder={"Cirque, arete, terminator…"}
+                  placeholder={t("Cirque, arete, terminator…")}
                   onChange={(e) => update({ q: e.target.value || undefined })}
                 />
               </label>
               <label>
-                <span className="mb-2 block text-sm text-mist">{"Subject"}</span>
+                <span className="mb-2 block text-sm text-mist">{t("Subject")}</span>
                 <select
                   className={field}
                   value={realm}
                   onChange={(e) => update({ realm: e.target.value })}
                 >
-                  <option value="all">{"All subjects"}</option>
+                  <option value="all">{t("All subjects")}</option>
                   {REALMS.map((r) => (
                     <option key={r.slug} value={r.slug}>
-                      {r.title}
+                      {t(r.title)}
                     </option>
                   ))}
                 </select>
               </label>
             </div>
-            <nav aria-label={"A to Z"} className="mt-4 flex flex-wrap gap-1">
+            <nav aria-label={t("A to Z")} className="mt-4 flex flex-wrap gap-1">
               {["all", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((L) => {
                 const present =
-                  L === "all" || all.some((g) => fold(g.term).charAt(0).toUpperCase() === L);
+                  L === "all" || all.some((g) => fold(g.name).charAt(0).toUpperCase() === L);
                 return (
                   <button
                     key={L}
@@ -263,7 +300,7 @@ function Glossary() {
                     aria-pressed={!q && letter === L}
                     onClick={() => update({ q: undefined, letter: L })}
                   >
-                    {L === "all" ? "All" : L}
+                    {L === "all" ? t("All") : L}
                   </button>
                 );
               })}
@@ -275,9 +312,14 @@ function Glossary() {
                   checked={onlyPractice}
                   onChange={(e) => setOnlyPractice(e.target.checked)}
                 />
-                {"Needs practice"}
+                {t("Needs practice")}
               </label>
-              <p className="text-mist">{`${known.length} / ${GLOSSARY.length} marked understood · saved on this device`}</p>
+              <p className="text-mist">
+                {t("{known} / {total} marked understood · saved on this device", {
+                  known: known.length,
+                  total: GLOSSARY.length,
+                })}
+              </p>
               <button
                 className="min-h-11 text-mist underline"
                 onClick={() => {
@@ -285,40 +327,42 @@ function Glossary() {
                   setOnlyPractice(false);
                 }}
               >
-                {"Clear filters"}
+                {t("Clear filters")}
               </button>
             </div>
           </section>
           <div
             ref={resultsRef}
             tabIndex={-1}
-            aria-label={"Glossary results"}
+            aria-label={t("Glossary results")}
             className="mt-5 scroll-mt-20 flex flex-wrap items-center justify-between gap-3 outline-none"
           >
             <p role="status" className="font-mono text-sm text-mist">
-              {`${list.length} matching terms`}
-              {revision ? " · recall mode" : ""}
+              {t("{count} matching terms", { count: list.length })}
+              {revision ? t(" · recall mode") : ""}
             </p>
             <button className={button} onClick={() => share()}>
-              {"Share these results"}
+              {t("Share these results")}
             </button>
           </div>
           {!list.length ? (
             <div className="mt-5 rounded-2xl border border-white/10 p-8">
-              <h2 className="font-display text-2xl">{"No terms in this selection."}</h2>
+              <h2 className="font-display text-2xl">{t("No terms in this selection.")}</h2>
               <p className="mt-3 text-mist">
-                {"Try another spelling, choose All subjects or turn off “Needs practice”."}
+                {t("Try another spelling, choose All subjects or turn off “Needs practice”.")}
               </p>
             </div>
           ) : revision && current ? (
             <section
-              aria-label={"Recall card"}
+              aria-label={t("Recall card")}
               className="mx-auto mt-6 max-w-3xl rounded-2xl border border-white/10 bg-white/[.025] p-6"
             >
-              <p className="font-mono text-xs text-glacier">{`Recall ${(index % list.length) + 1} / ${list.length}`}</p>
-              <h2 className="mt-4 font-display text-4xl">{current.term}</h2>
+              <p className="font-mono text-xs text-glacier">
+                {t("Recall {n} / {total}", { n: (index % list.length) + 1, total: list.length })}
+              </p>
+              <h2 className="mt-4 font-display text-4xl">{current.name}</h2>
               <p className="mt-4 text-mist">
-                {"Explain it out loud, and name one process or observation that sets it apart."}
+                {t("Explain it out loud, and name one process or observation that sets it apart.")}
               </p>
               {revealed ? (
                 <>
@@ -332,10 +376,10 @@ function Glossary() {
                       className={`${button} border-glacier/30 bg-glacier/10 text-glacier`}
                       onClick={() => mark(true)}
                     >
-                      {"Got it · next"}
+                      {t("Got it · next")}
                     </button>
                     <button className={button} onClick={() => mark(false)}>
-                      {"Practice again · next"}
+                      {t("Practice again · next")}
                     </button>
                   </div>
                 </>
@@ -344,11 +388,11 @@ function Glossary() {
                   className={`${button} mt-6 bg-glacier/15 text-glacier`}
                   onClick={() => setRevealed(true)}
                 >
-                  {"Reveal definition and observation"}
+                  {t("Reveal definition and observation")}
                 </button>
               )}
               <p className="mt-4 text-xs text-mist">
-                {"A self-check for review, not a scored test. No account needed."}
+                {t("A self-check for review, not a scored test. No account needed.")}
               </p>
             </section>
           ) : (
@@ -366,16 +410,17 @@ function Glossary() {
                           search={{ ...search, term: g.term }}
                           className="hover:text-glacier"
                         >
-                          {g.term}
+                          {g.name}
                         </Link>
                       </h2>
                       <span className="flex items-center gap-2">
                         {known.includes(key(g.term)) && (
-                          <span className="text-xs text-glacier">{"Understood"}</span>
+                          <span className="text-xs text-glacier">{t("Understood")}</span>
                         )}
                         <SpeakButton
-                          text={g.term}
-                          label={`Say ${g.term}`}
+                          text={g.name}
+                          label={t("Say {term}", { term: g.name })}
+                          lang={lang}
                           className="-mr-2 -mt-2"
                         />
                       </span>
@@ -391,13 +436,13 @@ function Glossary() {
                       search={{ ...search, term: g.term }}
                       className={`${button} mt-4`}
                     >
-                      {"Read and share term →"}
+                      {t("Read and share term →")}
                     </Link>
                   </article>
                 ))}
               </div>
               <nav
-                aria-label={"Glossary pages"}
+                aria-label={t("Glossary pages")}
                 className="mt-6 flex items-center justify-center gap-4"
               >
                 <button
@@ -405,15 +450,17 @@ function Glossary() {
                   disabled={safePage === 0}
                   onClick={() => changePage(safePage - 1)}
                 >
-                  {"Previous"}
+                  {t("Previous")}
                 </button>
-                <p className="text-sm text-mist">{`Page ${safePage + 1} / ${pages}`}</p>
+                <p className="text-sm text-mist">
+                  {t("Page {n} / {total}", { n: safePage + 1, total: pages })}
+                </p>
                 <button
                   className={button}
                   disabled={safePage + 1 >= pages}
                   onClick={() => changePage(safePage + 1)}
                 >
-                  {"Next"}
+                  {t("Next")}
                 </button>
               </nav>
             </>
@@ -421,40 +468,41 @@ function Glossary() {
         </>
       )}
       <p className="mt-8 text-xs leading-6 text-mist">
-        {"Explore further with "}
+        {t("Explore further with ")}
         <a
           className="text-ice underline"
           href="https://www.usgs.gov/water-science-school/science/water-science-glossary"
         >
-          {"USGS water glossary"}
+          {t("USGS water glossary")}
         </a>{" "}
         ·{" "}
         <a
           className="text-ice underline"
           href="https://www.usgs.gov/glossary/volcano-hazards-program-glossary"
         >
-          {"USGS volcano glossary"}
+          {t("USGS volcano glossary")}
         </a>{" "}
         ·{" "}
         <a
           className="text-ice underline"
           href="https://www.nps.gov/glac/learn/nature/glacial-geology.htm"
         >
-          {"NPS glacial geology"}
+          {t("NPS glacial geology")}
         </a>{" "}
         ·{" "}
         <a className="text-ice underline" href="https://science.nasa.gov/earth/facts/">
-          {"NASA Earth facts"}
+          {t("NASA Earth facts")}
         </a>
-        {". Photograph acknowledgements are collected on the Image credits page."}
+        {t(". Photograph acknowledgements are collected on the Image credits page.")}
       </p>
     </main>
   );
 }
 function LabLinks({ labs }: { labs: typeof LABS }) {
+  const t = useT();
   return (
     <div className="mt-5">
-      <h3 className="section-label">{"Related labs"}</h3>
+      <h3 className="section-label">{t("Related labs")}</h3>
       <div className="mt-2 flex flex-wrap gap-2">
         {labs.map((l) => (
           <Link
@@ -472,13 +520,16 @@ function LabLinks({ labs }: { labs: typeof LABS }) {
 }
 
 function Definition({ entry }: { entry: GlossaryEntry }) {
+  const t = useT();
   return (
     <div className="mt-4 space-y-4">
       <p className="text-base leading-7 text-chalk/90">{entry.def}</p>
       {entry.observation && (
         <div className="border-l-2 border-glacier/30 pl-4">
-          <h3 className="text-sm font-medium text-glacier">What to look for</h3>
-          <p className="mt-2 text-sm leading-6 text-mist">{entry.observation}</p>
+          <h3 className="text-sm font-medium text-glacier">{t("What to look for")}</h3>
+          <p className="mt-2 text-sm leading-6 text-mist" lang="en">
+            {entry.observation}
+          </p>
         </div>
       )}
     </div>

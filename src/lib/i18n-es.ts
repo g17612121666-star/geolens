@@ -3452,4 +3452,63 @@ export const ES: Record<string, string> = {
   "Locator map for {place} and {second}": "Mapa de ubicación de {place} y {second}",
   "Locator map for {place}": "Mapa de ubicación de {place}",
   "Locator map": "Mapa de ubicación",
+
+  // Glossary page
+  "Progress cannot be saved in this browser. Recall practice still works for this visit.":
+    "No se puede guardar el avance en este navegador. La práctica de memoria sigue funcionando durante esta visita.",
+  "Glossary link copied.": "Enlace del glosario copiado.",
+  "Copy the link from the address bar to share this view.":
+    "Copia el enlace de la barra de direcciones para compartir esta vista.",
+  "{count} terms used in the labs, each with a plain definition.":
+    "{count} términos que se usan en los laboratorios, cada uno con una definición sencilla.",
+  "Return to reading": "Volver a la lectura",
+  "Practice recall": "Practicar de memoria",
+  "Find a term from the labs, understand the process behind it, and see how it appears in the landscape. Each entry connects an explanation with a real observation and a model you can explore.":
+    "Encuentra un término de los laboratorios, entiende el proceso que hay detrás y mira cómo aparece en el paisaje. Cada entrada une una explicación con una observación real y un modelo que puedes explorar.",
+  "← Back to results": "← Volver a los resultados",
+  "Share this term": "Compartir este término",
+  Term: "Término",
+  "Read {term} and its definition aloud": "Leer en voz alta {term} y su definición",
+  "Also written: ": "También se escribe: ",
+  "Marked understood · practice again": "Marcado como entendido · practicar otra vez",
+  "Mark understood": "Marcar como entendido",
+  "That term link is not recognized. Search the glossary below.":
+    "No se reconoce el enlace de ese término. Busca en el glosario de abajo.",
+  "Find terms": "Buscar términos",
+  "Search terms and definitions": "Busca términos y definiciones",
+  "Cirque, arete, terminator…": "Circo, arista, terminador…",
+  "A to Z": "De la A a la Z",
+  All: "Todos",
+  "Needs practice": "Necesita práctica",
+  "{known} / {total} marked understood · saved on this device":
+    "{known} / {total} marcados como entendidos · guardado en este dispositivo",
+  "Glossary results": "Resultados del glosario",
+  "{count} matching terms": "{count} términos coinciden",
+  " · recall mode": " · modo de memoria",
+  "Share these results": "Compartir estos resultados",
+  "No terms in this selection.": "No hay términos en esta selección.",
+  "Try another spelling, choose All subjects or turn off “Needs practice”.":
+    "Prueba otra forma de escribirlo, elige Todos los temas o desactiva «Necesita práctica».",
+  "Recall card": "Tarjeta de memoria",
+  "Recall {n} / {total}": "Memoria {n} / {total}",
+  "Explain it out loud, and name one process or observation that sets it apart.":
+    "Explícalo en voz alta y nombra un proceso u observación que lo distinga.",
+  "Got it · next": "Lo sé · siguiente",
+  "Practice again · next": "Practicar otra vez · siguiente",
+  "Reveal definition and observation": "Mostrar la definición y la observación",
+  "A self-check for review, not a scored test. No account needed.":
+    "Una autoevaluación para repasar, no una prueba con nota. No necesitas cuenta.",
+  Understood: "Entendido",
+  "Read and share term →": "Leer y compartir el término →",
+  "Glossary pages": "Páginas del glosario",
+  Previous: "Anterior",
+  "Page {n} / {total}": "Página {n} / {total}",
+  "Explore further with ": "Explora más con ",
+  "USGS water glossary": "el glosario del agua del USGS",
+  "USGS volcano glossary": "el glosario de volcanes del USGS",
+  "NPS glacial geology": "la geología glaciar del NPS",
+  "NASA Earth facts": "los datos de la Tierra de la NASA",
+  ". Photograph acknowledgements are collected on the Image credits page.":
+    ". Los créditos de las fotografías están en la página de Créditos de imágenes.",
+  "What to look for": "Qué observar",
 };

@@ -17,6 +17,7 @@ import { useCaseSummary, useSpanishCaseIndex } from "@/lib/cases-es";
 import { STANDARD_BY_ID, matchStandards, standardLabel } from "@/lib/labs/standards";
 import { ngssUrl } from "@/lib/labs/ngss";
 import { NgssDimensions } from "@/components/ngss-dimensions";
+import { useSpanishContent } from "@/lib/spanish-content";
 
 // A standard is found by its code ("HS-ESS2-6", "APES 4.7") or its title.
 const standardSearchText = (id: string) =>
@@ -101,6 +102,10 @@ const TOOL_INDEX = buildIndex(TOOL_HITS, (t) => [
   { text: t.hay, weight: 2 },
 ]);
 let toolIndexEs: typeof TOOL_INDEX | null = null;
+const loadGlossaryEs = () =>
+  import("virtual:lab-glossary-es") as Promise<{
+    default: Record<string, { term: string; def: string }>;
+  }>;
 const CASE_INDEX = buildIndex(CASES, (c) => [
   { text: c.title, weight: 6 },
   { text: `${c.place} ${c.region}`, weight: 4 },
@@ -145,6 +150,30 @@ function SearchPage() {
           )
         : LAB_INDEX,
     [spanish],
+  );
+  // Spanish readers see and search each glossary term's Spanish name and definition.
+  const glossaryEs = useSpanishContent(loadGlossaryEs);
+  const glossary = useMemo(() => {
+    if (!glossaryEs) return GLOSSARY;
+    const es = new Map(Object.entries(glossaryEs).map(([k, v]) => [k.toLowerCase(), v]));
+    return GLOSSARY.map((g) => {
+      const s = es.get(g.term.toLowerCase());
+      return s ? { ...g, term: s.term, def: s.def, exam: undefined } : g;
+    });
+  }, [glossaryEs]);
+  const termIndex = useMemo(
+    () =>
+      glossaryEs
+        ? buildIndex(
+            glossary,
+            (g) => [
+              { text: g.term, weight: 6 },
+              { text: g.def, weight: 2 },
+            ],
+            stemEs,
+          )
+        : TERM_INDEX,
+    [glossaryEs, glossary],
   );
   const caseSummary = useCaseSummary();
   const spanishCases = useSpanishCaseIndex();
@@ -217,12 +246,11 @@ function SearchPage() {
   const terms = useMemo(
     () =>
       needle
-        ? searchIndex(TERM_INDEX, needle)
-        : GLOSSARY.filter((g) => /spit|stack|cirque|hydrograph|terminator/i.test(g.term)).slice(
-            0,
-            8,
-          ),
-    [needle],
+        ? searchIndex(termIndex, needle)
+        : glossary
+            .filter((_, i) => /spit|stack|cirque|hydrograph|terminator/i.test(GLOSSARY[i].term))
+            .slice(0, 8),
+    [needle, termIndex, glossary],
   );
 
   const places = useMemo(
