@@ -3511,4 +3511,640 @@ export const ES: Record<string, string> = {
   ". Photograph acknowledgements are collected on the Image credits page.":
     ". Los créditos de las fotografías están en la página de Créditos de imágenes.",
   "What to look for": "Qué observar",
+
+  // Atlas
+  World: "Mundo",
+  "United Kingdom": "Reino Unido",
+  "US states": "Estados de EE. UU.",
+  "Look at the shape of the shoreline. Explore how waves and sediment transport build spits and cut back cliffs.":
+    "Fíjate en la forma de la costa. Explora cómo las olas y el transporte de sedimento forman flechas litorales y hacen retroceder los acantilados.",
+  "Look for broad valleys and deposits left by moving ice. Follow the erosion and deposition that create these landforms.":
+    "Busca valles amplios y depósitos que dejó el hielo en movimiento. Sigue la erosión y el depósito que crean estas formas del relieve.",
+  "Explore how warm and cold air meet, then connect their movement to cloud and rainfall patterns.":
+    "Explora cómo se encuentran el aire cálido y el frío, y luego relaciona su movimiento con los patrones de nubes y lluvia.",
+  "Follow a moving plate over a volcanic source and see how an island chain can record its motion.":
+    "Sigue una placa en movimiento sobre una fuente volcánica y mira cómo una cadena de islas puede registrar su desplazamiento.",
+  "See how new oceanic crust forms as plates separate, and how magnetic stripes preserve that history.":
+    "Mira cómo se forma la nueva corteza oceánica cuando las placas se separan, y cómo las franjas magnéticas conservan esa historia.",
+  "Compare plates moving apart, sliding past each other and converging. What landforms would each movement produce?":
+    "Compara placas que se separan, que se deslizan una junto a otra y que convergen. ¿Qué formas del relieve produciría cada movimiento?",
+  "Follow stress building along a fault, then examine how its release sends waves through the Earth.":
+    "Sigue la tensión que se acumula a lo largo de una falla y luego examina cómo su liberación envía ondas a través de la Tierra.",
+  "Compare magma and eruption styles to explain why volcanic landscapes take different forms.":
+    "Compara los magmas y los tipos de erupción para explicar por qué los paisajes volcánicos toman formas distintas.",
+  "Examine how compression folds rock and how fractures allow blocks of crust to move.":
+    "Examina cómo la compresión pliega la roca y cómo las fracturas permiten que se muevan bloques de corteza.",
+  "Explore the warm ocean, moisture and rotation that allow a tropical cyclone to develop.":
+    "Explora el océano cálido, la humedad y la rotación que permiten que se forme un ciclón tropical.",
+  "Follow slightly acidic water through limestone and see how it enlarges joints into caves and other karst features.":
+    "Sigue el agua ligeramente ácida a través de la caliza y mira cómo agranda las diaclasas hasta formar cuevas y otras formas kársticas.",
+  "Follow water and sediment downstream to connect channel shape with erosion and deposition.":
+    "Sigue el agua y el sedimento río abajo para relacionar la forma del cauce con la erosión y el depósito.",
+  "Compare where a river erodes and deposits sediment as its flow and channel shape change.":
+    "Compara dónde erosiona un río y dónde deposita sedimento a medida que cambian su caudal y la forma de su cauce.",
+  "Move moist air across a mountain and compare rainfall on the windward and leeward sides.":
+    "Mueve aire húmedo sobre una montaña y compara la lluvia en los lados de barlovento y sotavento.",
+  "Look beneath the surface to see how parent material, water and living organisms shape a soil profile.":
+    "Mira bajo la superficie para ver cómo el material de origen, el agua y los seres vivos dan forma a un perfil del suelo.",
+  "Use latitude and longitude to locate this reference point, then compare its position with another place.":
+    "Usa la latitud y la longitud para ubicar este punto de referencia y luego compara su posición con la de otro lugar.",
+  "The link includes your selected places and filters.":
+    "El enlace incluye los lugares y filtros que elegiste.",
+  "Copy the address in your browser to share these places.":
+    "Copia la dirección del navegador para compartir estos lugares.",
+  "Look closely at a landscape, find it on the map, and explore the processes that shaped it.":
+    "Observa de cerca un paisaje, encuéntralo en el mapa y explora los procesos que le dieron forma.",
+  "Share this view": "Compartir esta vista",
+  "Projector on": "Proyector activado",
+  "Projector off": "Proyector desactivado",
+  "Find and compare places": "Buscar y comparar lugares",
+  "Find a place": "Busca un lugar",
+  "Search a place or landscape": "Busca un lugar o un paisaje",
+  "Compare with": "Comparar con",
+  "Choose a second place": "Elige un segundo lugar",
+  Filters: "Filtros",
+  "Filters active": "Filtros activos",
+  "Climate at the reference point": "Clima en el punto de referencia",
+  "All climate families": "Todas las familias de clima",
+  Unclassified: "Sin clasificar",
+  "A tropical": "A tropical",
+  "B dry": "B seco",
+  "C temperate": "C templado",
+  "D continental": "D continental",
+  "E polar": "E polar",
+  "Regional tectonic setting": "Contexto tectónico regional",
+  "All settings": "Todos los contextos",
+  Hotspot: "Punto caliente",
+  Intraplate: "Intraplaca",
+  "Clear all filters": "Borrar todos los filtros",
+  "Matching places": "Lugares que coinciden",
+  "Place collection": "Colección de lugares",
+  "{count} place": "{count} lugar",
+  "{count} places": "{count} lugares",
+  " across all collections": " en todas las colecciones",
+  "No places match. Try another search or clear a filter.":
+    "Ningún lugar coincide. Prueba otra búsqueda o quita un filtro.",
+  "{place} remains open outside these results.": "{place} sigue abierto fuera de estos resultados.",
+  "Open the world map": "Abrir el mapamundi",
+  "Place observations": "Observaciones del lugar",
+  "Place not found": "Lugar no encontrado",
+  "This link asks for a place called “{place}”, which is not in the atlas. Search for a place or choose one from the list.":
+    "Este enlace pide un lugar llamado “{place}”, que no está en el atlas. Busca un lugar o elige uno de la lista.",
+  "Open {place}": "Abrir {place}",
+  "Compare landscapes": "Comparar paisajes",
+  "The reference points are {km} km apart.":
+    "Los puntos de referencia están a {km} km de distancia.",
+  "Swap places": "Intercambiar lugares",
+  "Show one place": "Mostrar un solo lugar",
+  "Compare two places to see what they share and how they differ.":
+    "Compara dos lugares para ver qué comparten y en qué se diferencian.",
+  "Compare with the United Kingdom": "Comparar con el Reino Unido",
+  "Compare with Iceland": "Comparar con Islandia",
+  "Maps share the same zoom and basemap.": "Los mapas comparten el mismo zoom y mapa base.",
+  "Showing one place. Pick a second place to compare.":
+    "Se muestra un lugar. Elige un segundo lugar para comparar.",
+  "Map view": "Vista del mapa",
+  Relief: "Relieve",
+  Scale: "Escala",
+  "Shared map scale": "Escala común de los mapas",
+  "Wider region": "Región amplia",
+  Local: "Local",
+  "Custom zoom": "Zoom personalizado",
+  "What explains the difference?": "¿Qué explica la diferencia?",
+  "Compare the climate labels first, then look for evidence of the processes below. Which differences could latitude explain, and which need geology or relief?":
+    "Compara primero las etiquetas de clima y luego busca evidencias de los procesos de abajo. ¿Qué diferencias podría explicar la latitud y cuáles necesitan la geología o el relieve?",
+  "About the climate and map data": "Sobre los datos de clima y de los mapas",
+  "Climate labels describe the marked reference point using the 1991–2020 Köppen–Geiger classification; climate can vary greatly within the surrounding country or region. Tectonic labels identify regional teaching examples.":
+    "Las etiquetas de clima describen el punto de referencia marcado según la clasificación de Köppen–Geiger de 1991–2020; el clima puede variar mucho dentro del país o la región que lo rodea. Las etiquetas tectónicas señalan ejemplos regionales para enseñar.",
+  "Beck et al. climate data (CC BY 4.0)": "Datos de clima de Beck et al. (CC BY 4.0)",
+  "Bird’s PB2002 plate model": "el modelo de placas PB2002 de Bird",
+  "provide the scientific context.": "aportan el contexto científico.",
+  "The marked location": "El lugar marcado",
+  "{place} is classified as {code} in the {family} climate family. See how temperature and rainfall set it apart.":
+    "{place} se clasifica como {code}, dentro de la familia de clima {family}. Mira cómo la temperatura y la lluvia lo distinguen.",
+  "Explore how long-term temperature and rainfall patterns distinguish climate families around the world.":
+    "Explora cómo los patrones de temperatura y lluvia a largo plazo distinguen las familias de clima del mundo.",
+  "Explore {lab} in 3D, then look back at the landscape for signs of it.":
+    "Explora {lab} en 3D y luego vuelve al paisaje para buscar señales de ello.",
+  Contours: "Curvas de nivel",
+  ENSO: "ENOS",
+  Periglacial: "Relieve periglaciar",
+  Rivers: "Ríos",
+  "Volcanoes: Giant’s Causeway basalt": "Volcanes: el basalto de la Calzada del Gigante",
+  country: "país",
+  city: "ciudad",
+  "UK nation": "nación del Reino Unido",
+  "UK county": "condado del Reino Unido",
+  "UK teaching place": "lugar de estudio del Reino Unido",
+  "US state": "estado de EE. UU.",
+  "Special administrative region of China": "Región administrativa especial de China",
+  "City in China": "Ciudad de China",
+  "Teaching location": "Lugar de estudio",
+  "{climate} climate": "Clima {climate}",
+  "{place} reference point map": "Mapa del punto de referencia de {place}",
+  "Read the evidence": "Lee la evidencia",
+  "Take an observation into a 3D lab.": "Lleva una observación a un laboratorio 3D.",
+  "Compare today’s weather": "Compara el tiempo de hoy",
+
+  // Map layers (src/lib/map-overlays.ts)
+  "Amazon basin divide (schematic)": "Divisoria de la cuenca del Amazonas (esquemática)",
+  "The Amazon basin collects tropical rainfall and contains major stores of water and carbon.":
+    "La cuenca del Amazonas recoge la lluvia tropical y guarda grandes reservas de agua y carbono.",
+  "Nile corridor": "Corredor del Nilo",
+  "Water from tropical headwaters supplies the Nile as it crosses arid regions to the Mediterranean.":
+    "El agua de las cabeceras tropicales alimenta el Nilo mientras cruza regiones áridas hasta el Mediterráneo.",
+  "Mississippi basin (schematic)": "Cuenca del Misisipi (esquemática)",
+  "The Mississippi connects a large continental drainage basin with a subsiding coastal delta.":
+    "El Misisipi une una gran cuenca continental con un delta costero que se hunde.",
+  "Yangtze corridor": "Corredor del Yangtsé",
+  "The Yangtze carries water and sediment from the Tibetan Plateau across monsoon-influenced regions to its coastal delta.":
+    "El Yangtsé lleva agua y sedimento desde la meseta del Tíbet, a través de regiones influidas por el monzón, hasta su delta en la costa.",
+  "Ganges–Brahmaputra": "Ganges–Brahmaputra",
+  "The Ganges and Brahmaputra carry sediment from the Himalaya to a large delta, with river flow strongly influenced by the monsoon.":
+    "El Ganges y el Brahmaputra llevan sedimento del Himalaya a un gran delta, con un caudal muy influido por el monzón.",
+  "Congo basin (schematic)": "Cuenca del Congo (esquemática)",
+  "The Congo basin contains equatorial rainforest that stores and exchanges water and carbon.":
+    "La cuenca del Congo tiene una selva ecuatorial que almacena e intercambia agua y carbono.",
+  "The Gulf Stream carries warm water northward along the western side of the North Atlantic.":
+    "La corriente del Golfo lleva agua cálida hacia el norte por el lado occidental del Atlántico Norte.",
+  "The Kuroshio carries warm water northward past Japan along the western side of the North Pacific.":
+    "La Kuroshio lleva agua cálida hacia el norte, frente a Japón, por el lado occidental del Pacífico Norte.",
+  Humboldt: "Humboldt",
+  "The cold Humboldt Current flows along western South America, beside the arid Atacama coast.":
+    "La fría corriente de Humboldt fluye a lo largo del oeste de Sudamérica, junto a la árida costa de Atacama.",
+  Canary: "Canarias",
+  "The Canary Current carries cool water southward along northwest Africa, where coastal upwelling is common.":
+    "La corriente de Canarias lleva agua fresca hacia el sur a lo largo del noroeste de África, donde el afloramiento costero es frecuente.",
+  Agulhas: "Agujas",
+  "The Agulhas Current carries warm water southward along Africa and turns back toward the Indian Ocean.":
+    "La corriente de las Agujas lleva agua cálida hacia el sur a lo largo de África y vuelve hacia el océano Índico.",
+  "Antarctic Circumpolar": "Circumpolar antártica",
+  "The Antarctic Circumpolar Current flows around Antarctica without being blocked by a continent.":
+    "La corriente circumpolar antártica rodea la Antártida sin que ningún continente la bloquee.",
+  "Af rainforest": "Af selva tropical",
+  "This Amazon example represents tropical rainforest climate, with warm conditions and rainfall throughout the year.":
+    "Este ejemplo del Amazonas representa el clima de selva tropical, cálido y con lluvia todo el año.",
+  "Aw savanna": "Aw sabana",
+  "The tropical savanna example near Abuja has a pronounced dry season.":
+    "El ejemplo de sabana tropical cerca de Abuya tiene una estación seca muy marcada.",
+  "BWh hot desert": "BWh desierto cálido",
+  "This Sahara example represents the hot-desert climate within the Köppen dry-climate family.":
+    "Este ejemplo del Sahara representa el clima de desierto cálido dentro de la familia de climas secos de Köppen.",
+  "BWk cold desert": "BWk desierto frío",
+  "This central Asian example represents a cold-desert climate, where low precipitation combines with substantial seasonal temperature changes.":
+    "Este ejemplo de Asia Central representa un clima de desierto frío, donde la poca precipitación se combina con grandes cambios de temperatura entre estaciones.",
+  "Cfb London": "Cfb Londres",
+  "London represents a temperate climate with no defined dry season and a warm rather than hot summer.":
+    "Londres representa un clima templado sin estación seca definida y con un verano templado más que caluroso.",
+  "Cfa humid subtropical": "Cfa subtropical húmedo",
+  "This southeastern United States example represents a humid subtropical climate with hot summers.":
+    "Este ejemplo del sureste de Estados Unidos representa un clima subtropical húmedo con veranos calurosos.",
+  "Csa Mediterranean": "Csa mediterráneo",
+  "This Mediterranean example has a dry summer and receives more of its rain in the cooler part of the year.":
+    "Este ejemplo mediterráneo tiene un verano seco y recibe la mayor parte de su lluvia en la parte más fresca del año.",
+  "Dfa continental": "Dfa continental",
+  "This continental-climate example combines hot summers with cold winters.":
+    "Este ejemplo de clima continental combina veranos calurosos con inviernos fríos.",
+  "Dfc subarctic": "Dfc subártico",
+  "This subarctic example has a long cold winter and a short cool summer.":
+    "Este ejemplo subártico tiene un invierno largo y frío y un verano corto y fresco.",
+  "ET tundra": "ET tundra",
+  "This coastal Greenland example represents tundra climate, with summers too cool to support typical forest growth.":
+    "Este ejemplo de la costa de Groenlandia representa el clima de tundra, con veranos demasiado frescos para que crezca un bosque típico.",
+  "EF ice cap": "EF casquete de hielo",
+  "This ice-cap example has monthly mean temperatures below freezing throughout the year.":
+    "Este ejemplo de casquete de hielo tiene temperaturas medias mensuales bajo cero todo el año.",
+  "Pacific → trench (Japan)": "Pacífico → fosa (Japón)",
+  "The Pacific plate moves toward the trench and subducts beneath the margin near Japan.":
+    "La placa del Pacífico avanza hacia la fosa y subduce bajo el margen cerca de Japón.",
+  "Nazca → Andes": "Nazca → Andes",
+  "The Nazca plate subducts beneath South America, contributing to the formation of the Andes.":
+    "La placa de Nazca subduce bajo Sudamérica y contribuye a la formación de los Andes.",
+  "Away from MAR": "Alejándose de la dorsal",
+  "New oceanic crust moves away from the spreading axis of the Mid-Atlantic Ridge.":
+    "La nueva corteza oceánica se aleja del eje de expansión de la dorsal mesoatlántica.",
+  "San Andreas slip": "Deslizamiento de San Andrés",
+  "Along the San Andreas system, the Pacific side moves northwest relative to the North American side.":
+    "A lo largo del sistema de San Andrés, el lado del Pacífico se mueve hacia el noroeste respecto al lado norteamericano.",
+  "India → Eurasia": "India → Eurasia",
+  "The Indian plate continues to move northward into Eurasia.":
+    "La placa india sigue moviéndose hacia el norte, contra Eurasia.",
+  "Plates move apart at ridges and rifts; seafloor spreading produces new oceanic crust.":
+    "Las placas se separan en dorsales y rifts; la expansión del fondo oceánico produce corteza oceánica nueva.",
+  "Plates converge, producing subduction zones or mountain belts where continents collide.":
+    "Las placas convergen y producen zonas de subducción o cordilleras donde chocan los continentes.",
+  "Plates slide past one another along transform boundaries, where fault movement can generate earthquakes.":
+    "Las placas se deslizan una junto a otra en los límites transformantes, donde el movimiento de las fallas puede generar sismos.",
+  "San Francisco 1906": "San Francisco 1906",
+  "The 1906 San Francisco earthquake involved horizontal movement along the San Andreas Fault.":
+    "El sismo de San Francisco de 1906 implicó un movimiento horizontal a lo largo de la falla de San Andrés.",
+  "Tohoku 2011": "Tōhoku 2011",
+  "The 2011 Tohoku earthquake ruptured the subduction boundary offshore Japan and generated a major tsunami.":
+    "El sismo de Tōhoku de 2011 rompió el límite de subducción frente a Japón y generó un gran tsunami.",
+  "Sumatra 2004": "Sumatra 2004",
+  "The 2004 Sumatra earthquake ruptured the Sunda megathrust and generated the Indian Ocean tsunami.":
+    "El sismo de Sumatra de 2004 rompió el megacabalgamiento de la Sonda y generó el tsunami del océano Índico.",
+  "Haiti 2010": "Haití 2010",
+  "The 2010 Haiti earthquake occurred on faults within the boundary region between the Caribbean and North American plates.":
+    "El sismo de Haití de 2010 ocurrió en fallas de la zona límite entre las placas del Caribe y de Norteamérica.",
+  "Christchurch 2011": "Christchurch 2011",
+  "Fault movement close to Christchurch caused damaging shaking in the city in 2011.":
+    "El movimiento de una falla cerca de Christchurch causó un temblor dañino en la ciudad en 2011.",
+  "Kashmir 2005": "Cachemira 2005",
+  "The 2005 Kashmir earthquake occurred within the mountain belt formed by the collision of India and Eurasia.":
+    "El sismo de Cachemira de 2005 ocurrió dentro de la cordillera formada por el choque de la India con Eurasia.",
+  "Michoacán 1985": "Michoacán 1985",
+  "The 1985 earthquake offshore Mexico caused strong shaking in Mexico City, where basin sediments amplified the motion.":
+    "El sismo de 1985 frente a la costa de México causó un fuerte temblor en la Ciudad de México, donde los sedimentos de la cuenca amplificaron el movimiento.",
+  "Lisbon 1755": "Lisboa 1755",
+  "The 1755 earthquake offshore Portugal generated a tsunami that affected Lisbon and other Atlantic coasts.":
+    "El sismo de 1755 frente a Portugal generó un tsunami que afectó a Lisboa y a otras costas del Atlántico.",
+  "Anchorage 1964": "Anchorage 1964",
+  "The 1964 Alaska earthquake ruptured a subduction boundary and is the largest instrumentally recorded earthquake in the United States.":
+    "El sismo de Alaska de 1964 rompió un límite de subducción y es el mayor sismo registrado con instrumentos en Estados Unidos.",
+  "İzmit 1999": "İzmit 1999",
+  "The 1999 İzmit earthquake ruptured part of the North Anatolian Fault in Türkiye.":
+    "El sismo de İzmit de 1999 rompió parte de la falla del Norte de Anatolia, en Turquía.",
+  "The Amazon carries the world’s largest river discharge and drains an extensive tropical basin.":
+    "El Amazonas tiene el mayor caudal fluvial del mundo y drena una extensa cuenca tropical.",
+  "Rainfall in tropical headwaters supplies the Nile as it flows north through arid regions.":
+    "La lluvia de las cabeceras tropicales alimenta el Nilo mientras fluye hacia el norte por regiones áridas.",
+  "The Mississippi drains much of the continental interior into a subsiding delta; levees influence how water and sediment reach the floodplain.":
+    "El Misisipi drena gran parte del interior del continente hacia un delta que se hunde; los diques influyen en cómo llegan el agua y el sedimento a la llanura de inundación.",
+  "The Congo drains an equatorial rainforest basin that stores and transfers large quantities of water and carbon.":
+    "El Congo drena una cuenca de selva ecuatorial que almacena y transfiere grandes cantidades de agua y carbono.",
+  "The Danube collects water from central and southeastern Europe before reaching its delta on the Black Sea.":
+    "El Danubio recoge agua del centro y el sureste de Europa antes de llegar a su delta en el mar Negro.",
+  "Murray–Darling": "Murray–Darling",
+  "The Murray–Darling river system crosses dry parts of Australia, where drought strongly affects discharge.":
+    "El sistema fluvial Murray–Darling cruza zonas secas de Australia, donde la sequía afecta mucho al caudal.",
+  Rhine: "Rin",
+  "The Rhine flows from the Alps toward the North Sea, linking mountain runoff with managed floodplains and delta channels.":
+    "El Rin fluye de los Alpes al mar del Norte y une la escorrentía de montaña con llanuras de inundación gestionadas y los canales de su delta.",
+  Colorado: "Colorado",
+  "The Colorado River crosses arid plateaus and has cut deep canyons through their rock layers.":
+    "El río Colorado cruza mesetas áridas y ha excavado cañones profundos en sus capas de roca.",
+  Thames: "Támesis",
+  "The Thames enters a tidal estuary, where rising sea level and tidal processes have shaped its mouth.":
+    "El Támesis desemboca en un estuario de marea, donde la subida del nivel del mar y las mareas han dado forma a su boca.",
+  "Seasonal monsoon rainfall drives a flood pulse that transports water and sediment through the Mekong delta.":
+    "La lluvia del monzón produce cada año una crecida que lleva agua y sedimento a través del delta del Mekong.",
+  Indus: "Indo",
+  "The Indus flows from high mountain headwaters into arid lowlands, where irrigation alters the downstream flow.":
+    "El Indo baja de cabeceras en altas montañas a tierras bajas áridas, donde el riego altera el caudal río abajo.",
+  Volga: "Volga",
+  "The Volga drains part of the continental interior into the Caspian Sea, which has no outlet to the ocean.":
+    "El Volga drena parte del interior del continente hacia el mar Caspio, que no tiene salida al océano.",
+  Mackenzie: "Mackenzie",
+  "The Mackenzie flows north toward the Arctic Ocean, and seasonal freezing and thawing influence its flow.":
+    "El Mackenzie fluye hacia el norte, hacia el océano Ártico, y la congelación y el deshielo de cada estación influyen en su caudal.",
+  Orinoco: "Orinoco",
+  "The Orinoco drains tropical landscapes east of the Andes before reaching the Atlantic Ocean.":
+    "El Orinoco drena paisajes tropicales al este de los Andes antes de llegar al océano Atlántico.",
+  "Yellow River": "Río Amarillo",
+  "The Yellow River carries sediment from the Loess Plateau; deposition has raised parts of its lower channel above the surrounding floodplain.":
+    "El río Amarillo lleva sedimento de la meseta de Loess; el depósito ha elevado partes de su cauce bajo por encima de la llanura de inundación que lo rodea.",
+  "The Himalaya rise where the Indian and Eurasian continental plates collide.":
+    "El Himalaya se eleva donde chocan las placas continentales india y euroasiática.",
+  "The Andes rise above a subduction zone, with an ocean trench offshore and volcanoes along the mountain belt.":
+    "Los Andes se elevan sobre una zona de subducción, con una fosa oceánica frente a la costa y volcanes a lo largo de la cordillera.",
+  "The Alps preserve evidence of continental collision and valleys later reshaped by glaciers.":
+    "Los Alpes conservan pruebas de un choque continental y valles que después remodelaron los glaciares.",
+  Rockies: "Rocosas",
+  "The Rocky Mountains form a high mountain belt in the continental interior of western North America.":
+    "Las Montañas Rocosas forman una alta cordillera en el interior continental del oeste de Norteamérica.",
+  "The Tibetan Plateau is a broad high region formed by crustal thickening during the collision of India and Eurasia.":
+    "La meseta del Tíbet es una amplia región alta formada por el engrosamiento de la corteza durante el choque de la India con Eurasia.",
+  "The Mariana Trench formed where one oceanic plate descends beneath another at a convergent boundary.":
+    "La fosa de las Marianas se formó donde una placa oceánica desciende bajo otra en un límite convergente.",
+  "New oceanic crust forms at the Mid-Atlantic Ridge as the plates move apart.":
+    "En la dorsal mesoatlántica se forma corteza oceánica nueva a medida que las placas se separan.",
+  "The East African Rift is a region where continental crust is being stretched and pulled apart.":
+    "El rift de África oriental es una región donde la corteza continental se estira y se separa.",
+  "The Nile supplies water to an otherwise arid landscape.":
+    "El Nilo aporta agua a un paisaje que sin él sería árido.",
+  "The San Andreas is a right-lateral transform fault system, with mainly horizontal movement between its two sides.":
+    "San Andrés es un sistema de fallas transformantes dextrales, con un movimiento sobre todo horizontal entre sus dos lados.",
+  "Iceland straddles the Mid-Atlantic Ridge, where the North American and Eurasian plates move apart.":
+    "Islandia está a caballo sobre la dorsal mesoatlántica, donde las placas norteamericana y euroasiática se separan.",
+  Holderness: "Holderness",
+  "Waves erode the soft till cliffs of Holderness, and sediment transport supplies the spit at Spurn Point.":
+    "Las olas erosionan los blandos acantilados de till de Holderness, y el transporte de sedimento alimenta la flecha de Spurn Point.",
+  London: "Londres",
+  "London stands beside the Thames estuary in southeast England, where maritime influences shape the climate.":
+    "Londres está junto al estuario del Támesis, en el sureste de Inglaterra, donde la influencia del mar marca el clima.",
+  Paris: "París",
+  "Paris lies inland within a temperate region influenced by weather systems arriving from the Atlantic.":
+    "París está tierra adentro, en una región templada influida por los sistemas meteorológicos que llegan del Atlántico.",
+  Berlin: "Berlín",
+  "Berlin lies on the North European Plain, where past ice sheets left deposits and shaped the terrain.":
+    "Berlín está en la llanura del norte de Europa, donde los antiguos mantos de hielo dejaron depósitos y dieron forma al terreno.",
+  Rome: "Roma",
+  "Rome lies on Italy’s western side, in a region with a history of volcanic and tectonic activity.":
+    "Roma está en el lado occidental de Italia, en una región con historia de actividad volcánica y tectónica.",
+  Nairobi: "Nairobi",
+  "Nairobi lies near the equator at high elevation, close to the East African Rift; shifting tropical circulation influences its rainfall seasons.":
+    "Nairobi está cerca del ecuador y a gran altitud, junto al rift de África oriental; los cambios de la circulación tropical influyen en sus estaciones de lluvia.",
+  "Cape Town": "Ciudad del Cabo",
+  "Cape Town receives much of its rainfall in winter and lies near the cold Benguela Current.":
+    "Ciudad del Cabo recibe gran parte de su lluvia en invierno y está cerca de la fría corriente de Benguela.",
+  Lagos: "Lagos",
+  "Lagos has a tropical coastal climate with rainfall influenced by the seasonal movement of tropical circulation.":
+    "Lagos tiene un clima costero tropical, con lluvias que dependen del desplazamiento estacional de la circulación tropical.",
+  "New York stands beside a harbor shaped by glaciation and rising sea level on North America’s Atlantic coast.":
+    "Nueva York está junto a un puerto modelado por la glaciación y la subida del nivel del mar, en la costa atlántica de Norteamérica.",
+  "Washington, D.C.": "Washington D. C.",
+  "Washington, D.C. lies near the transition from the Piedmont to the Atlantic Coastal Plain.":
+    "Washington D. C. está cerca del paso del Piedmont a la llanura costera del Atlántico.",
+  "Mexico City": "Ciudad de México",
+  "Mexico City occupies a high basin in a volcanic region, and its elevation affects local temperatures.":
+    "La Ciudad de México ocupa una cuenca alta en una región volcánica, y su altitud influye en las temperaturas locales.",
+  "São Paulo": "São Paulo",
+  "São Paulo lies on the Brazilian Highlands, well south of the Amazon basin.":
+    "São Paulo está en las tierras altas de Brasil, bastante al sur de la cuenca del Amazonas.",
+  "Buenos Aires": "Buenos Aires",
+  "Buenos Aires lies beside the Río de la Plata and the humid lowlands of the Pampas.":
+    "Buenos Aires está junto al Río de la Plata y las tierras bajas húmedas de la Pampa.",
+  Lima: "Lima",
+  "Lima occupies an arid coast beside the cold Humboldt Current.":
+    "Lima ocupa una costa árida junto a la fría corriente de Humboldt.",
+  Tokyo: "Tokio",
+  "Tokyo lies in Japan’s tectonically active region, where converging plates are associated with earthquakes and volcanic arcs.":
+    "Tokio está en la región tectónicamente activa de Japón, donde las placas que convergen se asocian con sismos y arcos volcánicos.",
+  Beijing: "Pekín",
+  "Beijing lies in northern China, where summer monsoon rainfall contrasts with a drier winter.":
+    "Pekín está en el norte de China, donde la lluvia del monzón de verano contrasta con un invierno más seco.",
+  "New Delhi": "Nueva Delhi",
+  "New Delhi lies south of the Himalaya, the mountain belt formed by the collision of India with Eurasia.":
+    "Nueva Delhi está al sur del Himalaya, la cordillera formada por el choque de la India con Eurasia.",
+  Jakarta: "Yakarta",
+  "Jakarta lies on Java within Indonesia’s warm tropical island region.":
+    "Yakarta está en Java, dentro de la cálida región de islas tropicales de Indonesia.",
+  Sydney: "Sídney",
+  "Sydney lies on Australia’s temperate east coast, where the ocean influences local weather.":
+    "Sídney está en la templada costa este de Australia, donde el océano influye en el tiempo local.",
+  Canberra: "Canberra",
+  "Canberra lies inland from Australia’s southeast coast, with a greater seasonal temperature range than nearby coastal locations.":
+    "Canberra está tierra adentro de la costa sureste de Australia, con más diferencia de temperatura entre estaciones que los lugares costeros cercanos.",
+  Wellington: "Wellington",
+  "Wellington lies near an active plate boundary and is exposed to strong winds around Cook Strait.":
+    "Wellington está cerca de un límite de placas activo y expuesta a los fuertes vientos del estrecho de Cook.",
+  Reykjavík: "Reikiavik",
+  Kathmandu: "Katmandú",
+  "Kathmandu lies within the Himalayan region shaped by the continuing collision of India and Eurasia.":
+    "Katmandú está en la región del Himalaya, modelada por el choque que continúa entre la India y Eurasia.",
+  "San Francisco": "San Francisco",
+  "San Francisco lies near the San Andreas transform system; its coastal setting also brings frequent fog.":
+    "San Francisco está cerca del sistema transformante de San Andrés; su ubicación costera también trae niebla frecuente.",
+  Honolulu: "Honolulú",
+  "Honolulu lies on Oʻahu in the Hawaiian hotspot chain, whose main islands generally become older toward the northwest.":
+    "Honolulú está en Oahu, en la cadena de punto caliente de Hawái, cuyas islas principales suelen ser más antiguas hacia el noroeste.",
+  Moscow: "Moscú",
+  "Moscow lies in the continental interior at a high latitude, where Mercator maps substantially enlarge apparent area.":
+    "Moscú está en el interior del continente y a una latitud alta, donde los mapas de Mercator agrandan mucho el área aparente.",
+  "Singapore lies close to the equator and has little variation in day length through the year.":
+    "Singapur está cerca del ecuador y la duración del día cambia poco a lo largo del año.",
+  Mumbai: "Bombay",
+  "Mumbai lies on India’s west coast, where the summer monsoon brings heavy seasonal rainfall.":
+    "Bombay está en la costa oeste de la India, donde el monzón de verano trae lluvias estacionales intensas.",
+  "Hawaiian shield volcanoes form a hotspot chain whose main islands generally become older toward the northwest.":
+    "Los volcanes en escudo de Hawái forman una cadena de punto caliente cuyas islas principales suelen ser más antiguas hacia el noroeste.",
+  "Yellowstone’s volcanism and geothermal activity are associated with a continental hotspot.":
+    "El vulcanismo y la actividad geotérmica de Yellowstone se asocian con un punto caliente continental.",
+  Thingvellir: "Thingvellir",
+  "Mississippi delta": "Delta del Misisipi",
+  "The Mississippi’s branching channels extend into a subsiding coastal delta.":
+    "Los canales ramificados del Misisipi se extienden por un delta costero que se hunde.",
+  "The Colorado River has cut through many layers of rock to form the Grand Canyon.":
+    "El río Colorado ha atravesado muchas capas de roca hasta formar el Gran Cañón.",
+  "Glaciers widened and deepened Yosemite Valley into a broad trough within granitic rock.":
+    "Los glaciares ensancharon y ahondaron el valle de Yosemite hasta formar una amplia artesa en roca granítica.",
+  Shanghai: "Shanghái",
+  "Shanghai lies on a low-lying delta, where tides influence the Huangpu River.":
+    "Shanghái está sobre un delta bajo, donde las mareas influyen en el río Huangpu.",
+  "Hong Kong": "Hong Kong",
+  "Hong Kong’s steep catchments include deeply weathered rock, which can become unstable during intense rainfall.":
+    "Las empinadas cuencas de Hong Kong tienen roca muy meteorizada, que puede volverse inestable con lluvias intensas.",
+  "Loess Plateau": "Meseta de Loess",
+  "Wind deposited the silt of the Loess Plateau, and flowing water later cut gullies into it.":
+    "El viento depositó el limo de la meseta de Loess, y después el agua corriente excavó cárcavas en él.",
+  "The Cascadia subduction zone lies offshore of the Cascade volcanic arc, which includes Mount St Helens.":
+    "La zona de subducción de Cascadia está frente a la costa del arco volcánico de las Cascadas, que incluye el monte Santa Helena.",
+  Greenwich: "Greenwich",
+  "The Greenwich meridian provides the conventional reference for zero degrees longitude.":
+    "El meridiano de Greenwich es la referencia convencional para los cero grados de longitud.",
+  "Outer Banks": "Outer Banks",
+  "The Outer Banks form sandy barrier islands that separate sheltered coastal waters from the Atlantic.":
+    "Los Outer Banks forman islas barrera de arena que separan aguas costeras resguardadas del Atlántico.",
+  "Jurassic Coast": "Costa Jurásica",
+  "The Jurassic Coast exposes varied sedimentary rocks and coastal landforms shaped by wave erosion.":
+    "La Costa Jurásica deja ver rocas sedimentarias variadas y formas costeras modeladas por la erosión de las olas.",
+  Fuji: "Fuji",
+  "Fuji is a steep-sided stratovolcano within Japan’s subduction-related volcanic region.":
+    "El Fuji es un estratovolcán de laderas empinadas en la región volcánica de Japón ligada a la subducción.",
+  "St Helens": "Santa Helena",
+  "Mount St Helens belongs to the Cascade volcanic arc above the Cascadia subduction zone.":
+    "El monte Santa Helena forma parte del arco volcánico de las Cascadas, sobre la zona de subducción de Cascadia.",
+  Vesuvius: "Vesubio",
+  "Vesuvius is a stratovolcano in the tectonically active region around the Mediterranean.":
+    "El Vesubio es un estratovolcán en la región tectónicamente activa del Mediterráneo.",
+  Etna: "Etna",
+  "Etna is a basaltic stratovolcano in a complex tectonic setting near the African–Eurasian plate margin.":
+    "El Etna es un estratovolcán basáltico en un contexto tectónico complejo, cerca del margen entre las placas africana y euroasiática.",
+  Kīlauea: "Kīlauea",
+  "Kīlauea is a Hawaiian shield volcano whose fluid basaltic lava builds broad volcanic landforms.":
+    "El Kīlauea es un volcán en escudo de Hawái cuya lava basáltica fluida forma relieves volcánicos amplios.",
+  "Mauna Loa": "Mauna Loa",
+  "Repeated basaltic lava flows have built the broad slopes of Mauna Loa’s shield volcano.":
+    "Las coladas repetidas de lava basáltica han formado las amplias laderas del volcán en escudo Mauna Loa.",
+  Eyjafjallajökull: "Eyjafjallajökull",
+  "Eyjafjallajökull is an ice-covered volcano in Iceland, where volcanism is associated with a spreading ridge and hotspot.":
+    "El Eyjafjallajökull es un volcán cubierto de hielo en Islandia, donde el vulcanismo se asocia con una dorsal de expansión y un punto caliente.",
+  Nyiragongo: "Nyiragongo",
+  "Nyiragongo lies in the East African Rift, where continental extension is associated with volcanic activity.":
+    "El Nyiragongo está en el rift de África oriental, donde el estiramiento del continente se asocia con actividad volcánica.",
+  Krakatau: "Krakatoa",
+  "Krakatau belongs to the Sunda volcanic arc, which formed above a subduction zone.":
+    "El Krakatoa forma parte del arco volcánico de la Sonda, que se formó sobre una zona de subducción.",
+  Pinatubo: "Pinatubo",
+  "Pinatubo’s 1991 eruption released material into the stratosphere and temporarily affected global climate.":
+    "La erupción del Pinatubo de 1991 lanzó material a la estratosfera y afectó temporalmente al clima mundial.",
+  Popocatépetl: "Popocatépetl",
+  "Popocatépetl belongs to the volcanic belt of central Mexico, where volcanism is associated with subduction.":
+    "El Popocatépetl forma parte del eje volcánico del centro de México, donde el vulcanismo se asocia con la subducción.",
+  Cotopaxi: "Cotopaxi",
+  "Cotopaxi is an Andean stratovolcano above the subduction zone along South America’s western margin.":
+    "El Cotopaxi es un estratovolcán andino sobre la zona de subducción del margen occidental de Sudamérica.",
+  Ruapehu: "Ruapehu",
+  "Ruapehu lies in New Zealand’s Taupō Volcanic Zone, where volcanism is associated with subduction.":
+    "El Ruapehu está en la zona volcánica de Taupō, en Nueva Zelanda, donde el vulcanismo se asocia con la subducción.",
+  Bezymianny: "Bezymianny",
+  "Bezymianny belongs to the Kamchatka volcanic arc above the subducting Pacific plate.":
+    "El Bezymianny forma parte del arco volcánico de Kamchatka, sobre la placa del Pacífico que subduce.",
+
+  // World map studio
+  "View link copied, including layers and both panes.":
+    "Enlace de la vista copiado, con las capas y los dos paneles.",
+  "Your view is saved in the address bar. Copy that link.":
+    "Tu vista está guardada en la barra de direcciones. Copia ese enlace.",
+  "Measured area": "Área medida",
+  "Measured path": "Recorrido medido",
+  "Classroom measure. Great-circle km.": "Medida para clase. Km de círculo máximo.",
+  "Dropped point": "Punto marcado",
+  "Use the layers to investigate the relief, climate and plate setting around {place}.":
+    "Usa las capas para investigar el relieve, el clima y el contexto de placas alrededor de {place}.",
+  "Click a location or a mapped feature to investigate its surroundings.":
+    "Haz clic en un lugar o en un elemento del mapa para investigar su entorno.",
+  Locator: "Localizador",
+  "Near {place} (reference point)": "Cerca de {place} (punto de referencia)",
+  "There is no Atlas reference point within about 400 km. Use the map layers to investigate this location.":
+    "No hay ningún punto de referencia del Atlas a menos de unos 400 km. Usa las capas del mapa para investigar este lugar.",
+  "Explore coastlines, relief and ocean depth, then compare them with plate boundaries or climate. Choose a teaching example, inspect a feature or measure between places. Earthquake markers show selected past events.":
+    "Explora las costas, el relieve y la profundidad del océano, y luego compáralos con los límites de placas o el clima. Elige un ejemplo para enseñar, examina un elemento o mide entre lugares. Los marcadores de sismos muestran eventos pasados seleccionados.",
+  "Also:": "También:",
+  "Classroom presets": "Ajustes para la clase",
+  "Plate margins": "Bordes de placas",
+  "Water and relief": "Agua y relieve",
+  "Climate examples": "Ejemplos de clima",
+  "Blank classroom map": "Mapa mudo para la clase",
+  "Basemap and optional teaching layers": "Mapa base y capas didácticas opcionales",
+  Basemap: "Mapa base",
+  "Vector coast": "Costa vectorial",
+  "Relief hillshade": "Relieve sombreado",
+  "Political outlines": "Límites políticos",
+  Bathymetry: "Batimetría",
+  Layers: "Capas",
+  "Basin sketches": "Esquemas de cuencas",
+  Settlements: "Ciudades",
+  Borders: "Fronteras",
+  "Plate boundaries": "Límites de placas",
+  "Plate polygons": "Polígonos de placas",
+  "Motion sketches": "Esquemas de movimiento",
+  "Day and night (now)": "Día y noche (ahora)",
+  Trenches: "Fosas",
+  Ridges: "Dorsales",
+  Volcanoes: "Volcanes",
+  "Historical earthquakes": "Sismos históricos",
+  "Current paths": "Trayectorias de corrientes",
+  "Köppen examples": "Ejemplos de Köppen",
+  Graticule: "Retícula",
+  "Overlay opacity": "Opacidad de las capas",
+  Classroom: "Clase",
+  "Measure km": "Medir km",
+  "Measure km²": "Medir km²",
+  "Split view": "Vista dividida",
+  "Copy view link": "Copiar enlace de la vista",
+  "Jump to a city or case-study place": "Ir a una ciudad o a un lugar de estudio de caso",
+  "Search places": "Buscar lugares",
+  "Holderness, Himalaya, San Andreas, Shanghai…": "Holderness, Himalaya, San Andrés, Shanghái…",
+  "No matching place. Try a country, city or landform name.":
+    "Ningún lugar coincide. Prueba con el nombre de un país, una ciudad o una forma del relieve.",
+  "Plate and border data could not load.": "No se pudieron cargar los datos de placas y fronteras.",
+  "Loading plate and border data": "Cargando los datos de placas y fronteras",
+  "Retry layers": "Reintentar las capas",
+  "Click or tap ": "Haz clic o toca ",
+  "at least three corners of a simple polygon": "al menos tres esquinas de un polígono simple",
+  "two or more points": "dos o más puntos",
+  ". Segments follow great circles. ": ". Los segmentos siguen círculos máximos. ",
+  "Undo point": "Deshacer punto",
+  Overlay: "Capa",
+  "World map studio A": "Estudio de mapamundi A",
+  "World map studio B": "Estudio de mapamundi B",
+  "Visible layer legend": "Leyenda de las capas visibles",
+  "Selected rivers": "Ríos seleccionados",
+  "Schematic basin/corridor": "Cuenca o corredor esquemático",
+  "Selected volcanoes": "Volcanes seleccionados",
+  "Historical epicenters": "Epicentros históricos",
+  "Schematic current paths": "Trayectorias esquemáticas de corrientes",
+  "Plate movement directions": "Direcciones del movimiento de las placas",
+  "PB2002 plate interiors": "Interior de las placas PB2002",
+  "Graticule at 30° longitude and 15° latitude": "Retícula cada 30° de longitud y 15° de latitud",
+  "Night side at {time} UTC · Sun overhead at {lat}, updated each minute; twilight not shown":
+    "Lado nocturno a las {time} UTC · Sol en el cenit a {lat}, se actualiza cada minuto; no se muestra el crepúsculo",
+  "Cursor ": "Cursor ",
+  "The left map shows place A. Click the right map to choose place B and compare the same layers in two locations.":
+    "El mapa de la izquierda muestra el lugar A. Haz clic en el de la derecha para elegir el lugar B y comparar las mismas capas en dos lugares.",
+  "Divergent boundary in Iceland": "Límite divergente en Islandia",
+  "Convergent boundary near Japan": "Límite convergente cerca de Japón",
+  "San Andreas transform boundary": "Límite transformante de San Andrés",
+  "Climate families": "Familias de clima",
+  "A: Tropical": "A: Tropical",
+  "Monthly mean temperatures remain warm throughout the year.":
+    "Las temperaturas medias mensuales se mantienen cálidas todo el año.",
+  "B: Dry": "B: Seco",
+  "Precipitation is below the classification’s dryness threshold.":
+    "La precipitación está por debajo del umbral de sequedad de la clasificación.",
+  "C: Temperate": "C: Templado",
+  "Winters are mild compared with continental climates.":
+    "Los inviernos son suaves en comparación con los climas continentales.",
+  "D: Continental": "D: Continental",
+  "Cold winters contrast with a warmer summer.":
+    "Los inviernos fríos contrastan con un verano más cálido.",
+  "E: Polar": "E: Polar",
+  "Even the warmest month remains cool.": "Incluso el mes más cálido sigue siendo fresco.",
+  "{count} point": "{count} punto",
+  "{count} points": "{count} puntos",
+  " · path {km} km": " · recorrido {km} km",
+  " · area ~{km2} km²": " · área ~{km2} km²",
+  " · last {point}": " · último {point}",
+  "Clear measure": "Borrar la medida",
+  "Drag to pan and use Ctrl + scroll, pinch or the map’s plus and minus controls to zoom. Click a location to read its coordinates.":
+    "Arrastra para desplazarte y usa Ctrl + rueda, pellizca o usa los controles de más y menos del mapa para acercar o alejar. Haz clic en un lugar para leer sus coordenadas.",
+  "Map sources and measurement method": "Fuentes del mapa y método de medición",
+  "Plate boundaries use": "Los límites de placas usan",
+  "Bird’s PB2002 model (2003), converted by Nordpil under ODC-BY 1.0":
+    "el modelo PB2002 de Bird (2003), convertido por Nordpil con licencia ODC-BY 1.0",
+  ". Borders come from Natural Earth’s public-domain dataset. Other overlays show selected teaching examples; ocean-current paths and motion arrows are simplified.":
+    ". Las fronteras vienen del conjunto de datos de dominio público de Natural Earth. Las demás capas muestran ejemplos didácticos seleccionados; las trayectorias de las corrientes y las flechas de movimiento están simplificadas.",
+  "Distance and area calculations use a sphere with a radius of 6,371 km. For area measurements, draw a polygon smaller than a hemisphere without crossing its own edges.":
+    "Los cálculos de distancia y área usan una esfera de 6,371 km de radio. Para medir áreas, dibuja un polígono más pequeño que un hemisferio y sin que sus lados se crucen.",
+  "Basemaps are supplied by OpenFreeMap and OpenStreetMap contributors. Relief shading and ocean depth are drawn by the map itself from the Terrain Tiles open dataset on AWS (USGS, NOAA ETOPO1 and others; see":
+    "Los mapas base los proporcionan OpenFreeMap y los colaboradores de OpenStreetMap. El relieve sombreado y la profundidad del océano los dibuja el propio mapa con el conjunto de datos abiertos Terrain Tiles en AWS (USGS, ETOPO1 de la NOAA y otros; consulta",
+  "). Attribution for the active basemap remains on each map.":
+    "). La atribución del mapa base activo sigue apareciendo en cada mapa.",
+  river: "río",
+  volcano: "volcán",
+  quake: "sismo",
+  current: "corriente",
+  arrow: "flecha",
+  basin: "cuenca",
+  koppen: "köppen",
+  capital: "capital",
+  measure: "medida",
+
+  // Maps
+  "OpenFreeMap vector · OpenStreetMap contributors":
+    "OpenFreeMap vectorial · colaboradores de OpenStreetMap",
+  "OpenStreetMap contributors · raster basemap":
+    "Colaboradores de OpenStreetMap · mapa base ráster",
+  "Natural Earth 110m land — offline fallback. Coastlines only.":
+    "Tierras de Natural Earth 110m: alternativa sin conexión. Solo costas.",
+  "OpenFreeMap with shaded relief · elevation: Terrain Tiles on AWS (USGS and others)":
+    "OpenFreeMap con relieve sombreado · elevación: Terrain Tiles en AWS (USGS y otros)",
+  "Ocean depth as color from ETOPO1 (NOAA) via Terrain Tiles on AWS. Not a navigation chart.":
+    "Profundidad del océano en colores, de ETOPO1 (NOAA) a través de Terrain Tiles en AWS. No es una carta de navegación.",
+  "Drag to pan · Ctrl + scroll to zoom · pinch on touch screens":
+    "Arrastra para desplazarte · Ctrl + rueda para acercar · pellizca en pantallas táctiles",
+  "Interactive map": "Mapa interactivo",
+  "Loading the basemap": "Cargando el mapa base",
+  "Preparing map style and visible tiles…": "Preparando el estilo del mapa y las teselas visibles…",
+  "Online tiles are unavailable. Local coastlines remain interactive; street detail is unavailable.":
+    "Las teselas en línea no están disponibles. Las costas locales siguen siendo interactivas; no hay detalle de calles.",
+  "Interactive mapping is unavailable in this browser. The world overview is static.":
+    "Los mapas interactivos no están disponibles en este navegador. La vista del mundo es estática.",
+  "The basemap didn’t load. Check your connection and try again.":
+    "No se cargó el mapa base. Revisa tu conexión e inténtalo de nuevo.",
+  "Retry map": "Reintentar el mapa",
+
+  // Maps
+  "Location A": "Lugar A",
+  "Location B": "Lugar B",
+
+  // Maps
+  "Toggle attribution": "Mostrar u ocultar los créditos",
+  Map: "Mapa",
+  "Map marker": "Marcador del mapa",
+  "Zoom in": "Acercar",
+  "Zoom out": "Alejar",
+  "Close popup": "Cerrar la ventana emergente",
 };

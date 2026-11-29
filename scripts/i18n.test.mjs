@@ -17,6 +17,7 @@ import { SOIL_PROFILES } from "../src/lib/soil-profile-science.ts";
 import { soilTexture } from "../src/lib/soil-science.ts";
 import { LEVEL_NAMES } from "../src/lib/daily.ts";
 import { KIND_LABEL, WORLD_FEATURES } from "../src/lib/world-features.ts";
+import * as OVERLAYS from "../src/lib/map-overlays.ts";
 const json = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 /** Names a lab shows straight from its data files. */
 const DATA_NAMES = [
@@ -24,6 +25,15 @@ const DATA_NAMES = [
   ...LEVEL_NAMES,
   ...WORLD_FEATURES.flatMap((f) => [f.name, f.note, f.region]),
   ...Object.values(KIND_LABEL),
+  // The World map studio's teaching layers: names, notes and legend.
+  ...Object.values(OVERLAYS).flatMap((v) =>
+    v?.type === "FeatureCollection"
+      ? v.features.flatMap((f) => [f.properties.name, f.properties.note].filter(Boolean))
+      : [],
+  ),
+  ...OVERLAYS.SEARCH_POI.flatMap((p) => [p.name, p.note]),
+  ...OVERLAYS.TEACHING_PRESETS.flatMap((p) => [p.name, p.note]),
+  ...OVERLAYS.PLATE_LEGEND.flatMap((p) => [p.label, p.note]),
   ...json("../src/labs/continental-drift/continent-labels.json").continents.flatMap((c) => [
     c.name,
     c.short,

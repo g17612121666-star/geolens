@@ -9,6 +9,7 @@ import {
   type MapPhase,
 } from "@/lib/map-style";
 import { pageScrollUnlessCtrl } from "@/lib/embedded-wheel";
+import { msg, useT } from "@/lib/i18n";
 
 export { FIORD, LIBERTY } from "@/lib/map-style";
 
@@ -73,13 +74,26 @@ type MapHandle = {
   ) => { properties?: Record<string, string>; geometry?: { type: string } }[];
 };
 
+/** MapLibre's own control labels (its English defaults), sent in the reader's language. */
+const MAP_UI = {
+  "AttributionControl.ToggleAttribution": msg("Toggle attribution"),
+  "Map.Title": msg("Map"),
+  "Marker.Title": msg("Map marker"),
+  "NavigationControl.ZoomIn": msg("Zoom in"),
+  "NavigationControl.ZoomOut": msg("Zoom out"),
+  "Popup.Close": msg("Close popup"),
+};
+const mapUi = (t: (text: string) => string) =>
+  Object.fromEntries(Object.entries(MAP_UI).map(([key, text]) => [key, t(text)])) as typeof MAP_UI;
+
 const CREDIT: Record<MapBasemap, string> = {
-  openfreemap: "OpenFreeMap vector · OpenStreetMap contributors",
-  osm: "OpenStreetMap contributors · raster basemap",
-  "natural-earth": "Natural Earth 110m land — offline fallback. Coastlines only.",
-  relief: "OpenFreeMap with shaded relief · elevation: Terrain Tiles on AWS (USGS and others)",
-  bathymetry:
+  openfreemap: msg("OpenFreeMap vector · OpenStreetMap contributors"),
+  osm: msg("OpenStreetMap contributors · raster basemap"),
+  "natural-earth": msg("Natural Earth 110m land — offline fallback. Coastlines only."),
+  relief: msg("OpenFreeMap with shaded relief · elevation: Terrain Tiles on AWS (USGS and others)"),
+  bathymetry: msg(
     "Ocean depth as color from ETOPO1 (NOAA) via Terrain Tiles on AWS. Not a navigation chart.",
+  ),
 };
 
 function meridians(): { type: string; features: unknown[] } {
@@ -408,6 +422,10 @@ export function LibreMap({
   draggableMarker?: boolean;
   fitMarkers?: boolean;
 }) {
+  const t = useT();
+  // Effects that build the map and markers read the current translator without re-running.
+  const tRef = useRef(t);
+  tRef.current = t;
   const ref = useRef<HTMLDivElement>(null);
   const [portalA, setPortalA] = useState<HTMLElement | null>(null),
     [portalB, setPortalB] = useState<HTMLElement | null>(null);
@@ -440,10 +458,12 @@ export function LibreMap({
     setLngLat: (p: [number, number]) => unknown;
     remove: () => void;
     getLngLat?: () => { lat: number; lng: number };
+    getElement: () => HTMLElement;
   } | null>(null);
   const markerBRef = useRef<{
     setLngLat: (p: [number, number]) => unknown;
     remove: () => void;
+    getElement: () => HTMLElement;
   } | null>(null);
   const clickRef = useRef(onClick);
   clickRef.current = onClick;
@@ -511,6 +531,7 @@ export function LibreMap({
           center,
           zoom,
           attributionControl: { compact: true },
+          locale: mapUi(tRef.current),
           pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
           doubleClickZoom: true,
           keyboard: true,
@@ -518,6 +539,8 @@ export function LibreMap({
           pitchWithRotate: false,
           touchPitch: false,
         });
+        // Data credits are English names and licence notices.
+        el.querySelector(".maplibregl-ctrl-attrib-inner")?.setAttribute("lang", "en");
         // Keep north up for geographic bearings and weather wind staffs.
         m.touchZoomRotate.disableRotation();
         m.keyboard.disableRotation();
@@ -717,7 +740,7 @@ export function LibreMap({
       if (element) setPortalA(element);
       // A labeled element needs a role; the marker is a picture of a place, not a control.
       mk.getElement().setAttribute("role", "img");
-      mk.getElement().setAttribute("aria-label", "Location A");
+      mk.getElement().setAttribute("aria-label", tRef.current("Location A"));
       if (draggableMarker)
         mk.on("dragend", () => {
           const ll = mk.getLngLat();
@@ -766,7 +789,7 @@ export function LibreMap({
       if (element) setPortalB(element);
       // A labeled element needs a role; the marker is a picture of a place, not a control.
       mkB.getElement().setAttribute("role", "img");
-      mkB.getElement().setAttribute("aria-label", "Location B");
+      mkB.getElement().setAttribute("aria-label", tRef.current("Location B"));
       markerBRef.current = mkB;
     });
     return () => {
@@ -775,7 +798,28 @@ export function LibreMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- markerB is a fresh array from callers each render; keyed on its listed coordinates
   }, [markerBLng, markerBLat, mapVersion, customB]);
 
-  const credit = basemap ? CREDIT[basemap] : null;
+  // MapLibre labels its controls once; relabel them and the markers when the language changes.
+  useEffect(() => {
+    markerRef.current?.getElement().setAttribute("aria-label", t("Location A"));
+    markerBRef.current?.getElement().setAttribute("aria-label", t("Location B"));
+    const m = mapRef.current as unknown as { _locale?: Record<string, string> } | null;
+    const root = ref.current;
+    if (!m || !root) return;
+    const ui = mapUi(t);
+    if (m._locale) Object.assign(m._locale, ui);
+    const label = (selector: string, text: string) =>
+      root.querySelectorAll(selector).forEach((el) => {
+        if (el.hasAttribute("title")) el.setAttribute("title", text);
+        el.setAttribute("aria-label", text);
+      });
+    label(".maplibregl-ctrl-zoom-in", ui["NavigationControl.ZoomIn"]);
+    label(".maplibregl-ctrl-zoom-out", ui["NavigationControl.ZoomOut"]);
+    label(".maplibregl-ctrl-attrib-button", ui["AttributionControl.ToggleAttribution"]);
+    label("canvas.maplibregl-canvas", ui["Map.Title"]);
+    label(".maplibregl-popup-close-button", ui["Popup.Close"]);
+  }, [t, mapVersion]);
+
+  const credit = basemap ? t(CREDIT[basemap]) : null;
 
   return (
     <div className="relative" data-basemap={basemap ?? "loading"} data-map-phase={phase}>
@@ -787,33 +831,35 @@ export function LibreMap({
           ref={ref}
           onWheelCapture={pageScrollUnlessCtrl}
           data-wheel-zoom="ctrl"
-          title={"Drag to pan · Ctrl + scroll to zoom · pinch on touch screens"}
+          title={t("Drag to pan · Ctrl + scroll to zoom · pinch on touch screens")}
           className="absolute inset-0 h-full w-full min-h-[16rem]"
           role="region"
-          aria-label={label ?? "Interactive map"}
+          aria-label={label ?? t("Interactive map")}
         />
       </div>
       {credit && <p className="mt-2 font-mono text-xs leading-5 text-mist">{credit}</p>}
       <div role="status" aria-live="polite" className="mt-2 text-sm leading-6 text-mist">
         {phase === "loading" && (
           <LoadingProgress
-            label={"Loading the basemap"}
-            detail="Preparing map style and visible tiles…"
+            label={t("Loading the basemap")}
+            detail={t("Preparing map style and visible tiles…")}
           />
         )}
         {phase === "offline" &&
-          "Online tiles are unavailable. Local coastlines remain interactive; street detail is unavailable."}
+          t(
+            "Online tiles are unavailable. Local coastlines remain interactive; street detail is unavailable.",
+          )}
         {phase === "error" &&
           (failed
-            ? "Interactive mapping is unavailable in this browser. The world overview is static."
-            : "The basemap didn’t load. Check your connection and try again.")}
+            ? t("Interactive mapping is unavailable in this browser. The world overview is static.")
+            : t("The basemap didn’t load. Check your connection and try again."))}
         {(phase === "offline" || phase === "error") && (
           <button
             type="button"
             className="ml-2 min-h-11 px-3 text-glacier underline"
             onClick={() => setRetry((n) => n + 1)}
           >
-            {"Retry map"}
+            {t("Retry map")}
           </button>
         )}
       </div>
