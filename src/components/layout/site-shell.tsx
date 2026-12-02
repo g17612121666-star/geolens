@@ -62,6 +62,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
   const isLab = pathname.startsWith("/lab/");
+  // An embedded lab shows inside another site's page, so it has no header, footer or help.
+  const isEmbed = pathname.startsWith("/embed/");
   const spanishPage =
     useSpanishReady() && lang === "es" && !isLab && SPANISH_PAGES.some((p) => p.test(pathname));
   useEffect(() => {
@@ -72,6 +74,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       root.lang = "en";
     };
   }, [spanishPage]);
+  if (isEmbed) return <div className="min-h-dvh bg-void text-chalk">{children}</div>;
   return (
     <div className={isLab ? "min-h-dvh bg-void text-chalk" : "site-bg min-h-dvh text-chalk"}>
       <a

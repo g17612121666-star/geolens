@@ -10,6 +10,7 @@ import { labFigures, teacherHero, termFigure } from "@/lib/figures";
 import { labVideos } from "@/lib/lab-videos";
 import { headFor, siteOrigin } from "@/lib/seo";
 import { ClassroomShare } from "@/components/classroom-share";
+import { EmbedButton } from "@/components/lab/embed-button";
 import { useMemo, useState } from "react";
 import { LESSON_PHASES, lessonLink, lessonOutline } from "@/lib/teachers/workflow";
 import { STANDARD_BY_ID, isUsStandard, sortStandards, standardLabel } from "@/lib/labs/standards";
@@ -168,6 +169,12 @@ function TeacherArticlePage() {
         >
           {t("Share Guided lab to Google Classroom")}
         </ClassroomShare>
+        <EmbedButton
+          slug={lab.slug}
+          title={lab.title}
+          label={t("Embed in a course page")}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-ice"
+        />
         <button
           className="min-h-11 rounded-full border border-white/15 px-4 text-ice"
           aria-pressed={largeText}

@@ -23,6 +23,7 @@ import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as StudentDataRouteImport } from './routes/student-data'
 import { Route as TeachersRouteImport } from './routes/teachers'
 import { Route as CaseSlugRouteImport } from './routes/case.$slug'
+import { Route as EmbedSlugRouteImport } from './routes/embed.$slug'
 import { Route as LabSlugRouteImport } from './routes/lab.$slug'
 import { Route as PracticeIndexRouteImport } from './routes/practice.index'
 import { Route as PracticeDailyRouteImport } from './routes/practice.daily'
@@ -115,6 +116,11 @@ const TeachersRoute = TeachersRouteImport.update({
 const CaseSlugRoute = CaseSlugRouteImport.update({
   id: '/case/$slug',
   path: '/case/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmbedSlugRoute = EmbedSlugRouteImport.update({
+  id: '/embed/$slug',
+  path: '/embed/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabSlugRoute = LabSlugRouteImport.update({
@@ -248,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/student-data': typeof StudentDataRoute
   '/teachers': typeof TeachersRouteWithChildren
   '/case/$slug': typeof CaseSlugRoute
+  '/embed/$slug': typeof EmbedSlugRoute
   '/lab/$slug': typeof LabSlugRoute
   '/practice/daily': typeof PracticeDailyRoute
   '/practice/landforms': typeof PracticeLandformsRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/skills': typeof SkillsRoute
   '/student-data': typeof StudentDataRoute
   '/case/$slug': typeof CaseSlugRoute
+  '/embed/$slug': typeof EmbedSlugRoute
   '/lab/$slug': typeof LabSlugRoute
   '/practice/daily': typeof PracticeDailyRoute
   '/practice/landforms': typeof PracticeLandformsRoute
@@ -326,6 +334,7 @@ export interface FileRoutesById {
   '/student-data': typeof StudentDataRoute
   '/teachers': typeof TeachersRouteWithChildren
   '/case/$slug': typeof CaseSlugRoute
+  '/embed/$slug': typeof EmbedSlugRoute
   '/lab/$slug': typeof LabSlugRoute
   '/practice/daily': typeof PracticeDailyRoute
   '/practice/landforms': typeof PracticeLandformsRoute
@@ -367,6 +376,7 @@ export interface FileRouteTypes {
     | '/student-data'
     | '/teachers'
     | '/case/$slug'
+    | '/embed/$slug'
     | '/lab/$slug'
     | '/practice/daily'
     | '/practice/landforms'
@@ -405,6 +415,7 @@ export interface FileRouteTypes {
     | '/skills'
     | '/student-data'
     | '/case/$slug'
+    | '/embed/$slug'
     | '/lab/$slug'
     | '/practice/daily'
     | '/practice/landforms'
@@ -444,6 +455,7 @@ export interface FileRouteTypes {
     | '/student-data'
     | '/teachers'
     | '/case/$slug'
+    | '/embed/$slug'
     | '/lab/$slug'
     | '/practice/daily'
     | '/practice/landforms'
@@ -484,6 +496,7 @@ export interface RootRouteChildren {
   StudentDataRoute: typeof StudentDataRoute
   TeachersRoute: typeof TeachersRouteWithChildren
   CaseSlugRoute: typeof CaseSlugRoute
+  EmbedSlugRoute: typeof EmbedSlugRoute
   LabSlugRoute: typeof LabSlugRoute
   PracticeDailyRoute: typeof PracticeDailyRoute
   PracticeLandformsRoute: typeof PracticeLandformsRoute
@@ -602,6 +615,13 @@ declare module '@tanstack/react-router' {
       path: '/case/$slug'
       fullPath: '/case/$slug'
       preLoaderRoute: typeof CaseSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/embed/$slug': {
+      id: '/embed/$slug'
+      path: '/embed/$slug'
+      fullPath: '/embed/$slug'
+      preLoaderRoute: typeof EmbedSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab/$slug': {
@@ -803,6 +823,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudentDataRoute: StudentDataRoute,
   TeachersRoute: TeachersRouteWithChildren,
   CaseSlugRoute: CaseSlugRoute,
+  EmbedSlugRoute: EmbedSlugRoute,
   LabSlugRoute: LabSlugRoute,
   PracticeDailyRoute: PracticeDailyRoute,
   PracticeLandformsRoute: PracticeLandformsRoute,

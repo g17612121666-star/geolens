@@ -103,5 +103,8 @@ export function useLabUrlSync() {
 export function labShareUrl(): string {
   if (typeof window === "undefined") return "";
   write();
-  return window.location.href;
+  // An embedded lab shares the lab's own page, with the same settings.
+  const url = new URL(window.location.href);
+  url.pathname = url.pathname.replace(/^\/embed\//, "/lab/");
+  return url.href;
 }
