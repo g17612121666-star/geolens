@@ -14,7 +14,17 @@ import { Buildings } from "../shared/hazard-parts";
 import { farmland, fbm, settlement } from "../shared/hazard-utils";
 import { useT } from "@/lib/i18n";
 
-function airVolume(bottom: (x: number) => number, top: (x: number) => number, factor: number) {
+/**
+ * An air mass between two heights. The full-depth volume is a faint tint; a thin slab on the
+ * near face carries the strong color, so the face reads as a section through the atmosphere
+ * while the ground and clouds behind it stay clear.
+ */
+function airVolume(
+  bottom: (x: number) => number,
+  top: (x: number) => number,
+  factor: number,
+  depth = 1.8,
+) {
   const shape = new THREE.Shape(),
     samples = Array.from({ length: 193 }, (_, i) => -300 + (i / 192) * 600);
   const occupied = samples
@@ -35,12 +45,12 @@ function airVolume(bottom: (x: number) => number, top: (x: number) => number, fa
   for (const x of points.reverse()) shape.lineTo(x / 100, height(x, false));
   shape.closePath();
   const geometry = new THREE.ExtrudeGeometry(shape, {
-    depth: 1.8,
+    depth,
     bevelEnabled: false,
     curveSegments: 1,
     steps: 1,
   });
-  geometry.translate(0, 0, -0.9);
+  geometry.translate(0, 0, 0.9 - depth);
   return geometry;
 }
 export default function Fronts() {
@@ -49,18 +59,17 @@ export default function Fronts() {
   useLabTick(1 / 45);
   const f = trueScale ? 1 : 20,
     s = useMemo(() => frontSection(t), [t]);
-  const volumes = useMemo(
-    () => [
-      airVolume(() => 0, s.cold, f),
-      airVolume(
-        (x) => s.cold(x),
-        (x) => Math.max(s.cold(x), s.cool(x)),
-        f,
-      ),
-      airVolume(s.warmBase, () => s.ceiling, f),
-    ],
-    [s, f],
-  );
+  const volumes = useMemo(() => {
+    const masses: [(x: number) => number, (x: number) => number][] = [
+      [() => 0, s.cold],
+      [(x) => s.cold(x), (x) => Math.max(s.cold(x), s.cool(x))],
+      [s.warmBase, () => s.ceiling],
+    ];
+    return [
+      ...masses.map(([bottom, top]) => airVolume(bottom, top, f)),
+      ...masses.map(([bottom, top]) => airVolume(bottom, top, f, 0.012)),
+    ];
+  }, [s, f]);
   useEffect(() => () => volumes.forEach((g) => g.dispose()), [volumes]);
   const interfacePoints = (height: (x: number) => number) =>
     Array.from({ length: 193 }, (_, i): [number, number, number] => {
@@ -83,9 +92,9 @@ export default function Fronts() {
         {volumes.map((geometry, i) => (
           <mesh key={i} geometry={geometry}>
             <meshBasicMaterial
-              color={["#5f9fd6", "#86c5b3", "#e9a35f"][i]}
+              color={["#5f9fd6", "#86c5b3", "#e9a35f"][i % 3]}
               transparent
-              opacity={[0.3, 0.24, 0.26][i]}
+              opacity={i < 3 ? [0.16, 0.14, 0.06][i] : [0.5, 0.46, 0.3][i - 3]}
               depthWrite={false}
             />
           </mesh>

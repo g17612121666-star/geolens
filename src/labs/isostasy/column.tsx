@@ -55,7 +55,7 @@ vec3 sectionColour(vec3 p,vec3 w){
   else if(below<uCrust)c=mix(vec3(.50,.51,.55),vec3(.40,.42,.46),g);
   else{
     float flow=sFbm(vec2(w.x*1.2,w.y*3.));
-    c=mix(vec3(.50,.57,.38),vec3(.38,.45,.28),flow*.7+g*.3);
+    c=mix(vec3(.40,.43,.37),vec3(.30,.33,.29),flow*.7+g*.3);
   }
   float b=min(abs(below-uCrust*.46),abs(below-uCrust));
   return c*mix(.6,1.,smoothstep(0.,.015,b));
@@ -112,7 +112,7 @@ vec3 isBump(vec3 pos,vec3 nrm,vec2 dh,float face){
   // Below the snowline and on the steep margin, bare ice: blue where clean, with a gray band of
   // dust (a "dark zone").
   vec3 gn=normalize(cross(dFdx(isP),dFdy(isP)));
-  float bareIce=max(smoothstep(.42,.6,e+.12*(n-.5)),smoothstep(.12,.35,1.-abs(gn.y)));
+  float bareIce=max(smoothstep(.5,.68,e+.12*(n-.5)),smoothstep(.3,.55,1.-abs(gn.y)));
   c=mix(c,mix(vec3(.17,.31,.42),vec3(.36,.49,.58),n),bareIce);
   float dust=smoothstep(.6,.7,e)*(1.-smoothstep(.84,.94,e))*smoothstep(.35,.75,isNoise(q*2.2+7.));
   c=mix(c,vec3(.23,.24,.25),dust*.65);
@@ -145,9 +145,9 @@ vec3 isBump(vec3 pos,vec3 nrm,vec2 dh,float face){
   return (
     <meshStandardMaterial
       color="#ffffff"
-      envMapIntensity={0.45}
+      envMapIntensity={0.22}
       onBeforeCompile={compile}
-      customProgramCacheKey={() => "isostasy-ice-sheet-v8"}
+      customProgramCacheKey={() => "isostasy-ice-sheet-v9"}
       {...props}
     />
   );
@@ -243,6 +243,14 @@ export default function Isostasy() {
         : [],
     [ice],
   );
+  const mohoLine = useMemo(
+    () =>
+      Array.from({ length: 121 }, (_, i): [number, number, number] => {
+        const x = -W / 2 + (W * i) / 120;
+        return [x, topBare - crust - iceAt(x, D / 2, ice) * depressPerMetre, D / 2 + 0.012];
+      }),
+    [topBare, crust, ice, depressPerMetre],
+  );
   const center = ground(0, D / 2),
     iceTop = center + ice * exaggeration * SCALE,
     mohoX = -0.9,
@@ -255,7 +263,7 @@ export default function Isostasy() {
           "Ice load and vertical displacement ×5 · local Airy equilibrium · width and margin shape schematic",
         )}
         trueScale={tr("All heights share a scale · 1 scene unit = 10 km vertically")}
-        camera={[2.4, 5.2, 6.4]}
+        camera={[1.9, 3.3, 7.2]}
       >
         <mesh geometry={rock} castShadow receiveShadow>
           <TerrainMaterial attach="material-0" kind="grass" color="#d4d4d4" vertexColors />
@@ -263,7 +271,7 @@ export default function Isostasy() {
             attach="material-1"
             glsl={ROCK_GLSL}
             uniforms={rockUniforms}
-            cacheKey="isostasy-rock-v3"
+            cacheKey="isostasy-rock-v4"
           />
         </mesh>
         {iceBody && (
@@ -307,6 +315,7 @@ export default function Isostasy() {
           dashSize={0.08}
           gapSize={0.05}
         />
+        {ice > 0 && <Line points={mohoLine} color="#f3efe2" lineWidth={2.2} />}
         {ice > 0 && (
           <>
             <Arrow
