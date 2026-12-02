@@ -218,13 +218,16 @@ export default function Enso() {
           "{phase} · thermocline west {west} m / east {east} m. Gold: idealized thermocline; amber: warmer upper water; blue: colder water.",
           { phase: tr(c.phase), west: c.westDepth.toFixed(0), east: c.eastDepth.toFixed(0) },
         )}{" "}
-        <span className="whitespace-nowrap">
-          {tr("Sea surface 20 °C")}{" "}
+        {/* The key may wrap on a phone; non-breaking spaces keep the swatch beside its ends. */}
+        <span>
+          {tr("Sea surface 20 °C")}
+          {"\u00a0"}
           <span
             aria-hidden="true"
             className="inline-block h-2.5 w-24 rounded-sm align-middle"
             style={{ background: SST_GRADIENT }}
-          />{" "}
+          />
+          {"\u00a0"}
           {tr("30 °C, isotherms every 1 °C.")}
         </span>
         <br />
