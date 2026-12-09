@@ -96,4 +96,15 @@ export function initialisePreferences() {
     window.removeEventListener("storage", onStorage);
   };
 }
+/**
+ * A language chosen by a link (an embedded lab's ?lang=es), kept with the reader's other saved
+ * choices, which are left as they were.
+ */
+export function preferLanguage(lang: Lang) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") ?? {};
+    localStorage.setItem(KEY, JSON.stringify({ ...saved, lang }));
+  } catch {}
+  usePreferences.setState({ lang });
+}
 export const preferenceBootScript = `try{var p=JSON.parse(localStorage.getItem('${KEY}')||'{}');var t=p.theme==='light'||p.theme==='dark'?p.theme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}`;

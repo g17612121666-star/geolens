@@ -4337,6 +4337,22 @@ export const ES: Record<string, string> = {
   "Data I recorded": "Datos que registré",
   "Each row is one run of the model, oldest first.":
     "Cada fila es una ejecución del modelo, de la más antigua a la más reciente.",
+
+  // Embedding labs (embed-button.tsx, lab-player.tsx, teachers.$slug.tsx)
+  Embed: "Insertar",
+  "Embed this lab in a course page": "Inserta este laboratorio en una página del curso",
+  "Paste this code into a page in Canvas, Schoology, Google Sites or any site that accepts embed code. Students use the whole lab inside the page: the model, its steps and its Check questions.":
+    "Pega este código en una página de Canvas, Schoology, Google Sites o cualquier sitio que acepte código para insertar. Los estudiantes usan el laboratorio completo dentro de la página: el modelo, sus pasos y sus preguntas de comprobación.",
+  "Language of the lab": "Idioma del laboratorio",
+  "Embed code": "Código para insertar",
+  "Select the code and copy it with Ctrl+C or ⌘C.":
+    "Selecciona el código y cópialo con Ctrl+C o ⌘C.",
+  "Students’ answers and recorded data stay in their own browser, as on Geolens. Links inside the lab open Geolens in a new tab.":
+    "Las respuestas y los datos registrados de los estudiantes se quedan en su propio navegador, como en Geolens. Los enlaces dentro del laboratorio abren Geolens en una pestaña nueva.",
+  "Open in Geolens": "Abrir en Geolens",
+  "Embed in a course page": "Insertar en una página del curso",
+  "Using Canvas, Schoology or Google Sites? Every lab can sit inside a course page: open its teacher notes and choose Embed in a course page.":
+    "¿Usas Canvas, Schoology o Google Sites? Cada laboratorio puede ir dentro de una página del curso: abre sus notas para docentes y elige Insertar en una página del curso.",
   "Smallest magnitude": "Magnitud mínima",
   "M{mag} and larger": "M{mag} o más",
   "Below magnitude 4.5 the catalog is complete only where seismometers are close together, as in much of the United States.":

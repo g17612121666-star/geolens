@@ -145,6 +145,11 @@ function TeachersIndex() {
           " arranges the labs by NGSS middle and high school, AP Environmental Science, AP Human Geography, and England from KS3 to A level.",
         )}
       </p>
+      <p className="mt-3 max-w-3xl text-mist">
+        {t(
+          "Using Canvas, Schoology or Google Sites? Every lab can sit inside a course page: open its teacher notes and choose Embed in a course page.",
+        )}
+      </p>
       <ol
         className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4"
         aria-label={t("A lesson in four stages")}

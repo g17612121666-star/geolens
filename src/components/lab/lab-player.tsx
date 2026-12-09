@@ -19,6 +19,8 @@ import { LangScope, useT, type Lang } from "@/lib/i18n";
 import { usePreferences } from "@/lib/preferences";
 import { hasSpanish, inSpanish, useSpanishLab } from "@/lib/labs/spanish";
 import { LabContext } from "./lab-context";
+import { EmbedButton } from "./embed-button";
+import { ExternalLink } from "lucide-react";
 
 const KEYS: { key: string; does: string }[] = [
   { key: "Space", does: "Play / pause" },
@@ -40,7 +42,16 @@ const KEYS: { key: string; does: string }[] = [
  * A lab in the reader's language. A lab with a Spanish translation shows it to Spanish readers;
  * one without stays wholly in English, interface included, with a note in Spanish saying so.
  */
-export function LabPlayer({ lab: source, scene }: { lab: LabMeta; scene: ReactNode }) {
+export function LabPlayer({
+  lab: source,
+  scene,
+  embedded = false,
+}: {
+  lab: LabMeta;
+  scene: ReactNode;
+  /** Shown inside another site's page (/embed/<slug>): no site header above it. */
+  embedded?: boolean;
+}) {
   const preferred = usePreferences((s) => s.lang);
   const spanish = useSpanishLab(source.slug, preferred === "es");
   const lab = useMemo(() => (spanish ? inSpanish(source, spanish) : source), [source, spanish]);
@@ -62,6 +73,7 @@ export function LabPlayer({ lab: source, scene }: { lab: LabMeta; scene: ReactNo
           scene={scene}
           lang={lang}
           untranslated={preferred === "es" && !hasSpanish(source.slug)}
+          embedded={embedded}
         />
       </LabContext.Provider>
     </LangScope>
@@ -73,11 +85,13 @@ function LabPlayerView({
   scene,
   lang,
   untranslated,
+  embedded,
 }: {
   lab: LabMeta;
   scene: ReactNode;
   lang: Lang;
   untranslated: boolean;
+  embedded: boolean;
 }) {
   const t = useT();
   const [interactive, setInteractive] = useState(false);
@@ -289,7 +303,7 @@ function LabPlayerView({
           {lab.modelDescription}
         </p>
       )}
-      {!projector && (compact || !shortViewport) && (
+      {!projector && !embedded && (compact || !shortViewport) && (
         <>
           <p className="mt-2 text-sm leading-6 text-chalk/85">{lab.objective}</p>
           <p className="mt-1 text-xs text-mist">
@@ -297,7 +311,23 @@ function LabPlayerView({
           </p>
         </>
       )}
-      {!projector && (
+      {embedded && !projector && (
+        <p className="mt-1 text-xs text-mist">
+          {t("Drag to rotate · Ctrl + scroll to zoom · pinch on a touch screen")}
+          {" · "}
+          <a
+            href={`/lab/${lab.slug}`}
+            target="_blank"
+            rel="noopener"
+            className="text-glacier underline underline-offset-2"
+          >
+            {t("Open in Geolens")}
+            <ExternalLink aria-hidden className="ml-1 inline size-3 align-[-1px]" />
+            <span className="sr-only">{t(" (opens in a new tab)")}</span>
+          </a>
+        </p>
+      )}
+      {!projector && !embedded && (
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
           <Link
             to="/teachers/$slug"
@@ -318,6 +348,11 @@ function LabPlayerView({
             current={labShareUrl}
             className="inline-flex h-9 items-center gap-1.5 rounded-md bg-glacier px-3 font-medium text-void hover:bg-glacier/90"
           />
+          <EmbedButton
+            slug={lab.slug}
+            title={lab.title}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/15 bg-basalt/90 px-3 text-chalk hover:border-glacier"
+          />
         </div>
       )}
       {projector && <p className="sr-only">{lab.objective}</p>}
@@ -334,7 +369,7 @@ function LabPlayerView({
         id="main"
         role="main"
         lang={lang}
-        className="min-h-dvh bg-void pt-16"
+        className={`min-h-dvh bg-void ${embedded ? "pt-3" : "pt-16"}`}
       >
         <div className="px-4 pb-3">{titleBlock}</div>
         {/* The readout sits below the canvas on phones, so the model keeps its height. */}
@@ -419,7 +454,9 @@ function LabPlayerView({
 
       {!projector && (
         <>
-          <div className="pointer-events-auto absolute left-6 right-[25rem] top-20 z-10">
+          <div
+            className={`pointer-events-auto absolute left-6 right-[25rem] z-10 ${embedded ? "top-4" : "top-20"}`}
+          >
             {titleBlock}
           </div>
           <div
@@ -435,7 +472,7 @@ function LabPlayerView({
           </div>
           <div
             style={{ scrollbarWidth: "thin" }}
-            className="pointer-events-auto absolute bottom-4 right-6 top-20 z-10 flex w-[22rem] flex-col gap-4 overflow-x-hidden overflow-y-auto pr-1"
+            className={`pointer-events-auto absolute bottom-4 right-6 z-10 flex w-[22rem] flex-col gap-4 overflow-x-hidden overflow-y-auto pr-1 ${embedded ? "top-4" : "top-20"}`}
           >
             <GuidedPanel lab={lab} />
             <LiveData slug={lab.slug} />
