@@ -61,6 +61,13 @@ const TOOL_HITS = [
     hayEs: "relieve ríos placas köppen clima retícula mapa batimetría san andrés",
   },
   {
+    to: "/rocks" as const,
+    title: msg("Rocks and minerals"),
+    hay: "minerals rocks mohs hardness streak luster cleavage quartz feldspar mica calcite halite gypsum pyrite gold galena hematite magnetite diamond igneous sedimentary metamorphic granite basalt obsidian pumice sandstone shale limestone coal slate schist gneiss marble quartzite",
+    hayEs:
+      "minerales rocas escala de mohs dureza raya brillo exfoliación cuarzo feldespato mica calcita halita yeso pirita oro galena hematita magnetita diamante ígneas sedimentarias metamórficas granito basalto obsidiana pómez arenisca lutita caliza carbón pizarra esquisto gneis mármol cuarcita",
+  },
+  {
     to: "/atlas" as const,
     title: msg("Atlas"),
     hay: "countries us states california hawaii alaska japan iceland uk nations hong kong shanghai taiwan macau",

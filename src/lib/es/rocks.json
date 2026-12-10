@@ -1,0 +1,635 @@
+{
+  "groups": {
+    "silicate": {
+      "name": "Silicatos",
+      "note": "Formados por silicio y oxígeno; cerca del 90% de la corteza terrestre."
+    },
+    "carbonate": {
+      "name": "Carbonatos",
+      "note": "Contienen carbonato (CO₃); la mayoría burbujea en ácido diluido."
+    },
+    "halide": {
+      "name": "Haluros",
+      "note": "Contienen cloro o flúor; muchos se forman al evaporarse el agua."
+    },
+    "sulfate": {
+      "name": "Sulfatos",
+      "note": "Contienen sulfato (SO₄); a menudo los deja el agua al evaporarse."
+    },
+    "sulfide": {
+      "name": "Sulfuros",
+      "note": "Metales unidos al azufre; las principales menas de muchos metales."
+    },
+    "oxide": {
+      "name": "Óxidos",
+      "note": "Metales unidos al oxígeno, entre ellos las principales menas de hierro."
+    },
+    "phosphate": {
+      "name": "Fosfatos",
+      "note": "Contienen fosfato (PO₄); una fuente de fertilizantes."
+    },
+    "native": {
+      "name": "Elementos nativos",
+      "note": "Un solo elemento por sí mismo, como el oro o el carbono."
+    }
+  },
+  "minerals": {
+    "quartz": {
+      "name": "Cuarzo",
+      "luster": "Vítreo",
+      "streakText": "Blanca (es más duro que la placa de raya, así que no deja ninguna)",
+      "cleavageText": "Ninguna: se rompe con fractura curva, como de concha (concoidea)",
+      "color": "Incoloro o blanco; también rosado (cuarzo rosa), morado (amatista) y gris ahumado",
+      "crystals": "Columnas de seis lados que terminan en punta",
+      "tellApart": "Raya el vidrio y no tiene exfoliación. La calcita se le parece, pero es mucho más blanda, burbujea en ácido y se rompe en romboedros.",
+      "uses": "Vidrio, arena para concreto y los cristales que marcan el tiempo en relojes, teléfonos y computadoras",
+      "where": "Arkansas, cerca de Hot Springs y Mount Ida, donde el cristal de cuarzo es el mineral del estado"
+    },
+    "orthoclase": {
+      "name": "Feldespato potásico (ortoclasa)",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Dos direcciones en ángulo recto, que dan caras rotas en bloques, como escalones",
+      "color": "Rosado, salmón, crema o blanco",
+      "crystals": "Bloques cortos; a menudo los granos rosados del granito",
+      "tellApart": "Su exfoliación en bloques lo distingue del cuarzo. A diferencia de la plagioclasa, no tiene finas líneas paralelas (estrías) en sus caras de exfoliación.",
+      "uses": "Cerámica, porcelana y vidrio",
+      "where": "Las pegmatitas de las Black Hills, Dakota del Sur, donde antes se extraía feldespato"
+    },
+    "plagioclase": {
+      "name": "Feldespato plagioclasa",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Dos direcciones casi en ángulo recto",
+      "color": "Blanco a gris; algunos lanzan destellos azules (labradorita)",
+      "crystals": "Tablas planas y granos alargados como listones",
+      "tellApart": "Busca en una cara de exfoliación finas líneas paralelas perfectamente rectas (estrías): son la huella digital de la plagioclasa.",
+      "uses": "Cerámica y, como labradorita, piedra pulida para construcción",
+      "where": "El gabro del Complejo de Duluth, Minnesota, y casi cualquier basalto"
+    },
+    "muscovite": {
+      "name": "Mica moscovita",
+      "luster": "Nacarado a vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Una dirección perfecta: se desprende en láminas delgadas, transparentes y flexibles",
+      "color": "Incolora, plateada o café claro",
+      "crystals": "Libros planos de seis lados formados por láminas",
+      "tellApart": "Sus láminas delgadas se doblan y vuelven a su forma. La biotita se desprende igual, pero es negra o café oscuro.",
+      "uses": "Aislamiento eléctrico y el brillo de pinturas y cosméticos",
+      "where": "Las pegmatitas del distrito de Spruce Pine, Carolina del Norte"
+    },
+    "biotite": {
+      "name": "Mica biotita",
+      "luster": "Nacarado a vítreo",
+      "streakText": "Blanca a gris",
+      "cleavageText": "Una dirección perfecta: se desprende en láminas delgadas y flexibles",
+      "color": "Negro o café oscuro",
+      "crystals": "Libros planos de seis lados formados por láminas",
+      "tellApart": "Se desprende en láminas, a diferencia de la hornblenda, el otro mineral negro común en el granito.",
+      "uses": "Poco usada; los geólogos fechan rocas con el potasio y el argón que contiene",
+      "where": "Las motas negras de casi todo granito y del esquisto"
+    },
+    "hornblende": {
+      "name": "Hornblenda (anfíbol)",
+      "luster": "Vítreo",
+      "streakText": "Gris pálido a blanco verdoso",
+      "cleavageText": "Dos direcciones que se cruzan a unos 56° y 124°, no en ángulo recto",
+      "color": "Negro o verde muy oscuro",
+      "crystals": "Columnas largas y estrechas",
+      "tellApart": "Sus dos exfoliaciones se cruzan a unos 60° y 120°. Las de la augita se cruzan casi a 90°, y sus cristales son más cortos.",
+      "uses": "Poco usada sola; es un mineral principal de la roca oscura llamada anfibolita",
+      "where": "Los granos oscuros de la diorita y de muchas andesitas de los volcanes de la cordillera de las Cascadas"
+    },
+    "augite": {
+      "name": "Augita (piroxeno)",
+      "luster": "Vítreo a mate",
+      "streakText": "Gris verdoso pálido",
+      "cleavageText": "Dos direcciones casi en ángulo recto (unos 87° y 93°)",
+      "color": "Verde oscuro a negro",
+      "crystals": "Columnas cortas y gruesas de ocho lados",
+      "tellApart": "Las exfoliaciones casi a 90° y los cristales cortos la distinguen de la hornblenda, cuyas exfoliaciones se cruzan a unos 60° y 120°.",
+      "uses": "Poco usada; un mineral principal del basalto y el gabro",
+      "where": "El basalto de Hawái y de la meseta del río Columbia, en Washington y Oregón"
+    },
+    "olivine": {
+      "name": "Olivino",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Ninguna: fractura concoidea",
+      "color": "Verde oliva a verde botella",
+      "crystals": "Por lo general granos como de azúcar; los cristales de gema se llaman peridoto",
+      "tellApart": "Granos verdes y vítreos sin exfoliación, que aparecen en rocas oscuras como el basalto y la peridotita.",
+      "uses": "Gema (peridoto) y arena para moldes de fundición",
+      "where": "Peridot Mesa, en la reserva apache de San Carlos, Arizona",
+      "photoNote": "Granos verdes de olivino en un trozo de peridotita del manto, Peridot Mesa, Arizona."
+    },
+    "garnet": {
+      "name": "Granate (almandino)",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Ninguna: fractura irregular a concoidea",
+      "color": "Rojo intenso a café rojizo",
+      "crystals": "Cristales como pelotas, con 12 caras en forma de rombo",
+      "tellApart": "Cristales rojos, redondeados y de muchas caras que rayan el vidrio, por lo general dentro de esquisto.",
+      "uses": "Lija, corte con chorro de agua y gemas",
+      "where": "Gore Mountain, en los montes Adirondack; el granate es la gema del estado de Nueva York"
+    },
+    "talc": {
+      "name": "Talco",
+      "luster": "Nacarado a graso",
+      "streakText": "Blanca",
+      "cleavageText": "Una dirección perfecta, en escamas que no vuelven a su forma",
+      "color": "Blanco, verde pálido o gris",
+      "crystals": "Por lo general masas blandas, escamosas o compactas",
+      "tellApart": "Es tan blando que la uña lo raya con facilidad, y se siente jabonoso.",
+      "uses": "Cerámica, pintura, papel y polvos",
+      "where": "Minas del suroeste de Montana y de Vermont"
+    },
+    "calcite": {
+      "name": "Calcita",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Tres direcciones que no forman ángulos rectos: se rompe en cajas inclinadas (romboedros)",
+      "color": "Incolora o blanca; también amarilla, naranja o azul pálido",
+      "crystals": "Romboedros, o cristales puntiagudos en forma de 'diente de perro'",
+      "tellApart": "Burbujea en ácido diluido frío y se rompe en romboedros. A través de los trozos transparentes, la letra impresa se ve doble.",
+      "uses": "Cemento, cal agrícola, tiza y tabletas antiácidas",
+      "where": "Mammoth Cave, Kentucky, donde forma coladas como Frozen Niagara",
+      "photoNote": "Finas estalactitas de calcita en forma de popote en la cueva White Scar, Inglaterra."
+    },
+    "halite": {
+      "name": "Halita (sal gema)",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Tres direcciones en ángulo recto: se rompe en cubos",
+      "color": "Incolora o blanca; a veces rosada o azul",
+      "crystals": "Cubos, a veces con caras huecas y escalonadas",
+      "tellApart": "Exfoliación cúbica y es blanda. Los geólogos la reconocen por su sabor salado, pero nunca pruebes las muestras en clase.",
+      "uses": "Sal de mesa, sal para las carreteras en invierno y fabricación de productos químicos",
+      "where": "La mina de sal a más de 300 metros bajo Detroit, Michigan, y los domos de sal de Luisiana"
+    },
+    "gypsum": {
+      "name": "Yeso",
+      "luster": "Vítreo, nacarado o sedoso",
+      "streakText": "Blanca",
+      "cleavageText": "Una dirección perfecta: se separa en placas delgadas y algo flexibles",
+      "color": "Incoloro (selenita), blanco o gris pálido",
+      "crystals": "Placas planas, fibras (espato satinado) o granos del tamaño de la arena",
+      "tellApart": "La uña lo raya, y no burbujea en ácido como la calcita.",
+      "uses": "Paneles de yeso, yeso de París y fertilizante",
+      "where": "El Parque Nacional White Sands, Nuevo México, cuyas dunas son de arena de yeso"
+    },
+    "fluorite": {
+      "name": "Fluorita",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Cuatro direcciones: se rompe en formas de ocho caras (octaedros)",
+      "color": "Morada, verde, amarilla, azul o incolora, a menudo en franjas",
+      "crystals": "Cubos, a menudo crecidos unos dentro de otros",
+      "tellApart": "Cristales cúbicos como la halita, pero más dura, no es salada y se separa en octaedros. Muchos trozos brillan bajo luz ultravioleta.",
+      "uses": "Fabricación de acero y aluminio, y el flúor de la pasta de dientes",
+      "where": "El sur de Illinois, donde la fluorita es el mineral del estado"
+    },
+    "apatite": {
+      "name": "Apatito",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Mala: sobre todo fractura irregular a concoidea",
+      "color": "Verde, verde azulado, café o amarillo",
+      "crystals": "Columnas de seis lados con extremos planos",
+      "tellApart": "Tiene seis lados como el cuarzo, pero es más blando: un cuchillo de acero lo raya. Su nombre viene de una palabra griega que significa 'engañar', porque se confunde a menudo con otros minerales.",
+      "uses": "Fertilizante de fosfato; tus dientes y huesos están hechos de una forma de apatito",
+      "where": "La roca fosfórica del centro de Florida"
+    },
+    "topaz": {
+      "name": "Topacio",
+      "luster": "Vítreo",
+      "streakText": "Blanca",
+      "cleavageText": "Una dirección perfecta, a lo ancho del cristal",
+      "color": "Incoloro, azul pálido, café dorado o rosado",
+      "crystals": "Columnas con surcos a lo largo",
+      "tellApart": "Es más duro que el cuarzo y tiene una exfoliación perfecta, que el cuarzo no tiene.",
+      "uses": "Gema",
+      "where": "Topaz Mountain, Utah; el topacio es la gema del estado de Utah"
+    },
+    "corundum": {
+      "name": "Corindón (rubí y zafiro)",
+      "luster": "Vítreo a adamantino",
+      "streakText": "Blanca (es más duro que la placa de raya)",
+      "cleavageText": "Ninguna, aunque puede separarse a lo largo de planos de partición",
+      "color": "Gris o café; rojo como rubí, y azul u otros colores como zafiro",
+      "crystals": "Barriles de seis lados y placas planas",
+      "tellApart": "Solo el diamante es más duro. Además, es pesado para ser un mineral no metálico.",
+      "uses": "Gemas y abrasivos, como las limas de uñas de esmeril",
+      "where": "Yogo Gulch y otros yacimientos de zafiro de Montana"
+    },
+    "diamond": {
+      "name": "Diamante",
+      "luster": "Brillante (adamantino)",
+      "streakText": "Ninguna: es demasiado duro para dejar raya",
+      "cleavageText": "Cuatro direcciones (octaédrica), que aprovechan los talladores de gemas",
+      "color": "Incoloro, amarillo pálido o café",
+      "crystals": "Cristales de ocho caras (octaedros) con bordes redondeados",
+      "tellApart": "Nada natural lo raya. Es el mismo elemento que el grafito, el carbono, pero con los átomos mucho más apretados.",
+      "uses": "Herramientas para cortar, perforar y pulir, y gemas",
+      "where": "El Parque Estatal Crater of Diamonds, Arkansas, donde los visitantes pueden quedarse con lo que encuentran"
+    },
+    "graphite": {
+      "name": "Grafito",
+      "luster": "Metálico a mate",
+      "streakText": "Negra a gris oscuro",
+      "cleavageText": "Una dirección perfecta, en escamas resbalosas",
+      "color": "Gris oscuro a negro",
+      "crystals": "Escamas planas y masas escamosas",
+      "tellApart": "Es blando, grasoso y deja marcas grises en el papel, a diferencia de su gemelo químico, el diamante, el mineral más duro.",
+      "uses": "La 'mina' de los lápices, los electrodos de las baterías de iones de litio y lubricantes",
+      "where": "Unas antiguas minas cerca de Ticonderoga, en los montes Adirondack de Nueva York, dieron nombre a una marca de lápices"
+    },
+    "pyrite": {
+      "name": "Pirita (oro de los tontos)",
+      "luster": "Metálico",
+      "streakText": "Negra verdosa",
+      "cleavageText": "Ninguna: fractura irregular",
+      "color": "Amarillo latón pálido",
+      "crystals": "Cubos con finos surcos, y cristales de doce caras",
+      "tellApart": "Es amarilla como el oro, pero mucho más dura, quebradiza, y su raya es negra verdosa, no dorada.",
+      "uses": "Antes, una fuente de azufre para el ácido sulfúrico",
+      "where": "Las rocas con carbón de Illinois y Ohio, a menudo como cubos en lutita"
+    },
+    "gold": {
+      "name": "Oro",
+      "luster": "Metálico",
+      "streakText": "Amarillo dorado",
+      "cleavageText": "Ninguna: se dobla y se aplana en lugar de romperse",
+      "color": "Amarillo oro",
+      "crystals": "Escamas, granos, hilos y pepitas",
+      "tellApart": "Blando y flexible, con raya dorada y muy pesado. La pirita es dura y quebradiza, con raya oscura.",
+      "uses": "Joyería, monedas y aparatos electrónicos que necesitan contactos que nunca se corroan",
+      "where": "La Veta Madre de California, donde el hallazgo de 1848 inició la fiebre del oro"
+    },
+    "galena": {
+      "name": "Galena",
+      "luster": "Metálico",
+      "streakText": "Gris plomo",
+      "cleavageText": "Tres direcciones en ángulo recto: se rompe en cubos",
+      "color": "Gris plomo, plateado cuando está fresca",
+      "crystals": "Cubos",
+      "tellApart": "Cubos plateados que se sienten sorprendentemente pesados, y lo bastante blandos para rayarlos con una moneda.",
+      "uses": "La principal mena de plomo, usado en las baterías de los autos",
+      "where": "El Lead Belt de Misuri; la galena es el mineral del estado de Misuri y de Wisconsin"
+    },
+    "hematite": {
+      "name": "Hematita",
+      "luster": "Metálico a terroso",
+      "streakText": "Café rojizo",
+      "cleavageText": "Ninguna: fractura irregular",
+      "color": "Gris plateado, negro o rojo óxido",
+      "crystals": "Placas, formas redondeadas como riñones, o masas rojas terrosas",
+      "tellApart": "Sea cual sea su color, deja una raya café rojiza. La magnetita se le parece, pero su raya es negra y atrae un imán.",
+      "uses": "Una mena principal de hierro para el acero, y pigmento rojo",
+      "where": "Las cordilleras de hierro de Minnesota y Michigan; la hematita es el mineral del estado de Alabama"
+    },
+    "magnetite": {
+      "name": "Magnetita",
+      "luster": "Metálico",
+      "streakText": "Negra",
+      "cleavageText": "Ninguna: fractura irregular",
+      "color": "Negro",
+      "crystals": "Cristales de ocho caras (octaedros) o granos",
+      "tellApart": "Atrae con fuerza un imán; ningún otro mineral común lo hace.",
+      "uses": "Una mena principal de hierro; la taconita que se extrae en Minnesota es rica en ella",
+      "where": "La cordillera de Mesabi, Minnesota, la mayor fuente de mineral de hierro de Estados Unidos",
+      "photoNote": "Cristales de magnetita de Suiza en la colección del Smithsonian."
+    }
+  },
+  "tools": [
+    "Uña",
+    "Moneda de cobre de un centavo (anterior a 1982)",
+    "Clavo o cuchillo de acero",
+    "Placa de vidrio",
+    "Placa de raya (porcelana sin esmaltar)"
+  ],
+  "families": {
+    "igneous": {
+      "name": "Rocas ígneas",
+      "short": "Ígnea",
+      "forms": "Las rocas ígneas se forman cuando la roca fundida se enfría y se endurece. El magma que se enfría despacio bajo tierra forma cristales grandes; la lava que se enfría rápido en la superficie forma cristales diminutos, o vidrio.",
+      "clues": "Cristales entrelazados sin ningún orden, superficies vítreas u orificios de gas."
+    },
+    "sedimentary": {
+      "name": "Rocas sedimentarias",
+      "short": "Sedimentaria",
+      "forms": "Las rocas sedimentarias se forman en la superficie de la Tierra a partir de fragmentos de otras rocas, de minerales que se separan del agua o de los restos de seres vivos. El sedimento se entierra, se compacta y se cementa en capas.",
+      "clues": "Capas, granos redondeados unidos por cemento, fósiles o minerales que burbujean en ácido."
+    },
+    "metamorphic": {
+      "name": "Rocas metamórficas",
+      "short": "Metamórfica",
+      "forms": "Las rocas metamórficas se forman cuando el calor, la presión o fluidos calientes cambian una roca existente sin fundirla. Crecen minerales nuevos, y la presión puede alinearlos en franjas o láminas (foliación).",
+      "clues": "Escamas de mineral planas y brillantes alineadas, franjas claras y oscuras, o cristales que crecieron muy unidos."
+    }
+  },
+  "rocks": {
+    "granite": {
+      "name": "Granito",
+      "kind": "Intrusiva · félsica",
+      "texture": "De grano grueso: cristales lo bastante grandes para verlos, entrelazados",
+      "minerals": "Cuarzo, feldespato potásico y plagioclasa, con un poco de biotita u hornblenda",
+      "forms": "El magma félsico se enfría despacio, a kilómetros bajo tierra, a menudo en enormes cuerpos llamados batolitos",
+      "where": "El monte Rushmore, Dakota del Sur; las paredes del valle de Yosemite y las rocas de Joshua Tree, California",
+      "uses": "Encimeras, monumentos, bordillos y piedra para construcción",
+      "photoNote": "Rocas de granito en el Parque Nacional Joshua Tree, California."
+    },
+    "diorite": {
+      "name": "Diorita",
+      "kind": "Intrusiva · intermedia",
+      "texture": "De grano grueso, con aspecto de sal y pimienta",
+      "minerals": "Plagioclasa y hornblenda, con poco o nada de cuarzo",
+      "forms": "El magma intermedio se enfría despacio bajo los arcos volcánicos, a menudo junto al granito",
+      "where": "Partes de la Sierra Nevada y de otros batolitos de los estados del oeste",
+      "uses": "Piedra para construcción y decoración"
+    },
+    "gabbro": {
+      "name": "Gabro",
+      "kind": "Intrusiva · máfica",
+      "texture": "De grano grueso, oscura",
+      "minerals": "Plagioclasa y augita, a veces con olivino",
+      "forms": "El magma máfico se enfría despacio; el gabro forma la parte inferior de la corteza oceánica",
+      "where": "El Complejo de Duluth, Minnesota, formado cuando Norteamérica empezó a abrirse en un rift hace 1,100 millones de años",
+      "uses": "Piedra triturada y piedra oscura pulida que se vende como 'granito negro'"
+    },
+    "peridotite": {
+      "name": "Peridotita",
+      "kind": "Intrusiva · ultramáfica",
+      "texture": "De grano grueso, verde a verde oscuro",
+      "minerals": "Sobre todo olivino, con algo de piroxeno",
+      "forms": "La roca principal del manto superior de la Tierra; algunos trozos llegan a la superficie arrastrados por el magma",
+      "where": "Peridot Mesa, Arizona, donde el basalto subió trozos del manto",
+      "uses": "Una fuente de olivino y de peridoto para gemas",
+      "photoNote": "Un trozo de peridotita verde del manto, subido dentro de basalto, Peridot Mesa, Arizona."
+    },
+    "rhyolite": {
+      "name": "Riolita",
+      "kind": "Extrusiva · félsica",
+      "texture": "De grano fino, a menudo rosa pálido o gris, a veces con franjas",
+      "minerals": "Los mismos minerales que el granito, en granos demasiado pequeños para verlos",
+      "forms": "Lava espesa y rica en sílice que se enfría rápido; sale en algunos de los volcanes más explosivos",
+      "where": "El Parque Nacional Yellowstone, Wyoming, formado en gran parte por lava y ceniza de riolita",
+      "uses": "Piedra triturada; los pueblos indígenas de Norteamérica tallaban herramientas con ella"
+    },
+    "andesite": {
+      "name": "Andesita",
+      "kind": "Extrusiva · intermedia",
+      "texture": "De grano fino, gris, a menudo con cristales más grandes dispersos",
+      "minerals": "Plagioclasa con hornblenda o piroxeno",
+      "forms": "Lava de los volcanes que están sobre zonas de subducción; su nombre viene de los Andes",
+      "where": "El monte Adams, Washington, el monte Hood, Oregón, y otros volcanes de la cordillera de las Cascadas",
+      "uses": "Piedra triturada para carreteras",
+      "photoNote": "El monte Adams, Washington, un volcán de las Cascadas formado sobre todo por lava de andesita."
+    },
+    "basalt": {
+      "name": "Basalto",
+      "kind": "Extrusiva · máfica",
+      "texture": "De grano fino, gris oscuro a negro, a veces con orificios de gas",
+      "minerals": "Plagioclasa y augita, a menudo con olivino",
+      "forms": "Lava fluida que se enfría rápido; el basalto forma el fondo del océano y construye los volcanes en escudo",
+      "where": "Hawái, la meseta del río Columbia en Washington y Oregón, y el cañón del río Grande, Nuevo México",
+      "uses": "Piedra triturada, superficies de carreteras y aislamiento de lana de roca",
+      "photoNote": "Paredes de basalto oscuro del cañón del río Grande cerca de Taos, Nuevo México."
+    },
+    "obsidian": {
+      "name": "Obsidiana",
+      "kind": "Extrusiva · vítrea",
+      "texture": "Vítrea: sin ningún cristal; se rompe con bordes curvos y filosos",
+      "minerals": "Vidrio volcánico, por lo general de composición félsica",
+      "forms": "La lava rica en sílice se enfría tan rápido que los cristales no tienen tiempo de crecer",
+      "where": "El Big Obsidian Flow del volcán Newberry, Oregón, y Obsidian Cliff, en Yellowstone",
+      "uses": "Puntas de flecha y navajas en el pasado; hoy, algunos bisturíes"
+    },
+    "pumice": {
+      "name": "Piedra pómez",
+      "kind": "Extrusiva · vesicular",
+      "texture": "Vidrio espumoso lleno de burbujas de gas diminutas; tan ligera que flota",
+      "minerals": "Vidrio volcánico, por lo general félsico",
+      "forms": "La lava rica en gas forma espuma en una erupción explosiva y se enfría de inmediato",
+      "where": "Crater Lake, Oregón, y la llanura de pómez al norte del monte Santa Helena, Washington",
+      "uses": "Piedras pómez para la piel, polvo para tallar y concreto ligero"
+    },
+    "scoria": {
+      "name": "Escoria volcánica",
+      "kind": "Extrusiva · vesicular",
+      "texture": "Oscura, con muchos orificios de gas grandes; más pesada que la pómez, se hunde",
+      "minerals": "Vidrio de basalto o andesita y cristales pequeños",
+      "forms": "Gotas de lava máfica con gas lanzadas al aire se enfrían al caer alrededor de una boca",
+      "where": "Sunset Crater, Arizona, un cono de ceniza construido con escoria",
+      "uses": "Piedra para jardines y 'piedra volcánica' para asadores"
+    },
+    "tuff": {
+      "name": "Toba",
+      "kind": "Piroclástica",
+      "texture": "Ceniza fina y fragmentos de roca compactados o soldados",
+      "minerals": "Vidrio volcánico, fragmentos de cristales y pómez",
+      "forms": "La ceniza volcánica de una erupción explosiva se asienta y se endurece",
+      "where": "El Monumento Nacional Bandelier, Nuevo México, donde se excavaron viviendas en acantilados de toba blanda",
+      "uses": "Piedra para construcción fácil de tallar",
+      "photoNote": "Toba blanda erosionada en pilares en Capadocia, Turquía."
+    },
+    "conglomerate": {
+      "name": "Conglomerado",
+      "kind": "Clástica · grava",
+      "texture": "Guijarros redondeados de más de 2 mm, unidos por arena más fina y cemento",
+      "minerals": "Guijarros de cualquier roca, a menudo de cuarzo",
+      "forms": "Los ríos rápidos y las playas redondean la grava antes de que se entierre y se cemente",
+      "where": "La Formación Fountain de los Flatirons, Boulder, y Red Rocks, Colorado",
+      "uses": "Piedra decorativa"
+    },
+    "breccia": {
+      "name": "Brecha",
+      "kind": "Clástica · grava",
+      "texture": "Fragmentos angulosos y filosos de más de 2 mm en un cemento más fino",
+      "minerals": "Fragmentos de cualquier roca",
+      "forms": "Roca rota que viajó poco, como la que cae al pie de los acantilados o la triturada en una falla",
+      "where": "Death Valley, California, donde deslizamientos y fallas dejaron grandes masas de brecha",
+      "uses": "Piedra decorativa pulida"
+    },
+    "sandstone": {
+      "name": "Arenisca",
+      "kind": "Clástica · arena",
+      "texture": "Granos de arena de 1/16 a 2 mm que se sienten ásperos, a menudo en capas",
+      "minerals": "Sobre todo cuarzo, a menudo con feldespato; cementada por cuarzo, calcita u óxido de hierro",
+      "forms": "La arena de ríos, playas o dunas del desierto se entierra y se cementa",
+      "where": "La arenisca Navajo de Zion, Utah, formada por dunas antiguas, y Hocking Hills, Ohio",
+      "uses": "Piedra para construcción, pavimento y una fuente de arena de cuarzo pura para vidrio",
+      "photoNote": "Arenisca Black Hand en Old Man's Cave, Hocking Hills, Ohio."
+    },
+    "siltstone": {
+      "name": "Limolita",
+      "kind": "Clástica · limo",
+      "texture": "Granos de 1/256 a 1/16 mm: lisa a la vista, apenas áspera contra los dientes",
+      "minerals": "Cuarzo, feldespato y minerales de arcilla",
+      "forms": "El limo se asienta en ríos lentos, lagos y el mar",
+      "where": "Las capas de colores del Desierto Pintado, Arizona, que incluyen limolita y lodolita",
+      "uses": "Losas para pisos y senderos"
+    },
+    "shale": {
+      "name": "Lutita",
+      "kind": "Clástica · arcilla",
+      "texture": "Granos de arcilla de menos de 1/256 mm; se separa en capas delgadas",
+      "minerals": "Minerales de arcilla y cuarzo fino; la lutita oscura contiene materia orgánica",
+      "forms": "El lodo se asienta en aguas tranquilas, como lagos, lagunas y el mar profundo",
+      "where": "La lutita Marcellus de Pensilvania y Nueva York, una fuente de gas natural",
+      "uses": "Ladrillos, cemento, y el gas natural y el petróleo que contienen algunas lutitas",
+      "photoNote": "Un fósil de trilobite en lutita del Cámbrico de los lechos de Mount Stephen, Columbia Británica, Canadá."
+    },
+    "rock-salt": {
+      "name": "Sal de roca",
+      "kind": "Química · evaporita",
+      "texture": "Cristales entrelazados, a menudo cúbicos; sabe salada",
+      "minerals": "Halita",
+      "forms": "El agua de mar o de un lago salado se evapora y deja su sal",
+      "where": "Bajo Detroit y Cleveland, y en el Gran Lago Salado, Utah, donde todavía se forma sal",
+      "uses": "Sal para las carreteras, sal de mesa e industria química"
+    },
+    "rock-gypsum": {
+      "name": "Roca de yeso",
+      "kind": "Química · evaporita",
+      "texture": "Cristales tan blandos que se rayan con la uña",
+      "minerals": "Yeso",
+      "forms": "El yeso se separa del agua de mar que se evapora, por lo general antes que la halita",
+      "where": "Las capas de yeso del Pérmico de Nuevo México, origen de las dunas de White Sands",
+      "uses": "Paneles de yeso y yeso para construcción"
+    },
+    "chert": {
+      "name": "Sílex (pedernal)",
+      "kind": "Química o bioquímica · sílice",
+      "texture": "Muy fino, duro y de aspecto ceroso; se rompe con bordes curvos y filosos",
+      "minerals": "Cristales microscópicos de cuarzo",
+      "forms": "La sílice del agua o de los caparazones de diminutos seres marinos se endurece en nódulos y capas",
+      "where": "Flint Ridge, Ohio; el pedernal es la piedra preciosa del estado de Ohio",
+      "uses": "Puntas de flecha y herramientas durante miles de años, y pedernales para encender fuego"
+    },
+    "limestone": {
+      "name": "Caliza",
+      "kind": "Bioquímica · carbonato",
+      "texture": "Fina a gruesa, a menudo con conchas y fósiles; burbujea en ácido",
+      "minerals": "Calcita",
+      "forms": "Las conchas y esqueletos de seres marinos se acumulan en mares cálidos y poco profundos, o la calcita se separa del agua",
+      "where": "Mammoth Cave, Kentucky, y la caliza de Indiana que recubre el Empire State Building",
+      "uses": "Cemento, piedra para construcción, piedra triturada y cal agrícola",
+      "photoNote": "Un pasaje disuelto en la caliza de Mammoth Cave, Kentucky."
+    },
+    "chalk": {
+      "name": "Creta",
+      "kind": "Bioquímica · carbonato",
+      "texture": "Blanda, blanca y polvosa; burbujea en ácido",
+      "minerals": "Placas de calcita de algas microscópicas (cocolitos)",
+      "forms": "Incontables placas diminutas de algas se asientan en un fondo marino tranquilo",
+      "where": "Monument Rocks, en la creta Niobrara del oeste de Kansas; los acantilados blancos de Dover, en Inglaterra",
+      "uses": "Cal agrícola y cemento; hoy, muchas 'tizas' escolares se hacen de yeso",
+      "photoNote": "Los acantilados de creta de las Siete Hermanas, East Sussex, Inglaterra."
+    },
+    "coquina": {
+      "name": "Coquina",
+      "kind": "Bioquímica · carbonato",
+      "texture": "Conchas y trozos de concha unidos por un cemento débil",
+      "minerals": "Calcita y aragonito de las conchas",
+      "forms": "Las conchas rotas por las olas se acumulan en una playa y se cementan",
+      "where": "San Agustín, Florida, donde el Castillo de San Marcos está construido con coquina",
+      "uses": "Piedra para construcción"
+    },
+    "coal": {
+      "name": "Carbón",
+      "kind": "Orgánica",
+      "texture": "Negro y en capas; ligero para su tamaño, y puede dejar manchas negras",
+      "minerals": "Carbono de restos de plantas, no minerales verdaderos",
+      "forms": "Las plantas de los pantanos se entierran antes de pudrirse; el calor y la presión convierten la turba en carbón",
+      "where": "Las cuencas carboníferas de los Apalaches en Virginia Occidental y la cuenca del río Powder, Wyoming",
+      "uses": "Generación de electricidad y fabricación de acero; quemarlo libera dióxido de carbono",
+      "photoNote": "Una veta de carbón de unos 310 millones de años entre capas de roca más claras, condado de Coshocton, Ohio."
+    },
+    "slate": {
+      "name": "Pizarra",
+      "kind": "Foliada · grado bajo",
+      "texture": "Muy fina; se separa en láminas planas y lisas que suenan al golpearlas",
+      "minerals": "Mica y minerales de arcilla diminutos, alineados, con cuarzo",
+      "forms": "La lutita se comprime y se calienta un poco",
+      "where": "La franja de pizarra en la frontera entre Vermont y Nueva York",
+      "uses": "Tejados, losetas de piso y los pizarrones de los salones de antes"
+    },
+    "phyllite": {
+      "name": "Filita",
+      "kind": "Foliada · grado bajo a medio",
+      "texture": "De grano fino con un brillo sedoso, a menudo ondulada",
+      "minerals": "Mica fina, clorita y cuarzo",
+      "forms": "La pizarra se calienta más, y su mica crece",
+      "where": "Las Green Mountains de Vermont y otras partes de los Apalaches",
+      "uses": "Poco usada"
+    },
+    "schist": {
+      "name": "Esquisto",
+      "kind": "Foliada · grado medio a alto",
+      "texture": "Escamas brillantes de mica que se ven a simple vista, a menudo con granates",
+      "minerals": "Mica, cuarzo y a menudo granate",
+      "forms": "La lutita o la pizarra se calienta y se comprime en lo profundo de una cordillera",
+      "where": "El esquisto de Manhattan que sostiene los rascacielos de Nueva York",
+      "uses": "Piedra para jardines"
+    },
+    "gneiss": {
+      "name": "Gneis",
+      "kind": "Foliada · grado alto",
+      "texture": "Gruesa, con los minerales claros y oscuros separados en franjas",
+      "minerals": "Feldespato y cuarzo en las franjas claras; biotita y hornblenda en las oscuras",
+      "forms": "El granito o la lutita se calienta casi hasta fundirse en lo profundo de la corteza terrestre",
+      "where": "El gneis de Morton, Minnesota, de unos 3,500 millones de años, una de las rocas más antiguas de Estados Unidos",
+      "uses": "Piedra para construcción y encimeras",
+      "photoNote": "Una muestra de gneis ocelar: 'ojos' de mineral claro envueltos por franjas oscuras y plegadas."
+    },
+    "marble": {
+      "name": "Mármol",
+      "kind": "No foliada",
+      "texture": "Cristales de calcita entrelazados, como de azúcar; burbujea en ácido",
+      "minerals": "Calcita",
+      "forms": "La caliza se calienta hasta que su calcita se recristaliza",
+      "where": "El mármol Yule de Colorado, usado en el Monumento a Lincoln, y las canteras de mármol de Vermont",
+      "uses": "Estatuas, monumentos y piedra pulida para construcción"
+    },
+    "quartzite": {
+      "name": "Cuarcita",
+      "kind": "No foliada",
+      "texture": "Muy dura, como de azúcar; se rompe a través de los granos, no alrededor de ellos",
+      "minerals": "Cuarzo",
+      "forms": "La arenisca de cuarzo se calienta hasta que sus granos se funden entre sí",
+      "where": "Las Baraboo Hills de Wisconsin y la cuarcita rosada Sioux de Dakota del Sur y Minnesota",
+      "uses": "Encimeras, balasto para vías de tren y piedra triturada"
+    },
+    "anthracite": {
+      "name": "Antracita",
+      "kind": "No foliada",
+      "texture": "Carbón negro, duro y brillante que no deja manchas",
+      "minerals": "Carbono casi puro",
+      "forms": "El carbón común se calienta y se comprime durante la formación de montañas",
+      "where": "El noreste de Pensilvania, donde está casi toda la antracita de Estados Unidos",
+      "uses": "Un combustible de combustión limpia para calefacción, y filtros de agua"
+    }
+  },
+  "chart": {
+    "compositions": [
+      { "name": "Félsica", "note": "De color claro; rica en cuarzo y feldespato" },
+      { "name": "Intermedia", "note": "Gris medio; plagioclasa y hornblenda" },
+      { "name": "Máfica", "note": "Oscura; plagioclasa, piroxeno y olivino" },
+      { "name": "Ultramáfica", "note": "Verde a negra; sobre todo olivino" }
+    ],
+    "rows": [
+      { "texture": "Grano grueso", "note": "Se enfrió despacio bajo tierra" },
+      { "texture": "Grano fino", "note": "Se enfrió rápido en la superficie" },
+      { "texture": "Vítrea", "note": "Se enfrió casi al instante" },
+      { "texture": "Orificios de gas", "note": "Lava espumosa y rica en gas" }
+    ]
+  },
+  "grains": [
+    { "name": "Grava", "size": "Más de 2 mm" },
+    { "name": "Arena", "size": "De 1/16 a 2 mm" },
+    { "name": "Limo", "size": "De 1/256 a 1/16 mm" },
+    { "name": "Arcilla", "size": "Menos de 1/256 mm" }
+  ]
+}

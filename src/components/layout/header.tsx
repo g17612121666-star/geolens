@@ -130,6 +130,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "lab" })
                 </MenuItem>
               </DropMenu>
               <NavLink to="/practice">Practice</NavLink>
+              <NavLink to="/rocks">Rocks</NavLink>
               <DropMenu
                 label="Atlas"
                 id="atlas"
@@ -239,6 +240,9 @@ export function Header({ variant = "default" }: { variant?: "default" | "lab" })
             <MobileGroup title="Practice">
               <MobileLink to="/practice">Practice</MobileLink>
             </MobileGroup>
+            <MobileGroup title="Rocks and minerals">
+              <MobileLink to="/rocks">Rocks and minerals</MobileLink>
+            </MobileGroup>
             <MobileGroup title="Atlas">
               <MobileLink to="/atlas">Atlas</MobileLink>
               <MobileLink to="/tools/map">World map studio</MobileLink>
@@ -303,7 +307,7 @@ function NavLink({
   children,
   className,
 }: {
-  to: "/explore" | "/teachers" | "/practice";
+  to: "/explore" | "/teachers" | "/practice" | "/rocks";
   children: ReactNode;
   className?: string;
 }) {
@@ -313,7 +317,7 @@ function NavLink({
       to={to}
       activeProps={{ className: "!text-chalk shadow-[inset_0_-2px_0_var(--color-glacier)]" }}
       className={cn(
-        "inline-flex h-14 items-center px-3 text-sm text-chalk/80 transition-colors hover:text-chalk",
+        "inline-flex h-14 items-center whitespace-nowrap px-3 text-sm text-chalk/80 transition-colors hover:text-chalk",
         className,
       )}
     >
@@ -444,6 +448,7 @@ function MobileLink({
     | "/explore"
     | "/trips"
     | "/practice"
+    | "/rocks"
     | "/atlas"
     | "/tools/map"
     | "/tools/live-weather"

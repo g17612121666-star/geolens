@@ -39,6 +39,7 @@ export function Footer() {
             <Link to="/trips">{t("Field trips")}</Link>
             <Link to="/practice">{t("Practice")}</Link>
             <Link to="/glossary">{t("Glossary")}</Link>
+            <Link to="/rocks">{t("Rocks and minerals")}</Link>
           </div>
         </nav>
         <nav aria-label={t("For teachers")}>

@@ -38,6 +38,7 @@ test("the sitemap lists every lab, teacher guide, case study, subject and field 
     "/privacy",
     "/student-data",
     "/accessibility",
+    "/rocks",
   ])
     want(page);
   assert.deepEqual(missing, [], "add these pages to public/sitemap.xml");
