@@ -1,4 +1,4 @@
-/** Modules built from the photo assignments and case studies by scripts/vite-card-data.mjs. */
+/** Modules scripts/vite-card-data.mjs builds from the photo data, case studies and manifest. */
 
 declare module "virtual:photo-cards" {
   import type { PhotoCard } from "@/lib/photo-cards";
@@ -17,4 +17,17 @@ declare module "virtual:case-index" {
   export const CASE_SUMMARIES: CaseSummary[];
   export const CASE_SUMMARIES_BY_REGION: CaseSummary[];
   export const REGIONS: CaseStudy["region"][];
+}
+
+declare module "virtual:image-credits" {
+  /** One image on the credits page, from public/photos/manifest.json. */
+  export interface ImageCredit {
+    path: string;
+    alt: string;
+    credit: string;
+    used_on: string;
+    sourceUrl?: string;
+    licenseUrl?: string;
+  }
+  export const IMAGE_CREDITS: ImageCredit[];
 }

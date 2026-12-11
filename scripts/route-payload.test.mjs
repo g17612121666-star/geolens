@@ -104,6 +104,12 @@ test("lists show photo cards and case summaries, not every credit and case text"
   assert.ok(loadsWith("case.$slug.tsx").has("src/lib/cases.ts"));
 });
 
+test("the image-credits page loads its credit list, not the whole photo manifest", () => {
+  const modules = loadsWith("image-credits.tsx");
+  assert.ok(modules.has("virtual:image-credits"));
+  assert.ok(!modules.has("public/photos/manifest.json"), "image-credits.tsx loads manifest.json");
+});
+
 test("no page module imports content.json directly", () => {
   const all = loadsWith("search.tsx");
   for (const route of [

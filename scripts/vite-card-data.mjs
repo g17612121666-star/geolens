@@ -9,6 +9,8 @@
  *   virtual:case-index   CASE_SUMMARIES (and by region) and REGIONS, without the case texts
  *   virtual:case-index-es  each case's Spanish title, place and lede (src/lib/es/cases/), which
  *                        lists load only for readers who pick Spanish
+ *   virtual:image-credits  one record per image in public/photos/manifest.json (written by
+ *                        scripts/audit-media.mjs), with only the fields the credits page shows
  *
  * The bundled photo register also drops each record's download `url`, which only the download
  * scripts use.
@@ -31,6 +33,8 @@ const SOURCES = [
 const CARDS = "virtual:photo-cards";
 const CASES = "virtual:case-index";
 const CASES_ES = "virtual:case-index-es";
+const CREDITS = "virtual:image-credits";
+const MANIFEST = at("public/photos/manifest.json");
 const SPANISH_CASES = at("src/lib/es/cases/");
 
 /**
@@ -112,12 +116,29 @@ export function caseIndexSpanish() {
   );
 }
 
+/**
+ * The image-credits list: the manifest has a row for every place an image is used, so it lists
+ * each image once, in the order the manifest first names it, with the record of its last row
+ * (as a Map built from the rows keeps). Only the fields the credits page shows or searches.
+ */
+export function imageCredits(manifest = JSON.parse(readFileSync(MANIFEST, "utf8"))) {
+  const byPath = new Map(manifest.items.map((item) => [item.path, item]));
+  return [...byPath.values()].map(({ path, alt, credit, used_on, sourceUrl, licenseUrl }) => ({
+    path,
+    alt,
+    credit,
+    used_on,
+    ...(sourceUrl ? { sourceUrl } : {}),
+    ...(licenseUrl ? { licenseUrl } : {}),
+  }));
+}
+
 export function cardData() {
   return {
     name: "geolens-card-data",
     enforce: "pre",
     resolveId(id) {
-      if (id === CARDS || id === CASES || id === CASES_ES) return `\0${id}`;
+      if (id === CARDS || id === CASES || id === CASES_ES || id === CREDITS) return `\0${id}`;
     },
     load(id) {
       if (id.split("?")[0] === REGISTER && !/[?&](raw|url)\b/.test(id)) {
@@ -128,6 +149,10 @@ export function cardData() {
       if (id === `\0${CARDS}`) {
         for (const file of SOURCES) this.addWatchFile(file);
         return `export const CARDS = ${JSON.stringify(photoCards())};`;
+      }
+      if (id === `\0${CREDITS}`) {
+        this.addWatchFile(MANIFEST);
+        return `export const IMAGE_CREDITS = ${JSON.stringify(imageCredits())};`;
       }
       if (id === `\0${CASES_ES}`) {
         // Watch the files, not the folder: Vite reads a watched path as an import.
@@ -145,10 +170,10 @@ export function cardData() {
       return null;
     },
     hotUpdate({ file, modules }) {
-      if (!SOURCES.includes(file) && !file.startsWith(SPANISH_CASES)) return;
+      if (!SOURCES.includes(file) && file !== MANIFEST && !file.startsWith(SPANISH_CASES)) return;
       const graph = this.environment.moduleGraph,
         derived = [...modules];
-      for (const id of [`\0${CARDS}`, `\0${CASES}`, `\0${CASES_ES}`]) {
+      for (const id of [`\0${CARDS}`, `\0${CASES}`, `\0${CASES_ES}`, `\0${CREDITS}`]) {
         const mod = graph.getModuleById(id);
         if (mod) {
           graph.invalidateModule(mod);
