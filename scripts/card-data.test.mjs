@@ -4,8 +4,8 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { caseIndex, photoCards } from "./vite-card-data.mjs";
+import { existsSync, readFileSync } from "node:fs";
+import { caseIndex, imageCredits, photoCards } from "./vite-card-data.mjs";
 import * as assign from "../src/lib/photo-assign.ts";
 import { VERIFIED_PHOTOS } from "../src/lib/verified-photos.ts";
 import { CASES, CASES_BY_REGION, REGIONS } from "../src/lib/cases.ts";
@@ -51,5 +51,26 @@ test("case summaries follow the case studies, in both orders, without their text
       assert.deepEqual(summary[key], full[key], `${summary.slug}.${key}`);
     }
     assert.equal(summary.body, undefined, summary.slug);
+  }
+});
+
+test("the credits list has every image in the photo manifest once, with its credit and links", () => {
+  const manifest = JSON.parse(
+    readFileSync(new URL("../public/photos/manifest.json", import.meta.url), "utf8"),
+  );
+  const credits = imageCredits(manifest);
+  const paths = [...new Set(manifest.items.map((item) => item.path))];
+  assert.deepEqual(
+    credits.map((c) => c.path),
+    paths,
+  );
+  for (const credit of credits) {
+    // The record a path's last manifest row gives, as the page always showed it.
+    const row = manifest.items.findLast((item) => item.path === credit.path);
+    for (const key of ["alt", "credit", "used_on", "sourceUrl", "licenseUrl"]) {
+      assert.equal(credit[key], row[key] || undefined, `${credit.path}.${key}`);
+    }
+    assert.ok(credit.alt && credit.credit, credit.path);
+    assert.ok(existsSync(new URL(`../public${credit.path}`, import.meta.url)), credit.path);
   }
 });

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { headFor } from "@/lib/seo";
-import manifest from "../../public/photos/manifest.json";
+import { IMAGE_CREDITS as images } from "virtual:image-credits";
 import { useLang, useT } from "@/lib/i18n";
 export const Route = createFileRoute("/image-credits")({
   component: ImageCredits,
@@ -12,7 +12,6 @@ export const Route = createFileRoute("/image-credits")({
       path: "/image-credits",
     }),
 });
-const images = Array.from(new Map(manifest.items.map((item) => [item.path, item])).values());
 
 // The attribution the Terrain Tiles dataset asks for (tilezen/joerd, docs/attribution.md).
 const ELEVATION_SOURCES = [
