@@ -18,6 +18,7 @@ import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as ImageCreditsRouteImport } from './routes/image-credits'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RocksRouteImport } from './routes/rocks'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as StudentDataRouteImport } from './routes/student-data'
@@ -91,6 +92,11 @@ const ImageCreditsRoute = ImageCreditsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RocksRoute = RocksRouteImport.update({
+  id: '/rocks',
+  path: '/rocks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -249,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/glossary': typeof GlossaryRoute
   '/image-credits': typeof ImageCreditsRoute
   '/privacy': typeof PrivacyRoute
+  '/rocks': typeof RocksRoute
   '/search': typeof SearchRoute
   '/skills': typeof SkillsRoute
   '/student-data': typeof StudentDataRoute
@@ -289,6 +296,7 @@ export interface FileRoutesByTo {
   '/glossary': typeof GlossaryRoute
   '/image-credits': typeof ImageCreditsRoute
   '/privacy': typeof PrivacyRoute
+  '/rocks': typeof RocksRoute
   '/search': typeof SearchRoute
   '/skills': typeof SkillsRoute
   '/student-data': typeof StudentDataRoute
@@ -329,6 +337,7 @@ export interface FileRoutesById {
   '/glossary': typeof GlossaryRoute
   '/image-credits': typeof ImageCreditsRoute
   '/privacy': typeof PrivacyRoute
+  '/rocks': typeof RocksRoute
   '/search': typeof SearchRoute
   '/skills': typeof SkillsRoute
   '/student-data': typeof StudentDataRoute
@@ -371,6 +380,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/image-credits'
     | '/privacy'
+    | '/rocks'
     | '/search'
     | '/skills'
     | '/student-data'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/image-credits'
     | '/privacy'
+    | '/rocks'
     | '/search'
     | '/skills'
     | '/student-data'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/image-credits'
     | '/privacy'
+    | '/rocks'
     | '/search'
     | '/skills'
     | '/student-data'
@@ -491,6 +503,7 @@ export interface RootRouteChildren {
   GlossaryRoute: typeof GlossaryRoute
   ImageCreditsRoute: typeof ImageCreditsRoute
   PrivacyRoute: typeof PrivacyRoute
+  RocksRoute: typeof RocksRoute
   SearchRoute: typeof SearchRoute
   SkillsRoute: typeof SkillsRoute
   StudentDataRoute: typeof StudentDataRoute
@@ -580,6 +593,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rocks': {
+      id: '/rocks'
+      path: '/rocks'
+      fullPath: '/rocks'
+      preLoaderRoute: typeof RocksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -818,6 +838,7 @@ const rootRouteChildren: RootRouteChildren = {
   GlossaryRoute: GlossaryRoute,
   ImageCreditsRoute: ImageCreditsRoute,
   PrivacyRoute: PrivacyRoute,
+  RocksRoute: RocksRoute,
   SearchRoute: SearchRoute,
   SkillsRoute: SkillsRoute,
   StudentDataRoute: StudentDataRoute,
