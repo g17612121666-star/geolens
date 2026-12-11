@@ -5224,4 +5224,150 @@ export const ES: Record<string, string> = {
     "El español cubre todo el sitio. Los créditos, los títulos de las fuentes y los videos se quedan en su idioma original.",
   "Spanish covers every page, lab, photo description and caption. Credits, source titles and data names from other organizations stay as written, and pages mark them as English.":
     "El español cubre todas las páginas, los laboratorios, las descripciones de las fotos y los pies de foto. Los créditos, los títulos de las fuentes y los nombres de datos de otras organizaciones se quedan como están escritos, y las páginas los marcan como inglés.",
+
+  // Rocks and minerals page
+  "Rocks and minerals": "Rocas y minerales",
+  "Mineral or rock?": "¿Mineral o roca?",
+  "Identification tests": "Pruebas de identificación",
+  "Mohs scale": "Escala de Mohs",
+  "Mineral identifier": "Identificador de minerales",
+  "Rock families": "Familias de rocas",
+  "It forms naturally.": "Se forma de manera natural.",
+  "It is a solid.": "Es un sólido.",
+  "It is inorganic: not made by a living thing.": "Es inorgánico: no lo produce un ser vivo.",
+  "It has a definite chemical makeup, written as a formula.":
+    "Tiene una composición química definida, que se escribe como una fórmula.",
+  "Its atoms are arranged in a regular, repeating pattern (a crystal structure).":
+    "Sus átomos están ordenados en un patrón regular que se repite (una estructura cristalina).",
+  Color: "Color",
+  "The first thing you notice, and the least reliable: a trace of another element can turn quartz pink, purple or smoky gray.":
+    "Lo primero que notas, y lo menos confiable: una pizca de otro elemento puede volver el cuarzo rosado, morado o gris ahumado.",
+  Streak: "Raya",
+  "The color of the mineral's powder, made by rubbing it on an unglazed porcelain streak plate. Streak stays the same even when the color varies.":
+    "El color del polvo del mineral, que se obtiene al frotarlo sobre una placa de raya de porcelana sin esmaltar. La raya se mantiene igual aunque el color cambie.",
+  Luster: "Brillo",
+  "How the surface reflects light. Metallic minerals shine like metal; nonmetallic ones look glassy, pearly, silky, greasy or dull and earthy.":
+    "Cómo refleja la luz la superficie. Los minerales metálicos brillan como el metal; los no metálicos se ven vítreos, nacarados, sedosos, grasos o mates y terrosos.",
+  Hardness: "Dureza",
+  "How easily the mineral is scratched, ranked on the Mohs scale from 1 (talc) to 10 (diamond). Test it with a fingernail, a copper penny, a steel nail and a glass plate.":
+    "Qué tan fácil se raya el mineral, ordenado en la escala de Mohs del 1 (talco) al 10 (diamante). Pruébalo con la uña, una moneda de cobre, un clavo de acero y una placa de vidrio.",
+  "Cleavage and fracture": "Exfoliación y fractura",
+  "Cleavage is breaking along smooth, flat surfaces where the bonds between atoms are weakest. A mineral without cleavage fractures: it breaks along uneven or curved surfaces.":
+    "La exfoliación es romperse a lo largo de superficies lisas y planas, donde los enlaces entre los átomos son más débiles. Un mineral sin exfoliación se fractura: se rompe en superficies irregulares o curvas.",
+  "Crystal shape": "Forma del cristal",
+  "Crystals that grew freely show the shape of their atomic pattern: cubes of halite, six-sided columns of quartz.":
+    "Los cristales que crecieron libremente muestran la forma de su patrón atómico: cubos de halita, columnas de seis lados de cuarzo.",
+  Density: "Densidad",
+  "How heavy a piece feels for its size, measured as specific gravity: how many times heavier it is than the same volume of water. Galena (7.5) feels far heavier than quartz (2.65).":
+    "Qué tan pesado se siente un trozo para su tamaño, medido como peso específico: cuántas veces pesa más que el mismo volumen de agua. La galena (7.5) se siente mucho más pesada que el cuarzo (2.65).",
+  "Special properties": "Propiedades especiales",
+  "Some minerals have a giveaway: calcite fizzes in dilute acid, magnetite attracts a magnet, talc feels soapy and many fluorite pieces glow under ultraviolet light.":
+    "Algunos minerales se delatan solos: la calcita burbujea en ácido diluido, la magnetita atrae un imán, el talco se siente jabonoso y muchos trozos de fluorita brillan bajo luz ultravioleta.",
+  Metallic: "Metálico",
+  Nonmetallic: "No metálico",
+  "A fingernail scratches it (under 2.5)": "La uña lo raya (menos de 2.5)",
+  "Steel scratches it, a fingernail does not (2.5 to 5.5)":
+    "El acero lo raya, la uña no (de 2.5 a 5.5)",
+  "It scratches glass (over 5.5)": "Raya el vidrio (más de 5.5)",
+  "White or none": "Blanca o ninguna",
+  "Black, gray or greenish black": "Negra, gris o negra verdosa",
+  "Reddish brown": "Café rojiza",
+  "Golden yellow": "Amarillo dorado",
+  "Cleavage: flat, shiny surfaces": "Exfoliación: superficies planas y brillantes",
+  "Fracture: uneven or curved surfaces": "Fractura: superficies irregulares o curvas",
+  "Fizzes in dilute acid": "Burbujea en ácido diluido",
+  "Attracts a magnet": "Atrae un imán",
+  "Peels into thin sheets": "Se desprende en láminas delgadas",
+  "Feels soapy or greasy": "Se siente jabonoso o grasoso",
+  "Very heavy for its size": "Muy pesado para su tamaño",
+  "Leaves marks on paper": "Deja marcas en el papel",
+  "Often glows under ultraviolet light": "A menudo brilla bajo luz ultravioleta",
+  "Tastes salty (never taste specimens in class)":
+    "Sabe salado (nunca pruebes las muestras en clase)",
+  "Every rock is a record of how it formed: cooled from melted rock, built from layers of sediment, or changed by heat and pressure. Learn to read that record, starting with the minerals rocks are made of.":
+    "Cada roca es un registro de cómo se formó: enfriada a partir de roca fundida, construida con capas de sedimento o cambiada por el calor y la presión. Aprende a leer ese registro, empezando por los minerales de los que están hechas las rocas.",
+  "On this page": "En esta página",
+  "Mineral properties follow standard mineralogy references. Hardness and specific gravity vary a little between samples, so ranges are given where a mineral varies.":
+    "Las propiedades de los minerales siguen obras de referencia de mineralogía. La dureza y el peso específico varían un poco entre muestras, así que se dan intervalos cuando un mineral varía.",
+  "A mineral": "Un mineral",
+  "A substance passes all five tests:": "Una sustancia pasa las cinco pruebas:",
+  "Ice in a glacier is a mineral; ice cubes from a freezer are not, because they did not form naturally. Coal and pearls fail too, because living things made them.":
+    "El hielo de un glaciar es un mineral; los cubos de hielo del congelador no lo son, porque no se formaron de manera natural. El carbón y las perlas tampoco pasan, porque los produjeron seres vivos.",
+  "A rock": "Una roca",
+  "A rock is a solid mixture of minerals, or of other natural materials such as volcanic glass or plant remains.":
+    "Una roca es una mezcla sólida de minerales, o de otros materiales naturales como vidrio volcánico o restos de plantas.",
+  "Granite, for example, is made of quartz, feldspar and mica crystals that you can see with your own eyes. A mineral has one recipe; a rock can vary from place to place.":
+    "El granito, por ejemplo, está hecho de cristales de cuarzo, feldespato y mica que puedes ver a simple vista. Un mineral tiene una sola receta; una roca puede variar de un lugar a otro.",
+  "About 4,000 named minerals are known, yet fewer than a dozen, the rock-forming minerals, make up most of the rocks you will ever pick up.":
+    "Se conocen unos 4,000 minerales con nombre, pero menos de una docena, los minerales formadores de rocas, componen casi todas las rocas que llegarás a recoger.",
+  "How geologists identify a mineral": "Cómo identifican un mineral los geólogos",
+  "No single test is enough. Geologists combine several properties, then compare the results with a table like the mineral identifier below.":
+    "Ninguna prueba basta por sí sola. Los geólogos combinan varias propiedades y luego comparan los resultados con una tabla como el identificador de minerales de abajo.",
+  "Safety: test with acid only when your teacher provides it, wear goggles, and never taste a specimen.":
+    "Seguridad: haz la prueba de ácido solo cuando tu docente lo proporcione, usa gafas protectoras y nunca pruebes una muestra.",
+  "The Mohs hardness scale": "La escala de dureza de Mohs",
+  "In 1812 the German mineralogist Friedrich Mohs ranked ten minerals so that each one scratches all the minerals below it. A mineral scratches anything softer than itself and is scratched by anything harder.":
+    "En 1812, el mineralogista alemán Friedrich Mohs ordenó diez minerales de modo que cada uno raya a todos los que están debajo. Un mineral raya todo lo que es más blando que él y lo raya todo lo que es más duro.",
+  "The ten Mohs minerals, softest first": "Los diez minerales de Mohs, del más blando al más duro",
+  "The scale ranks minerals; it does not measure equal steps. Diamond (10) is several times harder than corundum (9), a far bigger jump than from talc (1) to gypsum (2).":
+    "La escala ordena los minerales; no mide pasos iguales. El diamante (10) es varias veces más duro que el corindón (9), un salto mucho mayor que del talco (1) al yeso (2).",
+  "Classroom scratch tools": "Herramientas para rayar en clase",
+  "about {value}": "alrededor de {value}",
+  "Try a scratch test": "Haz una prueba de rayado",
+  "Rub this": "Frota esto",
+  "against this": "contra esto",
+  "Pick two different things to compare.": "Elige dos cosas distintas para comparar.",
+  "Check a scratch by rubbing it with your finger: a real groove stays, while a line of powder from the softer material wipes away.":
+    "Comprueba una raya frotándola con el dedo: un surco verdadero se queda, mientras que una línea de polvo del material más blando se borra.",
+  Any: "Cualquiera",
+  "Test a specimen, then choose what you saw. The guide keeps only the minerals that fit every result. Start with luster and hardness: they rule out the most.":
+    "Prueba una muestra y luego elige lo que observaste. La guía deja solo los minerales que coinciden con todos los resultados. Empieza por el brillo y la dureza: son los que más descartan.",
+  "How it breaks": "Cómo se rompe",
+  "Special property": "Propiedad especial",
+  "No mineral in this guide fits all of these results. Check one test again, or set it back to Any.":
+    "Ningún mineral de esta guía coincide con todos estos resultados. Repite una prueba, o vuelve a ponerla en Cualquiera.",
+  "1 mineral fits: {name}": "Coincide 1 mineral: {name}",
+  "{count} minerals fit these results": "{count} minerales coinciden con estos resultados",
+  "{count} common minerals": "{count} minerales comunes",
+  "Clear all tests": "Borrar todas las pruebas",
+  "Hidden by your test results: {names}.": "Ocultos por tus resultados: {names}.",
+  "Mohs reference mineral {n}": "mineral de referencia {n} de Mohs",
+  Cleavage: "Exfoliación",
+  "Specific gravity": "Peso específico",
+  "Color, uses and where to see it": "Color, usos y dónde verlo",
+  "Tell it apart": "Cómo distinguirlo",
+  Uses: "Usos",
+  "Where to see it": "Dónde verlo",
+  "The three rock families": "Las tres familias de rocas",
+  "Geologists sort rocks by how they formed. Each family leaves clues you can see, and over time any rock can be changed into another: that is the rock cycle.":
+    "Los geólogos clasifican las rocas según cómo se formaron. Cada familia deja pistas que puedes ver, y con el tiempo cualquier roca puede transformarse en otra: ese es el ciclo de las rocas.",
+  "Clues to look for": "Pistas que buscar",
+  "Look up {term} in the glossary": "Busca «{term}» en el glosario",
+  "Texture shows how fast the rock cooled; color shows what it is made of.":
+    "La textura muestra qué tan rápido se enfrió la roca; el color muestra de qué está hecha.",
+  Texture: "Textura",
+  "Rocks made of broken pieces (clastic rocks) are named by the size of their grains.":
+    "Las rocas hechas de fragmentos (rocas clásticas) se nombran según el tamaño de sus granos.",
+  "Grain size": "Tamaño de grano",
+  Rock: "Roca",
+  "Chemical rocks such as rock salt form when minerals come out of evaporating water. Biochemical and organic rocks such as limestone and coal are built from the remains of living things.":
+    "Las rocas químicas, como la sal de roca, se forman cuando los minerales se separan del agua que se evapora. Las rocas bioquímicas y orgánicas, como la caliza y el carbón, se forman con los restos de seres vivos.",
+  "As heat and pressure rise, shale changes step by step:":
+    "A medida que aumentan el calor y la presión, la lutita cambia paso a paso:",
+  "From low to high grade": "De grado bajo a alto",
+  "Rocks without bands change too:": "Las rocas sin franjas también cambian:",
+  "Foliated rocks have minerals lined up in sheets or bands by pressure. Nonfoliated rocks, made mostly of one mineral, grow interlocking crystals instead.":
+    "Las rocas foliadas tienen minerales alineados en láminas o franjas por la presión. Las rocas no foliadas, hechas sobre todo de un mineral, forman en cambio cristales entrelazados.",
+  "Made of": "Hecha de",
+  "How it forms": "Cómo se forma",
+  "Forms from": "Se forma a partir de",
+  "Its minerals in the identifier": "Sus minerales en el identificador",
+  "See it happen in the labs": "Míralo en acción en los laboratorios",
+  "These 3D labs show the processes behind the rocks on this page, from magma cooling in a volcano to limestone dissolving into caves.":
+    "Estos laboratorios en 3D muestran los procesos detrás de las rocas de esta página, desde el magma que se enfría en un volcán hasta la caliza que se disuelve y forma cuevas.",
+  "About equally hard: each may barely scratch the other, or neither may leave a mark.":
+    "Tienen más o menos la misma dureza: cada uno puede rayar apenas al otro, o ninguno deja marca.",
+  "Makes the scratch": "Hace la raya",
+  "Gets scratched": "Queda rayado",
+  Rocks: "Rocas",
 };

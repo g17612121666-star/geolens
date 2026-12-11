@@ -13,7 +13,7 @@ import { useLang, useSpanishReady, useT } from "@/lib/i18n";
  */
 const SPANISH_PAGES: RegExp[] = [
   /^\/$/,
-  /^\/(explore|search|skills|glossary|atlas|about|privacy|accessibility|student-data|image-credits)$/,
+  /^\/(explore|search|skills|glossary|rocks|atlas|about|privacy|accessibility|student-data|image-credits)$/,
   /^\/tools(\/(map|live-weather|earthquakes|earth-motion))?$/,
   /^\/teachers(\/[^/]+)?$/,
   /^\/(worksheet|slip)\/[^/]+$/,
