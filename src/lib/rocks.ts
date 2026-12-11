@@ -192,7 +192,7 @@ export const MINERALS: Mineral[] = [
     crystals: "Long, narrow columns",
     special: [],
     tellApart:
-      "Its two cleavages meet at about 60° and 120°. Augite's meet at nearly 90°, and augite crystals are stubbier.",
+      "Its two cleavages meet at about 56° and 124°. Augite's meet at nearly 90°, and augite crystals are stubbier.",
     uses: "Little used on its own; a main mineral of the dark rock amphibolite",
     where: "The dark grains in diorite and in many andesites of the Cascade volcanoes",
     rockForming: true,
@@ -214,7 +214,7 @@ export const MINERALS: Mineral[] = [
     crystals: "Short, stubby eight-sided columns",
     special: [],
     tellApart:
-      "Cleavages at nearly 90° and stubby crystals tell it from hornblende, whose cleavages meet at about 60° and 120°.",
+      "Cleavages at nearly 90° and stubby crystals tell it from hornblende, whose cleavages meet at about 56° and 124°.",
     uses: "Little used; a main mineral of basalt and gabbro",
     where: "The basalt of Hawaiʻi and the Columbia River lava plateau in Washington and Oregon",
     rockForming: true,
@@ -406,7 +406,7 @@ export const MINERALS: Mineral[] = [
     metallic: false,
     luster: "Glassy",
     streak: "white",
-    streakText: "White",
+    streakText: "White (harder than the streak plate, so it leaves none)",
     cleavage: 1,
     cleavageText: "One perfect direction, across the crystal",
     color: "Colorless, pale blue, golden brown or pink",
@@ -644,6 +644,13 @@ export function scratch(a: number, b: number): "a" | "b" | "even" {
 
 export type RockFamily = "igneous" | "sedimentary" | "metamorphic";
 
+/** What you see first on a hand specimen. */
+export type RockTexture =
+  "crystals" | "fine" | "glassy" | "holes" | "pieces" | "shells" | "foliated";
+export type RockColor = "light" | "medium" | "dark";
+export type RockTest =
+  "fizzes" | "fossils" | "floats" | "soft" | "sharp" | "sparkly" | "salty" | "smudges";
+
 export type Rock = {
   id: string;
   name: string;
@@ -657,6 +664,11 @@ export type Rock = {
   uses: string;
   /** Mineral ids that make up most of the rock. */
   madeOf: string[];
+  /** What a hand specimen shows, for the rock identifier: every texture and color it often has. */
+  textures: RockTexture[];
+  colors: RockColor[];
+  /** Simple tests that can pick it out: only the ones a typical specimen passes. */
+  tests: RockTest[];
   /** For a metamorphic rock, the rock it most often forms from. */
   parent?: string;
   /** A verified photo id, and what that photo shows. */
@@ -707,6 +719,9 @@ export const ROCKS: Rock[] = [
       "Mount Rushmore, South Dakota; the walls of Yosemite Valley and the boulders of Joshua Tree, California",
     uses: "Countertops, monuments, curbs and building stone",
     madeOf: ["quartz", "orthoclase", "plagioclase", "biotite"],
+    textures: ["crystals"],
+    colors: ["light", "medium"],
+    tests: [],
     photo: "joshua-tree-granite",
     photoNote: "Granite boulders in Joshua Tree National Park, California.",
   },
@@ -721,6 +736,9 @@ export const ROCKS: Rock[] = [
     where: "Parts of the Sierra Nevada and other batholiths in the western states",
     uses: "Building and ornamental stone",
     madeOf: ["plagioclase", "hornblende"],
+    textures: ["crystals"],
+    colors: ["medium"],
+    tests: [],
   },
   {
     id: "gabbro",
@@ -734,6 +752,9 @@ export const ROCKS: Rock[] = [
       "The Duluth Complex, Minnesota, formed as North America began to rift 1.1 billion years ago",
     uses: "Crushed stone and dark polished stone sold as 'black granite'",
     madeOf: ["plagioclase", "augite", "olivine"],
+    textures: ["crystals"],
+    colors: ["dark"],
+    tests: [],
   },
   {
     id: "peridotite",
@@ -746,6 +767,9 @@ export const ROCKS: Rock[] = [
     where: "Peridot Mesa, Arizona, where basalt brought up chunks of the mantle",
     uses: "A source of olivine and of gem peridot",
     madeOf: ["olivine", "augite"],
+    textures: ["crystals"],
+    colors: ["dark"],
+    tests: [],
     photo: "mantle-xenolith",
     photoNote: "A chunk of green mantle peridotite carried up in basalt, Peridot Mesa, Arizona.",
   },
@@ -762,6 +786,9 @@ export const ROCKS: Rock[] = [
     where: "Yellowstone National Park, Wyoming, built largely of rhyolite lava and ash",
     uses: "Crushed stone; Native Americans shaped tools from it",
     madeOf: ["quartz", "orthoclase", "plagioclase"],
+    textures: ["fine"],
+    colors: ["light"],
+    tests: [],
   },
   {
     id: "andesite",
@@ -774,6 +801,9 @@ export const ROCKS: Rock[] = [
     where: "Mount Adams, Washington, Mount Hood, Oregon, and other Cascade volcanoes",
     uses: "Crushed stone for roads",
     madeOf: ["plagioclase", "hornblende", "augite"],
+    textures: ["fine"],
+    colors: ["medium"],
+    tests: [],
     photo: "cascadia-mount-adams",
     photoNote: "Mount Adams, Washington, a Cascade volcano built mostly of andesite lava.",
   },
@@ -789,6 +819,9 @@ export const ROCKS: Rock[] = [
       "Hawaiʻi, the Columbia River Plateau in Washington and Oregon, and the Rio Grande Gorge, New Mexico",
     uses: "Crushed stone, road surfaces and stone wool insulation",
     madeOf: ["plagioclase", "augite", "olivine"],
+    textures: ["fine", "holes"],
+    colors: ["dark"],
+    tests: [],
     photo: "rio-grande-gorge",
     photoNote: "Dark basalt walls of the Rio Grande Gorge near Taos, New Mexico.",
   },
@@ -803,6 +836,9 @@ export const ROCKS: Rock[] = [
     where: "Big Obsidian Flow at Newberry Volcano, Oregon, and Obsidian Cliff, Yellowstone",
     uses: "Arrowheads and blades in the past; some surgical scalpels today",
     madeOf: [],
+    textures: ["glassy"],
+    colors: ["dark"],
+    tests: ["sharp"],
   },
   {
     id: "pumice",
@@ -815,6 +851,9 @@ export const ROCKS: Rock[] = [
     where: "Crater Lake, Oregon, and the pumice plain north of Mount St. Helens, Washington",
     uses: "Pumice stones for skin, scouring powder and lightweight concrete",
     madeOf: [],
+    textures: ["holes"],
+    colors: ["light"],
+    tests: ["floats"],
   },
   {
     id: "scoria",
@@ -827,6 +866,9 @@ export const ROCKS: Rock[] = [
     where: "Sunset Crater, Arizona, a cinder cone built of scoria",
     uses: "Landscaping rock and barbecue lava rock",
     madeOf: ["plagioclase", "augite"],
+    textures: ["holes"],
+    colors: ["dark"],
+    tests: [],
   },
   {
     id: "tuff",
@@ -839,6 +881,9 @@ export const ROCKS: Rock[] = [
     where: "Bandelier National Monument, New Mexico, where homes were carved into soft tuff cliffs",
     uses: "Easy-to-carve building stone",
     madeOf: [],
+    textures: ["fine", "pieces"],
+    colors: ["light", "medium"],
+    tests: [],
     photo: "cappadocia-fairy-chimneys",
     photoNote: "Soft tuff eroded into pillars in Cappadocia, Türkiye.",
   },
@@ -854,6 +899,9 @@ export const ROCKS: Rock[] = [
     where: "The Fountain Formation of the Flatirons, Boulder, and Red Rocks, Colorado",
     uses: "Decorative stone",
     madeOf: ["quartz"],
+    textures: ["pieces"],
+    colors: ["light", "medium", "dark"],
+    tests: [],
   },
   {
     id: "breccia",
@@ -867,6 +915,9 @@ export const ROCKS: Rock[] = [
     where: "Death Valley, California, where landslides and faults left large bodies of breccia",
     uses: "Polished decorative stone",
     madeOf: [],
+    textures: ["pieces"],
+    colors: ["light", "medium", "dark"],
+    tests: [],
   },
   {
     id: "sandstone",
@@ -879,6 +930,9 @@ export const ROCKS: Rock[] = [
     where: "The Navajo Sandstone of Zion, Utah, made of ancient dunes, and Hocking Hills, Ohio",
     uses: "Building stone, paving and a source of pure quartz sand for glass",
     madeOf: ["quartz", "orthoclase"],
+    textures: ["pieces"],
+    colors: ["light", "medium"],
+    tests: [],
     photo: "place-us-oh",
     photoNote: "Black Hand Sandstone at Old Man's Cave, Hocking Hills, Ohio.",
   },
@@ -894,6 +948,9 @@ export const ROCKS: Rock[] = [
       "The colorful layers of the Painted Desert, Arizona, which include siltstone and mudstone",
     uses: "Flagstone",
     madeOf: ["quartz"],
+    textures: ["fine"],
+    colors: ["medium", "dark"],
+    tests: [],
   },
   {
     id: "shale",
@@ -906,6 +963,9 @@ export const ROCKS: Rock[] = [
     where: "The Marcellus Shale of Pennsylvania and New York, a source of natural gas",
     uses: "Bricks, cement, and the natural gas and oil some shales hold",
     madeOf: [],
+    textures: ["fine"],
+    colors: ["medium", "dark"],
+    tests: ["fossils"],
     photo: "mount-stephen-trilobite",
     photoNote:
       "A trilobite fossil in Cambrian shale from the Mount Stephen beds, British Columbia, Canada.",
@@ -922,6 +982,9 @@ export const ROCKS: Rock[] = [
       "Beneath Detroit and Cleveland, and at the Great Salt Lake, Utah, where salt is still forming",
     uses: "Road salt, table salt and the chemical industry",
     madeOf: ["halite"],
+    textures: ["crystals"],
+    colors: ["light"],
+    tests: ["salty", "soft"],
   },
   {
     id: "rock-gypsum",
@@ -934,6 +997,9 @@ export const ROCKS: Rock[] = [
     where: "The Permian gypsum beds of New Mexico, source of White Sands' dunes",
     uses: "Drywall and plaster",
     madeOf: ["gypsum"],
+    textures: ["crystals", "fine"],
+    colors: ["light"],
+    tests: ["soft"],
   },
   {
     id: "chert",
@@ -947,6 +1013,9 @@ export const ROCKS: Rock[] = [
     where: "Flint Ridge, Ohio; flint is Ohio's state gemstone",
     uses: "Arrowheads and tools for thousands of years, and fire-starting flints",
     madeOf: ["quartz"],
+    textures: ["fine"],
+    colors: ["light", "medium", "dark"],
+    tests: ["sharp"],
   },
   {
     id: "limestone",
@@ -960,6 +1029,9 @@ export const ROCKS: Rock[] = [
     where: "Mammoth Cave, Kentucky, and the Indiana limestone that faces the Empire State Building",
     uses: "Cement, building stone, crushed stone and farm lime",
     madeOf: ["calcite"],
+    textures: ["fine", "crystals", "shells"],
+    colors: ["light", "medium"],
+    tests: ["fizzes", "fossils"],
     photo: "mammoth-cave-broadway",
     photoNote: "A passage dissolved out of limestone in Mammoth Cave, Kentucky.",
   },
@@ -975,6 +1047,9 @@ export const ROCKS: Rock[] = [
       "Monument Rocks in the Niobrara Chalk of western Kansas; the White Cliffs of Dover in England",
     uses: "Farm lime and cement; much classroom 'chalk' today is made of gypsum instead",
     madeOf: ["calcite"],
+    textures: ["fine"],
+    colors: ["light"],
+    tests: ["fizzes", "soft", "fossils"],
     photo: "seven-sisters-chalk",
     photoNote: "The Seven Sisters chalk cliffs, East Sussex, England.",
   },
@@ -989,6 +1064,9 @@ export const ROCKS: Rock[] = [
     where: "St. Augustine, Florida, where the Castillo de San Marcos is built of coquina",
     uses: "Building stone",
     madeOf: ["calcite"],
+    textures: ["shells", "pieces"],
+    colors: ["light"],
+    tests: ["fizzes", "fossils"],
   },
   {
     id: "coal",
@@ -1001,6 +1079,9 @@ export const ROCKS: Rock[] = [
     where: "The Appalachian coalfields of West Virginia and the Powder River Basin, Wyoming",
     uses: "Electricity generation and steelmaking; burning it releases carbon dioxide",
     madeOf: [],
+    textures: ["fine"],
+    colors: ["dark"],
+    tests: ["smudges"],
     photo: "bedford-coal-seam",
     photoNote:
       "A coal seam about 310 million years old between paler rock layers, Coshocton County, Ohio.",
@@ -1017,6 +1098,9 @@ export const ROCKS: Rock[] = [
     where: "The slate belt along the Vermont and New York border",
     uses: "Roofing, floor tiles, and the blackboards of old classrooms",
     madeOf: ["muscovite", "quartz"],
+    textures: ["foliated"],
+    colors: ["medium", "dark"],
+    tests: [],
     parent: "shale",
   },
   {
@@ -1030,6 +1114,9 @@ export const ROCKS: Rock[] = [
     where: "The Green Mountains of Vermont and other parts of the Appalachians",
     uses: "Little used",
     madeOf: ["muscovite", "quartz"],
+    textures: ["foliated"],
+    colors: ["medium", "dark"],
+    tests: ["sparkly"],
     parent: "shale",
   },
   {
@@ -1043,6 +1130,9 @@ export const ROCKS: Rock[] = [
     where: "The Manhattan Schist that holds up New York City's skyscrapers",
     uses: "Landscaping stone",
     madeOf: ["muscovite", "biotite", "quartz", "garnet"],
+    textures: ["foliated"],
+    colors: ["light", "medium", "dark"],
+    tests: ["sparkly"],
     parent: "shale",
   },
   {
@@ -1057,6 +1147,9 @@ export const ROCKS: Rock[] = [
       "The Morton Gneiss of Minnesota, about 3.5 billion years old, one of the oldest rocks in the US",
     uses: "Building stone and countertops",
     madeOf: ["orthoclase", "plagioclase", "quartz", "biotite", "hornblende"],
+    textures: ["foliated"],
+    colors: ["light", "medium", "dark"],
+    tests: [],
     parent: "granite",
     photo: "augen-gneiss",
     photoNote: "A specimen of augen gneiss: pale mineral 'eyes' wrapped by dark, folded bands.",
@@ -1073,6 +1166,9 @@ export const ROCKS: Rock[] = [
       "Colorado's Yule Marble, used for the Lincoln Memorial, and the marble quarries of Vermont",
     uses: "Statues, monuments and polished building stone",
     madeOf: ["calcite"],
+    textures: ["crystals"],
+    colors: ["light"],
+    tests: ["fizzes"],
     parent: "limestone",
   },
   {
@@ -1087,6 +1183,9 @@ export const ROCKS: Rock[] = [
       "The Baraboo Hills of Wisconsin and the pink Sioux Quartzite of South Dakota and Minnesota",
     uses: "Countertops, railroad ballast and crushed stone",
     madeOf: ["quartz"],
+    textures: ["crystals"],
+    colors: ["light", "medium"],
+    tests: [],
     parent: "sandstone",
   },
   {
@@ -1098,11 +1197,26 @@ export const ROCKS: Rock[] = [
     minerals: "Almost pure carbon",
     forms: "Ordinary coal is heated and squeezed during mountain building",
     where: "Northeastern Pennsylvania, home of almost all US anthracite",
-    uses: "A clean-burning fuel for heating and water filters",
+    uses: "A clean-burning fuel for heating, and a filter material for drinking water",
     madeOf: [],
+    textures: ["fine"],
+    colors: ["dark"],
+    tests: ["sharp"],
     parent: "coal",
   },
 ];
+
+export type RockFilter = { texture?: RockTexture; color?: RockColor; test?: RockTest };
+
+/** The rocks that fit everything seen on a specimen so far. */
+export function identifyRock(filter: RockFilter, rocks: Rock[] = ROCKS): Rock[] {
+  return rocks.filter(
+    (r) =>
+      (filter.texture === undefined || r.textures.includes(filter.texture)) &&
+      (filter.color === undefined || r.colors.includes(filter.color)) &&
+      (filter.test === undefined || r.tests.includes(filter.test)),
+  );
+}
 
 export const ROCK_BY_ID: Record<string, Rock> = Object.fromEntries(ROCKS.map((r) => [r.id, r]));
 export const MINERAL_BY_ID: Record<string, Mineral> = Object.fromEntries(
