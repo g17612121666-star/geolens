@@ -3928,5 +3928,35 @@
     "alt": "An uncut, pale yellowish diamond crystal shaped like two pyramids joined at their bases, sparkling on a black background.",
     "caption": "An uncut octahedral diamond crystal from South Africa, on display at the Carnegie Museum of Natural History, Pittsburgh. Diamond is 10 on the Mohs scale, the hardest natural mineral.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-pyrite",
+    "url": "https://live.staticflickr.com/512/18952108619_d69e86c075_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/18952108619/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A cluster of shiny, brassy yellow pyrite cubes with fine parallel grooves on their faces, on a dark background.",
+    "caption": "Pyrite cubes from the Huanzala Mine, Peru, in the Seaman Mineral Museum, Michigan. The fine grooves on each face are typical of pyrite, often called fool's gold.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-diorite",
+    "url": "https://live.staticflickr.com/8701/16542660847_15010f9ad0_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/16542660847/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A slab of coarse-grained diorite with a speckled mix of dark gray-green crystals and pale cream crystals of about equal amounts.",
+    "caption": "Diorite from the Salem Gabbro-Diorite near Salem, Massachusetts. Its crystals are big enough to see because the magma cooled slowly underground.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-gabbro",
+    "url": "https://live.staticflickr.com/758/21265960829_0a322c11ea_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/21265960829/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A close view of a dark gray gabbro rock face made of interlocking crystals, with lighter gray plagioclase and darker pyroxene.",
+    "caption": "Gabbro of the Duluth Complex in a roadcut in northeastern Minnesota, about 1.1 billion years old. It formed from magma that cooled slowly underground in the ancient Midcontinent Rift.",
+    "kind": "photo"
   }
 ]

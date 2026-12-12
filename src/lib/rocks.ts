@@ -530,6 +530,8 @@ export const MINERALS: Mineral[] = [
       "Brassy like gold, but much harder, brittle, and its streak is greenish black, not gold.",
     uses: "Once a source of sulfur for sulfuric acid",
     where: "Coal-bearing rocks of Illinois and Ohio, often as cubes in shale",
+    photo: "specimen-pyrite",
+    photoNote: "Grooved, brassy pyrite cubes from the Huanzala Mine, Peru.",
   },
   {
     id: "gold",
@@ -773,6 +775,8 @@ export const ROCKS: Rock[] = [
     textures: ["crystals"],
     colors: ["medium"],
     tests: [],
+    photo: "specimen-diorite",
+    photoNote: "Salt-and-pepper diorite from near Salem, Massachusetts.",
   },
   {
     id: "gabbro",
@@ -789,6 +793,8 @@ export const ROCKS: Rock[] = [
     textures: ["crystals"],
     colors: ["dark"],
     tests: [],
+    photo: "specimen-gabbro",
+    photoNote: "Coarse, dark gabbro of the Duluth Complex in a Minnesota roadcut.",
   },
   {
     id: "peridotite",

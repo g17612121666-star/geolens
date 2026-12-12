@@ -260,6 +260,7 @@
       "where": "Unas antiguas minas cerca de Ticonderoga, en los montes Adirondack de Nueva York, dieron nombre a una marca de lápices"
     },
     "pyrite": {
+      "photoNote": "Cubos de pirita color latón con estrías, de la mina Huanzala, Perú.",
       "name": "Pirita (oro de los tontos)",
       "luster": "Metálico",
       "streakText": "Negra verdosa",
@@ -358,6 +359,7 @@
       "photoNote": "Rocas de granito en el Parque Nacional Joshua Tree, California."
     },
     "diorite": {
+      "photoNote": "Diorita moteada de sal y pimienta de cerca de Salem, Massachusetts.",
       "name": "Diorita",
       "kind": "Intrusiva · intermedia",
       "texture": "De grano grueso, con aspecto de sal y pimienta",
@@ -367,6 +369,7 @@
       "uses": "Piedra para construcción y decoración"
     },
     "gabbro": {
+      "photoNote": "Gabro oscuro y de grano grueso del complejo de Duluth en un corte de carretera de Minnesota.",
       "name": "Gabro",
       "kind": "Intrusiva · máfica",
       "texture": "De grano grueso, oscura",

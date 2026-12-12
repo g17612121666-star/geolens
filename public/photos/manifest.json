@@ -1,5 +1,5 @@
 {
-  "count": 1544,
+  "count": 1547,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21408,6 +21408,20 @@
       "requiresReview": false
     },
     {
+      "path": "/photos/verified/specimen-pyrite.jpg",
+      "used_on": "ROCKS_PAGE:pyrite",
+      "content_hash": "d6db86316092f23d40b7266455079a081a61f81ab07f583f2230fc5f1bc78837",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/18952108619/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A cluster of shiny, brassy yellow pyrite cubes with fine parallel grooves on their faces, on a dark background.",
+      "caption": "Pyrite cubes from the Huanzala Mine, Peru, in the Seaman Mineral Museum, Michigan. The fine grooves on each face are typical of pyrite, often called fool's gold.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 686730,
+      "requiresReview": false
+    },
+    {
       "path": "/photos/verified/specimen-gold.jpg",
       "used_on": "ROCKS_PAGE:gold",
       "content_hash": "95d41f61767ea4fb622fe0c295fe9367c1a6498d882513115e5382b3ce794def",
@@ -21475,6 +21489,34 @@
       "kind": "photo",
       "exists": true,
       "bytes": 332606,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-diorite.jpg",
+      "used_on": "ROCKS_PAGE:diorite",
+      "content_hash": "d54a6d8a113351b65581522d78d13e884c128d4ace455413791b38736f7120ae",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/16542660847/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A slab of coarse-grained diorite with a speckled mix of dark gray-green crystals and pale cream crystals of about equal amounts.",
+      "caption": "Diorite from the Salem Gabbro-Diorite near Salem, Massachusetts. Its crystals are big enough to see because the magma cooled slowly underground.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 1027885,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-gabbro.jpg",
+      "used_on": "ROCKS_PAGE:gabbro",
+      "content_hash": "90b0a1cec884dec9b8f2588cb4dfc60155243fd4d58486fb3ca0fab6ed4ef59f",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/21265960829/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A close view of a dark gray gabbro rock face made of interlocking crystals, with lighter gray plagioclase and darker pyroxene.",
+      "caption": "Gabbro of the Duluth Complex in a roadcut in northeastern Minnesota, about 1.1 billion years old. It formed from magma that cooled slowly underground in the ancient Midcontinent Rift.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 888701,
       "requiresReview": false
     },
     {
