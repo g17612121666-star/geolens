@@ -915,6 +915,8 @@ export const ROCKS: Rock[] = [
     textures: ["holes"],
     colors: ["dark"],
     tests: [],
+    photo: "specimen-scoria",
+    photoNote: "Dark, bubbly basalt scoria from Kilauea Volcano, Hawaii.",
   },
   {
     id: "tuff",
@@ -948,6 +950,8 @@ export const ROCKS: Rock[] = [
     textures: ["pieces"],
     colors: ["light", "medium", "dark"],
     tests: [],
+    photo: "specimen-conglomerate",
+    photoNote: "Rounded quartz pebbles in the Black Hand Sandstone, Ohio.",
   },
   {
     id: "breccia",
@@ -1031,6 +1035,8 @@ export const ROCKS: Rock[] = [
     textures: ["crystals"],
     colors: ["light"],
     tests: ["salty", "soft"],
+    photo: "specimen-rock-salt",
+    photoNote: "A glassy chunk of rock salt, made almost entirely of halite.",
   },
   {
     id: "rock-gypsum",

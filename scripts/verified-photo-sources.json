@@ -3988,5 +3988,35 @@
     "alt": "A pile of small, pale cream pumice pebbles full of holes, with scattered dark crystals.",
     "caption": "Pumice that fell from the sky during the June 15, 1991, eruption of Mount Pinatubo in the Philippines. The central piece is about 2 cm long. Gas bubbles left so many holes that pumice can float.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-scoria",
+    "url": "https://live.staticflickr.com/7896/46338873375_0e20d0085e_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/46338873375/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A dark gray to black chunk of scoria with a glassy, lumpy surface full of tiny gas holes, on a white background.",
+    "caption": "Scoria (scoriaceous basalt) from Kilauea Volcano, Hawaii, about 4.3 cm across. It is basalt lava full of gas holes; unlike pumice, it is dark and too heavy to float.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-conglomerate",
+    "url": "https://live.staticflickr.com/5654/31142550095_e382344e9d_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/31142550095/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A tan rock face of conglomerate with many small, smooth, rounded white and pink quartz pebbles set in sandstone.",
+    "caption": "Quartz-pebble conglomerate in the Black Hand Sandstone near Black Hand Gorge, Ohio. The pebbles are rounded because running water rolled them before they were buried.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-rock-salt",
+    "url": "https://live.staticflickr.com/7590/16657559509_6dc9fd5085_o.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/16657559509/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A clear to whitish, glassy chunk of rock salt made of interlocking halite crystals, on a gray background.",
+    "caption": "Rock salt, a sedimentary rock made almost entirely of halite. It forms when salty water evaporates and leaves its salt behind.",
+    "kind": "photo"
   }
 ]

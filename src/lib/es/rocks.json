@@ -439,6 +439,7 @@
       "uses": "Piedras pómez para la piel, polvo para tallar y concreto ligero"
     },
     "scoria": {
+      "photoNote": "Escoria basáltica oscura y burbujeante del volcán Kilauea, Hawái.",
       "name": "Escoria volcánica",
       "kind": "Extrusiva · vesicular",
       "texture": "Oscura, con muchos orificios de gas grandes; más pesada que la pómez, se hunde",
@@ -458,6 +459,7 @@
       "photoNote": "Toba blanda erosionada en pilares en Capadocia, Turquía."
     },
     "conglomerate": {
+      "photoNote": "Guijarros redondeados de cuarzo en la arenisca Black Hand, Ohio.",
       "name": "Conglomerado",
       "kind": "Clástica · grava",
       "texture": "Guijarros redondeados de más de 2 mm, unidos por arena más fina y cemento",
@@ -505,6 +507,7 @@
       "photoNote": "Un fósil de trilobite en lutita del Cámbrico de los lechos de Mount Stephen, Columbia Británica, Canadá."
     },
     "rock-salt": {
+      "photoNote": "Un trozo vítreo de sal gema, formado casi todo por halita.",
       "name": "Sal de roca",
       "kind": "Química · evaporita",
       "texture": "Cristales entrelazados, a menudo cúbicos; sabe salada",
