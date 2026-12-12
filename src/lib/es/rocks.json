@@ -96,7 +96,7 @@
       "cleavageText": "Dos direcciones que se cruzan a unos 56° y 124°, no en ángulo recto",
       "color": "Negro o verde muy oscuro",
       "crystals": "Columnas largas y estrechas",
-      "tellApart": "Sus dos exfoliaciones se cruzan a unos 60° y 120°. Las de la augita se cruzan casi a 90°, y sus cristales son más cortos.",
+      "tellApart": "Sus dos exfoliaciones se cruzan a unos 56° y 124°. Las de la augita se cruzan casi a 90°, y sus cristales son más cortos.",
       "uses": "Poco usada sola; es un mineral principal de la roca oscura llamada anfibolita",
       "where": "Los granos oscuros de la diorita y de muchas andesitas de los volcanes de la cordillera de las Cascadas"
     },
@@ -107,7 +107,7 @@
       "cleavageText": "Dos direcciones casi en ángulo recto (unos 87° y 93°)",
       "color": "Verde oscuro a negro",
       "crystals": "Columnas cortas y gruesas de ocho lados",
-      "tellApart": "Las exfoliaciones casi a 90° y los cristales cortos la distinguen de la hornblenda, cuyas exfoliaciones se cruzan a unos 60° y 120°.",
+      "tellApart": "Las exfoliaciones casi a 90° y los cristales cortos la distinguen de la hornblenda, cuyas exfoliaciones se cruzan a unos 56° y 124°.",
       "uses": "Poco usada; un mineral principal del basalto y el gabro",
       "where": "El basalto de Hawái y de la meseta del río Columbia, en Washington y Oregón"
     },
@@ -204,7 +204,7 @@
     "topaz": {
       "name": "Topacio",
       "luster": "Vítreo",
-      "streakText": "Blanca",
+      "streakText": "Blanca (es más duro que la placa de raya, así que no deja ninguna)",
       "cleavageText": "Una dirección perfecta, a lo ancho del cristal",
       "color": "Incoloro, azul pálido, café dorado o rosado",
       "crystals": "Columnas con surcos a lo largo",
@@ -609,7 +609,7 @@
       "minerals": "Carbono casi puro",
       "forms": "El carbón común se calienta y se comprime durante la formación de montañas",
       "where": "El noreste de Pensilvania, donde está casi toda la antracita de Estados Unidos",
-      "uses": "Un combustible de combustión limpia para calefacción, y filtros de agua"
+      "uses": "Un combustible de combustión limpia para calefacción, y un material para filtrar el agua potable"
     }
   },
   "chart": {
