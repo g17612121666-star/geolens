@@ -48,6 +48,7 @@ import { Route as TopicSlugRouteImport } from './routes/topic.$slug'
 import { Route as TripsIndexRouteImport } from './routes/trips.index'
 import { Route as TripsSlugRouteImport } from './routes/trips.$slug'
 import { Route as WorksheetSlugRouteImport } from './routes/worksheet.$slug'
+import { Route as WorksheetRocksRouteImport } from './routes/worksheet.rocks'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -244,6 +245,11 @@ const WorksheetSlugRoute = WorksheetSlugRouteImport.update({
   path: '/worksheet/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorksheetRocksRoute = WorksheetRocksRouteImport.update({
+  id: '/worksheet/rocks',
+  path: '/worksheet/rocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -281,6 +287,7 @@ export interface FileRoutesByFullPath {
   '/topic/$slug': typeof TopicSlugRoute
   '/trips/$slug': typeof TripsSlugRoute
   '/worksheet/$slug': typeof WorksheetSlugRoute
+  '/worksheet/rocks': typeof WorksheetRocksRoute
   '/practice/': typeof PracticeIndexRoute
   '/teachers/': typeof TeachersIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -321,6 +328,7 @@ export interface FileRoutesByTo {
   '/topic/$slug': typeof TopicSlugRoute
   '/trips/$slug': typeof TripsSlugRoute
   '/worksheet/$slug': typeof WorksheetSlugRoute
+  '/worksheet/rocks': typeof WorksheetRocksRoute
   '/practice': typeof PracticeIndexRoute
   '/teachers': typeof TeachersIndexRoute
   '/tools': typeof ToolsIndexRoute
@@ -363,6 +371,7 @@ export interface FileRoutesById {
   '/topic/$slug': typeof TopicSlugRoute
   '/trips/$slug': typeof TripsSlugRoute
   '/worksheet/$slug': typeof WorksheetSlugRoute
+  '/worksheet/rocks': typeof WorksheetRocksRoute
   '/practice/': typeof PracticeIndexRoute
   '/teachers/': typeof TeachersIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -406,6 +415,7 @@ export interface FileRouteTypes {
     | '/topic/$slug'
     | '/trips/$slug'
     | '/worksheet/$slug'
+    | '/worksheet/rocks'
     | '/practice/'
     | '/teachers/'
     | '/tools/'
@@ -446,6 +456,7 @@ export interface FileRouteTypes {
     | '/topic/$slug'
     | '/trips/$slug'
     | '/worksheet/$slug'
+    | '/worksheet/rocks'
     | '/practice'
     | '/teachers'
     | '/tools'
@@ -487,6 +498,7 @@ export interface FileRouteTypes {
     | '/topic/$slug'
     | '/trips/$slug'
     | '/worksheet/$slug'
+    | '/worksheet/rocks'
     | '/practice/'
     | '/teachers/'
     | '/tools/'
@@ -525,6 +537,7 @@ export interface RootRouteChildren {
   TopicSlugRoute: typeof TopicSlugRoute
   TripsSlugRoute: typeof TripsSlugRoute
   WorksheetSlugRoute: typeof WorksheetSlugRoute
+  WorksheetRocksRoute: typeof WorksheetRocksRoute
   PracticeIndexRoute: typeof PracticeIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
   TripsIndexRoute: typeof TripsIndexRoute
@@ -805,6 +818,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorksheetSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/worksheet/rocks': {
+      id: '/worksheet/rocks'
+      path: '/worksheet/rocks'
+      fullPath: '/worksheet/rocks'
+      preLoaderRoute: typeof WorksheetRocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -860,6 +880,7 @@ const rootRouteChildren: RootRouteChildren = {
   TopicSlugRoute: TopicSlugRoute,
   TripsSlugRoute: TripsSlugRoute,
   WorksheetSlugRoute: WorksheetSlugRoute,
+  WorksheetRocksRoute: WorksheetRocksRoute,
   PracticeIndexRoute: PracticeIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
   TripsIndexRoute: TripsIndexRoute,
