@@ -3898,5 +3898,35 @@
     "alt": "Four clear, colorless halite pieces shaped like small cubes and boxes, on a pale gray background.",
     "caption": "Cleavage pieces of halite, about 1 to 2 cm across. Halite breaks along three directions at right angles, so it falls into cubes.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-apatite",
+    "url": "https://live.staticflickr.com/65535/54501337471_cb281f0bc9_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/54501337471/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A large, blocky apatite crystal with flat sides, reddish brown with greenish patches, in a museum display.",
+    "caption": "A large apatite crystal in the Limper Geology Museum at Miami University, Ohio. Apatite is 5 on the Mohs scale, the same hardness as tooth enamel, which is also a kind of apatite.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-corundum",
+    "url": "https://live.staticflickr.com/65535/53197377436_985c885f80_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/53197377436/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A rough, barrel-shaped corundum crystal, dark gray speckled with pale grains, on a white background.",
+    "caption": "A barrel-shaped corundum crystal from Pennsylvania, about 7.5 cm across, with a rough crust of other minerals. Clear red corundum is ruby and blue is sapphire.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-diamond",
+    "url": "https://live.staticflickr.com/8786/17865751279_e0b8d6c3de_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/17865751279/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "An uncut, pale yellowish diamond crystal shaped like two pyramids joined at their bases, sparkling on a black background.",
+    "caption": "An uncut octahedral diamond crystal from South Africa, on display at the Carnegie Museum of Natural History, Pittsburgh. Diamond is 10 on the Mohs scale, the hardest natural mineral.",
+    "kind": "photo"
   }
 ]

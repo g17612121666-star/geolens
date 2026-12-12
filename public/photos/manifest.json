@@ -1,5 +1,5 @@
 {
-  "count": 1541,
+  "count": 1544,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21352,6 +21352,20 @@
       "requiresReview": false
     },
     {
+      "path": "/photos/verified/specimen-apatite.jpg",
+      "used_on": "ROCKS_PAGE:apatite",
+      "content_hash": "7f6028095575b092751a5c6c0836128c0323b58bdc31d50ca717e126d0460a68",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/54501337471/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A large, blocky apatite crystal with flat sides, reddish brown with greenish patches, in a museum display.",
+      "caption": "A large apatite crystal in the Limper Geology Museum at Miami University, Ohio. Apatite is 5 on the Mohs scale, the same hardness as tooth enamel, which is also a kind of apatite.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 724180,
+      "requiresReview": false
+    },
+    {
       "path": "/photos/verified/specimen-topaz.jpg",
       "used_on": "ROCKS_PAGE:topaz",
       "content_hash": "70de95abbd4c15da1417a4d4568a390f26cc069ec28be18c0d22abc043f102d1",
@@ -21363,6 +21377,34 @@
       "kind": "photo",
       "exists": true,
       "bytes": 203686,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-corundum.jpg",
+      "used_on": "ROCKS_PAGE:corundum",
+      "content_hash": "aa04be1d4a0c7d9ac48c12576540504df244f6e73401e35f2d5152143c141350",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/53197377436/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A rough, barrel-shaped corundum crystal, dark gray speckled with pale grains, on a white background.",
+      "caption": "A barrel-shaped corundum crystal from Pennsylvania, about 7.5 cm across, with a rough crust of other minerals. Clear red corundum is ruby and blue is sapphire.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 806030,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-diamond.jpg",
+      "used_on": "ROCKS_PAGE:diamond",
+      "content_hash": "25c2d9d787db86bd8a9d43ef02f0a4f2ea2f5759acd3af62c676c9b7c1e20dd4",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/17865751279/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "An uncut, pale yellowish diamond crystal shaped like two pyramids joined at their bases, sparkling on a black background.",
+      "caption": "An uncut octahedral diamond crystal from South Africa, on display at the Carnegie Museum of Natural History, Pittsburgh. Diamond is 10 on the Mohs scale, the hardest natural mineral.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 203922,
       "requiresReview": false
     },
     {

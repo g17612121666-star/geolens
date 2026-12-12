@@ -415,6 +415,8 @@ export const MINERALS: Mineral[] = [
     uses: "Phosphate fertilizer; your teeth and bones are built from a form of apatite",
     where: "The phosphate rock of central Florida",
     mohs: 5,
+    photo: "specimen-apatite",
+    photoNote: "A large brown apatite crystal in a university geology museum in Ohio.",
   },
   {
     id: "topaz",
@@ -459,6 +461,8 @@ export const MINERALS: Mineral[] = [
     uses: "Gemstones, and abrasives such as emery boards",
     where: "Yogo Gulch and other sapphire deposits in Montana",
     mohs: 9,
+    photo: "specimen-corundum",
+    photoNote: "A rough, barrel-shaped corundum crystal from Pennsylvania.",
   },
   {
     id: "diamond",
@@ -481,6 +485,8 @@ export const MINERALS: Mineral[] = [
     uses: "Cutting, drilling and polishing tools, and gemstones",
     where: "Crater of Diamonds State Park, Arkansas, where visitors may keep what they find",
     mohs: 10,
+    photo: "specimen-diamond",
+    photoNote: "An uncut, eight-sided diamond crystal from South Africa.",
   },
   {
     id: "graphite",

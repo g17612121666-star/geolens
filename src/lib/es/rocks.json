@@ -201,6 +201,7 @@
       "photoNote": "Un cristal de fluorita verde de Nuevo Hampshire en la colección del Smithsonian."
     },
     "apatite": {
+      "photoNote": "Un gran cristal de apatito marrón en un museo de geología universitario de Ohio.",
       "name": "Apatito",
       "luster": "Vítreo",
       "streakText": "Blanca",
@@ -224,6 +225,7 @@
       "photoNote": "Cristales de topacio amarillo pálido de Brasil; las agujas verde oscuro son turmalina."
     },
     "corundum": {
+      "photoNote": "Un cristal tosco de corindón con forma de barril de Pensilvania.",
       "name": "Corindón (rubí y zafiro)",
       "luster": "Vítreo a adamantino",
       "streakText": "Blanca (es más duro que la placa de raya)",
@@ -235,6 +237,7 @@
       "where": "Yogo Gulch y otros yacimientos de zafiro de Montana"
     },
     "diamond": {
+      "photoNote": "Un cristal de diamante sin tallar de ocho caras de Sudáfrica.",
       "name": "Diamante",
       "luster": "Brillante (adamantino)",
       "streakText": "Ninguna: es demasiado duro para dejar raya",
