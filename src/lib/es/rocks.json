@@ -389,6 +389,7 @@
       "photoNote": "Un trozo de peridotita verde del manto, subido dentro de basalto, Peridot Mesa, Arizona."
     },
     "rhyolite": {
+      "photoNote": "Lava de riolita del volcán de Yellowstone, Wyoming, con cristalitos en una roca de grano fino.",
       "name": "Riolita",
       "kind": "Extrusiva · félsica",
       "texture": "De grano fino, a menudo rosa pálido o gris, a veces con franjas",
@@ -418,6 +419,7 @@
       "photoNote": "Paredes de basalto oscuro del cañón del río Grande cerca de Taos, Nuevo México."
     },
     "obsidian": {
+      "photoNote": "Vidrio volcánico negro en Obsidian Cliff, en el Parque Nacional de Yellowstone.",
       "name": "Obsidiana",
       "kind": "Extrusiva · vítrea",
       "texture": "Vítrea: sin ningún cristal; se rompe con bordes curvos y filosos",
@@ -427,6 +429,7 @@
       "uses": "Puntas de flecha y navajas en el pasado; hoy, algunos bisturíes"
     },
     "pumice": {
+      "photoNote": "Pumita clara y burbujeante de la erupción de 1991 del monte Pinatubo, Filipinas.",
       "name": "Piedra pómez",
       "kind": "Extrusiva · vesicular",
       "texture": "Vidrio espumoso lleno de burbujas de gas diminutas; tan ligera que flota",

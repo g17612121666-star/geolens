@@ -3958,5 +3958,35 @@
     "alt": "A close view of a dark gray gabbro rock face made of interlocking crystals, with lighter gray plagioclase and darker pyroxene.",
     "caption": "Gabbro of the Duluth Complex in a roadcut in northeastern Minnesota, about 1.1 billion years old. It formed from magma that cooled slowly underground in the ancient Midcontinent Rift.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-rhyolite",
+    "url": "https://live.staticflickr.com/794/26755758577_f5e9cc494b_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/26755758577/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A gray rhyolite rock with many small pale crystals scattered through a fine-grained background, in a museum display.",
+    "caption": "Porphyritic rhyolite lava from the Yellowstone volcano, Wyoming. The small crystals grew in the magma before it erupted; the fine-grained rock around them cooled fast at the surface.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-obsidian",
+    "url": "https://live.staticflickr.com/7810/32933836788_99acbb04a4_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/32933836788/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A close view of shiny black volcanic glass with curved, shell-like fracture surfaces, patched with pale lichen, at Obsidian Cliff.",
+    "caption": "Obsidian at Obsidian Cliff in Yellowstone National Park, Wyoming, from a lava flow about 59,000 years old. It is glass, with no crystals, and breaks along smooth curved surfaces.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-pumice",
+    "url": "https://live.staticflickr.com/5568/14839375089_241576746a_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/14839375089/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A pile of small, pale cream pumice pebbles full of holes, with scattered dark crystals.",
+    "caption": "Pumice that fell from the sky during the June 15, 1991, eruption of Mount Pinatubo in the Philippines. The central piece is about 2 cm long. Gas bubbles left so many holes that pumice can float.",
+    "kind": "photo"
   }
 ]

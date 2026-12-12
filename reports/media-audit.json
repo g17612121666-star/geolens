@@ -67,7 +67,7 @@
       "needsReview": 0
     },
     "ROCKS_PAGE": {
-      "slots": 35,
+      "slots": 38,
       "diagrams": 0,
       "missing": 0,
       "needsReview": 0
@@ -23146,6 +23146,21 @@
     },
     {
       "group": "ROCKS_PAGE",
+      "key": "rhyolite",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/26755758577/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A gray rhyolite rock with many small pale crystals scattered through a fine-grained background, in a museum display.",
+      "caption": "Porphyritic rhyolite lava from the Yellowstone volcano, Wyoming. The small crystals grew in the magma before it erupted; the fine-grained rock around them cooled fast at the surface.",
+      "kind": "photo",
+      "src": "/photos/verified/specimen-rhyolite.jpg",
+      "exists": true,
+      "bytes": 526849,
+      "sha256": "1326a7ee594b9ca6005ecfef833dcd0004f50c3e271798be70a2a5853d20f560",
+      "requiresReview": false
+    },
+    {
+      "group": "ROCKS_PAGE",
       "key": "andesite",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt_Adams_(054944afccdf42f69febc9684ae41c86).JPG",
       "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mt_Adams_(054944afccdf42f69febc9684ae41c86).JPG",
@@ -23172,6 +23187,36 @@
       "exists": true,
       "bytes": 389289,
       "sha256": "ed9191bd6779c13e423e350443722dcbd510d299743ae3d722f3df13206197fa",
+      "requiresReview": false
+    },
+    {
+      "group": "ROCKS_PAGE",
+      "key": "obsidian",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/32933836788/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A close view of shiny black volcanic glass with curved, shell-like fracture surfaces, patched with pale lichen, at Obsidian Cliff.",
+      "caption": "Obsidian at Obsidian Cliff in Yellowstone National Park, Wyoming, from a lava flow about 59,000 years old. It is glass, with no crystals, and breaks along smooth curved surfaces.",
+      "kind": "photo",
+      "src": "/photos/verified/specimen-obsidian.jpg",
+      "exists": true,
+      "bytes": 885047,
+      "sha256": "1eb30407a42f785fe1652e0d132a6ba3c41b84a97756d2d9af6e26e6e9828568",
+      "requiresReview": false
+    },
+    {
+      "group": "ROCKS_PAGE",
+      "key": "pumice",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/14839375089/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A pile of small, pale cream pumice pebbles full of holes, with scattered dark crystals.",
+      "caption": "Pumice that fell from the sky during the June 15, 1991, eruption of Mount Pinatubo in the Philippines. The central piece is about 2 cm long. Gas bubbles left so many holes that pumice can float.",
+      "kind": "photo",
+      "src": "/photos/verified/specimen-pumice.jpg",
+      "exists": true,
+      "bytes": 673914,
+      "sha256": "fbbe5950e6cc30325e515f412b6c5f83d4c472e6104de122c479ca0a0e05d345",
       "requiresReview": false
     },
     {

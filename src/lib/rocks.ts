@@ -829,6 +829,8 @@ export const ROCKS: Rock[] = [
     textures: ["fine"],
     colors: ["light"],
     tests: [],
+    photo: "specimen-rhyolite",
+    photoNote: "Rhyolite lava from the Yellowstone volcano, Wyoming, with small crystals in a fine-grained rock.",
   },
   {
     id: "andesite",
@@ -879,6 +881,8 @@ export const ROCKS: Rock[] = [
     textures: ["glassy"],
     colors: ["dark"],
     tests: ["sharp"],
+    photo: "specimen-obsidian",
+    photoNote: "Black volcanic glass at Obsidian Cliff in Yellowstone National Park.",
   },
   {
     id: "pumice",
@@ -894,6 +898,8 @@ export const ROCKS: Rock[] = [
     textures: ["holes"],
     colors: ["light"],
     tests: ["floats"],
+    photo: "specimen-pumice",
+    photoNote: "Pale, bubbly pumice from the 1991 eruption of Mount Pinatubo, Philippines.",
   },
   {
     id: "scoria",
