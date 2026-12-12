@@ -616,6 +616,7 @@
       "photoNote": "Una muestra de gneis ocelar: 'ojos' de mineral claro envueltos por franjas oscuras y plegadas."
     },
     "marble": {
+      "photoNote": "Mármol blanco pulido y veteado de Danby, Vermont.",
       "name": "Mármol",
       "kind": "No foliada",
       "texture": "Cristales de calcita entrelazados, como de azúcar; burbujea en ácido",
@@ -625,6 +626,7 @@
       "uses": "Estatuas, monumentos y piedra pulida para construcción"
     },
     "quartzite": {
+      "photoNote": "Cuarcita rosada de Sioux del norte del Medio Oeste de EE. UU.",
       "name": "Cuarcita",
       "kind": "No foliada",
       "texture": "Muy dura, como de azúcar; se rompe a través de los granos, no alrededor de ellos",
@@ -634,6 +636,7 @@
       "uses": "Encimeras, balasto para vías de tren y piedra triturada"
     },
     "anthracite": {
+      "photoNote": "Antracita negra y vítrea de Hazleton, Pensilvania.",
       "name": "Antracita",
       "kind": "No foliada",
       "texture": "Carbón negro, duro y brillante que no deja manchas",

@@ -1232,6 +1232,8 @@ export const ROCKS: Rock[] = [
     colors: ["light"],
     tests: ["fizzes"],
     parent: "limestone",
+    photo: "specimen-marble",
+    photoNote: "Polished, veined white marble from Danby, Vermont.",
   },
   {
     id: "quartzite",
@@ -1249,6 +1251,8 @@ export const ROCKS: Rock[] = [
     colors: ["light", "medium"],
     tests: [],
     parent: "sandstone",
+    photo: "specimen-quartzite",
+    photoNote: "Pink Sioux Quartzite from the upper Midwest.",
   },
   {
     id: "anthracite",
@@ -1265,6 +1269,8 @@ export const ROCKS: Rock[] = [
     colors: ["dark"],
     tests: ["sharp"],
     parent: "coal",
+    photo: "specimen-anthracite",
+    photoNote: "Glassy black anthracite from Hazleton, Pennsylvania.",
   },
 ];
 

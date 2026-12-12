@@ -1,5 +1,5 @@
 {
-  "count": 1558,
+  "count": 1561,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21811,6 +21811,48 @@
       "kind": "photo",
       "exists": true,
       "bytes": 234305,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-marble.jpg",
+      "used_on": "ROCKS_PAGE:marble",
+      "content_hash": "b312c7a1b334b0f2e9c5926809c921e02d612c74d0ca6a6ce3e3259f6a1fdcc8",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/33846013852/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A polished surface of white and pale gray marble crossed by a network of dark gray veins.",
+      "caption": "A polished face of Vermont White Marble from Danby, Vermont. This marble was cracked into pieces after it formed, and the filled cracks make its dark veins.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 773885,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-quartzite.jpg",
+      "used_on": "ROCKS_PAGE:quartzite",
+      "content_hash": "1603fb0f61f68bbea2ba4b157c57a9e7c534df3def2c54261b2482b25253b45b",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/50303116771/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A pinkish-red piece of quartzite with a fine, glittery, granular surface, on a gray background.",
+      "caption": "Sioux Quartzite from the upper Midwest, about 9 cm across and roughly 1.7 billion years old. Its quartz sand grains have fused so tightly that it breaks through them, not around them.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 500011,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-anthracite.jpg",
+      "used_on": "ROCKS_PAGE:anthracite",
+      "content_hash": "5bf797248e116ff99259e1f8b330c6b0831279c5b5b87d36dea62b8220098cdf",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/51006015215/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A shiny black lump of anthracite coal with a glassy, faintly silvery surface, on a gray background.",
+      "caption": "Anthracite coal from Hazleton, Pennsylvania. It is the hardest, shiniest kind of coal and is almost pure carbon.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 466027,
       "requiresReview": false
     }
   ]

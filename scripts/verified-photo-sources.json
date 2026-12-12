@@ -4068,5 +4068,35 @@
     "alt": "A gray, brown and white piece of schist speckled with shiny mica flakes, on a gray background.",
     "caption": "Schist of the Hartland Formation from Manhattan, New York, about 8 cm across. Flakes of mica give it its sparkle and its rough layering.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-marble",
+    "url": "https://live.staticflickr.com/2847/33846013852_e161a71def_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/33846013852/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A polished surface of white and pale gray marble crossed by a network of dark gray veins.",
+    "caption": "A polished face of Vermont White Marble from Danby, Vermont. This marble was cracked into pieces after it formed, and the filled cracks make its dark veins.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-quartzite",
+    "url": "https://live.staticflickr.com/65535/50303116771_c02ba074a6_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/50303116771/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A pinkish-red piece of quartzite with a fine, glittery, granular surface, on a gray background.",
+    "caption": "Sioux Quartzite from the upper Midwest, about 9 cm across and roughly 1.7 billion years old. Its quartz sand grains have fused so tightly that it breaks through them, not around them.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-anthracite",
+    "url": "https://live.staticflickr.com/65535/51006015215_4f2ee660a5_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/51006015215/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A shiny black lump of anthracite coal with a glassy, faintly silvery surface, on a gray background.",
+    "caption": "Anthracite coal from Hazleton, Pennsylvania. It is the hardest, shiniest kind of coal and is almost pure carbon.",
+    "kind": "photo"
   }
 ]
