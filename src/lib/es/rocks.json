@@ -586,6 +586,7 @@
       "uses": "Tejados, losetas de piso y los pizarrones de los salones de antes"
     },
     "phyllite": {
+      "photoNote": "Filita satinada de capas onduladas de las montañas Medicine Bow, Wyoming.",
       "name": "Filita",
       "kind": "Foliada · grado bajo a medio",
       "texture": "De grano fino con un brillo sedoso, a menudo ondulada",
@@ -595,6 +596,7 @@
       "uses": "Poco usada"
     },
     "schist": {
+      "photoNote": "Esquisto salpicado de mica de Manhattan, Nueva York.",
       "name": "Esquisto",
       "kind": "Foliada · grado medio a alto",
       "texture": "Escamas brillantes de mica que se ven a simple vista, a menudo con granates",

@@ -4048,5 +4048,25 @@
     "alt": "A block of coquina made of loosely cemented broken white and cream seashells, with small gaps between them.",
     "caption": "Coquina from the Anastasia Formation at St. Augustine, Florida: a limestone made of broken clam and snail shells. The Spanish built the Castillo de San Marcos there from this rock.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-phyllite",
+    "url": "https://live.staticflickr.com/1965/45625222381_5686e9ee75_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/45625222381/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A gray piece of phyllite with thin, wavy, satiny layers along its surface, on a white background.",
+    "caption": "Phyllite from a roadcut in the Medicine Bow Mountains, Wyoming, about 8 cm across. Its tiny mica crystals give its layers a satiny sheen, a step beyond slate.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-schist",
+    "url": "https://live.staticflickr.com/65535/51114020966_97cdf37362_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/51114020966/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A gray, brown and white piece of schist speckled with shiny mica flakes, on a gray background.",
+    "caption": "Schist of the Hartland Formation from Manhattan, New York, about 8 cm across. Flakes of mica give it its sparkle and its rough layering.",
+    "kind": "photo"
   }
 ]

@@ -1176,6 +1176,8 @@ export const ROCKS: Rock[] = [
     colors: ["medium", "dark"],
     tests: ["sparkly"],
     parent: "shale",
+    photo: "specimen-phyllite",
+    photoNote: "Satiny, wavy-layered phyllite from the Medicine Bow Mountains, Wyoming.",
   },
   {
     id: "schist",
@@ -1192,6 +1194,8 @@ export const ROCKS: Rock[] = [
     colors: ["light", "medium", "dark"],
     tests: ["sparkly"],
     parent: "shale",
+    photo: "specimen-schist",
+    photoNote: "Mica-speckled schist from Manhattan, New York.",
   },
   {
     id: "gneiss",

@@ -1,5 +1,5 @@
 {
-  "count": 1556,
+  "count": 1558,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21769,6 +21769,34 @@
       "kind": "photo",
       "exists": true,
       "bytes": 557917,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-phyllite.jpg",
+      "used_on": "ROCKS_PAGE:phyllite",
+      "content_hash": "75712bb8170562ba9cbd92fe0ffb80a90c8f223d387e395b47efe4a174cbdcd1",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/45625222381/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A gray piece of phyllite with thin, wavy, satiny layers along its surface, on a white background.",
+      "caption": "Phyllite from a roadcut in the Medicine Bow Mountains, Wyoming, about 8 cm across. Its tiny mica crystals give its layers a satiny sheen, a step beyond slate.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 906093,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-schist.jpg",
+      "used_on": "ROCKS_PAGE:schist",
+      "content_hash": "401929845f32fc87e83883ca2eda5d2539b0bad9b136902fd759cfc9bf306840",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/51114020966/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A gray, brown and white piece of schist speckled with shiny mica flakes, on a gray background.",
+      "caption": "Schist of the Hartland Formation from Manhattan, New York, about 8 cm across. Flakes of mica give it its sparkle and its rough layering.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 497151,
       "requiresReview": false
     },
     {
