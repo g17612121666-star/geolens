@@ -67,7 +67,7 @@
       "needsReview": 0
     },
     "ROCKS_PAGE": {
-      "slots": 49,
+      "slots": 50,
       "diagrams": 0,
       "missing": 0,
       "needsReview": 0
@@ -22932,6 +22932,21 @@
       "exists": true,
       "bytes": 189713,
       "sha256": "58fa999dcef068c72a9490a5837dc9c556672e8fad32b682395497b024f5391b",
+      "requiresReview": false
+    },
+    {
+      "group": "ROCKS_PAGE",
+      "key": "gypsum",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/32090435452/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A clear, glassy, diamond-shaped crystal of gypsum with a thin orange-brown streak inside, on a gray background.",
+      "caption": "A clear gypsum crystal, the variety called selenite, from Willow Creek, Alberta, about 4 cm across. Gypsum is soft enough to scratch with a fingernail.",
+      "kind": "photo",
+      "src": "/photos/verified/specimen-gypsum.jpg",
+      "exists": true,
+      "bytes": 260920,
+      "sha256": "ab599f5a452361f3ee9951ce122cd13be7d74e13f0a3573adc2e7049fc23cd93",
       "requiresReview": false
     },
     {

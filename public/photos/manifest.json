@@ -1,5 +1,5 @@
 {
-  "count": 1561,
+  "count": 1562,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21335,6 +21335,20 @@
       "kind": "photo",
       "exists": true,
       "bytes": 189713,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-gypsum.jpg",
+      "used_on": "ROCKS_PAGE:gypsum",
+      "content_hash": "ab599f5a452361f3ee9951ce122cd13be7d74e13f0a3573adc2e7049fc23cd93",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/32090435452/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A clear, glassy, diamond-shaped crystal of gypsum with a thin orange-brown streak inside, on a gray background.",
+      "caption": "A clear gypsum crystal, the variety called selenite, from Willow Creek, Alberta, about 4 cm across. Gypsum is soft enough to scratch with a fingernail.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 260920,
       "requiresReview": false
     },
     {

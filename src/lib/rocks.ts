@@ -369,6 +369,8 @@ export const MINERALS: Mineral[] = [
     uses: "Drywall, plaster of Paris and fertilizer",
     where: "White Sands National Park, New Mexico, whose dunes are gypsum sand",
     mohs: 2,
+    photo: "specimen-gypsum",
+    photoNote: "A clear selenite crystal from Willow Creek, Alberta.",
   },
   {
     id: "fluorite",

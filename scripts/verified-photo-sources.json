@@ -4098,5 +4098,15 @@
     "alt": "A shiny black lump of anthracite coal with a glassy, faintly silvery surface, on a gray background.",
     "caption": "Anthracite coal from Hazleton, Pennsylvania. It is the hardest, shiniest kind of coal and is almost pure carbon.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-gypsum",
+    "url": "https://live.staticflickr.com/526/32090435452_fe39e51532_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/32090435452/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A clear, glassy, diamond-shaped crystal of gypsum with a thin orange-brown streak inside, on a gray background.",
+    "caption": "A clear gypsum crystal, the variety called selenite, from Willow Creek, Alberta, about 4 cm across. Gypsum is soft enough to scratch with a fingernail.",
+    "kind": "photo"
   }
 ]
