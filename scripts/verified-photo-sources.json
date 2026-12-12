@@ -3838,5 +3838,35 @@
     "alt": "A chunk of gray, glassy labradorite plagioclase feldspar with whitish streaks and a hint of blue shimmer, from Nain, Labrador, Canada.",
     "caption": "Labradorite, a kind of plagioclase feldspar, from the Nain anorthosite in Labrador, Canada. Turned in the light, labradorite can flash blue.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-muscovite",
+    "url": "https://live.staticflickr.com/555/31738996790_4288d6510b_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/31738996790/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A thin, nearly clear sheet of muscovite mica with a silvery shine and crinkled, peeling edges, on a gray background.",
+    "caption": "A sheet of muscovite mica. Mica splits along one perfect cleavage into sheets so thin you can see through them.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-biotite",
+    "url": "https://live.staticflickr.com/271/32075636786_5cdf3516d4_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/32075636786/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A thin, very dark brown to black sheet of biotite mica with a glassy shine and amber-colored edges where it is thinnest.",
+    "caption": "A sheet of biotite mica. It peels like muscovite, but iron makes it dark; thin edges glow amber when light shines through.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-hornblende",
+    "url": "https://live.staticflickr.com/669/31733452843_bbbdfc9ba0_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/31733452843/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "Three stubby, black crystals of hornblende with dull, slightly fibrous surfaces, on a white background.",
+    "caption": "Black crystals of hornblende, a common amphibole in granite, diorite and many metamorphic rocks.",
+    "kind": "photo"
   }
 ]

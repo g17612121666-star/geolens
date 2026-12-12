@@ -1,5 +1,5 @@
 {
-  "count": 1535,
+  "count": 1538,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21223,6 +21223,48 @@
       "kind": "photo",
       "exists": true,
       "bytes": 741166,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-muscovite.jpg",
+      "used_on": "ROCKS_PAGE:muscovite",
+      "content_hash": "317680fdce7a0f2c6b152317d0fbd05ff4c33fa095bc569012c15d806d438397",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/31738996790/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A thin, nearly clear sheet of muscovite mica with a silvery shine and crinkled, peeling edges, on a gray background.",
+      "caption": "A sheet of muscovite mica. Mica splits along one perfect cleavage into sheets so thin you can see through them.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 527688,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-biotite.jpg",
+      "used_on": "ROCKS_PAGE:biotite",
+      "content_hash": "51d0a9c87ba4171098000256ba80cdd096efa16ceacdd7949428f62607d18bc4",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/32075636786/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A thin, very dark brown to black sheet of biotite mica with a glassy shine and amber-colored edges where it is thinnest.",
+      "caption": "A sheet of biotite mica. It peels like muscovite, but iron makes it dark; thin edges glow amber when light shines through.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 611083,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-hornblende.jpg",
+      "used_on": "ROCKS_PAGE:hornblende",
+      "content_hash": "37baa7756468ca809db6a475f8327dd14713917fe298da0825c4fdcd61b3d422",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/31733452843/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "Three stubby, black crystals of hornblende with dull, slightly fibrous surfaces, on a white background.",
+      "caption": "Black crystals of hornblende, a common amphibole in granite, diorite and many metamorphic rocks.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 464840,
       "requiresReview": false
     },
     {

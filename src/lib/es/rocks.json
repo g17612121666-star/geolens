@@ -71,6 +71,7 @@
       "where": "El gabro del Complejo de Duluth, Minnesota, y casi cualquier basalto"
     },
     "muscovite": {
+      "photoNote": "Una lámina transparente de moscovita separada por su única exfoliación perfecta.",
       "name": "Mica moscovita",
       "luster": "Nacarado a vítreo",
       "streakText": "Blanca",
@@ -82,6 +83,7 @@
       "where": "Las pegmatitas del distrito de Spruce Pine, Carolina del Norte"
     },
     "biotite": {
+      "photoNote": "Una lámina oscura de biotita; sus bordes finos brillan color ámbar con la luz.",
       "name": "Mica biotita",
       "luster": "Nacarado a vítreo",
       "streakText": "Blanca a gris",
@@ -93,6 +95,7 @@
       "where": "Las motas negras de casi todo granito y del esquisto"
     },
     "hornblende": {
+      "photoNote": "Cristales cortos y negros de hornblenda.",
       "name": "Hornblenda (anfíbol)",
       "luster": "Vítreo",
       "streakText": "Gris pálido a blanco verdoso",

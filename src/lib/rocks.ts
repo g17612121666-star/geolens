@@ -159,6 +159,8 @@ export const MINERALS: Mineral[] = [
     uses: "Electrical insulation and the shimmer in paint and cosmetics",
     where: "Pegmatites in the Spruce Pine district of North Carolina",
     rockForming: true,
+    photo: "specimen-muscovite",
+    photoNote: "A see-through sheet of muscovite peeled along its one perfect cleavage.",
   },
   {
     id: "biotite",
@@ -180,6 +182,8 @@ export const MINERALS: Mineral[] = [
     uses: "Little used; geologists date rocks from the potassium and argon in it",
     where: "The black flecks in most granite and in schist",
     rockForming: true,
+    photo: "specimen-biotite",
+    photoNote: "A dark sheet of biotite; its thin edges glow amber in the light.",
   },
   {
     id: "hornblende",
@@ -202,6 +206,8 @@ export const MINERALS: Mineral[] = [
     uses: "Little used on its own; a main mineral of the dark rock amphibolite",
     where: "The dark grains in diorite and in many andesites of the Cascade volcanoes",
     rockForming: true,
+    photo: "specimen-hornblende",
+    photoNote: "Stubby black hornblende crystals.",
   },
   {
     id: "augite",
