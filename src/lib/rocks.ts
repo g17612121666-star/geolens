@@ -274,6 +274,8 @@ export const MINERALS: Mineral[] = [
     tellApart: "Round, many-faced red crystals that scratch glass, usually sitting in schist.",
     uses: "Sandpaper, waterjet cutting and gemstones",
     where: "Gore Mountain in the Adirondacks; garnet is the state gem of New York",
+    photo: "specimen-garnet",
+    photoNote: "A 12-sided almandine garnet crystal from Madison County, North Carolina, with a weathered coating.",
   },
   {
     id: "talc",
@@ -295,6 +297,8 @@ export const MINERALS: Mineral[] = [
     uses: "Ceramics, paint, paper and powders",
     where: "Mines in southwestern Montana and Vermont",
     mohs: 1,
+    photo: "specimen-talc",
+    photoNote: "Soapstone from Oregon, a rock made mostly of talc.",
   },
   {
     id: "calcite",
@@ -342,6 +346,8 @@ export const MINERALS: Mineral[] = [
     uses: "Table salt, road salt in winter and making chemicals",
     where:
       "The salt mine more than 300 meters beneath Detroit, Michigan, and Louisiana's salt domes",
+    photo: "specimen-halite",
+    photoNote: "Clear halite that broke into cubes along its three cleavages.",
   },
   {
     id: "gypsum",

@@ -130,6 +130,7 @@
       "photoNote": "Granos verdes de olivino en un trozo de peridotita del manto, Peridot Mesa, Arizona."
     },
     "garnet": {
+      "photoNote": "Un cristal de granate almandino de 12 caras del condado de Madison, Carolina del Norte, con una capa alterada.",
       "name": "Granate (almandino)",
       "luster": "Vítreo",
       "streakText": "Blanca",
@@ -141,6 +142,7 @@
       "where": "Gore Mountain, en los montes Adirondack; el granate es la gema del estado de Nueva York"
     },
     "talc": {
+      "photoNote": "Esteatita de Oregón, una roca formada sobre todo por talco.",
       "name": "Talco",
       "luster": "Nacarado a graso",
       "streakText": "Blanca",
@@ -164,6 +166,7 @@
       "photoNote": "Finas estalactitas de calcita en forma de popote en la cueva White Scar, Inglaterra."
     },
     "halite": {
+      "photoNote": "Halita transparente que se partió en cubos por sus tres exfoliaciones.",
       "name": "Halita (sal gema)",
       "luster": "Vítreo",
       "streakText": "Blanca",

@@ -1,5 +1,5 @@
 {
-  "count": 1538,
+  "count": 1541,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21282,6 +21282,34 @@
       "requiresReview": false
     },
     {
+      "path": "/photos/verified/specimen-garnet.jpg",
+      "used_on": "ROCKS_PAGE:garnet",
+      "content_hash": "ae98593aaeffcce028b302f46ed2d257f32c4f0c0ef144e464beeb44758cdaef",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/26757836625/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A large, ball-like almandine garnet crystal with flat diamond-shaped faces, coated in greenish brown weathered material, with dark red garnet showing at a chipped corner.",
+      "caption": "An almandine garnet crystal from Madison County, North Carolina. Garnet often grows as a 12-sided ball with diamond-shaped faces; the dark red garnet shows where a corner broke off.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 644704,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-talc.jpg",
+      "used_on": "ROCKS_PAGE:talc",
+      "content_hash": "513997d050d4f29010b9617f5f2359c916cc72fca67ba2414ecd6746d41025d6",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/16712622489/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A pale gray-green piece of soapstone with a soft, waxy-looking surface, on a black background.",
+      "caption": "Soapstone (steatite) from Oregon, a rock made mostly of talc, about 5 cm across. It feels soapy and a fingernail can scratch it.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 195567,
+      "requiresReview": false
+    },
+    {
       "path": "/photos/verified/white-scar-straws.jpg",
       "used_on": "ROCKS_PAGE:calcite",
       "content_hash": "0018e2df6d9d19d812c00e33aea581dccc225a7b814b46c270c9d5a709258e79",
@@ -21293,6 +21321,20 @@
       "kind": "photo",
       "exists": true,
       "bytes": 310031,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-halite.jpg",
+      "used_on": "ROCKS_PAGE:halite",
+      "content_hash": "58fa999dcef068c72a9490a5837dc9c556672e8fad32b682395497b024f5391b",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/32237023905/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "Four clear, colorless halite pieces shaped like small cubes and boxes, on a pale gray background.",
+      "caption": "Cleavage pieces of halite, about 1 to 2 cm across. Halite breaks along three directions at right angles, so it falls into cubes.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 189713,
       "requiresReview": false
     },
     {

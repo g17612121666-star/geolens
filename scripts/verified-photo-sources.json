@@ -3868,5 +3868,35 @@
     "alt": "Three stubby, black crystals of hornblende with dull, slightly fibrous surfaces, on a white background.",
     "caption": "Black crystals of hornblende, a common amphibole in granite, diorite and many metamorphic rocks.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-garnet",
+    "url": "https://live.staticflickr.com/1597/26757836625_700576192a_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/26757836625/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A large, ball-like almandine garnet crystal with flat diamond-shaped faces, coated in greenish brown weathered material, with dark red garnet showing at a chipped corner.",
+    "caption": "An almandine garnet crystal from Madison County, North Carolina. Garnet often grows as a 12-sided ball with diamond-shaped faces; the dark red garnet shows where a corner broke off.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-talc",
+    "url": "https://live.staticflickr.com/8751/16712622489_32c3797975_o.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/16712622489/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A pale gray-green piece of soapstone with a soft, waxy-looking surface, on a black background.",
+    "caption": "Soapstone (steatite) from Oregon, a rock made mostly of talc, about 5 cm across. It feels soapy and a fingernail can scratch it.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-halite",
+    "url": "https://live.staticflickr.com/741/32237023905_1ef12b1895_o.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/32237023905/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "Four clear, colorless halite pieces shaped like small cubes and boxes, on a pale gray background.",
+    "caption": "Cleavage pieces of halite, about 1 to 2 cm across. Halite breaks along three directions at right angles, so it falls into cubes.",
+    "kind": "photo"
   }
 ]
