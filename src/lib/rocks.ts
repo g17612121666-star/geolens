@@ -1052,6 +1052,8 @@ export const ROCKS: Rock[] = [
     textures: ["crystals", "fine"],
     colors: ["light"],
     tests: ["soft"],
+    photo: "specimen-rock-gypsum",
+    photoNote: "A white lump of rock gypsum, soft enough to scratch with a fingernail.",
   },
   {
     id: "chert",
@@ -1068,6 +1070,8 @@ export const ROCKS: Rock[] = [
     textures: ["fine"],
     colors: ["light", "medium", "dark"],
     tests: ["sharp"],
+    photo: "specimen-chert",
+    photoNote: "Gray Dover Chert from Tennessee, once quarried to make stone tools.",
   },
   {
     id: "limestone",
@@ -1119,6 +1123,8 @@ export const ROCKS: Rock[] = [
     textures: ["shells", "pieces"],
     colors: ["light"],
     tests: ["fizzes", "fossils"],
+    photo: "specimen-coquina",
+    photoNote: "Shell-hash coquina from St. Augustine, Florida.",
   },
   {
     id: "coal",

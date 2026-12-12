@@ -517,6 +517,7 @@
       "uses": "Sal para las carreteras, sal de mesa e industria química"
     },
     "rock-gypsum": {
+      "photoNote": "Un trozo blanco de yeso de roca, tan blando que la uña lo raya.",
       "name": "Roca de yeso",
       "kind": "Química · evaporita",
       "texture": "Cristales tan blandos que se rayan con la uña",
@@ -526,6 +527,7 @@
       "uses": "Paneles de yeso y yeso para construcción"
     },
     "chert": {
+      "photoNote": "Sílex Dover gris de Tennessee, que antes se extraía para hacer herramientas de piedra.",
       "name": "Sílex (pedernal)",
       "kind": "Química o bioquímica · sílice",
       "texture": "Muy fino, duro y de aspecto ceroso; se rompe con bordes curvos y filosos",
@@ -555,6 +557,7 @@
       "photoNote": "Los acantilados de creta de las Siete Hermanas, East Sussex, Inglaterra."
     },
     "coquina": {
+      "photoNote": "Coquina de conchas trituradas de San Agustín, Florida.",
       "name": "Coquina",
       "kind": "Bioquímica · carbonato",
       "texture": "Conchas y trozos de concha unidos por un cemento débil",

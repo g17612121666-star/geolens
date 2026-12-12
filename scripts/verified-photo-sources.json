@@ -4018,5 +4018,35 @@
     "alt": "A clear to whitish, glassy chunk of rock salt made of interlocking halite crystals, on a gray background.",
     "caption": "Rock salt, a sedimentary rock made almost entirely of halite. It forms when salty water evaporates and leaves its salt behind.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-rock-gypsum",
+    "url": "https://live.staticflickr.com/7630/16656335590_3d1f0e0116_o.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/47445767@N05/16656335590/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A rounded, white to cream lump of fine-grained rock gypsum, on a gray background.",
+    "caption": "Rock gypsum, a sedimentary rock made of gypsum crystals that grew as salty water evaporated. It is soft enough to scratch with a fingernail.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-chert",
+    "url": "https://live.staticflickr.com/65535/31156608914_0a0c86a527_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/31156608914/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A flat, gray, mottled piece of chert with a thin pale tan rind along its top edge, on a white background.",
+    "caption": "Dover Chert from Tennessee, about 10 cm across. Chert is made of tiny quartz crystals; early American Indians quarried this chert near Dover to make tools.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-coquina",
+    "url": "https://live.staticflickr.com/65535/49135985766_a9e161723e_h.jpg",
+    "sourceUrl": "https://www.flickr.com/photos/jsjgeology/49135985766/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+    "alt": "A block of coquina made of loosely cemented broken white and cream seashells, with small gaps between them.",
+    "caption": "Coquina from the Anastasia Formation at St. Augustine, Florida: a limestone made of broken clam and snail shells. The Spanish built the Castillo de San Marcos there from this rock.",
+    "kind": "photo"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "count": 1553,
+  "count": 1556,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21688,6 +21688,34 @@
       "requiresReview": false
     },
     {
+      "path": "/photos/verified/specimen-rock-gypsum.jpg",
+      "used_on": "ROCKS_PAGE:rock-gypsum",
+      "content_hash": "01b2a598d986e6f0891284e8148889c79c88993e675b1dec122a0ed07e2c7051",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/16656335590/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A rounded, white to cream lump of fine-grained rock gypsum, on a gray background.",
+      "caption": "Rock gypsum, a sedimentary rock made of gypsum crystals that grew as salty water evaporated. It is soft enough to scratch with a fingernail.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 179042,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-chert.jpg",
+      "used_on": "ROCKS_PAGE:chert",
+      "content_hash": "06617ad48d8d278a45aea96adf1c825abb4520976ab2f94832d0d6bf08ed5163",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/31156608914/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A flat, gray, mottled piece of chert with a thin pale tan rind along its top edge, on a white background.",
+      "caption": "Dover Chert from Tennessee, about 10 cm across. Chert is made of tiny quartz crystals; early American Indians quarried this chert near Dover to make tools.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 522630,
+      "requiresReview": false
+    },
+    {
       "path": "/photos/verified/mammoth-cave-broadway.jpg",
       "used_on": "ROCKS_PAGE:limestone",
       "content_hash": "60e6e1b0f9a5b4848bcdc935c3d5fd560cac43d6b36ba47299d2c0d8e36720b5",
@@ -21713,6 +21741,20 @@
       "kind": "photo",
       "exists": true,
       "bytes": 191156,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-coquina.jpg",
+      "used_on": "ROCKS_PAGE:coquina",
+      "content_hash": "a28945f669e99a4bd1bb27ef9784588c89bbb73df40b0811cc858ec1367f0c14",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/49135985766/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A block of coquina made of loosely cemented broken white and cream seashells, with small gaps between them.",
+      "caption": "Coquina from the Anastasia Formation at St. Augustine, Florida: a limestone made of broken clam and snail shells. The Spanish built the Castillo de San Marcos there from this rock.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 622277,
       "requiresReview": false
     },
     {
