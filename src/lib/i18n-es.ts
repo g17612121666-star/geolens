@@ -5225,6 +5225,42 @@ export const ES: Record<string, string> = {
   "Spanish covers every page, lab, photo description and caption. Credits, source titles and data names from other organizations stay as written, and pages mark them as English.":
     "El español cubre todas las páginas, los laboratorios, las descripciones de las fotos y los pies de foto. Los créditos, los títulos de las fuentes y los nombres de datos de otras organizaciones se quedan como están escritos, y las páginas los marcan como inglés.",
 
+  // Rocks page practice quiz
+  "Practice quiz": "Prueba de práctica",
+  "Six quick questions drawn from the minerals and rocks on this page. Choose an answer to check it, and ask for new questions as often as you like.":
+    "Seis preguntas rápidas sobre los minerales y las rocas de esta página. Elige una respuesta para comprobarla y pide preguntas nuevas tantas veces como quieras.",
+  "Which mineral leaves a black or dark gray streak?":
+    "¿Qué mineral deja una raya negra o gris oscura?",
+  "Which mineral leaves a reddish-brown streak?": "¿Qué mineral deja una raya marrón rojiza?",
+  "Which mineral leaves a golden-yellow streak?": "¿Qué mineral deja una raya amarillo dorado?",
+  "Which mineral fizzes in dilute acid?": "¿Qué mineral burbujea en ácido diluido?",
+  "Which mineral attracts a magnet?": "¿Qué mineral atrae un imán?",
+  "Which mineral peels into thin, flexible sheets?":
+    "¿Qué mineral se separa en láminas finas y flexibles?",
+  "Which mineral feels soapy or greasy?": "¿Qué mineral se siente jabonoso o grasoso?",
+  "Which mineral leaves gray marks on paper?": "¿Qué mineral deja marcas grises en el papel?",
+  "Which mineral often glows under ultraviolet light?":
+    "¿Qué mineral suele brillar bajo luz ultravioleta?",
+  "Which of these minerals is the hardest?": "¿Cuál de estos minerales es el más duro?",
+  "Which mineral has no cleavage, so it fractures when it breaks?":
+    "¿Qué mineral no tiene exfoliación, así que se fractura al romperse?",
+  "Which family of rocks does {rock} belong to?": "¿A qué familia de rocas pertenece: {rock}?",
+  "{rock} is metamorphic. Which rock does it most often form from?":
+    "{rock} es una roca metamórfica. ¿De qué roca se forma con más frecuencia?",
+  "Which of these rocks can look like this: {texture}?":
+    "¿Cuál de estas rocas puede verse así: {texture}?",
+  "Which of these is a mineral, not a rock?": "¿Cuál de estos es un mineral y no una roca?",
+  "Hardness {h}": "Dureza {h}",
+  "Heat and pressure turn {parent} into {rock} without melting it.":
+    "El calor y la presión transforman {parent} en {rock} sin fundir la roca.",
+  "A giveaway for {name}: {test}.": "Una pista clara para {name}: {test}.",
+  "A mineral has one chemical makeup, written as a formula. A rock is a mix of one or more minerals.":
+    "Un mineral tiene una composición química definida, que se escribe como una fórmula. Una roca es una mezcla de uno o más minerales.",
+  "Not quite. The answer is {answer}. ": "No exactamente. La respuesta es {answer}. ",
+  "You got {score} of {total} right.": "Acertaste {score} de {total}.",
+  "{n} of {total} answered": "{n} de {total} respondidas",
+  "New questions": "Preguntas nuevas",
+
   // Rocks and minerals page
   "Rocks and minerals": "Rocas y minerales",
   "Mineral or rock?": "¿Mineral o roca?",
