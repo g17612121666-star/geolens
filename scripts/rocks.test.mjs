@@ -15,6 +15,7 @@ import {
   ROCKS,
   hardnessBands,
   identify,
+  identifyRock,
   scratch,
 } from "../src/lib/rocks.ts";
 
@@ -125,4 +126,55 @@ test("photos are verified, on disk, and say what they show", () => {
 
 test("the page links to labs that exist", () => {
   for (const slug of ROCK_LABS) assert.ok(labs.includes(slug), slug);
+});
+
+const TEXTURES = ["crystals", "fine", "glassy", "holes", "pieces", "shells", "foliated"];
+const COLORS = ["light", "medium", "dark"];
+const TESTS = ["fizzes", "fossils", "floats", "soft", "sharp", "sparkly", "salty", "smudges"];
+
+test("every rock has the clues the rock identifier asks about", () => {
+  for (const r of ROCKS) {
+    assert.ok(r.textures.length > 0 && r.colors.length > 0, r.id);
+    for (const x of r.textures) assert.ok(TEXTURES.includes(x), `${r.id}: ${x}`);
+    for (const x of r.colors) assert.ok(COLORS.includes(x), `${r.id}: ${x}`);
+    for (const x of r.tests) assert.ok(TESTS.includes(x), `${r.id}: ${x}`);
+  }
+});
+
+test("the rock identifier finds every rock from what its specimen shows", () => {
+  for (const r of ROCKS)
+    for (const texture of r.textures)
+      for (const color of r.colors)
+        for (const t of [undefined, ...r.tests])
+          assert.ok(identifyRock({ texture, color, test: t }).includes(r), `${r.id} ${texture}`);
+});
+
+test("rock clues agree with what the page says about each rock", () => {
+  const ids = (filter) => identifyRock(filter).map((r) => r.id);
+  // Rocks made of calcite fizz in acid, and no others do.
+  assert.deepEqual(
+    ids({ test: "fizzes" }).sort(),
+    ROCKS.filter((r) => r.madeOf.includes("calcite"))
+      .map((r) => r.id)
+      .sort(),
+  );
+  // Foliated texture is exactly the foliated metamorphic rocks.
+  assert.deepEqual(
+    ids({ texture: "foliated" }).sort(),
+    ROCKS.filter((r) => r.kind.startsWith("Foliated"))
+      .map((r) => r.id)
+      .sort(),
+  );
+  // Every rock in the igneous chart's glassy and gas-hole rows has that texture.
+  for (const [row, texture] of [
+    ["Glassy", "glassy"],
+    ["Gas holes", "holes"],
+  ])
+    for (const id of IGNEOUS_CHART.rows.find((r) => r.texture === row).rocks.filter(Boolean))
+      assert.ok(ROCK_BY_ID[id].textures.includes(texture), id);
+  assert.deepEqual(ids({ test: "floats" }), ["pumice"]);
+  assert.deepEqual(ids({ test: "smudges" }), ["coal"]);
+  assert.deepEqual(ids({ test: "salty" }), ["rock-salt"]);
+  assert.deepEqual(ids({ texture: "glassy" }), ["obsidian"]);
+  assert.ok(!ids({ texture: "fine", color: "dark" }).includes("granite"));
 });

@@ -5292,6 +5292,41 @@ export const ES: Record<string, string> = {
     "5. El gabro se enfrió lentamente bajo tierra, así que sus cristales tuvieron tiempo de crecer. El basalto es lava que se enfrió rápido en la superficie.",
   "Shale becomes slate first; with more heat and pressure it becomes phyllite and then schist, so accept any of the three.":
     "La lutita se convierte primero en pizarra; con más calor y presión se convierte en filita y luego en esquisto, así que acepta cualquiera de las tres.",
+  // Rocks page practice quiz
+  "Practice quiz": "Prueba de práctica",
+  "Six quick questions drawn from the minerals and rocks on this page. Choose an answer to check it, and ask for new questions as often as you like.":
+    "Seis preguntas rápidas sobre los minerales y las rocas de esta página. Elige una respuesta para comprobarla y pide preguntas nuevas tantas veces como quieras.",
+  "Which mineral leaves a black or dark gray streak?":
+    "¿Qué mineral deja una raya negra o gris oscura?",
+  "Which mineral leaves a reddish-brown streak?": "¿Qué mineral deja una raya marrón rojiza?",
+  "Which mineral leaves a golden-yellow streak?": "¿Qué mineral deja una raya amarillo dorado?",
+  "Which mineral fizzes in dilute acid?": "¿Qué mineral burbujea en ácido diluido?",
+  "Which mineral attracts a magnet?": "¿Qué mineral atrae un imán?",
+  "Which mineral peels into thin, flexible sheets?":
+    "¿Qué mineral se separa en láminas finas y flexibles?",
+  "Which mineral feels soapy or greasy?": "¿Qué mineral se siente jabonoso o grasoso?",
+  "Which mineral leaves gray marks on paper?": "¿Qué mineral deja marcas grises en el papel?",
+  "Which mineral often glows under ultraviolet light?":
+    "¿Qué mineral suele brillar bajo luz ultravioleta?",
+  "Which of these minerals is the hardest?": "¿Cuál de estos minerales es el más duro?",
+  "Which mineral has no cleavage, so it fractures when it breaks?":
+    "¿Qué mineral no tiene exfoliación, así que se fractura al romperse?",
+  "Which family of rocks does {rock} belong to?": "¿A qué familia de rocas pertenece: {rock}?",
+  "{rock} is metamorphic. Which rock does it most often form from?":
+    "{rock} es una roca metamórfica. ¿De qué roca se forma con más frecuencia?",
+  "Which of these rocks can look like this: {texture}?":
+    "¿Cuál de estas rocas puede verse así: {texture}?",
+  "Which of these is a mineral, not a rock?": "¿Cuál de estos es un mineral y no una roca?",
+  "Hardness {h}": "Dureza {h}",
+  "Heat and pressure turn {parent} into {rock} without melting it.":
+    "El calor y la presión transforman {parent} en {rock} sin fundir la roca.",
+  "A giveaway for {name}: {test}.": "Una pista clara para {name}: {test}.",
+  "A mineral has one chemical makeup, written as a formula. A rock is a mix of one or more minerals.":
+    "Un mineral tiene una composición química definida, que se escribe como una fórmula. Una roca es una mezcla de uno o más minerales.",
+  "Not quite. The answer is {answer}. ": "No exactamente. La respuesta es {answer}. ",
+  "You got {score} of {total} right.": "Acertaste {score} de {total}.",
+  "{n} of {total} answered": "{n} de {total} respondidas",
+  "New questions": "Preguntas nuevas",
 
   // Rocks and minerals page
   "Rocks and minerals": "Rocas y minerales",
@@ -5300,6 +5335,33 @@ export const ES: Record<string, string> = {
   "Mohs scale": "Escala de Mohs",
   "Mineral identifier": "Identificador de minerales",
   "Rock families": "Familias de rocas",
+  "Rock identifier": "Identificador de rocas",
+  "Look closely at a specimen, with a hand lens if you have one, and choose what you see. Texture rules out the most, so start there. Real rocks vary, so treat the result as a short list to check against the descriptions above.":
+    "Observa de cerca una muestra, con una lupa si tienes una, y elige lo que ves. La textura descarta más rocas, así que empieza por ella. Las rocas reales varían, así que toma el resultado como una lista corta para compararla con las descripciones de arriba.",
+  "Simple test": "Prueba sencilla",
+  "Interlocking crystals you can see": "Cristales entrelazados que se ven a simple vista",
+  "Grains too small to see": "Granos demasiado pequeños para verlos",
+  "Glassy, with no grains at all": "Vítrea, sin ningún grano",
+  "Full of gas holes": "Llena de agujeros de gas",
+  "Pebbles, sand or broken pieces stuck together": "Guijarros, arena o fragmentos unidos entre sí",
+  "Made of shells": "Hecha de conchas",
+  "Lined-up flat flakes, or light and dark bands":
+    "Láminas planas alineadas, o bandas claras y oscuras",
+  "Light: white, cream, pink or pale gray": "Clara: blanca, crema, rosada o gris pálido",
+  "Medium: gray, tan, red or green": "Media: gris, beige, roja o verde",
+  "Dark gray to black": "Gris oscuro a negra",
+  "Has fossils": "Tiene fósiles",
+  "Floats on water": "Flota en el agua",
+  "A fingernail scratches it": "La uña la raya",
+  "Breaks with sharp, curved edges": "Se rompe con bordes curvos y cortantes",
+  "Sparkles, or has a silky sheen": "Brilla, o tiene un brillo sedoso",
+  "Leaves black smudges on your fingers": "Deja manchas negras en los dedos",
+  "No rock in this guide fits all of these. Check one choice again, or set it back to Any.":
+    "Ninguna roca de esta guía cumple con todo esto. Revisa una de tus elecciones o vuelve a poner Cualquiera.",
+  "1 rock fits: {name}": "Coincide 1 roca: {name}",
+  "{count} rocks fit": "Coinciden {count} rocas",
+  "{count} common rocks": "{count} rocas comunes",
+  "Clear all choices": "Borrar todas las elecciones",
   "It forms naturally.": "Se forma de manera natural.",
   "It is a solid.": "Es un sólido.",
   "It is inorganic: not made by a living thing.": "Es inorgánico: no lo produce un ser vivo.",

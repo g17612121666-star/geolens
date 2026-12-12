@@ -16,16 +16,22 @@ import {
   ROCK_LABS,
   ROCK_SOURCES,
   identify,
+  identifyRock,
   scratch,
   type HardnessBand,
   type Mineral,
   type MineralFilter,
   type Rock,
+  type RockColor,
   type RockFamily,
+  type RockFilter,
+  type RockTest,
+  type RockTexture,
   type Special,
   type Streak,
 } from "@/lib/rocks";
 import { useLocalRocks } from "@/lib/rocks-es";
+import { quizRound, type QuizChoice, type QuizQuestion } from "@/lib/rock-quiz";
 
 type RocksSearch = { family?: RockFamily };
 const FAMILIES: RockFamily[] = ["igneous", "sedimentary", "metamorphic"];
@@ -51,6 +57,8 @@ const SECTIONS = [
   { id: "mohs", label: msg("Mohs scale") },
   { id: "minerals", label: msg("Mineral identifier") },
   { id: "rocks", label: msg("Rock families") },
+  { id: "rock-identifier", label: msg("Rock identifier") },
+  { id: "quiz", label: msg("Practice quiz") },
   { id: "labs", label: msg("Labs") },
 ];
 
@@ -140,6 +148,31 @@ const SPECIAL_OPTIONS: { value: Special; label: string }[] = [
   { value: "heavy", label: msg("Very heavy for its size") },
   { value: "marks", label: msg("Leaves marks on paper") },
   { value: "glows", label: msg("Often glows under ultraviolet light") },
+  { value: "salty", label: msg("Tastes salty (never taste specimens in class)") },
+];
+
+const TEXTURE_OPTIONS: { value: RockTexture; label: string }[] = [
+  { value: "crystals", label: msg("Interlocking crystals you can see") },
+  { value: "fine", label: msg("Grains too small to see") },
+  { value: "glassy", label: msg("Glassy, with no grains at all") },
+  { value: "holes", label: msg("Full of gas holes") },
+  { value: "pieces", label: msg("Pebbles, sand or broken pieces stuck together") },
+  { value: "shells", label: msg("Made of shells") },
+  { value: "foliated", label: msg("Lined-up flat flakes, or light and dark bands") },
+];
+const COLOR_OPTIONS: { value: RockColor; label: string }[] = [
+  { value: "light", label: msg("Light: white, cream, pink or pale gray") },
+  { value: "medium", label: msg("Medium: gray, tan, red or green") },
+  { value: "dark", label: msg("Dark gray to black") },
+];
+const ROCK_TEST_OPTIONS: { value: RockTest; label: string }[] = [
+  { value: "fizzes", label: msg("Fizzes in dilute acid") },
+  { value: "fossils", label: msg("Has fossils") },
+  { value: "floats", label: msg("Floats on water") },
+  { value: "soft", label: msg("A fingernail scratches it") },
+  { value: "sharp", label: msg("Breaks with sharp, curved edges") },
+  { value: "sparkly", label: msg("Sparkles, or has a silky sheen") },
+  { value: "smudges", label: msg("Leaves black smudges on your fingers") },
   { value: "salty", label: msg("Tastes salty (never taste specimens in class)") },
 ];
 
@@ -233,6 +266,7 @@ function RocksPage() {
         chart={local.chart}
         grains={local.grains}
       />
+      <RockQuiz minerals={local.minerals} rocks={local.rocks} families={local.families} />
       <RockLabs />
 
       <section aria-labelledby="sources" className="mt-16 border-t border-white/10 pt-8">
@@ -409,7 +443,7 @@ function MohsScale({
                 e.preventDefault();
                 onMineral(m.id);
               }}
-              className="text-sm leading-5 text-ice [overflow-wrap:anywhere] hover:underline"
+              className="text-xs leading-4 text-ice [hyphens:auto] [overflow-wrap:anywhere] hover:underline sm:text-sm sm:leading-5"
             >
               {m.name.replace(/ \(.*\)$/, "")}
             </a>
@@ -788,7 +822,29 @@ function RockFamilies({
         "Geologists sort rocks by how they formed. Each family leaves clues you can see, and over time any rock can be changed into another: that is the rock cycle.",
       )}
     >
-      <div role="tablist" aria-label={t("Rock families")} className="mt-6 flex flex-wrap gap-2">
+      <div
+        role="tablist"
+        aria-label={t("Rock families")}
+        className="mt-6 flex flex-wrap gap-2"
+        onKeyDown={(e) => {
+          // Arrow keys, Home and End move between the tabs, as in any tab list.
+          const i = FAMILIES.indexOf(family);
+          const next =
+            e.key === "ArrowRight" || e.key === "ArrowDown"
+              ? FAMILIES[(i + 1) % FAMILIES.length]
+              : e.key === "ArrowLeft" || e.key === "ArrowUp"
+                ? FAMILIES[(i + FAMILIES.length - 1) % FAMILIES.length]
+                : e.key === "Home"
+                  ? FAMILIES[0]
+                  : e.key === "End"
+                    ? FAMILIES[FAMILIES.length - 1]
+                    : undefined;
+          if (!next) return;
+          e.preventDefault();
+          choose(next);
+          document.getElementById(`tab-${next}`)?.focus();
+        }}
+      >
         {FAMILIES.map((f) => (
           <button
             key={f}
@@ -797,6 +853,7 @@ function RockFamilies({
             id={`tab-${f}`}
             aria-selected={f === family}
             aria-controls="family-panel"
+            tabIndex={f === family ? 0 : -1}
             onClick={() => choose(f)}
             className={`${chip} ${f === family ? "border-glacier bg-glacier/15 text-glacier" : "border-white/15 text-chalk hover:bg-white/10"}`}
           >
@@ -804,7 +861,13 @@ function RockFamilies({
           </button>
         ))}
       </div>
-      <div id="family-panel" role="tabpanel" aria-labelledby={`tab-${family}`} className="mt-6">
+      <div
+        id="family-panel"
+        role="tabpanel"
+        tabIndex={0}
+        aria-labelledby={`tab-${family}`}
+        className="mt-6"
+      >
         <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
           <div className={`${card} p-6`}>
             <h3 className="font-display text-2xl text-chalk">{meta.name}</h3>
@@ -967,7 +1030,95 @@ function RockFamilies({
           ))}
         </ul>
       </div>
+      <RockIdentifier rocks={rocks} families={families} rockLink={rockLink} />
     </Section>
+  );
+}
+
+function RockIdentifier({
+  rocks,
+  families,
+  rockLink,
+}: {
+  rocks: Rock[];
+  families: Local["families"];
+  rockLink: (id: string) => ReactNode;
+}) {
+  const t = useT();
+  const [filter, setFilter] = useState<RockFilter>({});
+  const set =
+    <K extends keyof RockFilter>(key: K) =>
+    (value: RockFilter[K]) =>
+      setFilter((f) => ({ ...f, [key]: value }));
+  const active = Object.values(filter).some((v) => v !== undefined);
+  const matches = identifyRock(filter, rocks);
+  return (
+    <div id="rock-identifier" className="mt-12 scroll-mt-24">
+      <h3 className="font-display text-2xl text-chalk md:text-3xl">{t("Rock identifier")}</h3>
+      <p className="mt-2 max-w-3xl leading-7 text-mist">
+        {t(
+          "Look closely at a specimen, with a hand lens if you have one, and choose what you see. Texture rules out the most, so start there. Real rocks vary, so treat the result as a short list to check against the descriptions above.",
+        )}
+      </p>
+      <div className={`${card} mt-5 grid gap-5 p-5 lg:grid-cols-2`}>
+        <div className="lg:col-span-2">
+          <Choice
+            legend={t("Texture")}
+            options={TEXTURE_OPTIONS}
+            value={filter.texture}
+            onChange={set("texture")}
+          />
+        </div>
+        <Choice
+          legend={t("Color")}
+          options={COLOR_OPTIONS}
+          value={filter.color}
+          onChange={set("color")}
+        />
+        <Choice
+          legend={t("Simple test")}
+          options={ROCK_TEST_OPTIONS}
+          value={filter.test}
+          onChange={set("test")}
+        />
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-4">
+        <p role="status" className="text-chalk">
+          {matches.length === 0
+            ? t(
+                "No rock in this guide fits all of these. Check one choice again, or set it back to Any.",
+              )
+            : matches.length === 1 && active
+              ? t("1 rock fits: {name}", { name: matches[0].name })
+              : active
+                ? t("{count} rocks fit", { count: matches.length })
+                : t("{count} common rocks", { count: matches.length })}
+        </p>
+        {active && (
+          <button
+            type="button"
+            onClick={() => setFilter({})}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm hover:bg-white/10"
+          >
+            <RotateCcw className="size-4" aria-hidden="true" />
+            {t("Clear all choices")}
+          </button>
+        )}
+      </div>
+      {active && matches.length > 0 && (
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {matches.map((r) => (
+            <li
+              key={r.id}
+              className={`${card} flex items-baseline justify-between gap-3 px-4 py-3`}
+            >
+              <span className="font-medium">{rockLink(r.id)}</span>
+              <span className="text-sm text-mist">{families[r.family].short}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -1042,6 +1193,199 @@ function RockLabs() {
         {labs.map((lab) => (
           <LabCard key={lab.slug} lab={lab} />
         ))}
+      </div>
+    </Section>
+  );
+}
+
+const STREAK_PROMPTS: Record<string, string> = {
+  dark: msg("Which mineral leaves a black or dark gray streak?"),
+  "red-brown": msg("Which mineral leaves a reddish-brown streak?"),
+  yellow: msg("Which mineral leaves a golden-yellow streak?"),
+};
+const SPECIAL_PROMPTS: Record<string, string> = {
+  fizzes: msg("Which mineral fizzes in dilute acid?"),
+  magnetic: msg("Which mineral attracts a magnet?"),
+  sheets: msg("Which mineral peels into thin, flexible sheets?"),
+  soapy: msg("Which mineral feels soapy or greasy?"),
+  marks: msg("Which mineral leaves gray marks on paper?"),
+  glows: msg("Which mineral often glows under ultraviolet light?"),
+};
+const QUIZ_LENGTH = 6;
+
+function RockQuiz({ minerals, rocks, families }: Pick<Local, "minerals" | "rocks" | "families">) {
+  const t = useT();
+  // The first round has a fixed seed, so the server and the browser draw the same questions.
+  const [seed, setSeed] = useState(1);
+  const [picks, setPicks] = useState<(number | undefined)[]>([]);
+  const questions = useMemo(() => quizRound(seed, QUIZ_LENGTH), [seed]);
+  const mineralById = useMemo(() => new Map(minerals.map((m) => [m.id, m])), [minerals]);
+  const rockById = useMemo(() => new Map(rocks.map((r) => [r.id, r])), [rocks]);
+  const name = (c: QuizChoice) =>
+    c.type === "family"
+      ? families[c.id].short
+      : c.type === "mineral"
+        ? (mineralById.get(c.id)?.name ?? c.id)
+        : (rockById.get(c.id)?.name ?? c.id);
+  const answered = picks.filter((p) => p !== undefined).length;
+  const score = questions.filter((q, i) => picks[i] === q.answer).length;
+  const fresh = () => {
+    setSeed((s) => (s * 48271 + Date.now()) % 2147483647 || 1);
+    setPicks([]);
+  };
+
+  const prompt = (q: QuizQuestion) => {
+    const subject = q.subject ? rockById.get(q.subject)?.name : undefined;
+    switch (q.kind) {
+      case "hardest":
+        return t("Which of these minerals is the hardest?");
+      case "streak":
+        return t(STREAK_PROMPTS[q.subject!]);
+      case "special":
+        return t(SPECIAL_PROMPTS[q.subject!]);
+      case "fracture":
+        return t("Which mineral has no cleavage, so it fractures when it breaks?");
+      case "family":
+        return t("Which family of rocks does {rock} belong to?", {
+          rock: subject?.toLowerCase() ?? "",
+        });
+      case "parent":
+        return t("{rock} is metamorphic. Which rock does it most often form from?", {
+          rock: subject ?? "",
+        });
+      case "texture":
+        return t("Which of these rocks can look like this: {texture}?", {
+          texture: t(TEXTURE_OPTIONS.find((o) => o.value === q.subject)?.label ?? "").toLowerCase(),
+        });
+      case "mineral":
+        return t("Which of these is a mineral, not a rock?");
+    }
+  };
+
+  /** A fact shown under every choice once the question is answered, where one helps. */
+  const fact = (q: QuizQuestion, c: QuizChoice) => {
+    const m = c.type === "mineral" ? mineralById.get(c.id) : undefined;
+    const r = c.type === "rock" ? rockById.get(c.id) : undefined;
+    if (q.kind === "hardest" && m) return t("Hardness {h}", { h: range(m.hardness) });
+    if (q.kind === "streak" && m) return m.streakText;
+    if (q.kind === "fracture" && m) return m.cleavageText;
+    if (q.kind === "texture" && r) return r.texture;
+    if (q.kind === "mineral") return m ? m.formula : t("Rock");
+    return undefined;
+  };
+
+  const explain = (q: QuizQuestion) => {
+    const right = q.choices[q.answer];
+    const subject = q.subject ? rockById.get(q.subject) : undefined;
+    switch (q.kind) {
+      case "family":
+        return subject ? `${subject.name}: ${subject.kind}.` : "";
+      case "parent":
+        return t("Heat and pressure turn {parent} into {rock} without melting it.", {
+          parent: name(right).toLowerCase(),
+          rock: subject?.name.toLowerCase() ?? "",
+        });
+      case "special": {
+        const label = SPECIAL_OPTIONS.find((o) => o.value === q.subject)?.label;
+        return label
+          ? t("A giveaway for {name}: {test}.", {
+              name: name(right).toLowerCase(),
+              test: t(label).toLowerCase(),
+            })
+          : "";
+      }
+      case "mineral":
+        return t(
+          "A mineral has one chemical makeup, written as a formula. A rock is a mix of one or more minerals.",
+        );
+      default:
+        return "";
+    }
+  };
+
+  return (
+    <Section
+      id="quiz"
+      title={t("Practice quiz")}
+      lede={t(
+        "Six quick questions drawn from the minerals and rocks on this page. Choose an answer to check it, and ask for new questions as often as you like.",
+      )}
+    >
+      <ol className="mt-6 grid gap-5 lg:grid-cols-2">
+        {questions.map((q, i) => {
+          const pick = picks[i];
+          const done = pick !== undefined;
+          return (
+            <li key={`${seed}-${i}`} className={`${card} p-5`}>
+              <fieldset>
+                <legend className="font-display text-xl leading-snug text-chalk">
+                  <span className="text-mist">{i + 1}. </span>
+                  {prompt(q)}
+                </legend>
+                <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {q.choices.map((c, k) => {
+                    const right = done && k === q.answer;
+                    const wrong = done && k === pick && k !== q.answer;
+                    const note = done ? fact(q, c) : undefined;
+                    return (
+                      <button
+                        key={`${c.type}-${c.id}`}
+                        type="button"
+                        disabled={done}
+                        aria-pressed={k === pick}
+                        onClick={() => setPicks((p) => Object.assign([...p], { [i]: k }))}
+                        className={`min-h-12 rounded-xl border px-4 py-2 text-left transition ${
+                          right
+                            ? "border-glacier bg-glacier/15 text-chalk"
+                            : wrong
+                              ? "border-magma/60 bg-magma/10 text-chalk"
+                              : "border-white/12 text-mist hover:border-white/30 hover:text-chalk disabled:hover:border-white/12"
+                        }`}
+                      >
+                        <span className="block">
+                          {right ? "✓ " : wrong ? "✗ " : ""}
+                          {name(c)}
+                        </span>
+                        {note && (
+                          <span className="mt-0.5 block text-xs leading-5 text-mist">{note}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+              <div aria-live="polite">
+                {done && (
+                  <p className="mt-4 text-sm leading-6 text-mist">
+                    <span className="font-semibold text-chalk">
+                      {pick === q.answer
+                        ? t("Correct. ")
+                        : t("Not quite. The answer is {answer}. ", {
+                            answer: name(q.choices[q.answer]).toLowerCase(),
+                          })}
+                    </span>
+                    {explain(q)}
+                  </p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="mt-5 flex flex-wrap items-center gap-4">
+        <p role="status" className="text-chalk">
+          {answered === questions.length
+            ? t("You got {score} of {total} right.", { score, total: questions.length })
+            : t("{n} of {total} answered", { n: answered, total: questions.length })}
+        </p>
+        <button
+          type="button"
+          onClick={fresh}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm hover:bg-white/10"
+        >
+          <RotateCcw className="size-4" aria-hidden="true" />
+          {t("New questions")}
+        </button>
       </div>
     </Section>
   );
