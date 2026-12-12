@@ -43,7 +43,8 @@
       "crystals": "Columnas de seis lados que terminan en punta",
       "tellApart": "Raya el vidrio y no tiene exfoliación. La calcita se le parece, pero es mucho más blanda, burbujea en ácido y se rompe en romboedros.",
       "uses": "Vidrio, arena para concreto y los cristales que marcan el tiempo en relojes, teléfonos y computadoras",
-      "where": "Arkansas, cerca de Hot Springs y Mount Ida, donde el cristal de cuarzo es el mineral del estado"
+      "where": "Arkansas, cerca de Hot Springs y Mount Ida, donde el cristal de cuarzo es el mineral del estado",
+      "photoNote": "Cristales de cuarzo de seis caras de Sonora, México, en la colección del Smithsonian."
     },
     "orthoclase": {
       "name": "Feldespato potásico (ortoclasa)",
@@ -188,7 +189,8 @@
       "crystals": "Cubos, a menudo crecidos unos dentro de otros",
       "tellApart": "Cristales cúbicos como la halita, pero más dura, no es salada y se separa en octaedros. Muchos trozos brillan bajo luz ultravioleta.",
       "uses": "Fabricación de acero y aluminio, y el flúor de la pasta de dientes",
-      "where": "El sur de Illinois, donde la fluorita es el mineral del estado"
+      "where": "El sur de Illinois, donde la fluorita es el mineral del estado",
+      "photoNote": "Un cristal de fluorita verde de Nuevo Hampshire en la colección del Smithsonian."
     },
     "apatite": {
       "name": "Apatito",
@@ -210,7 +212,8 @@
       "crystals": "Columnas con surcos a lo largo",
       "tellApart": "Es más duro que el cuarzo y tiene una exfoliación perfecta, que el cuarzo no tiene.",
       "uses": "Gema",
-      "where": "Topaz Mountain, Utah; el topacio es la gema del estado de Utah"
+      "where": "Topaz Mountain, Utah; el topacio es la gema del estado de Utah",
+      "photoNote": "Cristales de topacio amarillo pálido de Brasil; las agujas verde oscuro son turmalina."
     },
     "corundum": {
       "name": "Corindón (rubí y zafiro)",
@@ -265,7 +268,8 @@
       "crystals": "Escamas, granos, hilos y pepitas",
       "tellApart": "Blando y flexible, con raya dorada y muy pesado. La pirita es dura y quebradiza, con raya oscura.",
       "uses": "Joyería, monedas y aparatos electrónicos que necesitan contactos que nunca se corroan",
-      "where": "La Veta Madre de California, donde el hallazgo de 1848 inició la fiebre del oro"
+      "where": "La Veta Madre de California, donde el hallazgo de 1848 inició la fiebre del oro",
+      "photoNote": "Oro cristalizado de la mina Mockingbird, condado de Mariposa, en la Veta Madre de California."
     },
     "galena": {
       "name": "Galena",
@@ -276,7 +280,8 @@
       "crystals": "Cubos",
       "tellApart": "Cubos plateados que se sienten sorprendentemente pesados, y lo bastante blandos para rayarlos con una moneda.",
       "uses": "La principal mena de plomo, usado en las baterías de los autos",
-      "where": "El Lead Belt de Misuri; la galena es el mineral del estado de Misuri y de Wisconsin"
+      "where": "El Lead Belt de Misuri; la galena es el mineral del estado de Misuri y de Wisconsin",
+      "photoNote": "Cubos de galena, con un poco de calcita amarilla, de Misuri en la colección del Smithsonian."
     },
     "hematite": {
       "name": "Hematita",
@@ -287,7 +292,8 @@
       "crystals": "Placas, formas redondeadas como riñones, o masas rojas terrosas",
       "tellApart": "Sea cual sea su color, deja una raya café rojiza. La magnetita se le parece, pero su raya es negra y atrae un imán.",
       "uses": "Una mena principal de hierro para el acero, y pigmento rojo",
-      "where": "Las cordilleras de hierro de Minnesota y Michigan; la hematita es el mineral del estado de Alabama"
+      "where": "Las cordilleras de hierro de Minnesota y Michigan; la hematita es el mineral del estado de Alabama",
+      "photoNote": "Cristales brillantes de hematita de Sudáfrica en la colección del Smithsonian; aun así dejan una raya marrón rojiza."
     },
     "magnetite": {
       "name": "Magnetita",
