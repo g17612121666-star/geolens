@@ -5225,6 +5225,73 @@ export const ES: Record<string, string> = {
   "Spanish covers every page, lab, photo description and caption. Credits, source titles and data names from other organizations stay as written, and pages mark them as English.":
     "El español cubre todas las páginas, los laboratorios, las descripciones de las fotos y los pies de foto. Los créditos, los títulos de las fuentes y los nombres de datos de otras organizaciones se quedan como están escritos, y las páginas los marcan como inglés.",
 
+  // Rocks and minerals worksheet
+  "Printable worksheet for this page": "Hoja de trabajo imprimible para esta página",
+  "Cleavage or fracture": "Exfoliación o fractura",
+  "Other tests": "Otras pruebas",
+  "Mineral name": "Nombre del mineral",
+  "A mineral scratches glass, but it cannot scratch topaz. What is its hardness closest to?":
+    "Un mineral raya el vidrio, pero no puede rayar el topacio. ¿A qué valor se acerca más su dureza?",
+  "Glass is about 5.5 and topaz is 8, so the mineral is between them. A hardness of 9 would scratch topaz.":
+    "El vidrio tiene una dureza de unos 5.5 y el topacio de 8, así que el mineral está entre ambos. Un mineral de dureza 9 rayaría el topacio.",
+  "Why is streak more useful than color for identifying a mineral?":
+    "¿Por qué la raya es más útil que el color para identificar un mineral?",
+  "The powder's color stays the same even when the sample's color varies":
+    "El color del polvo no cambia aunque el color de la muestra varíe",
+  "The streak shows how hard the mineral is on the Mohs scale":
+    "La raya muestra qué tan duro es el mineral en la escala de Mohs",
+  "Every mineral leaves a streak of a different color from all the others":
+    "Cada mineral deja una raya de un color distinto al de todos los demás",
+  "The streak tells you which rock family the mineral came from":
+    "La raya indica de qué familia de rocas proviene el mineral",
+  "A trace of another element can change a mineral's color, but its powder keeps the same color. Many minerals share a white streak, so streak narrows the list rather than naming one mineral.":
+    "Una pequeña cantidad de otro elemento puede cambiar el color de un mineral, pero su polvo conserva el mismo color. Muchos minerales dejan una raya blanca, así que la raya acorta la lista en lugar de nombrar un solo mineral.",
+  "Granite has large, interlocking crystals. What does that tell you about how it formed?":
+    "El granito tiene cristales grandes y entrelazados. ¿Qué te dice eso sobre cómo se formó?",
+  "Lava cooled quickly at Earth's surface":
+    "La lava se enfrió rápido en la superficie de la Tierra",
+  "Sediment was buried and pressed into layers":
+    "El sedimento quedó enterrado y se compactó en capas",
+  "Heat and pressure lined up its minerals": "El calor y la presión alinearon sus minerales",
+  "Magma cooled slowly, deep underground": "El magma se enfrió lentamente, a gran profundidad",
+  "Slow cooling gives crystals time to grow large. Lava that cools quickly at the surface makes tiny crystals or glass.":
+    "Un enfriamiento lento da tiempo a que los cristales crezcan. La lava que se enfría rápido en la superficie forma cristales diminutos o vidrio.",
+  "Which rock forms when heat and pressure change limestone?":
+    "¿Qué roca se forma cuando el calor y la presión transforman la caliza?",
+  Quartzite: "Cuarcita",
+  Marble: "Mármol",
+  Slate: "Pizarra",
+  Chert: "Sílex (pedernal)",
+  "The calcite in limestone recrystallizes into marble, which still fizzes in acid. Quartzite forms from sandstone, and slate from shale.":
+    "La calcita de la caliza se recristaliza y forma mármol, que todavía burbujea en ácido. La cuarcita se forma a partir de la arenisca, y la pizarra a partir de la lutita.",
+  "A rock is made of rounded pebbles held together by a natural cement. Which family is it in?":
+    "Una roca está formada por guijarros redondeados unidos por un cemento natural. ¿A qué familia pertenece?",
+  "Rounded pebbles were worn smooth by moving water before they were buried and cemented. This rock is a conglomerate.":
+    "El agua en movimiento desgastó y redondeó los guijarros antes de que quedaran enterrados y cementados. Esta roca es un conglomerado.",
+  "Test mineral samples to identify them, sort rocks into their families, and trace how one rock changes into another.":
+    "Haz pruebas a muestras de minerales para identificarlas, clasifica rocas en sus familias y sigue cómo una roca se transforma en otra.",
+  "Scan to open the Rocks and minerals page": "Escanea para abrir la página de rocas y minerales",
+  "Part 1 · Mineral test chart": "Parte 1 · Tabla de pruebas de minerales",
+  "Test each sample your teacher gives you and record what you find. Then use the Rocks and minerals page, or the guides below, to name it.":
+    "Haz pruebas a cada muestra que te dé tu docente y anota lo que observas. Luego usa la página de rocas y minerales, o las guías de abajo, para nombrarla.",
+  Sample: "Muestra",
+  "Hardness tools": "Herramientas para la dureza",
+  "Safety: wear goggles when you use acid, scratch away from your body, and never taste a specimen.":
+    "Seguridad: usa gafas protectoras cuando uses ácido, raya en dirección contraria a tu cuerpo y nunca pruebes una muestra con la lengua.",
+  "Part 2 · Rock families": "Parte 2 · Familias de rocas",
+  "Write each rock in the column for its family.": "Escribe cada roca en la columna de su familia.",
+  "Part 3 · The rock cycle": "Parte 3 · El ciclo de las rocas",
+  "Heat and pressure change each of these rocks. Name the metamorphic rock it becomes.":
+    "El calor y la presión transforman cada una de estas rocas. Escribe el nombre de la roca metamórfica en que se convierte.",
+  "5. Basalt and gabbro are made of the same minerals. Why does gabbro have large crystals, while basalt's are too small to see?":
+    "5. El basalto y el gabro están formados por los mismos minerales. ¿Por qué el gabro tiene cristales grandes, mientras que los del basalto son demasiado pequeños para verlos?",
+  "Part 4 · Check your understanding": "Parte 4 · Comprueba lo que aprendiste",
+  "Answers depend on your samples. Check each name against the mineral cards on the Rocks and minerals page, which list hardness, streak, cleavage and special tests.":
+    "Las respuestas dependen de tus muestras. Compara cada nombre con las fichas de minerales de la página de rocas y minerales, que indican la dureza, la raya, la exfoliación y las pruebas especiales.",
+  "5. Gabbro cooled slowly underground, so its crystals had time to grow. Basalt is lava that cooled quickly at the surface.":
+    "5. El gabro se enfrió lentamente bajo tierra, así que sus cristales tuvieron tiempo de crecer. El basalto es lava que se enfrió rápido en la superficie.",
+  "Shale becomes slate first; with more heat and pressure it becomes phyllite and then schist, so accept any of the three.":
+    "La lutita se convierte primero en pizarra; con más calor y presión se convierte en filita y luego en esquisto, así que acepta cualquiera de las tres.",
   // Rocks page practice quiz
   "Practice quiz": "Prueba de práctica",
   "Six quick questions drawn from the minerals and rocks on this page. Choose an answer to check it, and ask for new questions as often as you like.":

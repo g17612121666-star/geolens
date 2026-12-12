@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowRight, Printer, RotateCcw } from "lucide-react";
 import { headFor } from "@/lib/seo";
 import { msg, useT } from "@/lib/i18n";
 import { usePhotoText } from "@/lib/photos-es";
@@ -236,6 +236,13 @@ function RocksPage() {
               ))}
             </ul>
           </nav>
+          <Link
+            to="/worksheet/rocks"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-ice hover:underline"
+          >
+            <Printer className="size-4" aria-hidden="true" />
+            {t("Printable worksheet for this page")}
+          </Link>
         </div>
         {VERIFIED_PHOTOS["rainy-lake-shield-rock"] && (
           <Figure {...VERIFIED_PHOTOS["rainy-lake-shield-rock"]} className="realm-cover" />
