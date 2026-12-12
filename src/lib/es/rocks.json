@@ -47,6 +47,7 @@
       "photoNote": "Cristales de cuarzo de seis caras de Sonora, México, en la colección del Smithsonian."
     },
     "orthoclase": {
+      "photoNote": "Feldespato potásico blanco y rosa; las caras escalonadas son su exfoliación en bloques.",
       "name": "Feldespato potásico (ortoclasa)",
       "luster": "Vítreo",
       "streakText": "Blanca",
@@ -58,6 +59,7 @@
       "where": "Las pegmatitas de las Black Hills, Dakota del Sur, donde antes se extraía feldespato"
     },
     "plagioclase": {
+      "photoNote": "Plagioclasa labradorita gris de Nain, Labrador, Canadá.",
       "name": "Feldespato plagioclasa",
       "luster": "Vítreo",
       "streakText": "Blanca",
@@ -69,6 +71,7 @@
       "where": "El gabro del Complejo de Duluth, Minnesota, y casi cualquier basalto"
     },
     "muscovite": {
+      "photoNote": "Una lámina transparente de moscovita separada por su única exfoliación perfecta.",
       "name": "Mica moscovita",
       "luster": "Nacarado a vítreo",
       "streakText": "Blanca",
@@ -80,6 +83,7 @@
       "where": "Las pegmatitas del distrito de Spruce Pine, Carolina del Norte"
     },
     "biotite": {
+      "photoNote": "Una lámina oscura de biotita; sus bordes finos brillan color ámbar con la luz.",
       "name": "Mica biotita",
       "luster": "Nacarado a vítreo",
       "streakText": "Blanca a gris",
@@ -91,6 +95,7 @@
       "where": "Las motas negras de casi todo granito y del esquisto"
     },
     "hornblende": {
+      "photoNote": "Cristales cortos y negros de hornblenda.",
       "name": "Hornblenda (anfíbol)",
       "luster": "Vítreo",
       "streakText": "Gris pálido a blanco verdoso",
@@ -125,6 +130,7 @@
       "photoNote": "Granos verdes de olivino en un trozo de peridotita del manto, Peridot Mesa, Arizona."
     },
     "garnet": {
+      "photoNote": "Un cristal de granate almandino de 12 caras del condado de Madison, Carolina del Norte, con una capa alterada.",
       "name": "Granate (almandino)",
       "luster": "Vítreo",
       "streakText": "Blanca",
@@ -136,6 +142,7 @@
       "where": "Gore Mountain, en los montes Adirondack; el granate es la gema del estado de Nueva York"
     },
     "talc": {
+      "photoNote": "Esteatita de Oregón, una roca formada sobre todo por talco.",
       "name": "Talco",
       "luster": "Nacarado a graso",
       "streakText": "Blanca",
@@ -159,6 +166,7 @@
       "photoNote": "Finas estalactitas de calcita en forma de popote en la cueva White Scar, Inglaterra."
     },
     "halite": {
+      "photoNote": "Halita transparente que se partió en cubos por sus tres exfoliaciones.",
       "name": "Halita (sal gema)",
       "luster": "Vítreo",
       "streakText": "Blanca",
@@ -170,6 +178,7 @@
       "where": "La mina de sal a más de 300 metros bajo Detroit, Michigan, y los domos de sal de Luisiana"
     },
     "gypsum": {
+      "photoNote": "Un cristal transparente de selenita de Willow Creek, Alberta.",
       "name": "Yeso",
       "luster": "Vítreo, nacarado o sedoso",
       "streakText": "Blanca",
@@ -193,6 +202,7 @@
       "photoNote": "Un cristal de fluorita verde de Nuevo Hampshire en la colección del Smithsonian."
     },
     "apatite": {
+      "photoNote": "Un gran cristal de apatito marrón en un museo de geología universitario de Ohio.",
       "name": "Apatito",
       "luster": "Vítreo",
       "streakText": "Blanca",
@@ -216,6 +226,7 @@
       "photoNote": "Cristales de topacio amarillo pálido de Brasil; las agujas verde oscuro son turmalina."
     },
     "corundum": {
+      "photoNote": "Un cristal tosco de corindón con forma de barril de Pensilvania.",
       "name": "Corindón (rubí y zafiro)",
       "luster": "Vítreo a adamantino",
       "streakText": "Blanca (es más duro que la placa de raya)",
@@ -227,6 +238,7 @@
       "where": "Yogo Gulch y otros yacimientos de zafiro de Montana"
     },
     "diamond": {
+      "photoNote": "Un cristal de diamante sin tallar de ocho caras de Sudáfrica.",
       "name": "Diamante",
       "luster": "Brillante (adamantino)",
       "streakText": "Ninguna: es demasiado duro para dejar raya",
@@ -249,6 +261,7 @@
       "where": "Unas antiguas minas cerca de Ticonderoga, en los montes Adirondack de Nueva York, dieron nombre a una marca de lápices"
     },
     "pyrite": {
+      "photoNote": "Cubos de pirita color latón con estrías, de la mina Huanzala, Perú.",
       "name": "Pirita (oro de los tontos)",
       "luster": "Metálico",
       "streakText": "Negra verdosa",
@@ -347,6 +360,7 @@
       "photoNote": "Rocas de granito en el Parque Nacional Joshua Tree, California."
     },
     "diorite": {
+      "photoNote": "Diorita moteada de sal y pimienta de cerca de Salem, Massachusetts.",
       "name": "Diorita",
       "kind": "Intrusiva · intermedia",
       "texture": "De grano grueso, con aspecto de sal y pimienta",
@@ -356,6 +370,7 @@
       "uses": "Piedra para construcción y decoración"
     },
     "gabbro": {
+      "photoNote": "Gabro oscuro y de grano grueso del complejo de Duluth en un corte de carretera de Minnesota.",
       "name": "Gabro",
       "kind": "Intrusiva · máfica",
       "texture": "De grano grueso, oscura",
@@ -375,6 +390,7 @@
       "photoNote": "Un trozo de peridotita verde del manto, subido dentro de basalto, Peridot Mesa, Arizona."
     },
     "rhyolite": {
+      "photoNote": "Lava de riolita del volcán de Yellowstone, Wyoming, con cristalitos en una roca de grano fino.",
       "name": "Riolita",
       "kind": "Extrusiva · félsica",
       "texture": "De grano fino, a menudo rosa pálido o gris, a veces con franjas",
@@ -404,6 +420,7 @@
       "photoNote": "Paredes de basalto oscuro del cañón del río Grande cerca de Taos, Nuevo México."
     },
     "obsidian": {
+      "photoNote": "Vidrio volcánico negro en Obsidian Cliff, en el Parque Nacional de Yellowstone.",
       "name": "Obsidiana",
       "kind": "Extrusiva · vítrea",
       "texture": "Vítrea: sin ningún cristal; se rompe con bordes curvos y filosos",
@@ -413,6 +430,7 @@
       "uses": "Puntas de flecha y navajas en el pasado; hoy, algunos bisturíes"
     },
     "pumice": {
+      "photoNote": "Pumita clara y burbujeante de la erupción de 1991 del monte Pinatubo, Filipinas.",
       "name": "Piedra pómez",
       "kind": "Extrusiva · vesicular",
       "texture": "Vidrio espumoso lleno de burbujas de gas diminutas; tan ligera que flota",
@@ -422,6 +440,7 @@
       "uses": "Piedras pómez para la piel, polvo para tallar y concreto ligero"
     },
     "scoria": {
+      "photoNote": "Escoria basáltica oscura y burbujeante del volcán Kilauea, Hawái.",
       "name": "Escoria volcánica",
       "kind": "Extrusiva · vesicular",
       "texture": "Oscura, con muchos orificios de gas grandes; más pesada que la pómez, se hunde",
@@ -441,6 +460,7 @@
       "photoNote": "Toba blanda erosionada en pilares en Capadocia, Turquía."
     },
     "conglomerate": {
+      "photoNote": "Guijarros redondeados de cuarzo en la arenisca Black Hand, Ohio.",
       "name": "Conglomerado",
       "kind": "Clástica · grava",
       "texture": "Guijarros redondeados de más de 2 mm, unidos por arena más fina y cemento",
@@ -488,6 +508,7 @@
       "photoNote": "Un fósil de trilobite en lutita del Cámbrico de los lechos de Mount Stephen, Columbia Británica, Canadá."
     },
     "rock-salt": {
+      "photoNote": "Un trozo vítreo de sal gema, formado casi todo por halita.",
       "name": "Sal de roca",
       "kind": "Química · evaporita",
       "texture": "Cristales entrelazados, a menudo cúbicos; sabe salada",
@@ -497,6 +518,7 @@
       "uses": "Sal para las carreteras, sal de mesa e industria química"
     },
     "rock-gypsum": {
+      "photoNote": "Un trozo blanco de yeso de roca, tan blando que la uña lo raya.",
       "name": "Roca de yeso",
       "kind": "Química · evaporita",
       "texture": "Cristales tan blandos que se rayan con la uña",
@@ -506,6 +528,7 @@
       "uses": "Paneles de yeso y yeso para construcción"
     },
     "chert": {
+      "photoNote": "Sílex Dover gris de Tennessee, que antes se extraía para hacer herramientas de piedra.",
       "name": "Sílex (pedernal)",
       "kind": "Química o bioquímica · sílice",
       "texture": "Muy fino, duro y de aspecto ceroso; se rompe con bordes curvos y filosos",
@@ -535,6 +558,7 @@
       "photoNote": "Los acantilados de creta de las Siete Hermanas, East Sussex, Inglaterra."
     },
     "coquina": {
+      "photoNote": "Coquina de conchas trituradas de San Agustín, Florida.",
       "name": "Coquina",
       "kind": "Bioquímica · carbonato",
       "texture": "Conchas y trozos de concha unidos por un cemento débil",
@@ -563,6 +587,7 @@
       "uses": "Tejados, losetas de piso y los pizarrones de los salones de antes"
     },
     "phyllite": {
+      "photoNote": "Filita satinada de capas onduladas de las montañas Medicine Bow, Wyoming.",
       "name": "Filita",
       "kind": "Foliada · grado bajo a medio",
       "texture": "De grano fino con un brillo sedoso, a menudo ondulada",
@@ -572,6 +597,7 @@
       "uses": "Poco usada"
     },
     "schist": {
+      "photoNote": "Esquisto salpicado de mica de Manhattan, Nueva York.",
       "name": "Esquisto",
       "kind": "Foliada · grado medio a alto",
       "texture": "Escamas brillantes de mica que se ven a simple vista, a menudo con granates",
@@ -591,6 +617,7 @@
       "photoNote": "Una muestra de gneis ocelar: 'ojos' de mineral claro envueltos por franjas oscuras y plegadas."
     },
     "marble": {
+      "photoNote": "Mármol blanco pulido y veteado de Danby, Vermont.",
       "name": "Mármol",
       "kind": "No foliada",
       "texture": "Cristales de calcita entrelazados, como de azúcar; burbujea en ácido",
@@ -600,6 +627,7 @@
       "uses": "Estatuas, monumentos y piedra pulida para construcción"
     },
     "quartzite": {
+      "photoNote": "Cuarcita rosada de Sioux del norte del Medio Oeste de EE. UU.",
       "name": "Cuarcita",
       "kind": "No foliada",
       "texture": "Muy dura, como de azúcar; se rompe a través de los granos, no alrededor de ellos",
@@ -609,6 +637,7 @@
       "uses": "Encimeras, balasto para vías de tren y piedra triturada"
     },
     "anthracite": {
+      "photoNote": "Antracita negra y vítrea de Hazleton, Pensilvania.",
       "name": "Antracita",
       "kind": "No foliada",
       "texture": "Carbón negro, duro y brillante que no deja manchas",
