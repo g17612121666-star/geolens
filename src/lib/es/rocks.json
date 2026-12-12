@@ -47,6 +47,7 @@
       "photoNote": "Cristales de cuarzo de seis caras de Sonora, México, en la colección del Smithsonian."
     },
     "orthoclase": {
+      "photoNote": "Feldespato potásico blanco y rosa; las caras escalonadas son su exfoliación en bloques.",
       "name": "Feldespato potásico (ortoclasa)",
       "luster": "Vítreo",
       "streakText": "Blanca",
@@ -58,6 +59,7 @@
       "where": "Las pegmatitas de las Black Hills, Dakota del Sur, donde antes se extraía feldespato"
     },
     "plagioclase": {
+      "photoNote": "Plagioclasa labradorita gris de Nain, Labrador, Canadá.",
       "name": "Feldespato plagioclasa",
       "luster": "Vítreo",
       "streakText": "Blanca",

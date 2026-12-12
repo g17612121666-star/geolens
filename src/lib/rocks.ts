@@ -111,6 +111,8 @@ export const MINERALS: Mineral[] = [
     where: "Pegmatites of the Black Hills, South Dakota, where feldspar was once mined",
     mohs: 6,
     rockForming: true,
+    photo: "specimen-orthoclase",
+    photoNote: "White and pink potassium feldspar; the stepped faces are its blocky cleavage.",
   },
   {
     id: "plagioclase",
@@ -133,6 +135,8 @@ export const MINERALS: Mineral[] = [
     uses: "Ceramics and, as labradorite, polished building stone",
     where: "The gabbro of the Duluth Complex, Minnesota, and almost every basalt",
     rockForming: true,
+    photo: "specimen-plagioclase",
+    photoNote: "Gray labradorite plagioclase from Nain, Labrador, Canada.",
   },
   {
     id: "muscovite",

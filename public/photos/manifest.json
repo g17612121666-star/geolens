@@ -1,5 +1,5 @@
 {
-  "count": 1533,
+  "count": 1535,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21195,6 +21195,34 @@
       "kind": "photo",
       "exists": true,
       "bytes": 182663,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-orthoclase.jpg",
+      "used_on": "ROCKS_PAGE:orthoclase",
+      "content_hash": "d0fa5829962b610b2932d6bfcef37d079aa1a1bfb463452b8317b87bba29fc97",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/32499528651/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "Two blocky pieces of potassium feldspar, a milky white one above a salmon pink one, with flat, stepped broken faces.",
+      "caption": "Potassium feldspar in white and pink, each piece about 4.5 cm across. The flat, stepped faces are cleavage planes that meet at right angles.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 461448,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-plagioclase.jpg",
+      "used_on": "ROCKS_PAGE:plagioclase",
+      "content_hash": "193d261e83d118aed6437d29896c2e3ab2c8c53371753161e6a5740cca78eefa",
+      "sourceUrl": "https://www.flickr.com/photos/47445767@N05/52673700990/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A chunk of gray, glassy labradorite plagioclase feldspar with whitish streaks and a hint of blue shimmer, from Nain, Labrador, Canada.",
+      "caption": "Labradorite, a kind of plagioclase feldspar, from the Nain anorthosite in Labrador, Canada. Turned in the light, labradorite can flash blue.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 741166,
       "requiresReview": false
     },
     {
