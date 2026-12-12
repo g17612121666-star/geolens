@@ -86,6 +86,8 @@ export const MINERALS: Mineral[] = [
     where: "Arkansas, around Hot Springs and Mount Ida, where quartz crystal is the state mineral",
     mohs: 7,
     rockForming: true,
+    photo: "specimen-quartz",
+    photoNote: "Six-sided quartz crystals from Sonora, Mexico, in the Smithsonian collection.",
   },
   {
     id: "orthoclase",
@@ -373,6 +375,8 @@ export const MINERALS: Mineral[] = [
     uses: "Steelmaking, aluminum production and the fluoride in toothpaste",
     where: "Southern Illinois, where fluorite is the state mineral",
     mohs: 4,
+    photo: "specimen-fluorite",
+    photoNote: "A green fluorite crystal from New Hampshire in the Smithsonian collection.",
   },
   {
     id: "apatite",
@@ -416,6 +420,8 @@ export const MINERALS: Mineral[] = [
     uses: "Gemstone",
     where: "Topaz Mountain, Utah; topaz is Utah's state gem",
     mohs: 8,
+    photo: "specimen-topaz",
+    photoNote: "Pale yellow topaz crystals from Brazil; the dark green needles are tourmaline.",
   },
   {
     id: "corundum",
@@ -523,6 +529,8 @@ export const MINERALS: Mineral[] = [
       "Soft and bendable, with a gold streak and great weight. Pyrite is hard and brittle with a dark streak.",
     uses: "Jewelry, money, and electronics that need contacts that never corrode",
     where: "California's Mother Lode, where the 1848 discovery began the Gold Rush",
+    photo: "specimen-gold",
+    photoNote: "Crystallized gold from the Mockingbird Mine, Mariposa County, in California's Mother Lode.",
   },
   {
     id: "galena",
@@ -544,6 +552,8 @@ export const MINERALS: Mineral[] = [
       "Silvery cubes that feel surprisingly heavy, and soft enough to scratch with a coin.",
     uses: "The main ore of lead, used in car batteries",
     where: "Missouri's Lead Belt; galena is the state mineral of Missouri and Wisconsin",
+    photo: "specimen-galena",
+    photoNote: "Galena cubes, with a little yellow calcite, from Missouri in the Smithsonian collection.",
   },
   {
     id: "hematite",
@@ -565,6 +575,8 @@ export const MINERALS: Mineral[] = [
       "Whatever its color, it leaves a reddish-brown streak. Magnetite looks alike but streaks black and attracts a magnet.",
     uses: "A main ore of iron for steel, and red pigment",
     where: "The iron ranges of Minnesota and Michigan; hematite is Alabama's state mineral",
+    photo: "specimen-hematite",
+    photoNote: "Shiny hematite crystals from South Africa in the Smithsonian collection; they still leave a reddish brown streak.",
   },
   {
     id: "magnetite",

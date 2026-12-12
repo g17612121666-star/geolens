@@ -3758,5 +3758,65 @@
     "alt": "A cylindrical CTD rosette of gray water-sampling bottles hangs from a ship's crane above the sea at sunset.",
     "caption": "A CTD rosette being deployed from NOAA Ship Pisces. CTD stands for conductivity, temperature and depth: together these give seawater density.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-quartz",
+    "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39b3104253a4646b89dbeb67f68f2875f&max=1920",
+    "sourceUrl": "https://www.si.edu/object/quartz:nmnhmineralsciences_1154779",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Smithsonian National Museum of Natural History · CC0 · cropped and resized",
+    "alt": "A cluster of milky white six-sided quartz crystals with pointed tips, Smithsonian specimen C6037 from Sonora, Mexico.",
+    "caption": "Quartz crystals in the Smithsonian collection. Each column has six sides and ends in a point.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-fluorite",
+    "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm336cbef573c4d4b26b3e93c36814de39b&max=1920",
+    "sourceUrl": "https://www.si.edu/object/fluorite:nmnhmineralsciences_1156864",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Smithsonian National Museum of Natural History · CC0 · resized",
+    "alt": "A single pale green, glassy fluorite crystal on a dark background, Smithsonian specimen C967 from Westmoreland, New Hampshire.",
+    "caption": "A green fluorite crystal in the Smithsonian collection. Fluorite is 4 on the Mohs scale, so a steel nail scratches it.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-galena",
+    "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm3fa70f88f7d0a471c883275e6c9125b5d&max=1920",
+    "sourceUrl": "https://www.si.edu/object/galena:nmnhmineralsciences_1064504",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Smithsonian National Museum of Natural History · CC0 · resized",
+    "alt": "Two silvery gray cubic galena crystals with a few small yellow calcite crystals between them, Smithsonian specimen 127176 from Missouri.",
+    "caption": "Cubes of galena, the main ore of lead, from Missouri in the Smithsonian collection. The small yellow crystals are calcite.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-gold",
+    "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm37ed1bf9c7e0b48c680f396844e92cf37&max=1920",
+    "sourceUrl": "https://naturalhistory.si.edu/object/nmnhmineralsciences_11660002",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Scott Werschky / Smithsonian National Museum of Natural History · CC0 · resized",
+    "alt": "Branching leaves and wires of bright yellow crystallized gold rising from a small piece of white quartz, Smithsonian specimen 176204 from Mariposa County, California.",
+    "caption": "Crystallized gold from the Mockingbird Mine in California's Mother Lode, in the Smithsonian collection.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-hematite",
+    "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm3cad1cdf0807a455d99d0d82029c18ff4&max=1920",
+    "sourceUrl": "https://naturalhistory.si.edu/object/nmnhmineralsciences_1350041",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Smithsonian National Museum of Natural History · CC0 · resized",
+    "alt": "Shiny black, mirror-like hematite crystals with a few pale quartz crystals on a rock, Smithsonian specimen 173459 from Northern Cape, South Africa.",
+    "caption": "Shiny crystals of hematite with a little quartz, in the Smithsonian collection. Even this black form leaves a reddish brown streak.",
+    "kind": "photo"
+  },
+  {
+    "id": "specimen-topaz",
+    "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm3aafeade42d354e30aaa6badda9167ef2&max=1920",
+    "sourceUrl": "https://naturalhistory.si.edu/object/nmnhmineralsciences_1085732",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Chip Clark / Smithsonian National Museum of Natural History · CC0 · resized",
+    "alt": "Large pale yellow, glassy topaz crystals on a crust of pinkish lepidolite and white albite with dark green tourmaline needles, Smithsonian specimen 148321 from Minas Gerais, Brazil.",
+    "caption": "Pale yellow topaz crystals from Brazil in the Smithsonian collection. The dark green needles are tourmaline.",
+    "kind": "photo"
   }
 ]

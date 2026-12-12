@@ -1,5 +1,5 @@
 {
-  "count": 1527,
+  "count": 1533,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21184,6 +21184,20 @@
       "requiresReview": false
     },
     {
+      "path": "/photos/verified/specimen-quartz.jpg",
+      "used_on": "ROCKS_PAGE:quartz",
+      "content_hash": "e3374531a230e054bb213508008e1b2019da907abfbd806fe7f3b2a3193221ac",
+      "sourceUrl": "https://www.si.edu/object/quartz:nmnhmineralsciences_1154779",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Smithsonian National Museum of Natural History · CC0 · cropped and resized",
+      "alt": "A cluster of milky white six-sided quartz crystals with pointed tips, Smithsonian specimen C6037 from Sonora, Mexico.",
+      "caption": "Quartz crystals in the Smithsonian collection. Each column has six sides and ends in a point.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 182663,
+      "requiresReview": false
+    },
+    {
       "path": "/photos/verified/mantle-xenolith.jpg",
       "used_on": "ROCKS_PAGE:olivine",
       "content_hash": "b34386e9133642e4b06735dcc6ab412d581baa13c4f52c7f806b960eefe53c7c",
@@ -21209,6 +21223,76 @@
       "kind": "photo",
       "exists": true,
       "bytes": 310031,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-fluorite.jpg",
+      "used_on": "ROCKS_PAGE:fluorite",
+      "content_hash": "95cfda669d77c6c13d6f0a230ea16eeeaa3a8f988b837564b5f5da1f46fdabba",
+      "sourceUrl": "https://www.si.edu/object/fluorite:nmnhmineralsciences_1156864",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Smithsonian National Museum of Natural History · CC0 · resized",
+      "alt": "A single pale green, glassy fluorite crystal on a dark background, Smithsonian specimen C967 from Westmoreland, New Hampshire.",
+      "caption": "A green fluorite crystal in the Smithsonian collection. Fluorite is 4 on the Mohs scale, so a steel nail scratches it.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 214577,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-topaz.jpg",
+      "used_on": "ROCKS_PAGE:topaz",
+      "content_hash": "70de95abbd4c15da1417a4d4568a390f26cc069ec28be18c0d22abc043f102d1",
+      "sourceUrl": "https://naturalhistory.si.edu/object/nmnhmineralsciences_1085732",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Chip Clark / Smithsonian National Museum of Natural History · CC0 · resized",
+      "alt": "Large pale yellow, glassy topaz crystals on a crust of pinkish lepidolite and white albite with dark green tourmaline needles, Smithsonian specimen 148321 from Minas Gerais, Brazil.",
+      "caption": "Pale yellow topaz crystals from Brazil in the Smithsonian collection. The dark green needles are tourmaline.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 203686,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-gold.jpg",
+      "used_on": "ROCKS_PAGE:gold",
+      "content_hash": "95d41f61767ea4fb622fe0c295fe9367c1a6498d882513115e5382b3ce794def",
+      "sourceUrl": "https://naturalhistory.si.edu/object/nmnhmineralsciences_11660002",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Scott Werschky / Smithsonian National Museum of Natural History · CC0 · resized",
+      "alt": "Branching leaves and wires of bright yellow crystallized gold rising from a small piece of white quartz, Smithsonian specimen 176204 from Mariposa County, California.",
+      "caption": "Crystallized gold from the Mockingbird Mine in California's Mother Lode, in the Smithsonian collection.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 227045,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-galena.jpg",
+      "used_on": "ROCKS_PAGE:galena",
+      "content_hash": "4b7ea670b402d0bf24f7230391df7594f4d1dbd9e8574b36c1695516a34af554",
+      "sourceUrl": "https://www.si.edu/object/galena:nmnhmineralsciences_1064504",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Smithsonian National Museum of Natural History · CC0 · resized",
+      "alt": "Two silvery gray cubic galena crystals with a few small yellow calcite crystals between them, Smithsonian specimen 127176 from Missouri.",
+      "caption": "Cubes of galena, the main ore of lead, from Missouri in the Smithsonian collection. The small yellow crystals are calcite.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 252645,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-hematite.jpg",
+      "used_on": "ROCKS_PAGE:hematite",
+      "content_hash": "84a379c0d6fa5c7ae9a10522b2c56bca2e8744cbd9095cfed6692b5a4392a874",
+      "sourceUrl": "https://naturalhistory.si.edu/object/nmnhmineralsciences_1350041",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Smithsonian National Museum of Natural History · CC0 · resized",
+      "alt": "Shiny black, mirror-like hematite crystals with a few pale quartz crystals on a rock, Smithsonian specimen 173459 from Northern Cape, South Africa.",
+      "caption": "Shiny crystals of hematite with a little quartz, in the Smithsonian collection. Even this black form leaves a reddish brown streak.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 376079,
       "requiresReview": false
     },
     {
