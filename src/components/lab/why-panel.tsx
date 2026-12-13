@@ -5,6 +5,7 @@ import type { LabMeta, PanelTab } from "@/lib/labs/types";
 import { useLabControls } from "@/lib/store/lab-controls";
 import { cn } from "@/lib/utils";
 import { Figure } from "@/components/figure";
+import { LabDiagram } from "@/components/diagrams/lab-diagram";
 import { labFigures, termThumb } from "@/lib/figures";
 import { labVideos } from "@/lib/lab-videos";
 import { useQuizAnswers } from "@/lib/quiz-progress";
@@ -75,6 +76,7 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
                 <p className="mt-2 text-sm leading-6 text-chalk/90">
                   <ScientificText>{w}</ScientificText>
                 </p>
+                {i === 0 && <LabDiagram slug={lab.slug} />}
                 {i === 0 && figs[0] && <Figure {...figs[0]} />}
               </div>
             ))}

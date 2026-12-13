@@ -8,6 +8,7 @@ import { CARD_SIZES, photoSrcSet } from "@/lib/responsive-image";
 import { VERIFIED_PHOTOS } from "@/lib/verified-photos";
 import { Figure } from "@/components/figure";
 import { LabCard } from "@/components/lab-card";
+import { MINERAL_TEST_PICTURES } from "@/components/diagrams/mineral-tests";
 import { LAB_BY_SLUG } from "@/lib/labs/catalog";
 import { isListed } from "@/lib/labs/status";
 import {
@@ -432,7 +433,8 @@ function IdentificationTests() {
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PROPERTIES.map((p) => (
           <div key={p.name} className={`${card} p-5`}>
-            <h3 className="text-lg font-semibold text-chalk">{t(p.name)}</h3>
+            <TestPicture name={p.name} />
+            <h3 className="mt-4 text-lg font-semibold text-chalk">{t(p.name)}</h3>
             <p className="mt-2 text-sm leading-6 text-mist">{t(p.text)}</p>
           </div>
         ))}
@@ -444,6 +446,11 @@ function IdentificationTests() {
       </p>
     </Section>
   );
+}
+
+function TestPicture({ name }: { name: string }) {
+  const Picture = MINERAL_TEST_PICTURES[name];
+  return Picture ? <Picture /> : null;
 }
 
 type Hard = { key: string; name: string; hardness: number };
