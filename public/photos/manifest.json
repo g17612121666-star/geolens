@@ -1,5 +1,5 @@
 {
-  "count": 1566,
+  "count": 1567,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21265,6 +21265,20 @@
       "kind": "photo",
       "exists": true,
       "bytes": 464840,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-augite.jpg",
+      "used_on": "ROCKS_PAGE:augite",
+      "content_hash": "3fc78e52969a00118d042bc5cf65e98dfd9ea31e451b0a6d6077e7e8669f38f8",
+      "sourceUrl": "https://terralens-kohl.vercel.app/image-credits",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "Photo: Tommy · CC0",
+      "alt": "A stubby, dark augite crystal with a rough, reddish-brown coating, photographed against a black background.",
+      "caption": "An augite crystal, photographed by Tommy for Geolens. Augite grows as short, stubby prisms, and its two cleavages meet at nearly right angles.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 38634,
       "requiresReview": false
     },
     {
