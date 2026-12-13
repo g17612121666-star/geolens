@@ -111,6 +111,8 @@ export const MINERALS: Mineral[] = [
     where: "Pegmatites of the Black Hills, South Dakota, where feldspar was once mined",
     mohs: 6,
     rockForming: true,
+    photo: "specimen-orthoclase",
+    photoNote: "White and pink potassium feldspar; the stepped faces are its blocky cleavage.",
   },
   {
     id: "plagioclase",
@@ -133,6 +135,8 @@ export const MINERALS: Mineral[] = [
     uses: "Ceramics and, as labradorite, polished building stone",
     where: "The gabbro of the Duluth Complex, Minnesota, and almost every basalt",
     rockForming: true,
+    photo: "specimen-plagioclase",
+    photoNote: "Gray labradorite plagioclase from Nain, Labrador, Canada.",
   },
   {
     id: "muscovite",
@@ -155,6 +159,8 @@ export const MINERALS: Mineral[] = [
     uses: "Electrical insulation and the shimmer in paint and cosmetics",
     where: "Pegmatites in the Spruce Pine district of North Carolina",
     rockForming: true,
+    photo: "specimen-muscovite",
+    photoNote: "A see-through sheet of muscovite peeled along its one perfect cleavage.",
   },
   {
     id: "biotite",
@@ -176,6 +182,8 @@ export const MINERALS: Mineral[] = [
     uses: "Little used; geologists date rocks from the potassium and argon in it",
     where: "The black flecks in most granite and in schist",
     rockForming: true,
+    photo: "specimen-biotite",
+    photoNote: "A dark sheet of biotite; its thin edges glow amber in the light.",
   },
   {
     id: "hornblende",
@@ -198,6 +206,8 @@ export const MINERALS: Mineral[] = [
     uses: "Little used on its own; a main mineral of the dark rock amphibolite",
     where: "The dark grains in diorite and in many andesites of the Cascade volcanoes",
     rockForming: true,
+    photo: "specimen-hornblende",
+    photoNote: "Stubby black hornblende crystals.",
   },
   {
     id: "augite",
@@ -264,6 +274,8 @@ export const MINERALS: Mineral[] = [
     tellApart: "Round, many-faced red crystals that scratch glass, usually sitting in schist.",
     uses: "Sandpaper, waterjet cutting and gemstones",
     where: "Gore Mountain in the Adirondacks; garnet is the state gem of New York",
+    photo: "specimen-garnet",
+    photoNote: "A 12-sided almandine garnet crystal from Madison County, North Carolina, with a weathered coating.",
   },
   {
     id: "talc",
@@ -285,6 +297,8 @@ export const MINERALS: Mineral[] = [
     uses: "Ceramics, paint, paper and powders",
     where: "Mines in southwestern Montana and Vermont",
     mohs: 1,
+    photo: "specimen-talc",
+    photoNote: "Soapstone from Oregon, a rock made mostly of talc.",
   },
   {
     id: "calcite",
@@ -332,6 +346,8 @@ export const MINERALS: Mineral[] = [
     uses: "Table salt, road salt in winter and making chemicals",
     where:
       "The salt mine more than 300 meters beneath Detroit, Michigan, and Louisiana's salt domes",
+    photo: "specimen-halite",
+    photoNote: "Clear halite that broke into cubes along its three cleavages.",
   },
   {
     id: "gypsum",
@@ -353,6 +369,8 @@ export const MINERALS: Mineral[] = [
     uses: "Drywall, plaster of Paris and fertilizer",
     where: "White Sands National Park, New Mexico, whose dunes are gypsum sand",
     mohs: 2,
+    photo: "specimen-gypsum",
+    photoNote: "A clear selenite crystal from Willow Creek, Alberta.",
   },
   {
     id: "fluorite",
@@ -399,6 +417,8 @@ export const MINERALS: Mineral[] = [
     uses: "Phosphate fertilizer; your teeth and bones are built from a form of apatite",
     where: "The phosphate rock of central Florida",
     mohs: 5,
+    photo: "specimen-apatite",
+    photoNote: "A large brown apatite crystal in a university geology museum in Ohio.",
   },
   {
     id: "topaz",
@@ -443,6 +463,8 @@ export const MINERALS: Mineral[] = [
     uses: "Gemstones, and abrasives such as emery boards",
     where: "Yogo Gulch and other sapphire deposits in Montana",
     mohs: 9,
+    photo: "specimen-corundum",
+    photoNote: "A rough, barrel-shaped corundum crystal from Pennsylvania.",
   },
   {
     id: "diamond",
@@ -465,6 +487,8 @@ export const MINERALS: Mineral[] = [
     uses: "Cutting, drilling and polishing tools, and gemstones",
     where: "Crater of Diamonds State Park, Arkansas, where visitors may keep what they find",
     mohs: 10,
+    photo: "specimen-diamond",
+    photoNote: "An uncut, eight-sided diamond crystal from South Africa.",
   },
   {
     id: "graphite",
@@ -508,6 +532,8 @@ export const MINERALS: Mineral[] = [
       "Brassy like gold, but much harder, brittle, and its streak is greenish black, not gold.",
     uses: "Once a source of sulfur for sulfuric acid",
     where: "Coal-bearing rocks of Illinois and Ohio, often as cubes in shale",
+    photo: "specimen-pyrite",
+    photoNote: "Grooved, brassy pyrite cubes from the Huanzala Mine, Peru.",
   },
   {
     id: "gold",
@@ -751,6 +777,8 @@ export const ROCKS: Rock[] = [
     textures: ["crystals"],
     colors: ["medium"],
     tests: [],
+    photo: "specimen-diorite",
+    photoNote: "Salt-and-pepper diorite from near Salem, Massachusetts.",
   },
   {
     id: "gabbro",
@@ -767,6 +795,8 @@ export const ROCKS: Rock[] = [
     textures: ["crystals"],
     colors: ["dark"],
     tests: [],
+    photo: "specimen-gabbro",
+    photoNote: "Coarse, dark gabbro of the Duluth Complex in a Minnesota roadcut.",
   },
   {
     id: "peridotite",
@@ -801,6 +831,8 @@ export const ROCKS: Rock[] = [
     textures: ["fine"],
     colors: ["light"],
     tests: [],
+    photo: "specimen-rhyolite",
+    photoNote: "Rhyolite lava from the Yellowstone volcano, Wyoming, with small crystals in a fine-grained rock.",
   },
   {
     id: "andesite",
@@ -851,6 +883,8 @@ export const ROCKS: Rock[] = [
     textures: ["glassy"],
     colors: ["dark"],
     tests: ["sharp"],
+    photo: "specimen-obsidian",
+    photoNote: "Black volcanic glass at Obsidian Cliff in Yellowstone National Park.",
   },
   {
     id: "pumice",
@@ -866,6 +900,8 @@ export const ROCKS: Rock[] = [
     textures: ["holes"],
     colors: ["light"],
     tests: ["floats"],
+    photo: "specimen-pumice",
+    photoNote: "Pale, bubbly pumice from the 1991 eruption of Mount Pinatubo, Philippines.",
   },
   {
     id: "scoria",
@@ -881,6 +917,8 @@ export const ROCKS: Rock[] = [
     textures: ["holes"],
     colors: ["dark"],
     tests: [],
+    photo: "specimen-scoria",
+    photoNote: "Dark, bubbly basalt scoria from Kilauea Volcano, Hawaii.",
   },
   {
     id: "tuff",
@@ -914,6 +952,8 @@ export const ROCKS: Rock[] = [
     textures: ["pieces"],
     colors: ["light", "medium", "dark"],
     tests: [],
+    photo: "specimen-conglomerate",
+    photoNote: "Rounded quartz pebbles in the Black Hand Sandstone, Ohio.",
   },
   {
     id: "breccia",
@@ -997,6 +1037,8 @@ export const ROCKS: Rock[] = [
     textures: ["crystals"],
     colors: ["light"],
     tests: ["salty", "soft"],
+    photo: "specimen-rock-salt",
+    photoNote: "A glassy chunk of rock salt, made almost entirely of halite.",
   },
   {
     id: "rock-gypsum",
@@ -1012,6 +1054,8 @@ export const ROCKS: Rock[] = [
     textures: ["crystals", "fine"],
     colors: ["light"],
     tests: ["soft"],
+    photo: "specimen-rock-gypsum",
+    photoNote: "A white lump of rock gypsum, soft enough to scratch with a fingernail.",
   },
   {
     id: "chert",
@@ -1028,6 +1072,8 @@ export const ROCKS: Rock[] = [
     textures: ["fine"],
     colors: ["light", "medium", "dark"],
     tests: ["sharp"],
+    photo: "specimen-chert",
+    photoNote: "Gray Dover Chert from Tennessee, once quarried to make stone tools.",
   },
   {
     id: "limestone",
@@ -1079,6 +1125,8 @@ export const ROCKS: Rock[] = [
     textures: ["shells", "pieces"],
     colors: ["light"],
     tests: ["fizzes", "fossils"],
+    photo: "specimen-coquina",
+    photoNote: "Shell-hash coquina from St. Augustine, Florida.",
   },
   {
     id: "coal",
@@ -1130,6 +1178,8 @@ export const ROCKS: Rock[] = [
     colors: ["medium", "dark"],
     tests: ["sparkly"],
     parent: "shale",
+    photo: "specimen-phyllite",
+    photoNote: "Satiny, wavy-layered phyllite from the Medicine Bow Mountains, Wyoming.",
   },
   {
     id: "schist",
@@ -1146,6 +1196,8 @@ export const ROCKS: Rock[] = [
     colors: ["light", "medium", "dark"],
     tests: ["sparkly"],
     parent: "shale",
+    photo: "specimen-schist",
+    photoNote: "Mica-speckled schist from Manhattan, New York.",
   },
   {
     id: "gneiss",
@@ -1182,6 +1234,8 @@ export const ROCKS: Rock[] = [
     colors: ["light"],
     tests: ["fizzes"],
     parent: "limestone",
+    photo: "specimen-marble",
+    photoNote: "Polished, veined white marble from Danby, Vermont.",
   },
   {
     id: "quartzite",
@@ -1199,6 +1253,8 @@ export const ROCKS: Rock[] = [
     colors: ["light", "medium"],
     tests: [],
     parent: "sandstone",
+    photo: "specimen-quartzite",
+    photoNote: "Pink Sioux Quartzite from the upper Midwest.",
   },
   {
     id: "anthracite",
@@ -1215,6 +1271,8 @@ export const ROCKS: Rock[] = [
     colors: ["dark"],
     tests: ["sharp"],
     parent: "coal",
+    photo: "specimen-anthracite",
+    photoNote: "Glassy black anthracite from Hazleton, Pennsylvania.",
   },
 ];
 
