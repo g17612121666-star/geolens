@@ -1,5 +1,5 @@
 {
-  "count": 1562,
+  "count": 1563,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -14730,17 +14730,17 @@
       "requiresReview": false
     },
     {
-      "path": "/photos/verified/spurn-spit.jpg",
+      "path": "/photos/verified/old-harry-rocks.jpg",
       "used_on": "ATLAS_PHOTOS:uk",
-      "content_hash": "36069de1f1dfe2d556efcc28588fa70b218d9ef7c9bb83950c16e414f36ed078",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spurn_Point,_aerial_2024_(1)_-_geograph.org.uk_-_7697424.jpg",
+      "content_hash": "4488cb082d93b012094f8d4f4b236e60c1970d343172dcf5ada7ef7f87696105",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Harry_Rocks,_Handfast_Point,_Isle_of_Purbeck,_Dorset.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "credit": "Chris / Wikimedia Commons · CC BY-SA 2.0 · resized",
-      "alt": "Aerial photograph of Spurn Point curving across the Humber estuary entrance.",
-      "caption": "Spurn Point, England, photographed in 2024. Longshore drift feeds this spit across the mouth of the Humber estuary.",
+      "credit": "Simaron / Wikimedia Commons · CC BY-SA 2.0 · resized",
+      "alt": "Aerial view of chalk cliffs at Handfast Point with stacks, an arch and low stumps standing in the sea.",
+      "caption": "Old Harry Rocks, Handfast Point, Dorset. Waves erode the chalk headland into caves, arches and stacks; low remnants just above the water are stumps.",
       "kind": "photo",
       "exists": true,
-      "bytes": 109608,
+      "bytes": 525113,
       "requiresReview": false
     },
     {
@@ -21657,6 +21657,20 @@
       "kind": "photo",
       "exists": true,
       "bytes": 858195,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-breccia.jpg",
+      "used_on": "ROCKS_PAGE:breccia",
+      "content_hash": "a5e52fb9647550daf0605d758176e0acbfef1185ab165f1633685435ed127242",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/49536765901/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A hand specimen of breccia: sharp-edged white and cream pieces of chert packed in a dark gray, gritty matrix flecked with yellow.",
+      "caption": "Chert breccia, probably from the Tri-State Mining District in southwestern Missouri. The chert pieces are angular because they broke and were cemented in place without being carried far enough to round off.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 680132,
       "requiresReview": false
     },
     {
