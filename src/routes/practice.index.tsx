@@ -181,7 +181,7 @@ function Card({
   return (
     <Link
       to={to}
-      className="zoom-card group flex flex-col rounded-[10px] border border-white/10 bg-basalt p-6"
+      className="zoom-card group flex flex-col rounded-[18px] border border-white/10 bg-basalt p-6"
     >
       <h2 className="flex items-center gap-2.5 font-display text-2xl text-chalk">
         <Icon className="size-5 shrink-0 text-glacier" aria-hidden="true" />

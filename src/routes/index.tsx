@@ -38,7 +38,7 @@ const FEATURED = ["san-andreas", "mount-st-helens-1980", "katrina-sandy", "dust-
 const link =
   "text-glacier underline decoration-glacier/40 underline-offset-4 hover:decoration-glacier";
 /** One card style for every picture card on the page. */
-const card = "zoom-card group overflow-hidden rounded-[10px] border border-white/10 bg-basalt";
+const card = "zoom-card group overflow-hidden rounded-[18px] border border-white/10 bg-basalt";
 
 function Home() {
   const { example } = Route.useLoaderData();
@@ -61,7 +61,7 @@ function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link
                 to="/explore"
-                className="inline-flex min-h-12 items-center rounded-md bg-glacier px-6 font-medium text-void hover:bg-glacier/90"
+                className="inline-flex min-h-12 items-center rounded-full bg-glacier px-7 font-medium text-void hover:bg-glacier/90"
               >
                 {t("Browse the labs")}
               </Link>
@@ -99,7 +99,10 @@ function CaseStudies() {
   });
   if (!lead) return null;
   return (
-    <section aria-labelledby="cases-heading" className="mx-auto max-w-[1280px] px-5 pt-20 md:pt-28">
+    <section
+      aria-labelledby="cases-heading"
+      className="reveal mx-auto max-w-[1280px] px-5 pt-20 md:pt-28"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h2 id="cases-heading" className="font-display text-3xl text-chalk md:text-[2.5rem]">
           {t("Case studies")}

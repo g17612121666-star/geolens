@@ -50,7 +50,7 @@ export function SubjectTiles() {
               <Link
                 to="/realms/$realm"
                 params={{ realm: realm.slug }}
-                className="zoom-card flex h-full flex-col overflow-hidden rounded-[10px] border border-white/10 bg-basalt"
+                className="zoom-card flex h-full flex-col overflow-hidden rounded-[18px] border border-white/10 bg-basalt"
               >
                 <span className="block overflow-hidden bg-[#f7f3eb]">
                   {cover && (

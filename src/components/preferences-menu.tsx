@@ -40,7 +40,7 @@ export function PreferencesMenu() {
       {open && (
         <div
           id="site-preferences"
-          className="absolute right-0 top-12 z-50 w-64 rounded-2xl border border-white/15 bg-basalt p-4 shadow-xl"
+          className="popover absolute right-0 top-12 z-50 w-64 rounded-2xl border border-white/15 p-4 shadow-xl"
         >
           <fieldset>
             <legend className="mb-3 text-sm text-mist">{t("Appearance")}</legend>

@@ -179,8 +179,8 @@ const ROCK_TEST_OPTIONS: { value: RockTest; label: string }[] = [
 /** "6–6.5", or "7" when the range is one value. */
 const range = ([lo, hi]: [number, number]) => (lo === hi ? `${lo}` : `${lo}–${hi}`);
 
-const sectionHeading = "font-display text-3xl text-chalk md:text-4xl";
-const card = "rounded-[10px] border border-white/10 bg-basalt";
+const sectionHeading = "font-display text-4xl leading-tight text-chalk md:text-5xl";
+const card = "rounded-[18px] border border-white/10 bg-basalt";
 const chip =
   "inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-left text-sm transition-colors";
 
@@ -213,86 +213,143 @@ function RocksPage() {
     [scrollTo],
   );
   return (
-    <main id="main" className="mx-auto max-w-[1280px] px-5 pb-24 pt-24">
-      <div className="grid items-center gap-8 border-b border-white/10 pb-10 lg:grid-cols-[1fr_1.1fr]">
-        <div>
-          <h1 className="font-display text-5xl md:text-6xl">{t("Rocks and minerals")}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-mist">
+    <main id="main" className="pb-24 pt-14">
+      <SectionBar />
+      <div className="mx-auto max-w-[1280px] px-5">
+        <header className="pt-16 text-center md:pt-24">
+          <h1 className="font-display text-[3rem] leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-[5.25rem]">
+            {t("Rocks and minerals")}
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-mist md:text-xl md:leading-9">
             {t(
               "Every rock is a record of how it formed: cooled from melted rock, built from layers of sediment, or changed by heat and pressure. Learn to read that record, starting with the minerals rocks are made of.",
             )}
           </p>
-          <nav aria-label={t("On this page")} className="mt-6">
-            <ul className="flex flex-wrap gap-2">
-              {SECTIONS.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href={`#${s.id}`}
-                    className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm text-chalk hover:bg-white/10"
-                  >
-                    {t(s.label)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <Link
-            to="/worksheet/rocks"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-ice hover:underline"
-          >
-            <Printer className="size-4" aria-hidden="true" />
-            {t("Printable worksheet for this page")}
-          </Link>
-        </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+            <a
+              href="#minerals"
+              className="inline-flex min-h-12 items-center rounded-full bg-glacier px-7 font-medium text-void hover:bg-glacier/90"
+            >
+              {t("Start identifying")}
+            </a>
+            <Link
+              to="/worksheet/rocks"
+              className="inline-flex min-h-11 items-center gap-2 font-medium text-glacier hover:underline"
+            >
+              <Printer className="size-4" aria-hidden="true" />
+              {t("Printable worksheet for this page")}
+            </Link>
+          </div>
+        </header>
         {VERIFIED_PHOTOS["rainy-lake-shield-rock"] && (
-          <Figure {...VERIFIED_PHOTOS["rainy-lake-shield-rock"]} className="realm-cover" />
+          <Figure
+            {...VERIFIED_PHOTOS["rainy-lake-shield-rock"]}
+            className="rocks-hero mt-12 rounded-[28px] md:mt-16"
+          />
         )}
+
+        <MineralOrRock />
+        <IdentificationTests />
+        <MohsScale tools={local.tools} minerals={local.minerals} onMineral={showMineral} />
+        <MineralIdentifier
+          minerals={local.minerals}
+          groups={local.groups}
+          filter={filter}
+          setFilter={setFilter}
+        />
+        <RockFamilies
+          onMineral={showMineral}
+          rocks={local.rocks}
+          minerals={local.minerals}
+          families={local.families}
+          chart={local.chart}
+          grains={local.grains}
+        />
+        <RockQuiz minerals={local.minerals} rocks={local.rocks} families={local.families} />
+        <RockLabs />
+
+        <section aria-labelledby="sources" className="mt-24 border-t border-white/10 pt-10">
+          <h2 id="sources" className="font-display text-2xl text-chalk">
+            {t("Sources")}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
+            {t(
+              "Mineral properties follow standard mineralogy references. Hardness and specific gravity vary a little between samples, so ranges are given where a mineral varies.",
+            )}
+          </p>
+          <ul className="mt-3 space-y-1 text-sm">
+            {ROCK_SOURCES.map((s) => (
+              <li key={s.url}>
+                <a
+                  href={s.url}
+                  lang="en"
+                  className="text-ice underline decoration-ice/40 underline-offset-4"
+                >
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
+    </main>
+  );
+}
 
-      <MineralOrRock />
-      <IdentificationTests />
-      <MohsScale tools={local.tools} minerals={local.minerals} onMineral={showMineral} />
-      <MineralIdentifier
-        minerals={local.minerals}
-        groups={local.groups}
-        filter={filter}
-        setFilter={setFilter}
-      />
-      <RockFamilies
-        onMineral={showMineral}
-        rocks={local.rocks}
-        minerals={local.minerals}
-        families={local.families}
-        chart={local.chart}
-        grains={local.grains}
-      />
-      <RockQuiz minerals={local.minerals} rocks={local.rocks} families={local.families} />
-      <RockLabs />
-
-      <section aria-labelledby="sources" className="mt-16 border-t border-white/10 pt-8">
-        <h2 id="sources" className="font-display text-2xl text-chalk">
-          {t("Sources")}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
-          {t(
-            "Mineral properties follow standard mineralogy references. Hardness and specific gravity vary a little between samples, so ranges are given where a mineral varies.",
-          )}
-        </p>
-        <ul className="mt-3 space-y-1 text-sm">
-          {ROCK_SOURCES.map((s) => (
-            <li key={s.url}>
+/**
+ * The page's own section bar, pinned under the site header: the page name, its sections (the one
+ * being read is marked) and the worksheet. On a phone the sections scroll sideways.
+ */
+function SectionBar() {
+  const t = useT();
+  const [current, setCurrent] = useState<string | null>(null);
+  useEffect(() => {
+    const seen = new Map<string, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) seen.set(e.target.id, e.isIntersecting);
+        setCurrent(SECTIONS.map((s) => s.id).find((id) => seen.get(id)) ?? null);
+      },
+      // A section counts as current while it crosses a band just under the two bars.
+      { rootMargin: "-120px 0px -55% 0px" },
+    );
+    for (const s of SECTIONS) {
+      const el = document.getElementById(s.id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <nav
+      aria-label={t("On this page")}
+      className="frosted sticky top-14 z-30 border-b border-white/10"
+      data-print-hide=""
+    >
+      <div className="mx-auto flex h-12 max-w-[1280px] items-center gap-6 px-5">
+        <a href="#main" className="hidden shrink-0 font-semibold text-chalk md:block">
+          {t("Rocks and minerals")}
+        </a>
+        <ul className="-mx-2 flex min-w-0 flex-1 items-center overflow-x-auto [scrollbar-width:none] md:justify-end">
+          {SECTIONS.map((s) => (
+            <li key={s.id} className="shrink-0">
               <a
-                href={s.url}
-                lang="en"
-                className="text-ice underline decoration-ice/40 underline-offset-4"
+                href={`#${s.id}`}
+                aria-current={current === s.id ? "location" : undefined}
+                className="local-link inline-flex h-12 items-center whitespace-nowrap px-2.5 text-[13px]"
               >
-                {s.title}
+                {t(s.label)}
               </a>
             </li>
           ))}
         </ul>
-      </section>
-    </main>
+        <Link
+          to="/worksheet/rocks"
+          className="hidden shrink-0 items-center rounded-full bg-glacier px-3.5 py-1 text-[13px] font-medium text-void hover:bg-glacier/90 sm:inline-flex"
+        >
+          {t("Worksheet")}
+        </Link>
+      </div>
+    </nav>
   );
 }
 
@@ -308,11 +365,13 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-16 scroll-mt-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="reveal mt-24 scroll-mt-32 md:mt-32">
       <h2 id={`${id}-title`} className={sectionHeading}>
         {title}
       </h2>
-      {lede && <p className="mt-3 max-w-3xl text-lg leading-8 text-mist">{lede}</p>}
+      {lede && (
+        <p className="mt-4 max-w-3xl text-lg leading-8 text-mist md:text-xl md:leading-9">{lede}</p>
+      )}
       {children}
     </section>
   );
@@ -653,7 +712,7 @@ function MineralIdentifier({
       </div>
       <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {matches.map((m) => (
-          <li key={m.id} id={`mineral-${m.id}`} className="min-w-0 scroll-mt-24">
+          <li key={m.id} id={`mineral-${m.id}`} className="min-w-0 scroll-mt-32">
             <MineralCard mineral={m} group={groups[m.group].name} />
           </li>
         ))}
@@ -825,7 +884,7 @@ function RockFamilies({
       <div
         role="tablist"
         aria-label={t("Rock families")}
-        className="mt-6 flex flex-wrap gap-2"
+        className="mt-8 inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-basalt p-1"
         onKeyDown={(e) => {
           // Arrow keys, Home and End move between the tabs, as in any tab list.
           const i = FAMILIES.indexOf(family);
@@ -855,7 +914,7 @@ function RockFamilies({
             aria-controls="family-panel"
             tabIndex={f === family ? 0 : -1}
             onClick={() => choose(f)}
-            className={`${chip} ${f === family ? "border-glacier bg-glacier/15 text-glacier" : "border-white/15 text-chalk hover:bg-white/10"}`}
+            className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-medium transition-colors sm:px-6 sm:text-base ${f === family ? "segment-on text-chalk shadow-[0_1px_3px_rgb(0_0_0/0.18)]" : "text-mist hover:text-chalk"}`}
           >
             {families[f].name}
           </button>
@@ -1019,7 +1078,7 @@ function RockFamilies({
         </div>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((r) => (
-            <li key={r.id} id={`rock-${r.id}`} className="min-w-0 scroll-mt-24">
+            <li key={r.id} id={`rock-${r.id}`} className="min-w-0 scroll-mt-32">
               <RockCard
                 rock={r}
                 parent={r.parent ? byId.get(r.parent) : undefined}
@@ -1053,7 +1112,7 @@ function RockIdentifier({
   const active = Object.values(filter).some((v) => v !== undefined);
   const matches = identifyRock(filter, rocks);
   return (
-    <div id="rock-identifier" className="mt-12 scroll-mt-24">
+    <div id="rock-identifier" className="mt-12 scroll-mt-32">
       <h3 className="font-display text-2xl text-chalk md:text-3xl">{t("Rock identifier")}</h3>
       <p className="mt-2 max-w-3xl leading-7 text-mist">
         {t(

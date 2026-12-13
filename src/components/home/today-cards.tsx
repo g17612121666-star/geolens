@@ -19,7 +19,7 @@ const DATE = (lang: "en" | "es") =>
 const link =
   "text-glacier underline decoration-glacier/40 underline-offset-4 hover:decoration-glacier";
 const card =
-  "zoom-card group block overflow-hidden rounded-[10px] border border-white/10 bg-basalt";
+  "zoom-card group block overflow-hidden rounded-[18px] border border-white/10 bg-basalt";
 
 /** Today's place, the next field trip and the daily practice, as three photo-led cards. */
 export function TodayCards() {
@@ -68,7 +68,10 @@ export function TodayCards() {
       </span>
     );
   return (
-    <section aria-labelledby="today-heading" className="mx-auto max-w-[1280px] px-5 pt-20 md:pt-28">
+    <section
+      aria-labelledby="today-heading"
+      className="reveal mx-auto max-w-[1280px] px-5 pt-20 md:pt-28"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h2 id="today-heading" className="font-display text-3xl text-chalk md:text-[2.5rem]">
           {t("Today")}
@@ -120,7 +123,7 @@ export function TodayCards() {
             <span className="mt-1 line-clamp-2 text-sm leading-6 text-mist">{trip.summary}</span>
           </span>
         </Link>
-        <div className="ink-band flex flex-col rounded-[10px] p-6 md:p-7">
+        <div className="ink-band flex flex-col rounded-[18px] p-6 md:p-7">
           <p className="text-sm text-mist">{t("Daily practice")}</p>
           <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
             <Link to="/practice/daily" className="group block py-4">

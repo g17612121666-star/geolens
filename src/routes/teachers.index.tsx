@@ -290,7 +290,7 @@ function TeachersIndex() {
                 {labs.map((lab) => (
                   <article
                     key={lab.slug}
-                    className="zoom-card flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-basalt"
+                    className="zoom-card flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-basalt"
                   >
                     <Link
                       to="/teachers/$slug"

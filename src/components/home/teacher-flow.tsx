@@ -28,7 +28,7 @@ export function TeacherFlow({ lab: source }: { lab: LabMeta }) {
     predicted: true,
     explained: true,
   });
-  const step = "flex flex-col rounded-[10px] border border-white/10 bg-basalt p-5 md:p-6";
+  const step = "flex flex-col rounded-[18px] border border-white/10 bg-basalt p-5 md:p-6";
   const head = (n: number, label: string) => (
     <p className="flex items-baseline justify-between gap-3 text-sm">
       <span className="font-semibold text-chalk">{label}</span>

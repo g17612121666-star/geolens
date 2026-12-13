@@ -194,7 +194,7 @@ function Explore() {
         </p>
       </div>
       <div
-        className="mt-6 flex gap-6 border-b border-white/15"
+        className="mt-6 inline-flex gap-1 rounded-full bg-basalt p-1"
         role="tablist"
         aria-label={t("Explore collection")}
       >
@@ -205,8 +205,10 @@ function Explore() {
             aria-selected={kind === k}
             onClick={() => update({ kind: k })}
             className={
-              "min-h-12 border-b-2 text-lg " +
-              (kind === k ? "border-glacier text-glacier" : "border-transparent text-mist")
+              "min-h-11 rounded-full px-5 font-medium transition-colors " +
+              (kind === k
+                ? "segment-on text-chalk shadow-[0_1px_3px_rgb(0_0_0/0.18)]"
+                : "text-mist hover:text-chalk")
             }
           >
             {k === "labs" ? t("3D labs") : t("Case studies")}{" "}
@@ -311,7 +313,7 @@ function Explore() {
                 key={lab.slug}
                 to="/lab/$slug"
                 params={{ slug: lab.slug }}
-                className="zoom-card group flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-basalt"
+                className="zoom-card group flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-basalt"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-trench">
                   <LabThumb slug={lab.slug} className="zoom-img" />
@@ -341,7 +343,7 @@ function Explore() {
                   key={c.slug}
                   to="/case/$slug"
                   params={{ slug: c.slug }}
-                  className="zoom-card group flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-basalt"
+                  className="zoom-card group flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-basalt"
                 >
                   {photo && (
                     <span className="block overflow-hidden">

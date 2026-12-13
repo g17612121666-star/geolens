@@ -61,7 +61,7 @@ function applyPreferences() {
   document.documentElement.style.colorScheme = resolvedTheme;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", resolvedTheme === "dark" ? "#0a0f13" : "#f6f3ec");
+    ?.setAttribute("content", resolvedTheme === "dark" ? "#080b0d" : "#ffffff");
   usePreferences.setState({ resolvedTheme });
 }
 export function initialisePreferences() {

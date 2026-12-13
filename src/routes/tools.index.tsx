@@ -76,7 +76,7 @@ function ToolsIndex() {
           <Link
             key={tool.to}
             to={tool.to}
-            className="zoom-card group flex rounded-[10px] border border-white/10 bg-basalt p-6"
+            className="zoom-card group flex rounded-[18px] border border-white/10 bg-basalt p-6"
           >
             <span className="flex-1">
               <span className="flex items-start justify-between gap-3">

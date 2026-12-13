@@ -49,7 +49,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "lab" })
       lang={lang}
       className={cn(
         "fixed inset-x-0 top-0 z-40 h-14 border-b transition-colors duration-200",
-        ink ? "ink-band border-transparent" : "border-white/10 bg-void",
+        ink ? "ink-band border-transparent" : "frosted border-white/10",
       )}
     >
       <div
@@ -60,7 +60,9 @@ export function Header({ variant = "default" }: { variant?: "default" | "lab" })
       >
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={t("Geolens home")}>
           <LogoMark className="size-7" />
-          <span className="font-display text-[22px] leading-none text-chalk">Geolens</span>
+          <span className="font-brand text-[22px] font-semibold leading-none text-chalk">
+            Geolens
+          </span>
         </Link>
 
         {lab ? (
@@ -296,7 +298,7 @@ function SiteSearch({ className }: { className?: string }) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder={t("Search labs, places, terms")}
-        className="h-10 w-full rounded-md border border-white/15 bg-basalt pl-9 pr-3 text-sm text-chalk placeholder:text-mist"
+        className="h-10 w-full rounded-full border border-white/15 bg-basalt pl-9 pr-4 text-sm text-chalk placeholder:text-mist"
       />
     </form>
   );
@@ -418,7 +420,7 @@ function DropMenu({
       {open && (
         <div
           className={cn(
-            "absolute top-full rounded-md border border-white/10 bg-basalt p-1.5 shadow-[var(--shadow-lift)]",
+            "popover absolute top-full rounded-[14px] border border-white/10 p-1.5 shadow-[var(--shadow-lift)]",
             align === "right" ? "right-0" : "left-0",
             width,
           )}

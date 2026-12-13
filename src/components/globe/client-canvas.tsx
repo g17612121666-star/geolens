@@ -127,7 +127,7 @@ export function ClientCanvas({
           }}
         >
           {!transparent && (
-            <color attach="background" args={[theme === "light" ? "#f6f3ec" : "#0a0f13"]} />
+            <color attach="background" args={[theme === "light" ? "#ffffff" : "#080b0d"]} />
           )}
           <Suspense fallback={<ScenePending set={ready} />}>
             {children}

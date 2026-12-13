@@ -14,7 +14,7 @@ export function LabCard({ lab: source, className }: { lab: LabSummary; className
       to="/lab/$slug"
       params={{ slug: lab.slug }}
       className={cn(
-        "zoom-card group flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-basalt",
+        "zoom-card group flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-basalt",
         className,
       )}
     >
