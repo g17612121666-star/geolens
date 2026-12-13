@@ -67,7 +67,7 @@
       "needsReview": 0
     },
     "ROCKS_PAGE": {
-      "slots": 50,
+      "slots": 54,
       "diagrams": 0,
       "missing": 0,
       "needsReview": 0
@@ -15857,16 +15857,16 @@
     {
       "group": "ATLAS_PHOTOS",
       "key": "uk",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spurn_Point,_aerial_2024_(1)_-_geograph.org.uk_-_7697424.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Harry_Rocks,_Handfast_Point,_Isle_of_Purbeck,_Dorset.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "credit": "Chris / Wikimedia Commons · CC BY-SA 2.0 · resized",
-      "alt": "Aerial photograph of Spurn Point curving across the Humber estuary entrance.",
-      "caption": "Spurn Point, England, photographed in 2024. Longshore drift feeds this spit across the mouth of the Humber estuary.",
+      "credit": "Simaron / Wikimedia Commons · CC BY-SA 2.0 · resized",
+      "alt": "Aerial view of chalk cliffs at Handfast Point with stacks, an arch and low stumps standing in the sea.",
+      "caption": "Old Harry Rocks, Handfast Point, Dorset. Waves erode the chalk headland into caves, arches and stacks; low remnants just above the water are stumps.",
       "kind": "photo",
-      "src": "/photos/verified/spurn-spit.jpg",
+      "src": "/photos/verified/old-harry-rocks.jpg",
       "exists": true,
-      "bytes": 109608,
-      "sha256": "36069de1f1dfe2d556efcc28588fa70b218d9ef7c9bb83950c16e414f36ed078",
+      "bytes": 525113,
+      "sha256": "4488cb082d93b012094f8d4f4b236e60c1970d343172dcf5ada7ef7f87696105",
       "requiresReview": false
     },
     {
@@ -23026,6 +23026,21 @@
     },
     {
       "group": "ROCKS_PAGE",
+      "key": "graphite",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/17982122872/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A lump of graphite with a dark gray, metallic shine and many thin, flaky layers, on a pale gray background.",
+      "caption": "Graphite from Sri Lanka, on display at the Carnegie Museum of Natural History in Pittsburgh. Graphite is pure carbon in thin sheets that slide over each other, which is why it feels greasy and leaves a mark on paper.",
+      "kind": "photo",
+      "src": "/photos/verified/specimen-graphite.jpg",
+      "exists": true,
+      "bytes": 571945,
+      "sha256": "fbc886e05531733af6a83c6fef82e16ce94a4c467e749cb2e3830bdfb252c174",
+      "requiresReview": false
+    },
+    {
+      "group": "ROCKS_PAGE",
       "key": "pyrite",
       "sourceUrl": "https://www.flickr.com/photos/jsjgeology/18952108619/",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
@@ -23281,6 +23296,21 @@
     },
     {
       "group": "ROCKS_PAGE",
+      "key": "breccia",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/49536765901/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A hand specimen of breccia: sharp-edged white and cream pieces of chert packed in a dark gray, gritty matrix flecked with yellow.",
+      "caption": "Chert breccia, probably from the Tri-State Mining District in southwestern Missouri. The chert pieces are angular because they broke and were cemented in place without being carried far enough to round off.",
+      "kind": "photo",
+      "src": "/photos/verified/specimen-breccia.jpg",
+      "exists": true,
+      "bytes": 680132,
+      "sha256": "a5e52fb9647550daf0605d758176e0acbfef1185ab165f1633685435ed127242",
+      "requiresReview": false
+    },
+    {
+      "group": "ROCKS_PAGE",
       "key": "sandstone",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Upper_Falls_(Old_Man%27s_Cave_Gorge,_Hocking_Hills,_Ohio,_USA)_5_(34712150112).jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -23292,6 +23322,21 @@
       "exists": true,
       "bytes": 375801,
       "sha256": "71f1ca95b787c8f8b347340c6e7a10ad0fd5cbe2a6199c7d57bc5f9c151317f9",
+      "requiresReview": false
+    },
+    {
+      "group": "ROCKS_PAGE",
+      "key": "siltstone",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/16612206699/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0",
+      "alt": "A brown, rectangular block of siltstone with an even, fine-grained surface flecked with a few tiny shiny specks.",
+      "caption": "Siltstone. Its grains are coarser than mud but too small to see one by one, so the rock looks smooth yet feels faintly gritty.",
+      "kind": "photo",
+      "src": "/photos/verified/specimen-siltstone.jpg",
+      "exists": true,
+      "bytes": 286426,
+      "sha256": "270c7d4fc813fea78ac7df319f2176c0ca62de506d7f1c271336891ca8d40338",
       "requiresReview": false
     },
     {
@@ -23412,6 +23457,21 @@
       "exists": true,
       "bytes": 557917,
       "sha256": "7232736fc25a397f96d422584834a9a083cf94dec0724221ccac8dd23b32fcc4",
+      "requiresReview": false
+    },
+    {
+      "group": "ROCKS_PAGE",
+      "key": "slate",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/16921409712/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0",
+      "alt": "A flat, dark gray piece of slate about 8 cm across, crossed by darker diagonal stripes.",
+      "caption": "Black slate, about 8 cm across. The darker stripes are the shale's original bedding. The rock now splits along a new direction, set by the squeezing, so the stripes cross the flat face.",
+      "kind": "photo",
+      "src": "/photos/verified/specimen-slate.jpg",
+      "exists": true,
+      "bytes": 683384,
+      "sha256": "ff17ecc0f1123162553fbe2aa888ab844b79bdfef9dd672fcdc1784e6f7df01d",
       "requiresReview": false
     },
     {

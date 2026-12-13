@@ -511,6 +511,8 @@ export const MINERALS: Mineral[] = [
     uses: "Pencil 'lead', lithium-ion battery electrodes and lubricants",
     where:
       "Historic mines near Ticonderoga, in New York's Adirondacks, gave a pencil brand its name",
+    photo: "specimen-graphite",
+    photoNote: "Flaky, metallic graphite from Sri Lanka.",
   },
   {
     id: "pyrite",
@@ -970,6 +972,8 @@ export const ROCKS: Rock[] = [
     textures: ["pieces"],
     colors: ["light", "medium", "dark"],
     tests: [],
+    photo: "specimen-breccia",
+    photoNote: "Angular chert pieces in a dark matrix, probably from southwestern Missouri.",
   },
   {
     id: "sandstone",
@@ -1003,6 +1007,8 @@ export const ROCKS: Rock[] = [
     textures: ["fine"],
     colors: ["medium", "dark"],
     tests: [],
+    photo: "specimen-siltstone",
+    photoNote: "Even, fine-grained brown siltstone.",
   },
   {
     id: "shale",
@@ -1162,6 +1168,8 @@ export const ROCKS: Rock[] = [
     colors: ["medium", "dark"],
     tests: [],
     parent: "shale",
+    photo: "specimen-slate",
+    photoNote: "Black slate; the darker stripes are its original shale layers.",
   },
   {
     id: "phyllite",

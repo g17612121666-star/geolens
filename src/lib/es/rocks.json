@@ -250,6 +250,7 @@
       "where": "El Parque Estatal Crater of Diamonds, Arkansas, donde los visitantes pueden quedarse con lo que encuentran"
     },
     "graphite": {
+      "photoNote": "Grafito escamoso y metálico de Sri Lanka.",
       "name": "Grafito",
       "luster": "Metálico a mate",
       "streakText": "Negra a gris oscuro",
@@ -470,6 +471,7 @@
       "uses": "Piedra decorativa"
     },
     "breccia": {
+      "photoNote": "Trozos angulosos de sílex en una matriz oscura, probablemente del suroeste de Misuri.",
       "name": "Brecha",
       "kind": "Clástica · grava",
       "texture": "Fragmentos angulosos y filosos de más de 2 mm en un cemento más fino",
@@ -489,6 +491,7 @@
       "photoNote": "Arenisca Black Hand en Old Man's Cave, Hocking Hills, Ohio."
     },
     "siltstone": {
+      "photoNote": "Limolita café de grano fino y parejo.",
       "name": "Limolita",
       "kind": "Clástica · limo",
       "texture": "Granos de 1/256 a 1/16 mm: lisa a la vista, apenas áspera contra los dientes",
@@ -578,6 +581,7 @@
       "photoNote": "Una veta de carbón de unos 310 millones de años entre capas de roca más claras, condado de Coshocton, Ohio."
     },
     "slate": {
+      "photoNote": "Pizarra negra; las franjas más oscuras son las capas originales de la lutita.",
       "name": "Pizarra",
       "kind": "Foliada · grado bajo",
       "texture": "Muy fina; se separa en láminas planas y lisas que suenan al golpearlas",
