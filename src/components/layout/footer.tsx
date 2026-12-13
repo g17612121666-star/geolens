@@ -12,7 +12,10 @@ export function Footer() {
     <footer lang={lang} className="ink-band mt-8">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
         <div>
-          <Link to="/" className="inline-flex items-center gap-3 font-display text-3xl text-chalk">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-3 font-brand text-3xl font-semibold text-chalk"
+          >
             <LogoMark className="size-9" />
             Geolens
           </Link>

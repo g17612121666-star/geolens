@@ -122,7 +122,7 @@ function TripsIndex() {
           return (
             <article
               key={trip.slug}
-              className="zoom-card flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-basalt"
+              className="zoom-card flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-basalt"
             >
               <div className="relative aspect-[16/9] overflow-hidden">
                 <img

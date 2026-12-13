@@ -49,7 +49,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "lab" })
       lang={lang}
       className={cn(
         "fixed inset-x-0 top-0 z-40 h-14 border-b transition-colors duration-200",
-        ink ? "ink-band border-transparent" : "border-white/10 bg-void",
+        ink ? "ink-band border-transparent" : "frosted border-white/10",
       )}
     >
       <div
@@ -60,7 +60,9 @@ export function Header({ variant = "default" }: { variant?: "default" | "lab" })
       >
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={t("Geolens home")}>
           <LogoMark className="size-7" />
-          <span className="font-display text-[22px] leading-none text-chalk">Geolens</span>
+          <span className="font-brand text-[22px] font-semibold leading-none text-chalk">
+            Geolens
+          </span>
         </Link>
 
         {lab ? (

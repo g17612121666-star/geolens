@@ -171,7 +171,7 @@ export function ModelAndPlace() {
                     lab: labTitle(pair.lab.slug),
                     place: t(pair.place),
                   })}
-                  className="aspect-[4/3] w-full rounded-[10px] bg-[#f7f3eb] object-cover"
+                  className="aspect-[4/3] w-full rounded-[18px] bg-[#f7f3eb] object-cover"
                 />
                 <figcaption className="mt-2 text-xs leading-5 text-mist">
                   {t(pair.modelNote)}
@@ -185,7 +185,7 @@ export function ModelAndPlace() {
                   loading={warm ? "eager" : "lazy"}
                   decoding="async"
                   alt={t(pair.photo.alt)}
-                  className="aspect-[4/3] w-full rounded-[10px] bg-trench object-cover"
+                  className="aspect-[4/3] w-full rounded-[18px] bg-trench object-cover"
                 />
                 <figcaption className="mt-2 text-xs leading-5 text-mist">
                   {t("Photograph")}
@@ -202,7 +202,7 @@ export function ModelAndPlace() {
               <p className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:justify-end lg:self-center">
                 <a
                   href={pair.lab.href}
-                  className="inline-flex min-h-11 items-center rounded-md bg-glacier px-5 font-medium text-void hover:bg-glacier/90"
+                  className="inline-flex min-h-11 items-center rounded-full bg-glacier px-6 font-medium text-void hover:bg-glacier/90"
                 >
                   {t("Open {lab}", { lab: labTitle(pair.lab.slug) })}
                 </a>

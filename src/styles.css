@@ -2,10 +2,10 @@
 @import "./fonts.css";
 
 @theme {
-  --color-void: #0a0f13;
-  --color-basalt: #11191e;
-  --color-trench: #162027;
-  --color-slate: #213039;
+  --color-void: #080b0d;
+  --color-basalt: #13181b;
+  --color-trench: #1a2023;
+  --color-slate: #262e33;
   --color-mist: #97a8a4;
   --color-chalk: #eef2ed;
   --color-paper: #faf7f2;
@@ -20,13 +20,15 @@
   --color-ink: #ffffff;
   --color-tint: #0e171a;
 
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  /* One family for headings and text, as on the clearest product sites; headings get weight and tight tracking. */
+  --font-display: "Geist", "Segoe UI", system-ui, sans-serif;
+  --font-brand: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
   --font-sans: "Geist", "Segoe UI", system-ui, sans-serif;
   --font-mono: "Geist Mono", "SF Mono", ui-monospace, monospace;
 
   --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
 
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
@@ -60,6 +62,12 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+
+  /* Headings: semibold with tight tracking. A heading's own tracking or weight utility still wins. */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.022em;
   }
 
   p {
@@ -181,11 +189,11 @@
 
 /* The palette changes; photographs, physical materials and formula fonts do not. */
 :root[data-theme="light"] {
- --color-void:#f6f3ec;--color-basalt:#ffffff;--color-trench:#efebe2;--color-slate:#e2ddd1;
+ --color-void:#ffffff;--color-basalt:#f5f5f2;--color-trench:#ecebe6;--color-slate:#dedcd5;
  --color-chalk:#13271f;--color-paper:#163a2f;--color-mist:#55685f;
  --color-glacier:#07705f;--color-ice:#155f86;--color-magma:#b8441c;
  --color-sandstone:#8f5c18;--color-moss:#49683a;--color-fault:#b83232;
- --color-ink:#13271f;--color-glass:rgb(20 40 31 / .035);--color-glass-border:rgb(20 40 31 / .12);
+ --color-ink:#13271f;--color-glass:rgb(20 40 31 / .035);--color-glass-border:rgb(20 40 31 / .1);
  --color-tint:#e6ebe3;
  --shadow-lift:0 2px 6px rgb(20 40 31 / .06),0 22px 44px -18px rgb(20 40 31 / .28);
 }
@@ -258,3 +266,26 @@ footer.ink-band a:hover {color:#62e2c9;}
   border-color: #b4531f;
   background: rgba(232, 97, 58, 0.35);
 }
+
+/* Frosted bars: the page shows through softly under the header and a page's own section bar. */
+.frosted {background:color-mix(in oklab,var(--color-void) 82%,transparent);}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+ .frosted {background:color-mix(in oklab,var(--color-void) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);}
+}
+@media (prefers-reduced-transparency: reduce) {.frosted {background:var(--color-void);backdrop-filter:none;-webkit-backdrop-filter:none;}}
+
+/* A section rises gently into place as it scrolls into view, where the browser ties motion to scrolling. */
+@keyframes reveal-rise {from {opacity:0;translate:0 28px;} to {opacity:1;translate:none;}}
+@supports (animation-timeline: view()) {
+ @media (prefers-reduced-motion: no-preference) {
+  .reveal {animation:reveal-rise linear both;animation-timeline:view();animation-range:entry 0px entry 240px;}
+ }
+}
+@media print {.reveal {animation:none !important;}}
+
+/* Links in a page's section bar: quiet until hovered or current. */
+.local-link {color:var(--color-mist);transition:color 160ms;}
+.local-link:hover,.local-link[aria-current] {color:var(--color-chalk);}
+.local-link[aria-current] {box-shadow:inset 0 -2px 0 var(--color-glacier);}
+.rocks-hero img {width:100%;aspect-ratio:4/3;max-height:none;object-fit:cover;}
+@media (min-width:768px) {.rocks-hero img {aspect-ratio:21/9;}}

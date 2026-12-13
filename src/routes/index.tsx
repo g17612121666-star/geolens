@@ -38,7 +38,7 @@ const FEATURED = ["san-andreas", "mount-st-helens-1980", "katrina-sandy", "dust-
 const link =
   "text-glacier underline decoration-glacier/40 underline-offset-4 hover:decoration-glacier";
 /** One card style for every picture card on the page. */
-const card = "zoom-card group overflow-hidden rounded-[10px] border border-white/10 bg-basalt";
+const card = "zoom-card group overflow-hidden rounded-[18px] border border-white/10 bg-basalt";
 
 function Home() {
   const { example } = Route.useLoaderData();
@@ -61,7 +61,7 @@ function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link
                 to="/explore"
-                className="inline-flex min-h-12 items-center rounded-md bg-glacier px-6 font-medium text-void hover:bg-glacier/90"
+                className="inline-flex min-h-12 items-center rounded-full bg-glacier px-7 font-medium text-void hover:bg-glacier/90"
               >
                 {t("Browse the labs")}
               </Link>

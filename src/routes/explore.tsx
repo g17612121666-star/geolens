@@ -311,7 +311,7 @@ function Explore() {
                 key={lab.slug}
                 to="/lab/$slug"
                 params={{ slug: lab.slug }}
-                className="zoom-card group flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-basalt"
+                className="zoom-card group flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-basalt"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-trench">
                   <LabThumb slug={lab.slug} className="zoom-img" />
@@ -341,7 +341,7 @@ function Explore() {
                   key={c.slug}
                   to="/case/$slug"
                   params={{ slug: c.slug }}
-                  className="zoom-card group flex flex-col overflow-hidden rounded-[10px] border border-white/10 bg-basalt"
+                  className="zoom-card group flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-basalt"
                 >
                   {photo && (
                     <span className="block overflow-hidden">

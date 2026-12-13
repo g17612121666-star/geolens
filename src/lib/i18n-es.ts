@@ -5330,6 +5330,7 @@ export const ES: Record<string, string> = {
 
   // Rocks and minerals page
   "Rocks and minerals": "Rocas y minerales",
+  "Start identifying": "Empieza a identificar",
   "Mineral or rock?": "¿Mineral o roca?",
   "Identification tests": "Pruebas de identificación",
   "Mohs scale": "Escala de Mohs",

@@ -13,9 +13,9 @@ export const buttonVariants = cva(
         magma: "bg-magma text-void hover:brightness-110",
       },
       size: {
-        sm: "h-9 px-3.5 text-sm rounded-[10px]",
-        md: "h-11 px-5 text-[15px] rounded-[10px]",
-        lg: "h-12 px-6 text-base rounded-[10px]",
+        sm: "h-9 px-3.5 text-sm rounded-full",
+        md: "h-11 px-5 text-[15px] rounded-full",
+        lg: "h-12 px-6 text-base rounded-full",
         pill: "h-11 px-5 text-[15px] rounded-full",
         icon: "size-11 rounded-[10px]",
         "icon-sm": "size-9 rounded-[10px]",
