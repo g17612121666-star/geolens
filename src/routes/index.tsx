@@ -99,7 +99,10 @@ function CaseStudies() {
   });
   if (!lead) return null;
   return (
-    <section aria-labelledby="cases-heading" className="mx-auto max-w-[1280px] px-5 pt-20 md:pt-28">
+    <section
+      aria-labelledby="cases-heading"
+      className="reveal mx-auto max-w-[1280px] px-5 pt-20 md:pt-28"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h2 id="cases-heading" className="font-display text-3xl text-chalk md:text-[2.5rem]">
           {t("Case studies")}

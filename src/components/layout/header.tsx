@@ -298,7 +298,7 @@ function SiteSearch({ className }: { className?: string }) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder={t("Search labs, places, terms")}
-        className="h-10 w-full rounded-md border border-white/15 bg-basalt pl-9 pr-3 text-sm text-chalk placeholder:text-mist"
+        className="h-10 w-full rounded-full border border-white/15 bg-basalt pl-9 pr-4 text-sm text-chalk placeholder:text-mist"
       />
     </form>
   );
@@ -420,7 +420,7 @@ function DropMenu({
       {open && (
         <div
           className={cn(
-            "absolute top-full rounded-md border border-white/10 bg-basalt p-1.5 shadow-[var(--shadow-lift)]",
+            "popover absolute top-full rounded-[14px] border border-white/10 p-1.5 shadow-[var(--shadow-lift)]",
             align === "right" ? "right-0" : "left-0",
             width,
           )}

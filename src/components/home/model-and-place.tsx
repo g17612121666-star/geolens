@@ -105,7 +105,7 @@ export function ModelAndPlace() {
       aria-labelledby="places-heading"
       className="mt-20 border-y border-white/10 bg-basalt md:mt-28"
     >
-      <div className="mx-auto max-w-[1280px] px-5 py-16 md:py-24">
+      <div className="reveal mx-auto max-w-[1280px] px-5 py-16 md:py-24">
         <div className="max-w-3xl">
           <h2 id="places-heading" className="font-display text-3xl text-chalk md:text-[2.5rem]">
             {t("Real places, rebuilt in 3D")}

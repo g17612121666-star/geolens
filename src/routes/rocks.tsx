@@ -884,7 +884,7 @@ function RockFamilies({
       <div
         role="tablist"
         aria-label={t("Rock families")}
-        className="mt-6 flex flex-wrap gap-2"
+        className="mt-8 inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-basalt p-1"
         onKeyDown={(e) => {
           // Arrow keys, Home and End move between the tabs, as in any tab list.
           const i = FAMILIES.indexOf(family);
@@ -914,7 +914,7 @@ function RockFamilies({
             aria-controls="family-panel"
             tabIndex={f === family ? 0 : -1}
             onClick={() => choose(f)}
-            className={`${chip} ${f === family ? "border-glacier bg-glacier/15 text-glacier" : "border-white/15 text-chalk hover:bg-white/10"}`}
+            className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-medium transition-colors sm:px-6 sm:text-base ${f === family ? "segment-on text-chalk shadow-[0_1px_3px_rgb(0_0_0/0.18)]" : "text-mist hover:text-chalk"}`}
           >
             {families[f].name}
           </button>
