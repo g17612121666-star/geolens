@@ -4148,5 +4148,15 @@
     "alt": "A flat, dark gray piece of slate about 8 cm across, crossed by darker diagonal stripes.",
     "caption": "Black slate, about 8 cm across. The darker stripes are the shale's original bedding. The rock now splits along a new direction, set by the squeezing, so the stripes cross the flat face.",
     "kind": "photo"
+  },
+  {
+    "id": "specimen-augite",
+    "url": "https://terralens-kohl.vercel.app/photos/verified/specimen-augite.jpg",
+    "sourceUrl": "https://terralens-kohl.vercel.app/image-credits",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Photo: Tommy · CC0",
+    "alt": "A stubby, dark augite crystal with a rough, reddish-brown coating, photographed against a black background.",
+    "caption": "An augite crystal, photographed by Tommy for Geolens. Augite grows as short, stubby prisms, and its two cleavages meet at nearly right angles.",
+    "kind": "photo"
   }
 ]

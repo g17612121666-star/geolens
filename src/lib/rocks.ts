@@ -230,6 +230,8 @@ export const MINERALS: Mineral[] = [
     uses: "Little used; a main mineral of basalt and gabbro",
     where: "The basalt of Hawaiʻi and the Columbia River lava plateau in Washington and Oregon",
     rockForming: true,
+    photo: "specimen-augite",
+    photoNote: "A stubby augite crystal with a reddish-brown coating.",
   },
   {
     id: "olivine",
