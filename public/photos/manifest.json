@@ -1,5 +1,5 @@
 {
-  "count": 1563,
+  "count": 1566,
   "items": [
     {
       "path": "/photos/verified/noatak-patterned-ground.jpg",
@@ -21422,6 +21422,20 @@
       "requiresReview": false
     },
     {
+      "path": "/photos/verified/specimen-graphite.jpg",
+      "used_on": "ROCKS_PAGE:graphite",
+      "content_hash": "fbc886e05531733af6a83c6fef82e16ce94a4c467e749cb2e3830bdfb252c174",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/17982122872/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0 · resized",
+      "alt": "A lump of graphite with a dark gray, metallic shine and many thin, flaky layers, on a pale gray background.",
+      "caption": "Graphite from Sri Lanka, on display at the Carnegie Museum of Natural History in Pittsburgh. Graphite is pure carbon in thin sheets that slide over each other, which is why it feels greasy and leaves a mark on paper.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 571945,
+      "requiresReview": false
+    },
+    {
       "path": "/photos/verified/specimen-pyrite.jpg",
       "used_on": "ROCKS_PAGE:pyrite",
       "content_hash": "d6db86316092f23d40b7266455079a081a61f81ab07f583f2230fc5f1bc78837",
@@ -21688,6 +21702,20 @@
       "requiresReview": false
     },
     {
+      "path": "/photos/verified/specimen-siltstone.jpg",
+      "used_on": "ROCKS_PAGE:siltstone",
+      "content_hash": "270c7d4fc813fea78ac7df319f2176c0ca62de506d7f1c271336891ca8d40338",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/16612206699/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0",
+      "alt": "A brown, rectangular block of siltstone with an even, fine-grained surface flecked with a few tiny shiny specks.",
+      "caption": "Siltstone. Its grains are coarser than mud but too small to see one by one, so the rock looks smooth yet feels faintly gritty.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 286426,
+      "requiresReview": false
+    },
+    {
       "path": "/photos/verified/mount-stephen-trilobite.jpg",
       "used_on": "ROCKS_PAGE:shale",
       "content_hash": "e792e45e47a12d5c79c6ccea8e15d1d20a414432f955458ef9f57a516ef4b9ae",
@@ -21797,6 +21825,20 @@
       "kind": "photo",
       "exists": true,
       "bytes": 557917,
+      "requiresReview": false
+    },
+    {
+      "path": "/photos/verified/specimen-slate.jpg",
+      "used_on": "ROCKS_PAGE:slate",
+      "content_hash": "ff17ecc0f1123162553fbe2aa888ab844b79bdfef9dd672fcdc1784e6f7df01d",
+      "sourceUrl": "https://www.flickr.com/photos/jsjgeology/16921409712/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "James St. John / Flickr · CC BY 2.0",
+      "alt": "A flat, dark gray piece of slate about 8 cm across, crossed by darker diagonal stripes.",
+      "caption": "Black slate, about 8 cm across. The darker stripes are the shale's original bedding. The rock now splits along a new direction, set by the squeezing, so the stripes cross the flat face.",
+      "kind": "photo",
+      "exists": true,
+      "bytes": 683384,
       "requiresReview": false
     },
     {
