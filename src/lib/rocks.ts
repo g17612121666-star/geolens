@@ -970,6 +970,8 @@ export const ROCKS: Rock[] = [
     textures: ["pieces"],
     colors: ["light", "medium", "dark"],
     tests: [],
+    photo: "specimen-breccia",
+    photoNote: "Angular chert pieces in a dark matrix, probably from southwestern Missouri.",
   },
   {
     id: "sandstone",
