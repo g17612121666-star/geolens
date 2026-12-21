@@ -6157,4 +6157,19 @@ export const ES: Record<string, string> = {
   "Show 3D model": "Mostrar modelo 3D",
   "Show panel": "Mostrar panel",
   "Why & check": "Por qué y comprueba",
+  "Browse all {count} labs": "Explorar los {count} laboratorios",
+  "Check questions are hidden in classroom mode so answers are not shown on the projector.":
+    "Las preguntas de comprobación se ocultan en el modo aula para no mostrar las respuestas en el proyector.",
+  "Classroom mode": "Modo aula",
+  "English & Español · No accounts or ads · Works offline":
+    "Inglés y español · Sin cuentas ni anuncios · Funciona sin conexión",
+  "Exit classroom mode": "Salir del modo aula",
+  "Identify common rocks and minerals": "Identifica rocas y minerales comunes",
+  "Jump into a lab:": "Ir directo a un laboratorio:",
+  "Live tools": "Herramientas en vivo",
+  "Next up": "A continuación",
+  "Progress: {done} of {total} labs checked":
+    "Progreso: {done} de {total} laboratorios comprobados",
+  Reference: "Referencia",
+  "Try a 3D lab now": "Probar un laboratorio 3D ahora",
 };

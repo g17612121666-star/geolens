@@ -16,12 +16,15 @@ import { SpeakButton } from "@/components/speak-button";
 import { HandInPanel } from "./hand-in-panel";
 import { useLang, useT } from "@/lib/i18n";
 import { useSpanishCaseIndex } from "@/lib/cases-es";
+import { LABS, useLabSummary } from "@/lib/labs/catalog";
+import { labThumbSrc } from "@/lib/lab-thumbs";
 
 const WHY_LABELS = ["Why it happens", "Try a comparison", "Reading the result"] as const;
 
 export function WhyPanel({ lab }: { lab: LabMeta }) {
   const tab = useLabControls((s) => s.panelTab);
   const setTab = useLabControls((s) => s.setPanelTab);
+  const projector = useLabControls((s) => s.layout === "projector");
   const exam = useLabControls((s) => s.examLanguage);
   const setExam = useLabControls((s) => s.setExam);
   const pairs = lab.misconceptions;
@@ -43,9 +46,9 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
           [
             ["why", "Why"],
             ["terms", "Terms"],
-            ["check", "Check"],
+            ...(!projector ? ([["check", "Check"]] as const) : []),
             ["teach", "Teach"],
-          ] as const satisfies readonly [PanelTab, string][]
+          ] as readonly [PanelTab, string][]
         ).map(([id, label]) => (
           <button
             key={id}
@@ -165,7 +168,16 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
             );
           })}
         </div>
-        {tab === "check" && <CheckList lab={lab} />}
+        {tab === "check" &&
+          (projector ? (
+            <p className="text-mist">
+              {t(
+                "Check questions are hidden in classroom mode so answers are not shown on the projector.",
+              )}
+            </p>
+          ) : (
+            <CheckList lab={lab} />
+          ))}
         {tab === "teach" && (
           <div className="space-y-3">
             {(figs[1] ?? figs[0]) && <Figure {...(figs[1] ?? figs[0])!} size="sm" />}
@@ -270,6 +282,14 @@ function CheckList({ lab }: { lab: LabMeta }) {
   const answered = qs.filter((_, i) => picked[i] !== undefined).length;
   const correct = qs.filter((q, i) => picked[i] === q.answer).length;
   const t = useT();
+  const summary = useLabSummary();
+  const nextLabs = (() => {
+    const siblings = LABS.filter((l) => l.realm === lab.realm);
+    const idx = siblings.findIndex((l) => l.slug === lab.slug);
+    if (siblings.length <= 1) return [];
+    const ordered = idx >= 0 ? [...siblings.slice(idx + 1), ...siblings.slice(0, idx)] : siblings;
+    return ordered.filter((l) => l.slug !== lab.slug).slice(0, 2).map(summary);
+  })();
   return (
     <div className="space-y-5">
       <p className="text-mist">
@@ -335,6 +355,36 @@ function CheckList({ lab }: { lab: LabMeta }) {
         );
       })}
       <HandInPanel lab={lab} />
+      {answered === qs.length && nextLabs.length > 0 && (
+        <div className="border-t border-white/10 pt-4">
+          <p className="section-label">{t("Next up")}</p>
+          <ul className="mt-2.5 space-y-2">
+            {nextLabs.map((next) => (
+              <li key={next.slug}>
+                <Link
+                  to="/lab/$slug"
+                  params={{ slug: next.slug }}
+                  className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/4 p-2 transition-colors hover:border-glacier/50 hover:bg-white/8"
+                >
+                  <img
+                    src={labThumbSrc(next.slug, 160)}
+                    width={56}
+                    height={42}
+                    alt=""
+                    className="h-[42px] w-14 shrink-0 rounded-md bg-[#f7f3eb] object-cover"
+                  />
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium text-chalk group-hover:text-glacier">
+                      {next.title}
+                    </span>
+                    <span className="block truncate text-xs text-mist">{next.hook}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

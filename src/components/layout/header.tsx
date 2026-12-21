@@ -9,7 +9,7 @@ import { usePreferences } from "@/lib/preferences";
 import { PreferencesMenu } from "@/components/preferences-menu";
 import { LogoMark } from "@/components/layout/logo-mark";
 
-type Section = "labs" | "cases" | "practice" | "atlas" | "teachers";
+type Section = "labs" | "cases" | "practice" | "tools" | "reference" | "teachers";
 
 /** Which top-level section a page belongs to, for the header's current-page mark. */
 function sectionOf(pathname: string, kind: unknown): Section | null {
@@ -18,8 +18,9 @@ function sectionOf(pathname: string, kind: unknown): Section | null {
   if (pathname.startsWith("/case/") || pathname.startsWith("/trips")) return "cases";
   if (pathname === "/explore") return kind === "cases" ? "cases" : "labs";
   if (/^\/(lab|realms|skills|topic)\//.test(pathname)) return "labs";
-  if (pathname.startsWith("/atlas") || pathname.startsWith("/tools") || pathname === "/glossary")
-    return "atlas";
+  if (pathname.startsWith("/tools")) return "tools";
+  if (pathname.startsWith("/atlas") || pathname === "/rocks" || pathname === "/glossary")
+    return "reference";
   return null;
 }
 
@@ -132,29 +133,40 @@ export function Header({ variant = "default" }: { variant?: "default" | "lab" })
                 </MenuItem>
               </DropMenu>
               <NavLink to="/practice">Practice</NavLink>
-              <NavLink to="/rocks">Rocks</NavLink>
               <DropMenu
-                label="Atlas"
-                id="atlas"
+                label="Live tools"
+                id="tools"
                 menu={menu}
                 setMenu={setMenu}
-                current={current === "atlas"}
+                current={current === "tools"}
+                width="w-80"
+              >
+                <MenuItem to="/tools/map" hint="Explore the geography of a place">
+                  World map studio
+                </MenuItem>
+                <MenuItem to="/tools/earthquakes" hint="Recent earthquakes and plate boundaries">
+                  Live earthquakes
+                </MenuItem>
+                <MenuItem to="/tools/live-weather" hint="Compare weather in two places">
+                  Live weather
+                </MenuItem>
+                <MenuItem to="/tools/earth-motion" hint="The Sun’s height for a place and date">
+                  Earth-motion calculator
+                </MenuItem>
+              </DropMenu>
+              <DropMenu
+                label="Reference"
+                id="reference"
+                menu={menu}
+                setMenu={setMenu}
+                current={current === "reference"}
                 width="w-80"
               >
                 <MenuItem to="/atlas" hint="Places, regions and their landscapes">
                   Atlas
                 </MenuItem>
-                <MenuItem to="/tools/map" hint="Explore the geography of a place">
-                  World map studio
-                </MenuItem>
-                <MenuItem to="/tools/live-weather" hint="Compare weather in two places">
-                  Live weather
-                </MenuItem>
-                <MenuItem to="/tools/earthquakes" hint="Recent earthquakes and plate boundaries">
-                  Live earthquakes
-                </MenuItem>
-                <MenuItem to="/tools/earth-motion" hint="The Sun’s height for a place and date">
-                  Earth-motion calculator
+                <MenuItem to="/rocks" hint="Identify common rocks and minerals">
+                  Rocks and minerals
                 </MenuItem>
                 <MenuItem to="/glossary" hint="Key terms with plain definitions">
                   Glossary
@@ -242,15 +254,15 @@ export function Header({ variant = "default" }: { variant?: "default" | "lab" })
             <MobileGroup title="Practice">
               <MobileLink to="/practice">Practice</MobileLink>
             </MobileGroup>
-            <MobileGroup title="Rocks and minerals">
-              <MobileLink to="/rocks">Rocks and minerals</MobileLink>
-            </MobileGroup>
-            <MobileGroup title="Atlas">
-              <MobileLink to="/atlas">Atlas</MobileLink>
+            <MobileGroup title="Live tools">
               <MobileLink to="/tools/map">World map studio</MobileLink>
-              <MobileLink to="/tools/live-weather">Live weather</MobileLink>
               <MobileLink to="/tools/earthquakes">Live earthquakes</MobileLink>
+              <MobileLink to="/tools/live-weather">Live weather</MobileLink>
               <MobileLink to="/tools/earth-motion">Earth-motion calculator</MobileLink>
+            </MobileGroup>
+            <MobileGroup title="Reference">
+              <MobileLink to="/atlas">Atlas</MobileLink>
+              <MobileLink to="/rocks">Rocks and minerals</MobileLink>
               <MobileLink to="/glossary">Glossary</MobileLink>
             </MobileGroup>
             <MobileGroup title="Teachers">
@@ -337,6 +349,7 @@ function MenuItem({
     | "/explore"
     | "/trips"
     | "/atlas"
+    | "/rocks"
     | "/tools/map"
     | "/tools/live-weather"
     | "/tools/earthquakes"

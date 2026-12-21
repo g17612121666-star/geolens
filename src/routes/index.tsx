@@ -35,6 +35,8 @@ export const Route = createFileRoute("/")({
 
 /** Case studies on the home page, US places first; the first is shown large. */
 const FEATURED = ["san-andreas", "mount-st-helens-1980", "katrina-sandy", "dust-bowl"];
+/** Quick-jump labs shown right beneath the hero globe for instant 1-click exploration. */
+const QUICK_LABS = ["plate-boundaries", "tropical-cyclone", "seasons", "earthquakes"] as const;
 const link =
   "text-glacier underline decoration-glacier/40 underline-offset-4 hover:decoration-glacier";
 /** One card style for every picture card on the page. */
@@ -43,6 +45,11 @@ const card = "zoom-card group overflow-hidden rounded-[18px] border border-white
 function Home() {
   const { example } = Route.useLoaderData();
   const t = useT();
+  const summary = useLabSummary();
+  const quickLabs = QUICK_LABS.flatMap((slug) => {
+    const lab = LAB_BY_SLUG[slug];
+    return lab ? [summary(lab)] : [];
+  });
   useEffect(watchInkTop, []);
   return (
     <main id="main">
@@ -58,23 +65,46 @@ function Home() {
                 { count: LABS.length },
               )}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link
-                to="/explore"
+                to="/lab/$slug"
+                params={{ slug: "plate-boundaries" }}
                 className="inline-flex min-h-12 items-center rounded-full bg-glacier px-7 font-medium text-void hover:bg-glacier/90"
               >
-                {t("Browse the labs")}
+                {t("Try a 3D lab now")}
+              </Link>
+              <Link
+                to="/explore"
+                className="inline-flex min-h-12 items-center rounded-full border border-white/20 px-6 font-medium text-chalk hover:border-glacier/60 hover:bg-white/6"
+              >
+                {t("Browse all {count} labs", { count: LABS.length })}
               </Link>
               <Link to="/teachers/courses" className={`min-h-11 py-2.5 font-medium ${link}`}>
                 {t("Courses for teachers")}
               </Link>
             </div>
+            <p className="mt-5 text-sm text-mist">
+              {t("English & Español · No accounts or ads · Works offline")}
+            </p>
           </div>
           <figure className="mx-auto w-full max-w-[24rem] md:max-w-[35rem]">
             <HomeHero />
             <figcaption className="mt-1 text-center text-sm text-mist">
               {t("Drag to turn the globe. The clouds are illustrative, not today’s weather.")}
             </figcaption>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs text-mist">{t("Jump into a lab:")}</span>
+              {quickLabs.map((lab) => (
+                <Link
+                  key={lab.slug}
+                  to="/lab/$slug"
+                  params={{ slug: lab.slug }}
+                  className="rounded-full border border-white/15 bg-white/6 px-3 py-1 text-xs text-chalk transition-colors hover:border-glacier/60 hover:bg-white/12"
+                >
+                  {lab.title}
+                </Link>
+              ))}
+            </div>
           </figure>
         </div>
       </section>

@@ -20,7 +20,14 @@ import { usePreferences } from "@/lib/preferences";
 import { hasSpanish, inSpanish, useSpanishLab } from "@/lib/labs/spanish";
 import { LabContext } from "./lab-context";
 import { EmbedButton } from "./embed-button";
-import { ChevronDown, ChevronUp, ExternalLink, PanelRightClose, PanelRightOpen } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  PanelRightClose,
+  PanelRightOpen,
+  Projector,
+} from "lucide-react";
 
 const KEYS: { key: string; does: string }[] = [
   { key: "Space", does: "Play / pause" },
@@ -411,24 +418,35 @@ function LabPlayerView({
             )}
           </div>
           {!compact && (
-            <button
-              type="button"
-              aria-pressed={!panelOpen}
-              onClick={() => setPanelOpen(!panelOpen)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-basalt/90 px-3 text-mist hover:border-glacier hover:text-chalk"
-            >
-              {panelOpen ? (
-                <>
-                  <PanelRightClose aria-hidden className="size-4" />
-                  {t("Hide panel")}
-                </>
-              ) : (
-                <>
-                  <PanelRightOpen aria-hidden className="size-4" />
-                  {t("Show panel")}
-                </>
-              )}
-            </button>
+            <>
+              <button
+                type="button"
+                aria-pressed={!panelOpen}
+                onClick={() => setPanelOpen(!panelOpen)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-basalt/90 px-3 text-mist hover:border-glacier hover:text-chalk"
+              >
+                {panelOpen ? (
+                  <>
+                    <PanelRightClose aria-hidden className="size-4" />
+                    {t("Hide panel")}
+                  </>
+                ) : (
+                  <>
+                    <PanelRightOpen aria-hidden className="size-4" />
+                    {t("Show panel")}
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLayout("projector")}
+                title={t("Projector view on or off")}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-basalt/90 px-3 text-mist hover:border-glacier hover:text-chalk"
+              >
+                <Projector aria-hidden className="size-4" />
+                {t("Classroom mode")}
+              </button>
+            </>
           )}
         </div>
       )}
@@ -627,20 +645,28 @@ function LabPlayerView({
         <div className="pointer-events-auto absolute right-4 top-16 z-20 flex gap-2 md:right-6">
           <button
             type="button"
-            className="h-11 rounded-full border border-white/10 bg-basalt/80 px-4 text-sm text-chalk"
+            className="h-11 rounded-full border border-white/10 bg-basalt/80 px-4 text-sm text-chalk hover:border-glacier"
             onClick={() => setDrawer(drawer === "steps" ? null : "steps")}
           >
             {t("Steps")}
           </button>
           <button
             type="button"
-            className="h-11 rounded-full border border-white/10 bg-basalt/80 px-4 text-sm text-chalk"
+            className="h-11 rounded-full border border-white/10 bg-basalt/80 px-4 text-sm text-chalk hover:border-glacier"
             onClick={() => {
               setPanelTab("why");
               setDrawer(drawer === "why" ? null : "why");
             }}
           >
             {t("Why")}
+          </button>
+          <button
+            type="button"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full border border-glacier/40 bg-basalt/90 px-4 text-sm text-glacier hover:bg-glacier/15"
+            onClick={() => setLayout("hud")}
+          >
+            <Projector aria-hidden className="size-4" />
+            {t("Exit classroom mode")}
           </button>
         </div>
       )}

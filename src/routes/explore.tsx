@@ -296,16 +296,40 @@ function Explore() {
           </select>
         )}
       </div>
-      <p role="status" className="my-6 text-sm text-mist">
-        {kind === "labs"
-          ? list.length === 1
-            ? t("{count} lab", { count: 1 })
-            : t("{count} labs", { count: list.length })
-          : cases.length === 1
-            ? t("{count} case study", { count: 1 })
-            : t("{count} case studies", { count: cases.length })}
-        {query ? t(" matching “{query}”", { query }) : ""}
-      </p>
+      <div className="my-6 flex flex-wrap items-center justify-between gap-4">
+        <p role="status" className="text-sm text-mist">
+          {kind === "labs"
+            ? list.length === 1
+              ? t("{count} lab", { count: 1 })
+              : t("{count} labs", { count: list.length })
+            : cases.length === 1
+              ? t("{count} case study", { count: 1 })
+              : t("{count} case studies", { count: cases.length })}
+          {query ? t(" matching “{query}”", { query }) : ""}
+        </p>
+        {kind === "labs" &&
+          list.length > 0 &&
+          (() => {
+            const done = list.filter((l) => Boolean(scores[l.slug])).length;
+            if (done === 0) return null;
+            return (
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-mist">
+                  {t("Progress: {done} of {total} labs checked", { done, total: list.length })}
+                </span>
+                <div
+                  className="h-2 w-28 overflow-hidden rounded-full bg-white/10"
+                  aria-hidden="true"
+                >
+                  <div
+                    className="h-full rounded-full bg-glacier transition-all"
+                    style={{ width: `${Math.round((done / list.length) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })()}
+      </div>
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {kind === "labs"
           ? list.map(summary).map((lab, i) => (
