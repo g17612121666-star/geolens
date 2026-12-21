@@ -31,6 +31,8 @@ const SOURCES = [
 const CARDS = "virtual:photo-cards";
 const CASES = "virtual:case-index";
 const CASES_ES = "virtual:case-index-es";
+const CREDITS = "virtual:image-credits";
+const MANIFEST = at("public/photos/manifest.json");
 const SPANISH_CASES = at("src/lib/es/cases/");
 
 /**
@@ -112,12 +114,30 @@ export function caseIndexSpanish() {
   );
 }
 
+/** Deduplicated, slim image credit rows for the /image-credits page. */
+export function imageCredits() {
+  const { items = [] } = JSON.parse(readFileSync(MANIFEST, "utf8"));
+  const seen = new Map();
+  for (const item of items) {
+    if (!item?.path || seen.has(item.path)) continue;
+    seen.set(item.path, {
+      path: item.path,
+      alt: item.alt ?? "",
+      credit: item.credit ?? "",
+      used_on: item.used_on ?? "",
+      ...(item.sourceUrl ? { sourceUrl: item.sourceUrl } : {}),
+      ...(item.licenseUrl ? { licenseUrl: item.licenseUrl } : {}),
+    });
+  }
+  return [...seen.values()];
+}
+
 export function cardData() {
   return {
     name: "geolens-card-data",
     enforce: "pre",
     resolveId(id) {
-      if (id === CARDS || id === CASES || id === CASES_ES) return `\0${id}`;
+      if (id === CARDS || id === CASES || id === CASES_ES || id === CREDITS) return `\0${id}`;
     },
     load(id) {
       if (id.split("?")[0] === REGISTER && !/[?&](raw|url)\b/.test(id)) {
@@ -136,6 +156,10 @@ export function cardData() {
             if (f.endsWith(".json")) this.addWatchFile(SPANISH_CASES + f);
         return `export default ${JSON.stringify(caseIndexSpanish())};`;
       }
+      if (id === `\0${CREDITS}`) {
+        this.addWatchFile(MANIFEST);
+        return `export const IMAGE_CREDITS = ${JSON.stringify(imageCredits())};`;
+      }
       if (id === `\0${CASES}`) {
         this.addWatchFile(at("src/lib/cases.ts"));
         return Object.entries(caseIndex())
@@ -145,10 +169,10 @@ export function cardData() {
       return null;
     },
     hotUpdate({ file, modules }) {
-      if (!SOURCES.includes(file) && !file.startsWith(SPANISH_CASES)) return;
+      if (!SOURCES.includes(file) && !file.startsWith(SPANISH_CASES) && file !== MANIFEST) return;
       const graph = this.environment.moduleGraph,
         derived = [...modules];
-      for (const id of [`\0${CARDS}`, `\0${CASES}`, `\0${CASES_ES}`]) {
+      for (const id of [`\0${CARDS}`, `\0${CASES}`, `\0${CASES_ES}`, `\0${CREDITS}`]) {
         const mod = graph.getModuleById(id);
         if (mod) {
           graph.invalidateModule(mod);

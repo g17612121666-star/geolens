@@ -104,7 +104,7 @@ export function learningResourceJsonLd(opts: {
     url: opts.url,
     image: absUrl(opts.image ?? DEFAULT_PREVIEW.src),
     isAccessibleForFree: true,
-    inLanguage: "en",
+    inLanguage: ["en", "es"],
     learningResourceType: "Interactive resource",
     educationalLevel: opts.educationalLevel ?? [],
     about: opts.about ?? "Earth science",
@@ -137,7 +137,7 @@ export function headFor(opts: {
   imageAlt?: string;
 }): {
   meta: HeadMeta[];
-  links: { rel: string; href: string }[];
+  links: { rel: string; href: string; hrefLang?: string }[];
 } {
   const title = pageTitle(opts.title);
   const own = Boolean(opts.image),
@@ -151,6 +151,7 @@ export function headFor(opts: {
       robotsMeta(),
       { property: "og:site_name", content: "Geolens" },
       { property: "og:locale", content: "en_US" },
+      { property: "og:locale:alternate", content: "es_419" },
       { property: "og:title", content: title },
       { property: "og:description", content: opts.description },
       { property: "og:url", content: url },
@@ -169,6 +170,12 @@ export function headFor(opts: {
       { name: "twitter:image", content: image },
       ...(alt ? [{ name: "twitter:image:alt", content: alt }] : []),
     ],
-    links: [canonicalLink(opts.path), { rel: "image_src", href: image }],
+    links: [
+      canonicalLink(opts.path),
+      { rel: "alternate", hrefLang: "en", href: url },
+      { rel: "alternate", hrefLang: "es", href: `${url}${url.includes("?") ? "&" : "?"}lang=es` },
+      { rel: "alternate", hrefLang: "x-default", href: url },
+      { rel: "image_src", href: image },
+    ],
   };
 }

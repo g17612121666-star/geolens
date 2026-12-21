@@ -6200,4 +6200,5 @@ export const ES: Record<string, string> = {
   "That file does not look like a Geolens progress backup.":
     "Ese archivo no parece un respaldo de progreso de Geolens.",
   "of {total} labs checked": "de {total} laboratorios comprobados",
+  "Show more ({remaining} left)": "Mostrar más (quedan {remaining})",
 };

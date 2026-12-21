@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { headFor } from "@/lib/seo";
-import manifest from "../../public/photos/manifest.json";
+import { IMAGE_CREDITS as images } from "virtual:image-credits";
 import { useLang, useT } from "@/lib/i18n";
 export const Route = createFileRoute("/image-credits")({
   component: ImageCredits,
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/image-credits")({
       path: "/image-credits",
     }),
 });
-const images = Array.from(new Map(manifest.items.map((item) => [item.path, item])).values());
+const PAGE_SIZE = 50;
 
 // The attribution the Terrain Tiles dataset asks for (tilezen/joerd, docs/attribution.md).
 const ELEVATION_SOURCES = [
@@ -32,6 +32,7 @@ function ImageCredits() {
   const t = useT();
   const lang = useLang();
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const filtered = useMemo(
     () =>
       images.filter((i) =>
@@ -39,6 +40,7 @@ function ImageCredits() {
       ),
     [query],
   );
+  const visible = query.trim() ? filtered : filtered.slice(0, limit);
   return (
     <main id="main" className="mx-auto max-w-[1280px] px-5 pb-16 pt-24">
       <h1 className="font-display text-5xl">{t("Image credits")}</h1>
@@ -71,7 +73,7 @@ function ImageCredits() {
       </p>
       {/* Credits and descriptions are kept as recorded, in English. */}
       <div className="divide-y divide-white/15" lang="en">
-        {filtered.map((i) => (
+        {visible.map((i) => (
           <article key={i.path} className="py-5">
             <h2 className="font-medium">{i.alt}</h2>
             <p className="mt-2 text-sm leading-6 text-mist">{i.credit}</p>
@@ -93,6 +95,17 @@ function ImageCredits() {
           </article>
         ))}
       </div>
+      {visible.length < filtered.length && (
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setLimit((n) => n + PAGE_SIZE)}
+            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-basalt px-5 text-sm font-medium text-chalk hover:border-glacier"
+          >
+            {t("Show more ({remaining} left)", { remaining: filtered.length - visible.length })}
+          </button>
+        </div>
+      )}
       <section
         id="elevation"
         className="mt-12 max-w-3xl scroll-mt-24 border-t border-white/15 pt-8"

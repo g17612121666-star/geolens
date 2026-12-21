@@ -42,8 +42,8 @@ export function LunarSurface({
   shadow?: { x0: number; x1: number; u0: number; u1: number; p0: number; p1: number };
 }) {
   const [map, height] = useTexture([
-    "/textures/planets/moon-lroc-4k.jpg",
-    "/textures/planets/moon-lola-height.png",
+    "/textures/planets/moon-lroc-4k.webp",
+    "/textures/planets/moon-lola-height.webp",
   ]);
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 16;

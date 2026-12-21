@@ -41,8 +41,9 @@ export function Footer() {
             </Link>
             <Link to="/trips">{t("Field trips")}</Link>
             <Link to="/practice">{t("Practice")}</Link>
-            <Link to="/glossary">{t("Glossary")}</Link>
+            <Link to="/atlas">{t("Atlas")}</Link>
             <Link to="/rocks">{t("Rocks and minerals")}</Link>
+            <Link to="/glossary">{t("Glossary")}</Link>
           </div>
         </nav>
         <nav aria-label={t("For teachers")}>
@@ -54,13 +55,12 @@ export function Footer() {
             <Link to="/teachers/check">{t("Check a hand-in code")}</Link>
           </div>
         </nav>
-        <nav aria-label={t("Atlas and tools")}>
-          <p className={heading}>{t("Atlas")}</p>
+        <nav aria-label={t("Live tools")}>
+          <p className={heading}>{t("Live tools")}</p>
           <div className="flex flex-col gap-2 text-sm">
-            <Link to="/atlas">{t("Atlas")}</Link>
             <Link to="/tools/map">{t("World map")}</Link>
-            <Link to="/tools/live-weather">{t("Live weather")}</Link>
             <Link to="/tools/earthquakes">{t("Live earthquakes")}</Link>
+            <Link to="/tools/live-weather">{t("Live weather")}</Link>
             <Link to="/tools/earth-motion">{t("Earth motion")}</Link>
           </div>
         </nav>

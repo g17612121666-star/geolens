@@ -150,7 +150,7 @@ function BodySurface({
 }) {
   if (index === 2) return <EarthMesh radius={radius} sunDirection={sun} />;
   if (index === 0)
-    return <MappedBody url="/textures/planets/mercury-enhanced.jpg" radius={radius} />;
+    return <MappedBody url="/textures/planets/mercury-enhanced.webp" radius={radius} />;
   if (index === 3 || index === 5)
     return <NasaBody name={index === 3 ? "mars" : "saturn"} radius={radius} />;
   if (index === 4)

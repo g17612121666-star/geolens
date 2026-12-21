@@ -1,13 +1,14 @@
 {
   "name": "Geolens",
+  "description": "Free interactive 3D labs for geography and Earth science students and teachers.",
   "lang": "en-US",
   "short_name": "Geolens",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#07090C",
-  "theme_color": "#07090C",
+  "background_color": "#080b0d",
+  "theme_color": "#080b0d",
   "icons": [
     {
       "src": "/icons/geolens-180.png",

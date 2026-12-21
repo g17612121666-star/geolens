@@ -130,8 +130,9 @@
       box-shadow: none !important;
       text-shadow: none !important;
     }
-    [data-teacher-note] li, [data-teacher-note] figure {
+    [data-teacher-note] li, [data-teacher-note] figure, [data-worksheet] figure, [data-worksheet] svg, [data-teacher-note] svg {
       break-inside: avoid;
+      max-width: 100%;
     }
     [data-teacher-note] h2, [data-teacher-note] h3 {
       break-after: avoid;
@@ -240,7 +241,8 @@ footer.ink-band a:hover {color:#62e2c9;}
 .orbit-view:focus-visible {outline:3px solid var(--color-glacier);outline-offset:-3px;}
 
 /* A selected toggle's teal text on a teal tint needs a deeper teal in daylight for 4.5:1 contrast. */
-:root[data-theme="light"] .bg-glacier\/15.text-glacier {color:#055a4c;}
+:root[data-theme="light"] .bg-glacier\/15.text-glacier,
+:root[data-theme="light"] .bg-glacier\/12.text-glacier {color:#055a4c;}
 
 /* Cards stay put on hover: the border picks up the accent and a picture eases in a little. */
 .zoom-card {transition: border-color 180ms;}

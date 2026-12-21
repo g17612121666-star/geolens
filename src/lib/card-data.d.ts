@@ -18,3 +18,15 @@ declare module "virtual:case-index" {
   export const CASE_SUMMARIES_BY_REGION: CaseSummary[];
   export const REGIONS: CaseStudy["region"][];
 }
+
+declare module "virtual:image-credits" {
+  export type ImageCredit = {
+    path: string;
+    alt: string;
+    credit: string;
+    used_on: string;
+    sourceUrl?: string;
+    licenseUrl?: string;
+  };
+  export const IMAGE_CREDITS: ImageCredit[];
+}
