@@ -1,6 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2, Flame, MapPinned, Mountain, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Flame,
+  FlaskConical,
+  MapPinned,
+  Mountain,
+  Sparkles,
+} from "lucide-react";
+import { LABS } from "@/lib/labs/catalog";
+import { useQuizScores } from "@/lib/quiz-progress";
 import { level, placeOfTheDay, readDaily, streak } from "@/lib/daily";
 import { useToday } from "@/lib/use-today";
 import { tripCard } from "@/lib/photo-cards";
@@ -21,11 +31,15 @@ export const Route = createFileRoute("/practice/")({
     }),
 });
 
+const ANSWER_KEYS = Object.fromEntries(LABS.map((l) => [l.slug, l.answers]));
+
 function PracticeHub() {
   const t = useT();
   const pt = usePhotoText();
   const local = useLocalTrips();
   const day = useToday();
+  const scores = useQuizScores(ANSWER_KEYS);
+  const labsChecked = Object.keys(scores).length;
   const [state, setState] = useState({
     xp: 0,
     streak: 0,
@@ -55,7 +69,7 @@ function PracticeHub() {
       </div>
       <section
         aria-label={t("Your progress")}
-        className="mt-8 grid gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:grid-cols-[1fr_auto_auto]"
+        className="mt-8 grid gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:grid-cols-[1fr_auto_auto_auto]"
       >
         <div>
           <p className="text-sm text-mist">{t("Level {n}", { n: lv.number })}</p>
@@ -84,6 +98,11 @@ function PracticeHub() {
           icon={CheckCircle2}
           value={(state.quiz != null ? 1 : 0) + (state.where != null ? 1 : 0)}
           label={t("of 2 done today")}
+        />
+        <Stat
+          icon={FlaskConical}
+          value={labsChecked}
+          label={t("of {total} labs checked", { total: LABS.length })}
         />
       </section>
       <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

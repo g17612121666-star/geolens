@@ -6172,4 +6172,32 @@ export const ES: Record<string, string> = {
     "Progreso: {done} de {total} laboratorios comprobados",
   Reference: "Referencia",
   "Try a 3D lab now": "Probar un laboratorio 3D ahora",
+  "Back up or move your progress": "Respalda o mueve tu progreso",
+  "Copy result": "Copiar resultado",
+  "Decode a student’s Guided lab answers in your browser.":
+    "Decodifica en tu navegador las respuestas del modo guiado de un estudiante.",
+  "Export progress": "Exportar progreso",
+  "Find every lab mapped to a curriculum code.":
+    "Encuentra cada laboratorio asociado a un código curricular.",
+  "Highlighted cells changed from the previous trial.":
+    "Las celdas resaltadas cambiaron respecto a la prueba anterior.",
+  "Import progress": "Importar progreso",
+  "Labs arranged by NGSS, AP and GCSE units.":
+    "Laboratorios organizados por unidades de NGSS, AP y GCSE.",
+  "Lesson notes, printable worksheets, LMS embeds and Guided links for every lab. Everything works without accounts.":
+    "Notas de clase, hojas imprimibles, inserciones para LMS y enlaces guiados para cada laboratorio. Todo funciona sin cuentas.",
+  "Next step": "Siguiente paso",
+  "Open check quiz": "Abrir cuestionario",
+  "Progress file downloaded.": "Archivo de progreso descargado.",
+  "Progress imported on this device.": "Progreso importado en este dispositivo.",
+  "Quick presets": "Ajustes rápidos",
+  "Result copied": "Resultado copiado",
+  Save: "Guardar",
+  Saved: "Guardado",
+  "Saved ({count})": "Guardados ({count})",
+  "Switching to another computer or browser? Download your saved labs, quiz scores, daily streak and lab work as a file, then import it on the new device. Everything stays local.":
+    "¿Cambias a otra computadora o navegador? Descarga tus laboratorios guardados, puntajes, racha diaria y trabajo como archivo, e impórtalo en el nuevo dispositivo. Todo queda local.",
+  "That file does not look like a Geolens progress backup.":
+    "Ese archivo no parece un respaldo de progreso de Geolens.",
+  "of {total} labs checked": "de {total} laboratorios comprobados",
 };

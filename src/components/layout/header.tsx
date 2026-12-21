@@ -287,12 +287,34 @@ function SiteSearch({ className }: { className?: string }) {
   const id = useId();
   const t = useT();
   const navigate = useNavigate();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) {
+        const el = inputRef.current;
+        if (!el || el.offsetParent === null) return;
+        e.preventDefault();
+        el.focus();
+        el.select();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const words = q.trim();
     void navigate({ to: "/search", search: words ? { q: words } : {} });
     setQ("");
+    inputRef.current?.blur();
   };
   return (
     <form role="search" action="/search" onSubmit={submit} className={cn("relative", className)}>
@@ -304,14 +326,21 @@ function SiteSearch({ className }: { className?: string }) {
         aria-hidden="true"
       />
       <input
+        ref={inputRef}
         id={id}
         name="q"
         type="search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder={t("Search labs, places, terms")}
-        className="h-10 w-full rounded-full border border-white/15 bg-basalt pl-9 pr-4 text-sm text-chalk placeholder:text-mist"
+        className="h-10 w-full rounded-full border border-white/15 bg-basalt pl-9 pr-9 text-sm text-chalk placeholder:text-mist"
       />
+      <kbd
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-white/15 px-1.5 py-0.5 font-mono text-[11px] leading-none text-mist lg:inline"
+      >
+        /
+      </kbd>
     </form>
   );
 }

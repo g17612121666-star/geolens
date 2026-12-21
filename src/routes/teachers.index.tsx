@@ -121,35 +121,44 @@ function TeachersIndex() {
       <h1 className="max-w-3xl font-display text-4xl text-chalk md:text-5xl">
         {t("Teacher notes")}
       </h1>
-      <p className="mt-5 max-w-3xl text-lg leading-7 text-mist">
+      <p className="mt-4 max-w-3xl text-lg leading-7 text-mist">
         {t(
-          "Lesson notes for every lab: how to run it, discussion prompts, common misconceptions and answers, each with a printable worksheet and a Guided link for students. Everything works without an account.",
+          "Lesson notes, printable worksheets, LMS embeds and Guided links for every lab. Everything works without accounts.",
         )}
       </p>
-      <div className="mt-5 flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-white/10 p-4 text-sm text-mist">
-        <span>
-          {t(
-            "Collect work without accounts: every lab ends with a hand-in code, and a Guided link turns a lab into a 15-minute predict, explore and explain activity.",
-          )}
-        </span>
-        <Link to="/teachers/check" className="text-ice hover:underline">
-          {t("Check hand-in codes")}
+      <div className="mt-6 grid gap-3 md:grid-cols-3">
+        <Link
+          to="/teachers/courses"
+          className="group rounded-2xl border border-white/10 bg-basalt p-4 transition-colors hover:border-glacier/50"
+        >
+          <p className="font-display text-xl text-chalk group-hover:text-glacier">{t("Courses")}</p>
+          <p className="mt-1 text-sm text-mist">
+            {t("Labs arranged by NGSS, AP and GCSE units.")}
+          </p>
+        </Link>
+        <Link
+          to="/teachers/standards"
+          className="group rounded-2xl border border-white/10 bg-basalt p-4 transition-colors hover:border-glacier/50"
+        >
+          <p className="font-display text-xl text-chalk group-hover:text-glacier">
+            {t("Standards")}
+          </p>
+          <p className="mt-1 text-sm text-mist">
+            {t("Find every lab mapped to a curriculum code.")}
+          </p>
+        </Link>
+        <Link
+          to="/teachers/check"
+          className="group rounded-2xl border border-white/10 bg-basalt p-4 transition-colors hover:border-glacier/50"
+        >
+          <p className="font-display text-xl text-chalk group-hover:text-glacier">
+            {t("Check hand-in codes")}
+          </p>
+          <p className="mt-1 text-sm text-mist">
+            {t("Decode a student’s Guided lab answers in your browser.")}
+          </p>
         </Link>
       </div>
-      <p className="mt-4 max-w-3xl text-mist">
-        {t("Planning a unit? ")}
-        <Link to="/teachers/courses" className="text-ice underline underline-offset-4">
-          {t("Courses")}
-        </Link>
-        {t(
-          " arranges the labs by NGSS middle and high school, AP Environmental Science, AP Human Geography, and England from KS3 to A level.",
-        )}
-      </p>
-      <p className="mt-3 max-w-3xl text-mist">
-        {t(
-          "Using Canvas, Schoology or Google Sites? Every lab can sit inside a course page: open its teacher notes and choose Embed in a course page.",
-        )}
-      </p>
       <ol
         className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4"
         aria-label={t("A lesson in four stages")}

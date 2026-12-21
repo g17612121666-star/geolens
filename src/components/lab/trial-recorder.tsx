@@ -192,7 +192,14 @@ function TrialTable({ onClose }: { onClose: () => void }) {
           <X aria-hidden className="size-4" />
         </button>
       </div>
-      <p className="mt-2 text-sm text-mist">{lab.title}</p>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm text-mist">
+        <p>{lab.title}</p>
+        {trials.length > 1 && (
+          <p className="text-xs text-glacier">
+            {t("Highlighted cells changed from the previous trial.")}
+          </p>
+        )}
+      </div>
       <div className="mt-3 max-h-[60vh] overflow-auto rounded-lg border border-white/10">
         <table className="w-full border-collapse text-left text-xs leading-5">
           <thead className="sticky top-0 bg-basalt text-mist">
@@ -215,26 +222,30 @@ function TrialTable({ onClose }: { onClose: () => void }) {
             </tr>
           </thead>
           <tbody>
-            {rows.slice(1).map((row, i) => (
-              <tr key={trials[i].at} className="border-t border-white/10 align-top">
-                {row.map((cell, j) =>
-                  j === 0 ? (
-                    <th key={j} scope="row" className="px-2 py-1.5 font-medium tabular-nums">
-                      {cell}
-                    </th>
-                  ) : (
-                    <td
-                      key={j}
-                      className={cn(
-                        "px-2 py-1.5 text-chalk/90",
-                        j < row.length - 1 && "whitespace-nowrap tabular-nums",
-                      )}
-                    >
-                      {cell}
-                    </td>
-                  ),
-                )}
-                <td className="px-1 py-1">
+            {rows.slice(1).map((row, i) => {
+              const prev = i > 0 ? rows[i] : null;
+              return (
+                <tr key={trials[i].at} className="border-t border-white/10 align-top">
+                  {row.map((cell, j) => {
+                    const changed = Boolean(prev && j > 0 && cell !== prev[j]);
+                    return j === 0 ? (
+                      <th key={j} scope="row" className="px-2 py-1.5 font-medium tabular-nums">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td
+                        key={j}
+                        className={cn(
+                          "px-2 py-1.5",
+                          changed ? "bg-glacier/12 font-medium text-glacier" : "text-chalk/90",
+                          j < row.length - 1 && "whitespace-nowrap tabular-nums",
+                        )}
+                      >
+                        {cell}
+                      </td>
+                    );
+                  })}
+                  <td className="px-1 py-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -247,9 +258,10 @@ function TrialTable({ onClose }: { onClose: () => void }) {
                   >
                     <X aria-hidden className="size-3.5" />
                   </button>
-                </td>
-              </tr>
-            ))}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

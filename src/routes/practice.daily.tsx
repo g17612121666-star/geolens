@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, FlaskConical } from "lucide-react";
+import { ArrowRight, Check, Copy, FlaskConical } from "lucide-react";
 import { readDaily, recordDaily } from "@/lib/daily";
 import { dailyQuestions } from "@/lib/daily-quiz";
 import { useToday } from "@/lib/use-today";
@@ -55,6 +55,7 @@ function DailyFive() {
   const [i, setI] = useState(0);
   const [picks, setPicks] = useState<number[]>([]);
   const [earlier, setEarlier] = useState<number | undefined>();
+  const [copied, setCopied] = useState(false);
   useEffect(() => setEarlier(readDaily().days[day]?.quiz), [day]);
   const done = i >= qs.length,
     q = qs[Math.min(i, qs.length - 1)],
@@ -125,13 +126,41 @@ function DailyFive() {
               </li>
             ))}
           </ul>
-          <Link
-            to="/practice/where"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-glacier px-4 font-semibold text-basalt"
-          >
-            {t("Next: Where on Earth?")}
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                const boxes = qs.map((x, k) => (picks[k] === x.answer ? "🟩" : "🟥")).join("");
+                const text = `Geolens Daily 5 (${day}) · ${score}/5\n${boxes}`;
+                if (navigator.clipboard) {
+                  void navigator.clipboard.writeText(text).then(() => {
+                    setCopied(true);
+                    window.setTimeout(() => setCopied(false), 2500);
+                  });
+                }
+              }}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-basalt px-4 text-sm font-medium text-chalk hover:border-glacier"
+            >
+              {copied ? (
+                <>
+                  <Check className="size-4 text-glacier" aria-hidden="true" />
+                  {t("Result copied")}
+                </>
+              ) : (
+                <>
+                  <Copy className="size-4 text-mist" aria-hidden="true" />
+                  {t("Copy result")}
+                </>
+              )}
+            </button>
+            <Link
+              to="/practice/where"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-glacier px-4 font-semibold text-basalt"
+            >
+              {t("Next: Where on Earth?")}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </section>
       ) : (
         <section className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-6">

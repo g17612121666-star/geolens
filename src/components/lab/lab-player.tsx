@@ -21,6 +21,7 @@ import { hasSpanish, inSpanish, useSpanishLab } from "@/lib/labs/spanish";
 import { LabContext } from "./lab-context";
 import { EmbedButton } from "./embed-button";
 import {
+  Bookmark,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -28,6 +29,7 @@ import {
   PanelRightOpen,
   Projector,
 } from "lucide-react";
+import { useSavedLabs } from "@/lib/student-work";
 
 const KEYS: { key: string; does: string }[] = [
   { key: "Space", does: "Play / pause" },
@@ -150,6 +152,8 @@ function LabPlayerView({
   const teacherMenuRef = useRef<HTMLDivElement>(null);
   const [mobileTab, setMobileTab] = useState<"controls" | "steps" | "why">("controls");
   const [mobileModelVisible, setMobileModelVisible] = useState(true);
+  const { has: isSaved, toggle: toggleSaved } = useSavedLabs();
+  const saved = isSaved(lab.slug);
   const [shareStatus, setShareStatus] = useState("Copy this lab’s link");
   const [barHeight, setBarHeight] = useState(130);
   useEffect(() => {
@@ -417,6 +421,19 @@ function LabPlayerView({
               </div>
             )}
           </div>
+          <button
+            type="button"
+            aria-pressed={saved}
+            onClick={() => toggleSaved(lab.slug)}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 transition-colors ${
+              saved
+                ? "border-glacier/50 bg-glacier/15 text-glacier"
+                : "border-white/15 bg-basalt/90 text-mist hover:border-glacier hover:text-chalk"
+            }`}
+          >
+            <Bookmark aria-hidden className={`size-4 ${saved ? "fill-current" : ""}`} />
+            {t(saved ? "Saved" : "Save")}
+          </button>
           {!compact && (
             <>
               <button

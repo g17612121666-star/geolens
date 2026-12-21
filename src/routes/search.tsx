@@ -68,6 +68,19 @@ const TOOL_HITS = [
       "minerales rocas escala de mohs dureza raya brillo exfoliación cuarzo feldespato mica calcita halita yeso pirita oro galena hematita magnetita diamante ígneas sedimentarias metamórficas granito basalto obsidiana pómez arenisca lutita caliza carbón pizarra esquisto gneis mármol cuarcita",
   },
   {
+    to: "/tools/earthquakes" as const,
+    title: msg("Live earthquakes"),
+    hay: "usgs seismic quake magnitude depth subduction wadati benioff cross section ring of fire tremor plate boundary",
+    hayEs:
+      "usgs sismos terremotos magnitud profundidad subducción corte transversal cinturón de fuego placas",
+  },
+  {
+    to: "/practice" as const,
+    title: msg("Practice"),
+    hay: "daily 5 quiz game where on earth landforms streak challenge review test",
+    hayEs: "práctica diario 5 juego dónde en la tierra relieves racha reto repaso",
+  },
+  {
     to: "/atlas" as const,
     title: msg("Atlas"),
     hay: "countries us states california hawaii alaska japan iceland uk nations hong kong shanghai taiwan macau",

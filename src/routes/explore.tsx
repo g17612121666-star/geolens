@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Search } from "lucide-react";
+import { Bookmark, Search } from "lucide-react";
+import { useSavedLabs } from "@/lib/student-work";
 import { LABS, REALMS, useLabSummary, useSpanishLabIndex } from "@/lib/labs/catalog";
 import { useCaseSummary, useSpanishCaseIndex } from "@/lib/cases-es";
 import { LAB_SCENES } from "@/labs/registry";
@@ -19,9 +20,9 @@ import { headFor } from "@/lib/seo";
 import { useQuizScores } from "@/lib/quiz-progress";
 
 const ANSWER_KEYS = Object.fromEntries(LABS.map((l) => [l.slug, l.answers]));
-type ExploreKey = "kind" | "q" | "realm" | "stage" | "collection" | "region";
+type ExploreKey = "kind" | "q" | "realm" | "stage" | "collection" | "region" | "saved";
 type ExploreSearch = Partial<Record<ExploreKey, string>>;
-const EXPLORE_KEYS: ExploreKey[] = ["kind", "q", "realm", "stage", "collection", "region"];
+const EXPLORE_KEYS: ExploreKey[] = ["kind", "q", "realm", "stage", "collection", "region", "saved"];
 /** The curriculum filter option for labs tagged with a Texas TEKS expectation. */
 const TEXAS = "Texas TEKS";
 export const Route = createFileRoute("/explore")({
@@ -137,6 +138,7 @@ function Explore() {
     [spanishCases, caseSummary],
   );
   const scores = useQuizScores(ANSWER_KEYS);
+  const { saved: savedSlugs, has: isSaved } = useSavedLabs();
   const search = Route.useSearch(),
     navigate = Route.useNavigate();
   const kind: "labs" | "cases" = search.kind === "cases" ? "cases" : "labs",
@@ -144,7 +146,8 @@ function Explore() {
     realm = search.realm ?? "all",
     stage = search.stage ?? "all",
     collection = search.collection ?? "all",
-    region = search.region ?? "all";
+    region = search.region ?? "all",
+    onlySaved = search.saved === "1";
   // Defaults ("all", "labs", empty) are left out of the address.
   function update(changes: ExploreSearch) {
     void navigate({
@@ -175,9 +178,10 @@ function Explore() {
           (stage === TEXAS
             ? l.standards.some((id) => id.startsWith("TEKS "))
             : l.ages.some((age) => age === stage))) &&
-        (!selected || selected.labs.includes(l.slug)),
+        (!selected || selected.labs.includes(l.slug)) &&
+        (!onlySaved || savedSlugs.includes(l.slug)),
     );
-  }, [realm, stage, selected, needle, labIndex, summary, lang]);
+  }, [realm, stage, selected, onlySaved, savedSlugs, needle, labIndex, summary, lang]);
   const cases = (needle ? searchIndex(caseIndex, needle) : CASES_BY_REGION.map(caseSummary)).filter(
     (c) => region === "all" || region === c.region,
   );
@@ -279,6 +283,21 @@ function Explore() {
                 <option key={s}>{s}</option>
               ))}
             </select>
+            {(savedSlugs.length > 0 || onlySaved) && (
+              <button
+                type="button"
+                aria-pressed={onlySaved}
+                onClick={() => update({ saved: onlySaved ? "" : "1" })}
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3 text-sm transition-colors ${
+                  onlySaved
+                    ? "border-glacier/60 bg-glacier/15 text-glacier"
+                    : "border-white/20 bg-basalt text-mist hover:text-chalk"
+                }`}
+              >
+                <Bookmark aria-hidden className={`size-4 ${onlySaved ? "fill-current" : ""}`} />
+                {t("Saved ({count})", { count: savedSlugs.length })}
+              </button>
+            )}
           </>
         ) : (
           <select
@@ -343,10 +362,18 @@ function Explore() {
                   <LabThumb slug={lab.slug} className="zoom-img" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-sm text-glacier">
-                    {selected ? i + 1 + ". " : ""}
-                    {t(REALMS.find((r) => r.slug === lab.realm)?.title ?? "")}
-                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm text-glacier">
+                      {selected ? i + 1 + ". " : ""}
+                      {t(REALMS.find((r) => r.slug === lab.realm)?.title ?? "")}
+                    </p>
+                    {isSaved(lab.slug) && (
+                      <Bookmark
+                        aria-label={t("Saved")}
+                        className="size-4 shrink-0 fill-glacier text-glacier"
+                      />
+                    )}
+                  </div>
                   <h2 className="mt-2 font-display text-3xl">{lab.title}</h2>
                   <p className="mt-3 flex-1 text-sm leading-7 text-mist">{lab.hook}</p>
                   {scores[lab.slug] && (
@@ -392,7 +419,9 @@ function Explore() {
           <p className="font-display text-2xl">{t("No matches for these filters.")}</p>
           <button
             className="mt-4 min-h-11 rounded-full bg-glacier px-6 text-basalt"
-            onClick={() => update({ q: "", realm: "", stage: "", collection: "", region: "" })}
+            onClick={() =>
+              update({ q: "", realm: "", stage: "", collection: "", region: "", saved: "" })
+            }
           >
             {t("Clear filters")}
           </button>

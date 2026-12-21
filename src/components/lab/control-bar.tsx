@@ -19,8 +19,33 @@ import { defaultParams } from "@/lib/labs/defaults";
 import { labShareUrl } from "@/labs/shared/url-state";
 import { controlShown, sliderText, timeLabel, timeText } from "@/lib/labs/trials";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
+import { msg, useT } from "@/lib/i18n";
 import { useState } from "react";
+
+type LabPreset = { label: string; t?: number; params?: Record<string, number> };
+const LAB_PRESETS: Record<string, LabPreset[]> = {
+  seasons: [
+    { label: msg("March equinox"), t: 0 },
+    { label: msg("June solstice"), t: 0.25 },
+    { label: msg("September equinox"), t: 0.5 },
+    { label: msg("December solstice"), t: 0.75 },
+  ],
+  tides: [
+    { label: msg("Spring tide"), t: 0 },
+    { label: msg("Neap tide"), t: 0.25 },
+  ],
+  enso: [
+    { label: msg("La Niña"), params: { enso: -1 } },
+    { label: msg("Neutral"), params: { enso: 0 } },
+    { label: msg("El Niño"), params: { enso: 1 } },
+  ],
+  "moon-phases": [
+    { label: msg("New Moon"), t: 0 },
+    { label: msg("First quarter"), t: 0.25 },
+    { label: msg("Full Moon"), t: 0.5 },
+    { label: msg("Last quarter"), t: 0.75 },
+  ],
+};
 
 export function ControlBar({
   lab,
@@ -46,9 +71,11 @@ export function ControlBar({
   const setExplode = useLabControls((s) => s.setExplode);
   const setSlice = useLabControls((s) => s.setSlice);
   const setParam = useLabControls((s) => s.setParam);
+  const setT = useLabControls((s) => s.setT);
   const reset = useLabControls((s) => s.reset);
   const resetView = useLabControls((s) => s.resetView);
   const t = useT();
+  const presets = LAB_PRESETS[lab.slug];
 
   const playback = hasPlayback(lab, params, explode);
   // Hide controls that do nothing in the current view (for example a slider for one experiment).
@@ -92,6 +119,26 @@ export function ControlBar({
       </div>
 
       {clock && <TimeSlider lab={lab} label={clock} />}
+
+      {presets && (
+        <div role="group" aria-label={t("Quick presets")} className="flex flex-wrap items-center gap-1">
+          {presets.map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              onClick={() => {
+                if (p.t !== undefined) setT(p.t);
+                if (p.params) {
+                  for (const [k, v] of Object.entries(p.params)) setParam(k, v);
+                }
+              }}
+              className="inline-flex h-8 shrink-0 items-center rounded-full border border-white/15 bg-white/5 px-2.5 text-xs text-chalk transition-colors hover:border-glacier/60 hover:bg-glacier/15 hover:text-glacier"
+            >
+              {t(p.label)}
+            </button>
+          ))}
+        </div>
+      )}
 
       {lab.controls.extra?.filter(shown).map((ex) =>
         ex.options ? (

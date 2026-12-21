@@ -1,7 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useRef, useState } from "react";
+import { Download, Upload } from "lucide-react";
 import { headFor } from "@/lib/seo";
 import { MailLink } from "@/components/mail-link";
 import { useT } from "@/lib/i18n";
+import { exportLocalProgress, importLocalProgress } from "@/lib/student-work";
 
 export const Route = createFileRoute("/student-data")({
   component: StudentData,
@@ -18,6 +21,31 @@ const heading = "mt-10 font-display text-2xl text-chalk";
 
 function StudentData() {
   const t = useT();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState("");
+
+  function handleExport() {
+    const json = exportLocalProgress();
+    const blob = new Blob([json], { type: "application/json" });
+    const a = document.createElement("a");
+    const day = new Date().toISOString().slice(0, 10);
+    a.href = URL.createObjectURL(blob);
+    a.download = `geolens-progress-${day}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    setStatus(t("Progress file downloaded."));
+  }
+
+  async function handleImport(file: File | undefined) {
+    if (!file) return;
+    const text = await file.text();
+    const count = importLocalProgress(text);
+    if (count < 0) {
+      setStatus(t("That file does not look like a Geolens progress backup."));
+    } else {
+      setStatus(t("Progress imported on this device."));
+    }
+  }
   return (
     <main id="main" className="mx-auto max-w-[720px] px-5 pb-24 pt-24">
       <p className="section-label">{t("Student data")}</p>
@@ -42,6 +70,48 @@ function StudentData() {
             "A hand-in code is also made on the student’s device. It records the lab, the date, the first answer to each Check question and whether a prediction and an explanation were written. It contains no name and no written text. The student gives it to the teacher, and the teacher decodes it in the teacher’s own browser; Geolens never receives it.",
           )}
         </p>
+
+        <section className="mt-6 rounded-2xl border border-white/10 bg-basalt p-5">
+          <h3 className="font-display text-xl text-chalk">{t("Back up or move your progress")}</h3>
+          <p className="mt-2 text-sm leading-6 text-mist">
+            {t(
+              "Switching to another computer or browser? Download your saved labs, quiz scores, daily streak and lab work as a file, then import it on the new device. Everything stays local.",
+            )}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={handleExport}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-glacier px-4 text-sm font-medium text-void hover:bg-glacier/90"
+            >
+              <Download aria-hidden className="size-4" />
+              {t("Export progress")}
+            </button>
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm font-medium text-chalk hover:border-glacier"
+            >
+              <Upload aria-hidden className="size-4" />
+              {t("Import progress")}
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json,.json"
+              className="sr-only"
+              onChange={(e) => {
+                void handleImport(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+          </div>
+          {status && (
+            <p role="status" className="mt-3 text-sm text-glacier">
+              {status}
+            </p>
+          )}
+        </section>
 
         <h2 className={heading}>{"COPPA"}</h2>
         <p className="mt-4">
