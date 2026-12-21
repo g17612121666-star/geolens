@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useThree } from "@react-three/fiber";
 import { useLabControls } from "@/lib/store/lab-controls";
 
@@ -27,6 +27,19 @@ export function KeyboardOrbit() {
   const controls = useThree((s) => s.controls) as unknown as Orbit | null;
   const gl = useThree((s) => s.gl);
   const invalidate = useThree((s) => s.invalidate);
+  const zoomSeq = useLabControls((s) => s.zoomSeq);
+  const zoomDir = useLabControls((s) => s.zoomDir);
+  const lastZoom = useRef(zoomSeq);
+  useEffect(() => {
+    if (zoomSeq === lastZoom.current) return;
+    lastZoom.current = zoomSeq;
+    if (!controls) return;
+    // three.js names these the other way round: dollyOut brings the camera closer.
+    if (zoomDir > 0) controls.dollyOut(ZOOM);
+    else controls.dollyIn(ZOOM);
+    controls.update();
+    invalidate();
+  }, [zoomSeq, zoomDir, controls, invalidate]);
   useEffect(() => {
     const host = gl.domElement.closest<HTMLElement>("[data-orbit-keys]");
     if (!host || !controls) return;

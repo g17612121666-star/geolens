@@ -21,7 +21,13 @@ type LabControlsState = {
   panelTab: PanelTab;
   params: LabParams;
   layout: LabLayout;
+  /** Whether the desktop side study panel (steps, quiz, live data) is expanded. */
+  panelOpen: boolean;
+  /** Whether the lab is rendered inside an external iframe (/embed/<slug>). */
+  embedded: boolean;
   viewKey: number;
+  zoomSeq: number;
+  zoomDir: 1 | -1;
   liveText: string;
   /** Guided mode (?guided=1): prediction first, then the model, then a written explanation. */
   guided: boolean;
@@ -42,7 +48,11 @@ type LabControlsState = {
   setPanelTab: (tab: PanelTab) => void;
   setParam: (key: string, value: number) => void;
   setLayout: (layout: LabLayout) => void;
+  setPanelOpen: (open: boolean) => void;
+  setEmbedded: (embedded: boolean) => void;
   resetView: () => void;
+  zoomIn: () => void;
+  zoomOut: () => void;
   setLiveText: (t: string) => void;
   tick: (dt: number, rate: number) => void;
   reset: (defaults?: LabParams) => void;
@@ -64,7 +74,11 @@ export const useLabControls = create<LabControlsState>((set, get) => ({
   panelTab: "why",
   params: {},
   layout: "hud",
+  panelOpen: true,
+  embedded: false,
   viewKey: 0,
+  zoomSeq: 0,
+  zoomDir: 1,
   liveText: "",
   guided: false,
   setGuided: (guided) => set({ guided }),
@@ -94,7 +108,11 @@ export const useLabControls = create<LabControlsState>((set, get) => ({
     set({ params });
   },
   setLayout: (layout) => set({ layout }),
+  setPanelOpen: (panelOpen) => set({ panelOpen }),
+  setEmbedded: (embedded) => set({ embedded }),
   resetView: () => set({ viewKey: get().viewKey + 1 }),
+  zoomIn: () => set((s) => ({ zoomSeq: s.zoomSeq + 1, zoomDir: 1 })),
+  zoomOut: () => set((s) => ({ zoomSeq: s.zoomSeq + 1, zoomDir: -1 })),
   setLiveText: (liveText) => set({ liveText }),
   tick: (dt, rate) => {
     const { playing, speed, t } = get();

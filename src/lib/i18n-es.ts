@@ -6142,4 +6142,19 @@ export const ES: Record<string, string> = {
   "Surface wind: friction turns it toward low pressure":
     "Viento en superficie: la fricción lo desvía hacia la presión baja",
   "Coriolis: to the right of the motion": "Coriolis: hacia la derecha del movimiento",
+  Controls: "Controles",
+  "Drag to rotate · Ctrl + scroll to zoom": "Arrastra para girar · Ctrl + rueda para acercar",
+  "Drag to rotate · Pinch to zoom": "Arrastra para girar · Pellizca para acercar",
+  "Drag to rotate · Scroll to zoom": "Arrastra para girar · Rueda para acercar",
+  "Drag to rotate · Scroll to zoom · pinch on a touch screen":
+    "Arrastra para girar · Rueda para acercar · pellizca en pantalla táctil",
+  "For teachers & share": "Para docentes y compartir",
+  "Hide 3D model": "Ocultar modelo 3D",
+  "Hide panel": "Ocultar panel",
+  "Lab panels": "Paneles del laboratorio",
+  "Model view": "Vista del modelo",
+  Scroll: "Rueda",
+  "Show 3D model": "Mostrar modelo 3D",
+  "Show panel": "Mostrar panel",
+  "Why & check": "Por qué y comprueba",
 };

@@ -1,6 +1,8 @@
-import { useEffect, useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import type { CanvasProps } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
+import { Focus, Minus, Plus } from "lucide-react";
+import { useIsCompact } from "@/hooks/use-media";
 import { SceneProgress } from "@/components/lab/load-gate";
 import { useEntryReady } from "@/components/lab/entry-ready";
 import { FitScienceView } from "./fit-science-view";
@@ -68,6 +70,18 @@ export function LabStudio({
   const setTrueScale = useLabControls((s) => s.setTrueScale);
   const inspect = useLabControls((s) => s.inspect);
   const setInspect = useLabControls((s) => s.setInspect);
+  const embedded = useLabControls((s) => s.embedded);
+  const zoomIn = useLabControls((s) => s.zoomIn);
+  const zoomOut = useLabControls((s) => s.zoomOut);
+  const resetView = useLabControls((s) => s.resetView);
+  const compact = useIsCompact();
+  const directWheel = !compact && !embedded;
+  const [showHint, setShowHint] = useState(true);
+  useEffect(() => {
+    setShowHint(true);
+    const timer = window.setTimeout(() => setShowHint(false), 5500);
+    return () => window.clearTimeout(timer);
+  }, [slug]);
   const q = useQuality();
   const keysId = useId();
   const tr = useT();
@@ -102,6 +116,8 @@ export function LabStudio({
         aria-labelledby={MODEL_LABEL_ID}
         aria-label={tr("{title}: 3D model", { title })}
         aria-describedby={`${MODEL_DESCRIPTION_ID} ${keysId}`}
+        onPointerDown={() => setShowHint(false)}
+        onWheel={() => setShowHint(false)}
         className="orbit-view group absolute inset-0"
       >
         <ClientCanvas
@@ -109,6 +125,7 @@ export function LabStudio({
           dpr={q.dpr}
           frameloop={playing ? "always" : "demand"}
           shadows={q.shadows}
+          wheelZoom={directWheel ? "always" : "ctrl"}
         >
           <LabTimeInvalidator />
           {lights && <LabLights />}
@@ -147,6 +164,53 @@ export function LabStudio({
         >
           {tr("Arrow keys turn and tilt the model · + and − zoom · 0 resets the view")}
         </p>
+        {showHint && (
+          <p
+            aria-hidden
+            className="pointer-events-none absolute bottom-3 left-1/2 z-10 w-max max-w-[calc(100%-6rem)] -translate-x-1/2 rounded-full border border-white/10 bg-basalt/80 px-3 py-1 text-center text-xs text-chalk/90 backdrop-blur-md transition-opacity duration-500"
+          >
+            {tr(
+              compact
+                ? "Drag to rotate · Pinch to zoom"
+                : directWheel
+                  ? "Drag to rotate · Scroll to zoom"
+                  : "Drag to rotate · Ctrl + scroll to zoom",
+            )}
+          </p>
+        )}
+        <div
+          role="group"
+          aria-label={tr("Model view")}
+          className="pointer-events-auto absolute bottom-3 right-3 z-10 flex flex-col gap-1 rounded-xl border border-white/10 bg-basalt/85 p-1 shadow-[0_6px_20px_rgb(0_0_0/0.18)] backdrop-blur-md"
+        >
+          <button
+            type="button"
+            onClick={zoomIn}
+            title={tr("Zoom in")}
+            aria-label={tr("Zoom in")}
+            className="inline-flex size-9 items-center justify-center rounded-lg text-mist transition-colors hover:bg-white/10 hover:text-chalk"
+          >
+            <Plus className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={zoomOut}
+            title={tr("Zoom out")}
+            aria-label={tr("Zoom out")}
+            className="inline-flex size-9 items-center justify-center rounded-lg text-mist transition-colors hover:bg-white/10 hover:text-chalk"
+          >
+            <Minus className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={resetView}
+            title={tr("Reset view")}
+            aria-label={tr("Reset view")}
+            className="inline-flex size-9 items-center justify-center rounded-lg border-t border-white/10 text-mist transition-colors hover:bg-white/10 hover:text-chalk"
+          >
+            <Focus className="size-4" />
+          </button>
+        </div>
       </div>
       {liveText && (
         <p className="sr-only" aria-live="polite">

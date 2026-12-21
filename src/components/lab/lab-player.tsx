@@ -20,7 +20,7 @@ import { usePreferences } from "@/lib/preferences";
 import { hasSpanish, inSpanish, useSpanishLab } from "@/lib/labs/spanish";
 import { LabContext } from "./lab-context";
 import { EmbedButton } from "./embed-button";
-import { ExternalLink } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, PanelRightClose, PanelRightOpen } from "lucide-react";
 
 const KEYS: { key: string; does: string }[] = [
   { key: "Space", does: "Play / pause" },
@@ -107,6 +107,9 @@ function LabPlayerView({
   const slice = useLabControls((s) => s.slice);
   const layout = useLabControls((s) => s.layout);
   const setLayout = useLabControls((s) => s.setLayout);
+  const panelOpen = useLabControls((s) => s.panelOpen);
+  const setPanelOpen = useLabControls((s) => s.setPanelOpen);
+  const setEmbedded = useLabControls((s) => s.setEmbedded);
   const setPanelTab = useLabControls((s) => s.setPanelTab);
   const setTrueScale = useLabControls((s) => s.setTrueScale);
   const trueScale = useLabControls((s) => s.trueScale);
@@ -136,8 +139,31 @@ function LabPlayerView({
   const [fs, setFs] = useState(false);
   const [drawer, setDrawer] = useState<"steps" | "why" | null>(null);
   const [keysOpen, setKeysOpen] = useState(false);
+  const [teacherMenuOpen, setTeacherMenuOpen] = useState(false);
+  const teacherMenuRef = useRef<HTMLDivElement>(null);
+  const [mobileTab, setMobileTab] = useState<"controls" | "steps" | "why">("controls");
+  const [mobileModelVisible, setMobileModelVisible] = useState(true);
   const [shareStatus, setShareStatus] = useState("Copy this lab’s link");
   const [barHeight, setBarHeight] = useState(130);
+  useEffect(() => {
+    setEmbedded(embedded);
+    return () => setEmbedded(false);
+  }, [embedded, setEmbedded]);
+  useEffect(() => {
+    if (!teacherMenuOpen) return;
+    const onPointer = (e: MouseEvent) => {
+      if (!teacherMenuRef.current?.contains(e.target as Node)) setTeacherMenuOpen(false);
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setTeacherMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onPointer);
+    window.addEventListener("keydown", onEsc);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      window.removeEventListener("keydown", onEsc);
+    };
+  }, [teacherMenuOpen]);
   useEffect(() => {
     const bar = root.current?.querySelector("[data-lab-controls]");
     if (!bar) return;
@@ -164,9 +190,15 @@ function LabPlayerView({
     if (useLabControls.getState().step === 3) {
       useLabControls.getState().setPanelTab("check");
       setDrawer("why");
+      setMobileTab("why");
     } else if (new URLSearchParams(window.location.search).get("lesson") === "1") {
       setDrawer("steps");
+      setMobileTab("steps");
+    } else {
+      setMobileTab("controls");
     }
+    setTeacherMenuOpen(false);
+    setMobileModelVisible(true);
   }, [lab.slug, hydrate, lab]);
 
   useEffect(() => {
@@ -273,11 +305,15 @@ function LabPlayerView({
       </div>
       <ul className="mt-3 space-y-1.5 font-mono text-sm text-chalk">
         {[
-          ...KEYS.filter((row) => playback || !["Space", "← →"].includes(row.key)),
+          ...KEYS.filter((row) => playback || !["Space", "← →"].includes(row.key)).map((row) =>
+            row.key === "Ctrl + scroll" && !compact && !embedded
+              ? { ...row, key: "Scroll" }
+              : row,
+          ),
           ...extraKeys,
         ].map((row) => (
           <li key={row.key} className="flex justify-between gap-4">
-            <span className="text-glacier">{row.key}</span>
+            <span className="text-glacier">{row.key === "Scroll" ? t("Scroll") : row.key}</span>
             <span className="text-mist">{t(row.does)}</span>
           </li>
         ))}
@@ -304,17 +340,10 @@ function LabPlayerView({
         </p>
       )}
       {!projector && !embedded && (compact || !shortViewport) && (
-        <>
-          <p className="mt-2 text-sm leading-6 text-chalk/85">{lab.objective}</p>
-          <p className="mt-1 text-xs text-mist">
-            {t("Drag to rotate · Ctrl + scroll to zoom · pinch on a touch screen")}
-          </p>
-        </>
+        <p className="mt-1.5 text-sm leading-6 text-chalk/85">{lab.objective}</p>
       )}
       {embedded && !projector && (
         <p className="mt-1 text-xs text-mist">
-          {t("Drag to rotate · Ctrl + scroll to zoom · pinch on a touch screen")}
-          {" · "}
           <a
             href={`/lab/${lab.slug}`}
             target="_blank"
@@ -328,31 +357,79 @@ function LabPlayerView({
         </p>
       )}
       {!projector && !embedded && (
-        <div className="mt-3 flex flex-wrap gap-2 text-sm">
-          <Link
-            to="/teachers/$slug"
-            params={{ slug: lab.slug }}
-            className="inline-flex h-9 items-center rounded-md border border-white/15 bg-basalt/90 px-3 text-chalk hover:border-glacier"
-          >
-            {t("Teacher notes")}
-          </Link>
-          <Link
-            to="/worksheet/$slug"
-            params={{ slug: lab.slug }}
-            className="inline-flex h-9 items-center rounded-md border border-white/15 bg-basalt/90 px-3 text-chalk hover:border-glacier"
-          >
-            {t("Worksheet")}
-          </Link>
-          <ClassroomShare
-            href={absUrl(`/lab/${lab.slug}`)}
-            current={labShareUrl}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-glacier px-3 font-medium text-void hover:bg-glacier/90"
-          />
-          <EmbedButton
-            slug={lab.slug}
-            title={lab.title}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/15 bg-basalt/90 px-3 text-chalk hover:border-glacier"
-          />
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-sm">
+          <div ref={teacherMenuRef} className="relative">
+            <button
+              type="button"
+              aria-expanded={teacherMenuOpen}
+              aria-haspopup="menu"
+              onClick={() => setTeacherMenuOpen((v) => !v)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-basalt/90 px-3 text-chalk hover:border-glacier"
+            >
+              {t("For teachers & share")}
+              <ChevronDown
+                aria-hidden
+                className={`size-4 text-mist transition-transform ${teacherMenuOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            {teacherMenuOpen && (
+              <div
+                role="menu"
+                className="absolute left-0 top-11 z-40 flex w-64 flex-col gap-1 rounded-xl border border-white/15 bg-basalt/98 p-2 shadow-[0_14px_36px_rgb(0_0_0/0.35)] backdrop-blur-xl"
+              >
+                <Link
+                  role="menuitem"
+                  to="/teachers/$slug"
+                  params={{ slug: lab.slug }}
+                  onClick={() => setTeacherMenuOpen(false)}
+                  className="flex min-h-10 items-center rounded-lg px-3 text-sm text-chalk hover:bg-white/8"
+                >
+                  {t("Teacher notes")}
+                </Link>
+                <Link
+                  role="menuitem"
+                  to="/worksheet/$slug"
+                  params={{ slug: lab.slug }}
+                  onClick={() => setTeacherMenuOpen(false)}
+                  className="flex min-h-10 items-center rounded-lg px-3 text-sm text-chalk hover:bg-white/8"
+                >
+                  {t("Worksheet")}
+                </Link>
+                <ClassroomShare
+                  href={absUrl(`/lab/${lab.slug}`)}
+                  current={labShareUrl}
+                  className="flex min-h-10 items-center rounded-lg px-3 text-sm text-glacier hover:bg-white/8"
+                />
+                <div className="px-1 pt-0.5">
+                  <EmbedButton
+                    slug={lab.slug}
+                    title={lab.title}
+                    className="inline-flex min-h-10 w-full items-center gap-1.5 rounded-lg px-2 text-left text-sm text-chalk hover:bg-white/8"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+          {!compact && (
+            <button
+              type="button"
+              aria-pressed={!panelOpen}
+              onClick={() => setPanelOpen(!panelOpen)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-basalt/90 px-3 text-mist hover:border-glacier hover:text-chalk"
+            >
+              {panelOpen ? (
+                <>
+                  <PanelRightClose aria-hidden className="size-4" />
+                  {t("Hide panel")}
+                </>
+              ) : (
+                <>
+                  <PanelRightOpen aria-hidden className="size-4" />
+                  {t("Show panel")}
+                </>
+              )}
+            </button>
+          )}
         </div>
       )}
       {projector && <p className="sr-only">{lab.objective}</p>}
@@ -372,57 +449,119 @@ function LabPlayerView({
         className={`min-h-dvh bg-void ${embedded ? "pt-3" : "pt-16"}`}
       >
         <div className="px-4 pb-3">{titleBlock}</div>
-        {/* The readout sits below the canvas on phones, so the model keeps its height. */}
+        {/* Sticky 3D viewport on phones so students can read steps or answer check questions while watching the model. */}
         <div
-          className="relative"
-          style={{
-            height: "calc(max(56svh, 360px) + var(--science-readout-height, 0px) + 12px)",
-          }}
+          className={`sticky z-20 border-y border-white/10 bg-void shadow-[0_8px_24px_rgb(0_0_0/0.28)] ${embedded ? "top-0" : "top-14"}`}
         >
-          {scene}
-          <GuidedGate lab={lab} />
-        </div>
-        <div className="relative z-10 border-t border-white/10 bg-basalt">
-          <div className="p-3">
-            <ControlBar
-              lab={lab}
-              fullscreen={fs}
-              onToggleFullscreen={() => void toggleFs()}
-              onOpenKeys={() => setKeysOpen((v) => !v)}
-            />
-          </div>
-          <p className="px-4 pt-2 text-xs text-mist">
-            <button
-              type="button"
-              className="text-glacier underline"
-              onClick={() => {
-                if (!navigator.clipboard) {
-                  setShareStatus("Use the address bar to share");
-                  return;
-                }
-                void navigator.clipboard
-                  .writeText(labShareUrl())
-                  .then(() => setShareStatus("Link copied"))
-                  .catch(() => setShareStatus("Use the address bar to share"));
+          {mobileModelVisible ? (
+            <div
+              className="relative"
+              style={{
+                height: "calc(clamp(220px, 40svh, 340px) + var(--science-readout-height, 0px))",
               }}
             >
-              {t(shareStatus)}
-            </button>
-            {" · "}
+              {scene}
+              <GuidedGate lab={lab} />
+            </div>
+          ) : null}
+          <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-basalt/95 px-3 py-1.5 backdrop-blur-md">
+            <div
+              role="tablist"
+              aria-label={t("Lab panels")}
+              className="flex flex-1 gap-1 rounded-full bg-white/6 p-0.5"
+            >
+              {(
+                [
+                  ["controls", "Controls"],
+                  ["steps", "Steps"],
+                  ["why", "Why & check"],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileTab === id}
+                  onClick={() => setMobileTab(id)}
+                  className={`min-h-9 flex-1 rounded-full px-2.5 text-xs font-medium transition-colors ${
+                    mobileTab === id
+                      ? "bg-glacier text-void"
+                      : "text-mist hover:text-chalk"
+                  }`}
+                >
+                  {t(label)}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
-              className="text-glacier underline"
-              onClick={() => setKeysOpen((v) => !v)}
+              onClick={() => setMobileModelVisible((v) => !v)}
+              aria-expanded={mobileModelVisible}
+              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-white/15 px-2.5 text-xs text-mist hover:text-chalk"
             >
-              {t("Shortcuts")}
+              {mobileModelVisible ? (
+                <>
+                  <ChevronUp aria-hidden className="size-3.5" />
+                  {t("Hide 3D model")}
+                </>
+              ) : (
+                <>
+                  <ChevronDown aria-hidden className="size-3.5" />
+                  {t("Show 3D model")}
+                </>
+              )}
             </button>
-          </p>
-          <div className="grid gap-3 p-3 sm:grid-cols-2">
-            <GuidedPanel lab={lab} />
-            <LiveData slug={lab.slug} />
-            <StepRail lab={lab} />
-            <WhyPanel lab={lab} />
           </div>
+        </div>
+        <div className="relative z-10 bg-basalt pb-10">
+          {mobileTab === "controls" && (
+            <div className="p-3">
+              <ControlBar
+                lab={lab}
+                fullscreen={fs}
+                onToggleFullscreen={() => void toggleFs()}
+                onOpenKeys={() => setKeysOpen((v) => !v)}
+              />
+              <p className="px-1 pt-3 text-xs text-mist">
+                <button
+                  type="button"
+                  className="text-glacier underline"
+                  onClick={() => {
+                    if (!navigator.clipboard) {
+                      setShareStatus("Use the address bar to share");
+                      return;
+                    }
+                    void navigator.clipboard
+                      .writeText(labShareUrl())
+                      .then(() => setShareStatus("Link copied"))
+                      .catch(() => setShareStatus("Use the address bar to share"));
+                  }}
+                >
+                  {t(shareStatus)}
+                </button>
+                {" · "}
+                <button
+                  type="button"
+                  className="text-glacier underline"
+                  onClick={() => setKeysOpen((v) => !v)}
+                >
+                  {t("Shortcuts")}
+                </button>
+              </p>
+            </div>
+          )}
+          {mobileTab === "steps" && (
+            <div className="grid gap-3 p-3">
+              <GuidedPanel lab={lab} />
+              <LiveData slug={lab.slug} />
+              <StepRail lab={lab} />
+            </div>
+          )}
+          {mobileTab === "why" && (
+            <div className="p-3">
+              <WhyPanel lab={lab} />
+            </div>
+          )}
         </div>
         {keysPanel}
       </div>
@@ -455,7 +594,7 @@ function LabPlayerView({
       {!projector && (
         <>
           <div
-            className={`pointer-events-auto absolute left-6 right-[25rem] z-10 ${embedded ? "top-4" : "top-20"}`}
+            className={`pointer-events-auto absolute left-6 z-10 ${panelOpen ? "right-[25rem]" : "right-6"} ${embedded ? "top-4" : "top-20"}`}
           >
             {titleBlock}
           </div>
@@ -470,15 +609,17 @@ function LabPlayerView({
               onOpenKeys={() => setKeysOpen((v) => !v)}
             />
           </div>
-          <div
-            style={{ scrollbarWidth: "thin" }}
-            className={`pointer-events-auto absolute bottom-4 right-6 z-10 flex w-[22rem] flex-col gap-4 overflow-x-hidden overflow-y-auto pr-1 ${embedded ? "top-4" : "top-20"}`}
-          >
-            <GuidedPanel lab={lab} />
-            <LiveData slug={lab.slug} />
-            <StepRail lab={lab} />
-            <WhyPanel lab={lab} />
-          </div>
+          {panelOpen && (
+            <div
+              style={{ scrollbarWidth: "thin" }}
+              className={`pointer-events-auto absolute bottom-4 right-6 z-10 flex w-[22rem] flex-col gap-4 overflow-x-hidden overflow-y-auto pr-1 ${embedded ? "top-4" : "top-20"}`}
+            >
+              <GuidedPanel lab={lab} />
+              <LiveData slug={lab.slug} />
+              <StepRail lab={lab} />
+              <WhyPanel lab={lab} />
+            </div>
+          )}
         </>
       )}
 
@@ -516,7 +657,7 @@ function LabPlayerView({
       )}
 
       <div
-        className={`pointer-events-none absolute bottom-4 z-10 ${projector ? "inset-x-6 mx-auto max-w-[1100px]" : "left-6 right-[25rem]"}`}
+        className={`pointer-events-none absolute bottom-4 z-10 ${projector ? "inset-x-6 mx-auto max-w-[1100px]" : panelOpen ? "left-6 right-[25rem]" : "left-6 right-6"}`}
       >
         <ControlBar
           lab={lab}

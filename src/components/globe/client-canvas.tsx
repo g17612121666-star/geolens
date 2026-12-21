@@ -29,6 +29,7 @@ export function ClientCanvas({
   transparent,
   quiet = false,
   onReady,
+  wheelZoom = "ctrl",
 }: {
   children: ReactNode;
   className?: string;
@@ -44,6 +45,8 @@ export function ClientCanvas({
   quiet?: boolean;
   /** Told when the first frame has been drawn, and again if the scene starts loading anew. */
   onReady?: (ready: boolean) => void;
+  /** "ctrl" leaves plain wheel scrolling to the page; "always" lets wheel/trackpad zoom directly. */
+  wheelZoom?: "ctrl" | "always";
 }) {
   const t = useT();
   const theme = usePreferences((s) => s.resolvedTheme);
@@ -102,9 +105,13 @@ export function ClientCanvas({
       <div className={`${className ?? "absolute inset-0"} overflow-hidden`}>
         <Canvas
           data-scene-ready={sceneReady ? "true" : "false"}
-          data-wheel-zoom="ctrl"
-          onWheelCapture={pageScrollUnlessCtrl}
-          title={t("Drag to rotate · Ctrl + scroll to zoom · pinch on a touch screen")}
+          data-wheel-zoom={wheelZoom}
+          onWheelCapture={wheelZoom === "ctrl" ? pageScrollUnlessCtrl : undefined}
+          title={t(
+            wheelZoom === "always"
+              ? "Drag to rotate · Scroll to zoom · pinch on a touch screen"
+              : "Drag to rotate · Ctrl + scroll to zoom · pinch on a touch screen",
+          )}
           aria-busy={!sceneReady}
           className="absolute inset-0"
           dpr={dpr ?? [1, 1.75]}
