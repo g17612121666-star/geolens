@@ -108,10 +108,10 @@ export default function RainShadow() {
       <ScienceStudio
         slug="rain-shadow"
         scale={tr(
-          "Relief ×2.5 · parcel ascent and descent · simplified lapse rates · plants and clouds not to scale",
+          "The ridge is 2.5 times taller here. Cooling rates are fixed. Trees and clouds are enlarged",
         )}
         trueScale={tr(
-          "1 scene unit = 3 km in every direction · parcel marker, plants and clouds enlarged",
+          "One unit represents 3 km in every direction. The marker, plants and clouds are enlarged",
         )}
         camera={[0.7, 2.2, 8]}
       >
@@ -132,7 +132,7 @@ export default function RainShadow() {
         {!compact && (
           <Tag
             pos={[x, parcelY + 0.3, 0.05]}
-            text={tr("{parcel} °C · {parcel2}% RH", {
+            text={tr("{parcel} °C {parcel2}% RH", {
               parcel: parcel.temperature.toFixed(1),
               parcel2: (parcel.relativeHumidity * 100).toFixed(0),
             })}
@@ -163,7 +163,7 @@ export default function RainShadow() {
               title={compact ? `3\u2003${cloudLabel}` : undefined}
               tone="ice"
               note={tr(
-                "Rising air cools until it reaches its dew point. Condensation then starts: the lifting condensation level. The model puts it about 125 m higher for every 1 °C between the starting temperature and dew point.",
+                "Clouds start forming when rising air cools to its dew point. Each degree between the starting temperature and the dew point adds about 125 m to that climb.",
               )}
               occlude={false}
             />
@@ -175,19 +175,19 @@ export default function RainShadow() {
             (compact ? 1.3 : 1.05) + (zones.cloud && cloudBase > 0.85 ? 0.45 : 0),
             0.05,
           ]}
-          text={compact ? "1" : tr("Wind · windward side rising")}
-          title={compact ? tr("1 · Wind · windward side rising") : undefined}
+          text={compact ? "1" : tr("Air rises on the windward slope")}
+          title={compact ? tr("1  Air rises on the windward slope") : undefined}
           note={tr(
-            "Unsaturated air cools at about 9.8 °C/km. Above cloud base the model uses 6 °C/km; real saturated rates vary with temperature and pressure. Forest grows on the wetter windward slopes.",
+            "Below the cloud, rising air cools by about 9.8 °C per kilometer. Inside the cloud we use 6 °C per kilometer. The actual rate depends on temperature and pressure.",
           )}
           occlude={false}
         />
         <Tag
           pos={[2, 1.05, 0.05]}
-          text={compact ? "2" : tr("Leeward · descending")}
-          title={compact ? tr("2 · Leeward · descending") : undefined}
+          text={compact ? "2" : tr("Air sinks on the lee side")}
+          title={compact ? tr("2  Air sinks on the lee side") : undefined}
           note={tr(
-            "Once its condensed water has rained out, the sinking air warms at about 9.8 °C/km, so it arrives warmer and drier. The lee slopes get less rain: steppe, sagebrush and scattered junipers instead of forest.",
+            "After the rain falls, the air warms by about 9.8 °C for each kilometer it descends. Look at the dry grass and scattered trees on this slope.",
           )}
           occlude={false}
         />
@@ -195,12 +195,12 @@ export default function RainShadow() {
       <ScienceReadout>
         {compact && (
           <div className="mb-2 text-chalk">
-            {tr("1 · Wind, windward side rising · 2 · Leeward, descending")}
+            {tr("1  Air rises 2  Air sinks")}
             {zones.cloud ? `\u20033\u2003${cloudLabel}` : ""}
           </div>
         )}
         {tr(
-          "Parcel {height} m · {temp} °C · RH {rh}%. Cloud base ≈ {base} m. Leeward foot: {leeTemp} °C, {leeRh}% RH.",
+          "At {height} m the air is {temp} °C with {rh}% humidity. Cloud base is near {base} m. At the foot of the other slope it reaches {leeTemp} °C and {leeRh}% humidity.",
           {
             height: metres.toFixed(0),
             temp: parcel.temperature.toFixed(1),

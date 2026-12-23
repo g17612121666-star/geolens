@@ -15,7 +15,7 @@ export default function HotspotsDiagram() {
     <DiagramFigure
       title={t("How a hotspot builds a chain of islands")}
       caption={t(
-        "A plume of hot rock rises from deep in the mantle and stays in roughly the same place. As the plate moves over it, magma breaks through to build a volcano. The plate carries that volcano away, it goes extinct and wears down, and a new one forms over the plume. The Hawaiian Islands formed this way: the Big Island is active and the islands to the northwest are older.",
+        "Find the volcano above the plume. The plate carries it away, and another volcano starts to grow in its place. Which island has traveled farthest?",
       )}
     >
       <rect width={480} height={300} fill={C.sky} />

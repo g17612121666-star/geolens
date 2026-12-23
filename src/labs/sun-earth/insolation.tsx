@@ -1,3 +1,4 @@
+import { daylight } from "@/lib/solar";
 import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -51,9 +52,11 @@ export default function SunEarth() {
         lights={false}
         space
         camera={[4.4, 1.5, -5.4]}
-        scale={tr("Parallel sunlight at 1 AU · 1361 W/m² normal to the beam · local noon meridian")}
+        scale={tr(
+          "At one astronomical unit, each square meter facing the Sun receives 1,361 watts above the atmosphere. The rays here arrive in parallel at local noon",
+        )}
         trueScale={tr(
-          "Earth sphere at one scale · beams about 880 km wide · normal arrow enlarged",
+          "Each beam spans about 880 km. The arrow marking the local vertical is enlarged",
         )}
       >
         <EarthMesh radius={R} sunDirection={sunV} />
@@ -69,8 +72,8 @@ export default function SunEarth() {
           <Beam
             target={overhead}
             sun={sun}
-            label={tr("Sun overhead at {hemisphere} · 1× area", { hemisphere: hemisphere(decl) })}
-            short={tr("Overhead · 1×")}
+            label={tr("Overhead at {hemisphere}", { hemisphere: hemisphere(decl) })}
+            short={tr("Overhead")}
             note={tr(
               "At the subsolar point the noon Sun is straight overhead: the beam meets the ground square-on and lights the smallest possible patch.",
             )}
@@ -81,13 +84,13 @@ export default function SunEarth() {
           <Beam
             target={target}
             sun={sun}
-            label={tr("{compare} · {cosine}× area", {
+            label={tr("{compare}  {cosine}× area", {
               compare: compare ? tr("Same beam") : tr("Sun nearly overhead"),
               cosine: (1 / cosine).toFixed(2),
             })}
             short={tr("{cosine}× area", { cosine: (1 / cosine).toFixed(2) })}
             note={tr(
-              "Each beam carries the same power. Where sunlight meets the ground at a low angle, that power is spread over a larger patch, so each square meter receives less: 1/cos of the angle between the sunlight and the vertical. The model's beams are about 880 km wide, so the curving ground stretches the lit patch a little more, and near the day–night line part of the beam passes Earth by.",
+              "Both beams carry the same power. Count the squares and compare their shapes. A shallow angle stretches each square over more ground. Near sunset, part of this wide beam can miss Earth altogether.",
             )}
             priority={2}
           />
@@ -114,6 +117,7 @@ export default function SunEarth() {
           color="#f2d79e"
           lineWidth={1.6}
         />
+        <LatitudePath lat={lat} sun={d} />
         <GlowArrow
           from={target}
           to={v3(target).addScaledVector(n, 0.62).toArray() as V3}
@@ -131,7 +135,7 @@ export default function SunEarth() {
           priority={2}
           text={tr("Normal at {hemisphere}", { hemisphere: hemisphere(lat) })}
           note={tr(
-            "The arrow points straight out from the ground at the lit patch (the surface normal). Its angle to the sunlight sets the energy per square meter above the atmosphere; the daily mean also counts the night. Neither value includes clouds or the atmosphere.",
+            "The arrow points straight up from the ground. As the angle between it and the beam grows, each square meter gets less power. The daily mean also includes the night.",
           )}
           occlude={false}
         />
@@ -145,7 +149,7 @@ export default function SunEarth() {
           }
           text={tr("Parallel sunlight")}
           note={tr(
-            "The Sun is about 150 million km away, so its rays reach Earth almost exactly parallel. Every beam of the same cross-section carries the same power: 1361 watts per square meter of cross-section.",
+            "The Sun is about 150 million kilometers away. By the time the rays reach Earth they are almost parallel.",
           )}
           occlude={false}
         />
@@ -168,7 +172,7 @@ export default function SunEarth() {
           ))}
         </div>
         {tr(
-          "Selected latitude: local noon {noon} W/m² · daily mean {mean} W/m². Incidence angle {angle}° from the surface normal{below}. Declination {decl}°. These are horizontal top-of-atmosphere values at fixed 1 AU.",
+          "At noon this latitude receives {noon} W/m² above the atmosphere. Over 24 hours the mean is {mean} W/m². The beam is {angle}° from vertical{below}. Solar declination is {decl}°.",
           {
             noon: flux.toFixed(0),
             mean: dailyMeanIrradiance(lat, decl).toFixed(0),
@@ -189,7 +193,7 @@ export default function SunEarth() {
             />
             <span>
               {tr(
-                "Real SDO image of the Sun, colored orange in processing. Sunspots are cooler, magnetic regions. This switch does not change the calculation, which uses a fixed solar irradiance.",
+                "Look for dark patches in this SDO image. They are cooler regions with strong magnetic fields. The orange color was added during processing. The image leaves the calculation unchanged.",
               )}
             </span>
           </span>
@@ -301,6 +305,16 @@ function Beam({
   );
   return (
     <group>
+      {[0.2, 0.5, 0.8].map((f) => (
+        <mesh
+          key={f}
+          position={v3(target).addScaledVector(v3(sun), SHAFT * f)}
+          quaternion={parts.shaft.q}
+        >
+          <boxGeometry args={[BEAM * 1.035, 0.008, BEAM * 1.035]} />
+          <meshBasicMaterial transparent opacity={0.66} color="#ffe6a0" depthWrite={false} />
+        </mesh>
+      ))}
       <mesh position={parts.shaft.center} quaternion={parts.shaft.q} raycast={() => null}>
         <boxGeometry args={[BEAM, SHAFT + 0.16, BEAM]} />
         <meshBasicMaterial
@@ -394,5 +408,32 @@ function GlowArrow({
         <meshBasicMaterial color={color} toneMapped={false} />
       </mesh>
     </group>
+  );
+}
+
+// A day at this latitude, split exactly at geometric sunrise and sunset.
+function LatitudePath({ lat, sun }: { lat: number; sun: number }) {
+  const p = (lat * Math.PI) / 180;
+  const half = (daylight(lat, sun).hours * Math.PI) / 24;
+  const arc = (start: number, end: number) =>
+    Array.from({ length: 101 }, (_, i): V3 => {
+      const a = start + ((end - start) * i) / 100,
+        r = (R + 0.018) * Math.cos(p);
+      return [r * Math.sin(a), (R + 0.018) * Math.sin(p), -r * Math.cos(a)];
+    });
+  if (Math.abs(lat) === 90) return null;
+  return (
+    <>
+      {half > 0 && <Line points={arc(-half, half)} color="#65efdc" lineWidth={2.2} />}
+      {half < Math.PI && (
+        <Line
+          points={arc(half, Math.PI * 2 - half)}
+          color="#8ca6ce"
+          dashed
+          dashSize={0.04}
+          gapSize={0.035}
+        />
+      )}
+    </>
   );
 }

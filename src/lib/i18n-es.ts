@@ -289,24 +289,24 @@ export const ES: Record<string, string> = {
   "Total lunar eclipse": "Eclipse lunar total",
   "Partial lunar eclipse": "Eclipse lunar parcial",
   "Penumbral lunar eclipse": "Eclipse lunar penumbral",
-  "Moon near side · LROC color + LOLA measured relief · no vertical exaggeration":
-    "Cara visible de la Luna · color de LROC + relieve medido por LOLA · sin exageración vertical",
+  "The lunar surface combines LROC color images and LOLA elevation data. Heights are to scale":
+    "La superficie combina imágenes en color de LROC y alturas de LOLA. El relieve está a escala",
   "Earth–Moon radii and separation share one scale":
     "Los radios y la separación de la Tierra y la Luna comparten una escala",
-  "Earth and Moon enlarged · Moon drawn 1.8× its size relative to Earth · separation shortened":
-    "La Tierra y la Luna ampliadas · la Luna dibujada 1.8× más grande respecto a la Tierra · separación acortada",
+  "Both bodies are enlarged and the gap is shortened. The Moon looks 1.8 times larger relative to Earth than it really is":
+    "Los dos cuerpos se ven ampliados y más cerca entre sí. La Luna parece 1.8 veces más grande en relación con la Tierra",
   "Earth and Moon enlarged · correct size ratio · separation shortened":
     "La Tierra y la Luna ampliadas · proporción de tamaños correcta · separación acortada",
-  "Reference lunar radius 1737.4 km · relief shares the radius scale":
-    "Radio lunar de referencia: 1737.4 km · el relieve comparte la escala del radio",
-  "The phase is the illuminated fraction viewed from Earth. It is not Earth's shadow falling on the Moon.":
-    "La fase es la fracción iluminada vista desde la Tierra. No es la sombra de la Tierra sobre la Luna.",
+  "The Moon’s radius is 1,737.4 km. The terrain uses the same scale":
+    "El radio lunar es de 1,737.4 km. El relieve usa la misma escala",
+  "The phase tells you how much of the bright half faces Earth. Earth’s shadow only comes into play during a lunar eclipse.":
+    "La fase indica cuánto de la mitad iluminada mira hacia la Tierra. La sombra terrestre solo interviene durante un eclipse lunar.",
   Sunlight: "Luz del Sol",
   "Not to scale: the real Sun is about 109 times Earth's diameter and about 390 times farther away than the Moon. Its light reaches Earth and Moon as parallel rays from this side.":
     "No está a escala: el Sol real mide unas 109 veces el diámetro de la Tierra y está unas 390 veces más lejos que la Luna. Su luz llega a la Tierra y a la Luna como rayos paralelos desde este lado.",
   "As seen from Earth (Northern Hemisphere):": "Vista desde la Tierra (hemisferio norte):",
-  "At day {day} of the model month, the Moon is {lit}% illuminated as seen from Earth ({phase}).":
-    "En el día {day} del mes del modelo, la Luna está iluminada en un {lit} % vista desde la Tierra ({phase}).",
+  "Day {day} of the model month. From Earth, {lit}% of the disk looks bright ({phase}).":
+    "Día {day} del mes lunar. Desde la Tierra vemos un {lit}% del disco iluminado ({phase}).",
   "Earth's shadow now falls on the Moon: {eclipse}.":
     "Ahora la sombra de la Tierra cae sobre la Luna: {eclipse}.",
   "The Moon's orbit is tilted by {deg}°.": "La órbita de la Luna está inclinada {deg}°.",
@@ -334,25 +334,25 @@ export const ES: Record<string, string> = {
   "Lunar tidal strength ∝ 1/r³": "Intensidad de la marea lunar ∝ 1/r³",
   "; the Sun's effect is 0.46 of the Moon's at mean distance. Earth rotates beneath a pattern that follows the Moon and Sun. This is not a forecast of tide times or heights.":
     "; a la distancia media, el efecto del Sol es 0.46 del de la Luna. La Tierra gira bajo un patrón que sigue a la Luna y al Sol. No es un pronóstico de las horas ni de las alturas de las mareas.",
-  "Earth close-up · rays show sunlight direction · same tilt and year controls":
-    "Primer plano de la Tierra · los rayos muestran la dirección de la luz solar · los mismos controles de inclinación y de año",
-  "Earth enlarged · smaller Earths mark the solstices and equinoxes · the axis keeps one direction in space · physical scale shows true sizes and distances":
-    "La Tierra ampliada · Tierras más pequeñas marcan los solsticios y los equinoccios · el eje mantiene una dirección en el espacio · la escala real muestra los tamaños y las distancias verdaderos",
-  "Spherical Earth · surface locations to scale · arrows are direction symbols":
-    "Tierra esférica · lugares de la superficie a escala · las flechas son símbolos de dirección",
-  "Earth radius and orbit distance share one scale · Earth is a tiny dot at this scale":
-    "El radio de la Tierra y la distancia de la órbita comparten una escala · a esta escala la Tierra es un punto diminuto",
+  "The arrows show where sunlight comes from. Changing views keeps the same tilt and time of year":
+    "Las flechas indican de dónde viene la luz. Al cambiar de vista se mantienen la inclinación y la época del año",
+  "Earth is enlarged. The smaller globes mark the solstices and equinoxes. Compare their axes as Earth moves":
+    "La Tierra está ampliada. Los globos pequeños marcan los solsticios y equinoccios. Compara sus ejes durante la órbita",
+  "The locations on Earth are to scale. The arrows show direction only":
+    "Las ubicaciones en la Tierra están a escala. Las flechas solo indican la dirección",
+  "Earth and its orbit now share one scale. Look for the tiny dot":
+    "La Tierra y su órbita tienen la misma escala. Busca un punto diminuto",
   Sun: "Sol",
-  "The Sun sits at one focus of the orbit. Orbit stretch is a what-if setting; Earth's real eccentricity is about 0.0167.":
-    "El Sol está en uno de los focos de la órbita. El Estiramiento de la órbita es un ajuste hipotético; la excentricidad real de la Tierra es de unos 0.0167.",
-  "Axis · {tilt}° tilt": "Eje · inclinación de {tilt}°",
+  "The Sun sits at one focus of the ellipse. Try stretching the orbit to see how the distance changes. The real orbit is almost circular, with an eccentricity near 0.0167.":
+    "El Sol ocupa un foco de la elipse. Estira la órbita y observa la distancia. La órbita real es casi circular, con una excentricidad de 0.0167.",
+  "Axis tilted {tilt}°": "Eje inclinado {tilt}°",
   Axis: "Eje",
-  "Earth spins about this axis once a day. It keeps pointing the same way in space (toward Polaris) all year, so the Northern Hemisphere leans toward the Sun in June and away from it in December.":
-    "La Tierra gira sobre este eje una vez al día. Sigue apuntando en la misma dirección en el espacio (hacia la estrella Polar) todo el año, así que el hemisferio norte se inclina hacia el Sol en junio y en sentido contrario en diciembre.",
-  "Terminator · day–night line": "Terminador · línea entre el día y la noche",
+  "Watch the north end of the axis. It keeps pointing toward Polaris. In June the north leans toward the Sun. In December it leans away.":
+    "Sigue el extremo norte del eje. Siempre apunta hacia la estrella polar. En junio el norte se inclina hacia el Sol y en diciembre se aleja.",
+  "Edge of daylight": "Límite del día",
   Terminator: "Terminador",
-  "The edge between day and night. Where it crosses a line of latitude shows how long the day is there; at the equinoxes it cuts every parallel in half, giving 12 hours of daylight everywhere.":
-    "El borde entre el día y la noche. Dónde cruza un paralelo indica cuánto dura el día allí; en los equinoccios divide cada paralelo por la mitad, lo que da 12 horas de luz en todas partes.",
+  "The terminator marks the edge of daylight. Look at where it crosses each latitude. At the equinox it divides each circle in half.":
+    "El terminador marca el límite del día. Mira dónde corta cada paralelo. En el equinoccio divide cada círculo en dos mitades.",
   "Declination {deg}°": "Declinación {deg}°",
   "Latitude directly under the Sun. North keeps a fixed direction while Earth orbits.":
     "La latitud donde el Sol está justo encima. El norte mantiene una dirección fija mientras la Tierra recorre su órbita.",
@@ -364,8 +364,8 @@ export const ES: Record<string, string> = {
   Jun: "Jun",
   Sep: "Sep",
   Dec: "Dic",
-  "Declination {deg}° · New York {ny} h daylight · Sydney {syd} h · geometric horizon. Gold: tropics · blue: polar circles. Tilt {tilt}°; distance {au} AU.":
-    "Declinación {deg}° · Nueva York {ny} h de luz · Sídney {syd} h · horizonte geométrico. Dorado: trópicos · azul: círculos polares. Inclinación {tilt}°; distancia {au} UA.",
+  "Daylight lasts {ny} h in New York and {syd} h in Sydney. Follow the green and orange arcs on the globe. Solar declination is {deg}°. Earth’s tilt is {tilt}° and its distance from the Sun is {au} AU.":
+    "El día dura {ny} h en Nueva York y {syd} h en Sídney. Sigue los arcos verde y naranja. La declinación solar es de {deg}°. El eje se inclina {tilt}° y la distancia al Sol es de {au} UA.",
   "Stretched orbit: labels mark directions, not equal time intervals.":
     "Órbita estirada: las etiquetas marcan direcciones, no intervalos de tiempo iguales.",
   "No tilt: 12-hour days everywhere except at the poles.":
@@ -715,19 +715,19 @@ export const ES: Record<string, string> = {
   sunset: "atardecer",
   day: "día",
   night: "noche",
-  "Earth rotates eastward · 15° per mean solar hour · Sun direction held fixed · Equinox geometry: axial tilt left out, so the terminator passes through both poles · City marker enlarged":
-    "La Tierra gira hacia el este · 15° por hora solar media · la dirección del Sol se mantiene fija · geometría de equinoccio: sin inclinación del eje, así que el terminador pasa por los dos polos · marcador de la ciudad ampliado",
-  "Spherical Earth · time-zone lines are ideal 15° meridians, not real borders · Equinox geometry: axial tilt left out":
-    "Tierra esférica · las líneas de los husos horarios son meridianos ideales de 15°, no fronteras reales · geometría de equinoccio: sin inclinación del eje",
+  "Earth turns east by 15° each solar hour. The Sun stays fixed. The dots are enlarged. The light boundary passes through both poles at the equinox":
+    "La Tierra gira 15° al este por hora solar. El Sol queda fijo. Los puntos están ampliados. En el equinoccio la línea de luz pasa por ambos polos",
+  "At the equinox the light boundary crosses both poles. The meridians are 15° apart. Actual time zones follow local borders too":
+    "En el equinoccio la línea de luz cruza ambos polos. Los meridianos están separados por 15°. Los husos reales también siguen fronteras",
   "The Sun is drawn much closer and smaller than reality. Its light arrives as almost parallel rays, lighting one half of Earth at a time.":
     "El Sol está dibujado mucho más cerca y más pequeño que en la realidad. Su luz llega como rayos casi paralelos e ilumina una mitad de la Tierra cada vez.",
   "Follow this marked city as Earth turns. It crosses the terminator into darkness at sunset and back into daylight at sunrise.":
     "Sigue esta ciudad marcada mientras gira la Tierra. Cruza el terminador hacia la oscuridad al atardecer y vuelve a la luz del día al amanecer.",
   "Terminator (sunset)": "Terminador (atardecer)",
-  "The boundary between the lit and dark halves of Earth. On this side, rotation carries places from day into night; on the far side, places cross it from night into day at sunrise.":
-    "El límite entre las mitades iluminada y oscura de la Tierra. En este lado, la rotación lleva los lugares del día a la noche; en el lado opuesto, los lugares lo cruzan de la noche al día al amanecer.",
-  "{hours} hours of rotation · {deg}° · {city} local solar time {clock} ({phase}). West-to-east rotation brings successive places into sunlight.":
-    "{hours} horas de rotación · {deg}° · hora solar local en {city}: {clock} ({phase}). La rotación de oeste a este lleva sucesivamente cada lugar a la luz del Sol.",
+  "Follow the green dot across this edge. On the near side it leaves daylight at sunset. On the far side it comes back into daylight at sunrise.":
+    "Sigue el punto verde cuando cruza esta línea. De este lado entra en la noche al atardecer. Del otro vuelve a la luz al amanecer.",
+  "After {hours} hours Earth has turned {deg}°. In {city} the local solar time is {clock} ({phase}). Each small bead marks one hour of rotation.":
+    "En {hours} horas la Tierra giró {deg}°. En {city} son las {clock} en hora solar local ({phase}). Cada punto pequeño marca una hora de giro.",
   "Civil time zones may depart from these ideal meridians.":
     "Los husos horarios civiles pueden apartarse de estos meridianos ideales.",
   "Day and night come from geometry, not time-zone boundaries.":
@@ -764,37 +764,37 @@ export const ES: Record<string, string> = {
     "En este modelo todos los planetas empiezan en el perihelio. Elige la escala real (T) para mostrar los radios verdaderos a la escala de las órbitas, o desactiva Las ocho órbitas para examinar el sistema interior.",
   "Planet textures use enhanced-color Mercury imagery, a NASA/GSFC Jupiter map, and NASA/JPL-Caltech maps for Mars and Saturn. Cloud colors for Venus and the ice giants are modeled. Saturn’s rings consist of particles.":
     "Las texturas de los planetas usan imágenes de Mercurio con colores realzados, un mapa de Júpiter de NASA/GSFC y mapas de NASA/JPL-Caltech para Marte y Saturno. Los colores de las nubes de Venus y de los gigantes helados son modelados. Los anillos de Saturno están formados por partículas.",
-  "Parallel sunlight at 1 AU · 1361 W/m² normal to the beam · local noon meridian":
-    "Luz solar paralela a 1 UA · 1361 W/m² perpendicular al haz · meridiano del mediodía local",
-  "Earth sphere at one scale · beams about 880 km wide · normal arrow enlarged":
-    "Esfera terrestre a una sola escala · haces de unos 880 km de ancho · flecha normal ampliada",
-  "Sun overhead at {hemisphere} · 1× area": "Sol justo encima a {hemisphere} · área 1×",
-  "Overhead · 1×": "Justo encima · 1×",
+  "At one astronomical unit, each square meter facing the Sun receives 1,361 watts above the atmosphere. The rays here arrive in parallel at local noon":
+    "A una unidad astronómica, cada metro cuadrado perpendicular a los rayos recibe 1,361 vatios sobre la atmósfera. Los rayos llegan paralelos al mediodía solar",
+  "Each beam spans about 880 km. The arrow marking the local vertical is enlarged":
+    "Cada haz mide unos 880 km de ancho. La flecha de la vertical local está ampliada",
+  "Overhead at {hemisphere}": "Sol vertical a {hemisphere}",
+  Overhead: "Sol vertical",
   "At the subsolar point the noon Sun is straight overhead: the beam meets the ground square-on and lights the smallest possible patch.":
     "En el punto subsolar, el Sol del mediodía está justo encima: el haz llega de frente al suelo e ilumina la zona más pequeña posible.",
-  "{compare} · {cosine}× area": "{compare} · área {cosine}×",
+  "{compare}  {cosine}× area": "{compare}  {cosine}× el área",
   "Same beam": "El mismo haz",
   "Sun nearly overhead": "Sol casi justo encima",
   "{cosine}× area": "área {cosine}×",
-  "Each beam carries the same power. Where sunlight meets the ground at a low angle, that power is spread over a larger patch, so each square meter receives less: 1/cos of the angle between the sunlight and the vertical. The model's beams are about 880 km wide, so the curving ground stretches the lit patch a little more, and near the day–night line part of the beam passes Earth by.":
-    "Cada haz lleva la misma potencia. Donde la luz solar llega al suelo con un ángulo bajo, esa potencia se reparte en una zona más grande, así que cada metro cuadrado recibe menos: 1/cos del ángulo entre la luz solar y la vertical. Los haces del modelo miden unos 880 km de ancho, así que la curvatura del suelo estira un poco más la zona iluminada, y cerca de la línea entre el día y la noche parte del haz pasa de largo junto a la Tierra.",
+  "Both beams carry the same power. Count the squares and compare their shapes. A shallow angle stretches each square over more ground. Near sunset, part of this wide beam can miss Earth altogether.":
+    "Los dos haces llevan la misma potencia. Cuenta los cuadros y compara sus formas. Con luz rasante, cada cuadro cubre más terreno. Al atardecer, parte del haz puede pasar de largo.",
   "No noon Sun here": "Aquí no hay Sol al mediodía",
   "At this latitude and declination the Sun stays below the horizon all day: polar night.":
     "Con esta latitud y esta declinación, el Sol se queda bajo el horizonte todo el día: noche polar.",
   "Normal at {hemisphere}": "Normal a {hemisphere}",
-  "The arrow points straight out from the ground at the lit patch (the surface normal). Its angle to the sunlight sets the energy per square meter above the atmosphere; the daily mean also counts the night. Neither value includes clouds or the atmosphere.":
-    "La flecha sale en perpendicular del suelo en la zona iluminada (la normal a la superficie). Su ángulo con la luz solar determina la energía por metro cuadrado por encima de la atmósfera; la media diaria también cuenta la noche. Ninguno de los dos valores incluye las nubes ni la atmósfera.",
+  "The arrow points straight up from the ground. As the angle between it and the beam grows, each square meter gets less power. The daily mean also includes the night.":
+    "La flecha marca la vertical local. Cuanto mayor es el ángulo con el haz, menos potencia recibe cada metro cuadrado. La media diaria incluye la noche.",
   "Parallel sunlight": "Luz solar paralela",
-  "The Sun is about 150 million km away, so its rays reach Earth almost exactly parallel. Every beam of the same cross-section carries the same power: 1361 watts per square meter of cross-section.":
-    "El Sol está a unos 150 millones de km, así que sus rayos llegan a la Tierra casi exactamente paralelos. Cada haz con la misma sección lleva la misma potencia: 1361 vatios por metro cuadrado de sección.",
+  "The Sun is about 150 million kilometers away. By the time the rays reach Earth they are almost parallel.":
+    "El Sol está a unos 150 millones de kilómetros. Al llegar a la Tierra, los rayos son casi paralelos.",
   "Daily mean by latitude (W/m²)": "Media diaria según la latitud (W/m²)",
   "Daily mean top-of-atmosphere flux by latitude":
     "Flujo medio diario en el tope de la atmósfera según la latitud",
-  "Selected latitude: local noon {noon} W/m² · daily mean {mean} W/m². Incidence angle {angle}° from the surface normal{below}. Declination {decl}°. These are horizontal top-of-atmosphere values at fixed 1 AU.":
-    "Latitud elegida: mediodía local {noon} W/m² · media diaria {mean} W/m². Ángulo de incidencia de {angle}° respecto a la normal a la superficie{below}. Declinación {decl}°. Son valores sobre una superficie horizontal en el tope de la atmósfera, a 1 UA fija.",
+  "At noon this latitude receives {noon} W/m² above the atmosphere. Over 24 hours the mean is {mean} W/m². The beam is {angle}° from vertical{below}. Solar declination is {decl}°.":
+    "Al mediodía esta latitud recibe {noon} W/m² sobre la atmósfera. En 24 horas la media es de {mean} W/m². El haz forma {angle}° con la vertical{below}. La declinación solar es de {decl}°.",
   "(Sun below the horizon at noon)": "(el Sol está bajo el horizonte al mediodía)",
-  "Real SDO image of the Sun, colored orange in processing. Sunspots are cooler, magnetic regions. This switch does not change the calculation, which uses a fixed solar irradiance.":
-    "Imagen real del Sol tomada por el SDO, coloreada de naranja al procesarla. Las manchas solares son regiones magnéticas más frías. Este interruptor no cambia el cálculo, que usa una irradiancia solar fija.",
+  "Look for dark patches in this SDO image. They are cooler regions with strong magnetic fields. The orange color was added during processing. The image leaves the calculation unchanged.":
+    "Busca las manchas oscuras en esta imagen del SDO. Son regiones más frías con campos magnéticos intensos. El tono naranja se añadió al procesar la imagen. La imagen no modifica el cálculo.",
   "{n} years": "{n} años",
   "{s} seconds (about {m} minutes)": "{s} segundos (unos {m} minutos)",
   "{s} seconds": "{s} segundos",
@@ -924,17 +924,17 @@ export const ES: Record<string, string> = {
     "Reproducir sigue una ventana de 8.5 horas alrededor de la fase lunar elegida. Cambia la Dirección de los nodos para comparar un eclipse con una alineación fallida.",
   "The equilibrium tidal deformation is enlarged. Coastlines, friction and inertia shape the tides at real coasts.":
     "La deformación de la marea de equilibrio está ampliada. Las costas, la fricción y la inercia determinan las mareas en las costas reales.",
-  "Local sky sphere · horizon and solar path use true angles":
-    "Esfera celeste local · el horizonte y la trayectoria del Sol usan ángulos reales",
-  "Sky directions are angular · the Sun is drawn larger than its angular diameter":
-    "Las direcciones del cielo son angulares · el Sol está dibujado más grande que su diámetro angular",
+  "The arc measures the Sun’s angle above the local horizon. The marks on the dial show directions":
+    "El arco mide el ángulo del Sol sobre el horizonte local. Las marcas del disco indican direcciones",
+  "The path preserves the Sun’s direction. The Sun itself is enlarged so you can follow it":
+    "La trayectoria conserva la dirección del Sol. El disco solar está ampliado para que puedas seguirlo",
   North: "Norte",
   South: "Sur",
   East: "Este",
   West: "Oeste",
   "Noon {noonAltitude}°": "Mediodía {noonAltitude}°",
-  "{date} · latitude {lat}° · daylight {hours} h at a geometric horizon. Selected local solar time {clock}; altitude {altitude}°.":
-    "{date} · latitud {lat}° · luz del día {hours} h con un horizonte geométrico. Hora solar local elegida {clock}; altura {altitude}°.",
+  "On {date} at latitude {lat}°, daylight lasts {hours} h. At {clock} local solar time, the Sun’s altitude is {altitude}°.":
+    "El {date} a {lat}° de latitud hay {hours} h de luz. A las {clock} en hora solar local, la altura del Sol es de {altitude}°.",
   "The pin's shadow points away from the Sun and is cut off at the edge of the ground. Refraction is ignored.":
     "La sombra del poste apunta en dirección contraria al Sol y se corta en el borde del terreno. No se tiene en cuenta la refracción.",
   "The Sun is below the horizon, so there is no shadow. Refraction is ignored.":
@@ -1021,19 +1021,19 @@ export const ES: Record<string, string> = {
     "La placa de Norteamérica se mueve hacia el suroeste respecto a la fuente de calor de Yellowstone, así que el centro activo parece desplazarse hacia el noreste.",
   "The Pacific Plate moves northwest relative to the Hawaiian heat source, carrying each volcano away from the place where it formed.":
     "La placa del Pacífico se mueve hacia el noroeste respecto a la fuente de calor hawaiana y aleja cada volcán del lugar donde se formó.",
-  "Yellowstone · NE": "Yellowstone · NE",
-  "Hawaiʻi · SE": "Hawái · SE",
+  "Yellowstone (NE)": "Yellowstone (NE)",
+  "Hawaiʻi (SE)": "Hawái (SE)",
   Yellowstone: "Yellowstone",
   Hawaiʻi: "Hawái",
   "Young end of the Yellowstone volcanic track: a caldera with a lake, geysers and a magma reservoir in the crust. Older volcanic centers extend southwest along the flat basalt Snake River Plain.":
     "Extremo joven de la cadena volcánica de Yellowstone: una caldera con un lago, géiseres y un depósito de magma en la corteza. Los centros volcánicos más antiguos se extienden hacia el suroeste por la llanura basáltica del río Snake.",
-  "The southeastern end is the active shield volcano, the broadest and tallest on the track: thousands of thin, runny basalt flows build its gentle slopes. Black recent lava runs down the flank to the sea, a lava lake glows in the summit caldera, and rain forest grows on the wet northeast side. The caldera and flows are drawn larger than they really are. Kauaʻi, to the northwest, preserves rocks about 5–5.5 million years old.":
-    "El extremo sureste es el volcán en escudo activo, el más ancho y alto de la cadena: miles de coladas delgadas de basalto fluido forman sus laderas suaves. La lava negra reciente baja por la ladera hasta el mar, un lago de lava brilla en la caldera de la cima y la selva crece en el lado noreste, más húmedo. La caldera y las coladas están dibujadas más grandes de lo que son. Kauaʻi, al noroeste, conserva rocas de unos 5–5.5 millones de años.",
-  "Older · SW": "Más antiguo · SO",
-  "Older · NW": "Más antiguo · NO",
+  "Look for the glow at the summit. Thin flows of basalt built this broad shield volcano. The black rock marks recent flows. The model enlarges the crater and the lava flows. Farther northwest, rocks on Kauaʻi are about 5 to 5.5 million years old.":
+    "Busca el resplandor en la cima. Muchas capas finas de basalto formaron este volcán en escudo. La roca negra marca coladas recientes. El dibujo agranda el cráter y las coladas. Al noroeste, las rocas de Kauaʻi tienen entre 5 y 5.5 millones de años.",
+  "Older to the southwest": "Más antiguos al suroeste",
+  "Older to the northwest": "Más antiguos al noroeste",
   Older: "Más antiguo",
-  "The southwest end of the recognized Yellowstone track reaches roughly 17 Ma. Older calderas are buried by later basalt; these depressions are symbols, not surveyed caldera outlines.":
-    "El extremo suroeste de la cadena reconocida de Yellowstone llega a unos 17 Ma. Las calderas más antiguas están enterradas bajo basalto posterior; estas depresiones son símbolos, no contornos medidos de calderas.",
+  "The oldest part of this track lies southwest of Yellowstone. It dates back about 17 million years. Later lava flows buried some calderas. The hollows show their approximate positions.":
+    "El tramo más antiguo queda al suroeste de Yellowstone. Se formó hace unos 17 millones de años. Coladas posteriores cubrieron algunas calderas. Las depresiones indican su posición aproximada.",
   "Moving away from the plume, islands cool, sink and erode: green valleys, then a coral atoll ring around a lagoon, then a drowned flat-topped seamount. Shapes are illustrative, not real coastlines.":
     "Al alejarse de la pluma, las islas se enfrían, se hunden y se erosionan: primero valles verdes, luego un anillo de atolón de coral alrededor de una laguna y después un monte submarino hundido de cima plana. Las formas son ilustrativas, no costas reales.",
   "New seamount": "Nuevo monte submarino",
@@ -1043,17 +1043,17 @@ export const ES: Record<string, string> = {
   "Coral reefs keep growing upward at sea level while the extinct volcano beneath them subsides, leaving a ring of reef around a lagoon.":
     "Los arrecifes de coral siguen creciendo hacia arriba a nivel del mar mientras el volcán extinto de debajo se hunde, y queda un anillo de arrecife alrededor de una laguna.",
   "Mantle plume": "Pluma del manto",
-  "In the plume hypothesis, hot but mostly solid mantle rises slowly. Partial melting near the top feeds magma up through the plate; it is not a hollow pipe or a column of liquid magma. Geometry and colors are schematic.":
-    "En la hipótesis de la pluma, el manto caliente pero casi todo sólido sube despacio. La fusión parcial cerca de la parte superior alimenta el magma que atraviesa la placa; no es un tubo hueco ni una columna de magma líquido. La geometría y los colores son esquemáticos.",
-  "Separate hotspot sections · track directions are real · relief, plate and plume not to scale":
-    "Cortes separados de cada punto caliente · las direcciones de las cadenas son reales · el relieve, la placa y la pluma no están a escala",
-  "No true depth or distance scale · plate thickness and plume are schematic":
-    "Sin escala real de profundidad ni de distancia · el grosor de la placa y la pluma son esquemáticos",
+  "The orange plume represents hot mantle rock. Most of it stays solid as it rises. Near the top some rock melts, supplying magma to the volcano.":
+    "La pluma naranja representa roca caliente del manto. Casi toda sigue sólida al subir. Cerca de la parte superior, una fracción se funde y alimenta al volcán.",
+  "Each chain has its own hotspot. The directions match the real chains. Sizes are approximate":
+    "Cada cadena tiene su propio punto caliente. Las direcciones coinciden con las reales. Los tamaños son aproximados",
+  "The drawing exaggerates the thickness of the plate and the width of the plume. Use it to compare directions":
+    "El dibujo exagera el grosor de la placa y el ancho de la pluma. Úsalo para comparar direcciones",
   "Choose a hotspot": "Elige un punto caliente",
   "Enable Hawaiʻi or Yellowstone in the controls to compare an oceanic and a continental setting.":
     "Activa Hawái o Yellowstone en los controles para comparar un ambiente oceánico y uno continental.",
-  "Hawaiʻi's volcanic islands become older toward the northwest; Kauaʻi's rocks are about 5–5.5 million years old.":
-    "Las islas volcánicas de Hawái son más antiguas hacia el noroeste; las rocas de Kauaʻi tienen unos 5–5.5 millones de años.",
+  "In Hawaiʻi the islands get older toward the northwest. Rocks on Kauaʻi are about 5 to 5.5 million years old.":
+    "En Hawái las islas son más antiguas hacia el noroeste. Las rocas de Kauaʻi tienen entre 5 y 5.5 millones de años.",
   "Yellowstone's volcanic track goes back about 17 million years, with older sites toward the southwest.":
     "La cadena volcánica de Yellowstone se remonta a unos 17 millones de años, con los lugares más antiguos hacia el suroeste.",
   "Select Hawaiʻi, Yellowstone or both to compare their volcanic tracks.":
@@ -1138,18 +1138,18 @@ export const ES: Record<string, string> = {
     "La colisión engrosa y deforma la corteza continental; pueden quedar restos de un océano en la sutura.",
   "Select a stage to compare the structure. The reference continental crust is 35 km thick and oceanic crust about 7 km thick.":
     "Elige una etapa para comparar la estructura. La corteza continental de referencia tiene 35 km de grosor, y la oceánica, unos 7 km.",
-  "Ice load and vertical displacement ×5 · local Airy equilibrium · width and margin shape schematic":
-    "Carga de hielo y desplazamiento vertical ×5 · equilibrio local de Airy · ancho y forma del borde esquemáticos",
-  "All heights share a scale · 1 scene unit = 10 km vertically":
-    "Todas las alturas comparten una escala · 1 unidad = 10 km en vertical",
-  "Mantle · solid, creeping": "Manto · sólido, fluye lentamente",
+  "The ice and the drop in the land surface look five times larger. The ice sheet’s width is approximate":
+    "El grosor del hielo y el descenso del terreno se multiplican por cinco. El ancho del hielo es aproximado",
+  "One vertical unit represents 10 km for both ice and rock":
+    "Una unidad vertical equivale a 10 km tanto en el hielo como en la roca",
+  "Solid mantle flows slowly": "El manto sólido fluye despacio",
   Mantle: "Manto",
   "Under the extra weight the mantle slowly flows aside while remaining solid. The arrows show the direction of that creep, not its speed.":
     "Bajo el peso añadido, el manto fluye despacio hacia los lados sin dejar de ser sólido. Las flechas muestran la dirección de ese flujo, no su velocidad.",
-  "Crust · 35 km thick": "Corteza · 35 km de grosor",
-  "Crust · 35 km": "Corteza · 35 km",
-  "Continental crust, less dense (2800 kg/m³) than the mantle below it. Its upper and lower layers are shown in different colors; its total thickness does not change when ice is added.":
-    "Corteza continental, menos densa (2800 kg/m³) que el manto de debajo. Sus capas superior e inferior se muestran en colores distintos; su grosor total no cambia al añadir hielo.",
+  "Crust 35 km thick": "Corteza de 35 km de grosor",
+  "35 km of crust": "35 km de corteza",
+  "The two colors mark layers of continental crust. Both move down together under the ice. The crust has a density of 2,800 kg/m³, less than the mantle below.":
+    "Los colores distinguen dos capas de la corteza continental. Las dos bajan juntas bajo el hielo. La corteza tiene una densidad de 2,800 kg/m³, menor que la del manto.",
   "Moho bends down": "El Moho se hunde",
   Moho: "Moho",
   "The crust keeps its thickness, so its base (the Moho) is pushed down by the same amount as the surface. Dashed lines show both levels without ice.":
@@ -1162,8 +1162,8 @@ export const ES: Record<string, string> = {
     "El agua de deshielo se acumula en las hondonadas más allá del borde del hielo, aquí justo fuera de la morrena terminal. Esquemático: este modelo local no dobla el terreno más allá del borde del hielo, aunque la litosfera real sí lo hace.",
   "Ice {ice} m → equilibrium depression {depression} m at the center. Mantle / crust / ice densities: 3300 / 2800 / 917 kg/m³.":
     "Hielo {ice} m → hundimiento de equilibrio {depression} m en el centro. Densidades del manto / la corteza / el hielo: 3300 / 2800 / 917 kg/m³.",
-  "Each column keeps its rock thickness and mass, so thicker ice pushes it further down. Unloading raises the equilibrium position; this static experiment does not predict rebound timing or global sea level.":
-    "Cada columna conserva el grosor y la masa de su roca, así que un hielo más grueso la hunde más. Al quitar la carga, la posición de equilibrio sube; este experimento estático no predice cuándo ocurre el rebote ni el nivel del mar global.",
+  "More ice pushes the same thickness of rock farther down. Remove the ice and the land rises. The model shows how far it rises. It can’t tell us how long that takes or how global sea level changes.":
+    "Cuanto más hielo hay, más baja la corteza sin cambiar de grosor. Al quitar el hielo, el terreno sube. El modelo indica cuánto sube. No calcula cuánto tarda ni cómo cambia el nivel global del mar.",
 
   // Names from data: geologic units, continents, fossils, Wilson stages
   Hadean: "Hádico",
@@ -1475,29 +1475,29 @@ export const ES: Record<string, string> = {
     "W/m². Temperatura de equilibrio de la superficie {temp} °C · balance en el tope de la atmósfera {balance} W/m².",
   "Yellow: sunlight absorbed; cream: sunlight reflected. Orange: infrared from the surface. Blue: infrared emitted by the layer, up to space and back down to the surface. Each band’s width is proportional to its flux. Top-of-atmosphere balance is sunlight absorbed minus infrared to space; zero means equilibrium. In the model, a higher albedo brings more cloud, and snow and sea ice spreading from the poleward edge.":
     "Amarillo: luz solar absorbida; crema: luz solar reflejada. Naranja: infrarrojo de la superficie. Azul: infrarrojo que emite la capa, hacia el espacio y de vuelta hacia la superficie. El ancho de cada banda es proporcional a su flujo. El balance en el tope de la atmósfera es la luz solar absorbida menos el infrarrojo que va al espacio; cero significa equilibrio. En el modelo, un albedo mayor trae más nubes, y nieve y hielo marino que se extienden desde el borde hacia el polo.",
-  "Height ×4 · temperatures set by the model · trees, buildings and clouds not to scale":
-    "Altura ×4 · temperaturas fijadas por el modelo · árboles, edificios y nubes no a escala",
-  "Model area 20 km wide and 2 km deep · trees and buildings enlarged":
-    "Área del modelo de 20 km de ancho y 2 km de alto · árboles y edificios ampliados",
+  "Heights are multiplied by four. The model sets the temperatures. Trees, buildings and clouds are enlarged":
+    "Las alturas se multiplican por cuatro. El modelo fija las temperaturas. Los árboles, los edificios y las nubes se ven más grandes",
+  "The scene spans 20 km across and 2 km vertically. Trees and buildings are enlarged":
+    "La escena mide 20 km de ancho y 2 km de alto. Los árboles y los edificios se ven más grandes",
   "{side} {temp} °C": "{side} {temp} °C",
   Rural: "Campo",
   Sea: "Mar",
   Left: "Izquierda",
-  "These temperatures follow a set daily cycle; they are not calculated from an energy budget. Water warms and cools more slowly than land.":
-    "Estas temperaturas siguen un ciclo diario fijo; no se calculan a partir de un balance de energía. El agua se calienta y se enfría más despacio que la tierra.",
+  "Watch which temperature changes faster. Water takes longer to warm up and cool down. The model repeats the same temperatures each day.":
+    "¿Qué temperatura cambia más rápido? El agua tarda más en calentarse y enfriarse. El modelo repite las mismas temperaturas cada día.",
   City: "Ciudad",
   Land: "Tierra",
   Right: "Derecha",
-  "Warmer air expands and rises; the pressure differences this creates drive the loop. Cumulus clouds often build where air rises over the warmer side. Real breezes also depend on background wind, moisture and terrain.":
-    "El aire más caliente se expande y sube; las diferencias de presión que esto crea mueven el circuito. Los cúmulos suelen formarse donde sube el aire, sobre el lado más caliente. Las brisas reales también dependen del viento general, la humedad y el relieve.",
-  "Equal heating · no loop": "Calentamiento igual · sin circuito",
+  "Warm air rises. The resulting pressure difference draws cooler air in along the ground. If the rising air is moist enough, clouds can form above it.":
+    "El aire caliente sube. La diferencia de presión atrae aire más fresco a ras del suelo. Si el aire que sube lleva suficiente humedad, pueden formarse nubes.",
+  "Same temperature on both sides": "La misma temperatura a ambos lados",
   "Surface flow → toward the warmer city": "Flujo en superficie → hacia la ciudad más caliente",
-  "Sea breeze · surface flow → onshore": "Brisa marina · flujo en superficie → hacia la costa",
-  "Land breeze · surface flow ← offshore": "Brisa terrestre · flujo en superficie ← hacia el mar",
-  "Heated air expands, so above the warm side the pressure surfaces (white lines at the back) bulge upward: aloft the pressure is higher over the warm side, near the ground lower. Air flows from higher to lower pressure, so it moves toward the warm side along the ground, rises there, returns aloft and sinks over the cool side. Loop height and speed are illustrative.":
-    "El aire calentado se expande, así que sobre el lado caliente las superficies de presión (las líneas blancas del fondo) se abomban hacia arriba: en altura, la presión es mayor sobre el lado caliente, y cerca del suelo, menor. El aire va de la presión más alta a la más baja, así que se mueve hacia el lado caliente a ras del suelo, sube allí, vuelve por arriba y baja sobre el lado frío. La altura y la velocidad del circuito son ilustrativas.",
-  "Local hour {hour} · right minus left {contrast} °C.":
-    "Hora local {hour} · derecha menos izquierda {contrast} °C.",
+  "Sea breeze toward land": "Brisa de mar hacia tierra",
+  "Land breeze out to sea": "Brisa de tierra hacia el mar",
+  "Look at the white lines behind the arrows. They bend upward where warm air expands. Near the ground, air flows toward the warmer side. Higher up it flows back. The arrows show direction, not speed.":
+    "Mira las líneas blancas detrás de las flechas. Se curvan hacia arriba donde se expande el aire caliente. Cerca del suelo, el aire va hacia el lado más cálido. En altura regresa. Las flechas indican el sentido del viento.",
+  "Local hour {hour}. Temperature difference (right minus left) {contrast} °C.":
+    "Hora local {hour}. Diferencia de temperatura (derecha menos izquierda) {contrast} °C.",
   "Urban heat island: surface air flows from the cooler countryside toward the warmer city, where it rises. (Urban heat replaces the coast while it is on.)":
     "Isla de calor urbana: el aire en superficie va desde el campo, más fresco, hacia la ciudad, más caliente, donde sube. (El calor urbano sustituye a la costa mientras está activado.)",
   "Both settings are off: equal temperature gives no thermal circulation.":
@@ -1512,8 +1512,8 @@ export const ES: Record<string, string> = {
     "Brisa terrestre débil: la tierra está más fría que el mar y el flujo en superficie va hacia el mar.",
   "Land breeze: land cooler than sea, surface flow offshore.":
     "Brisa terrestre: la tierra está más fría que el mar y el flujo en superficie va hacia el mar.",
-  "Play runs through a daily heating cycle; the Sun marks the hour. In real weather the night-time reversal does not always happen.":
-    "Reproducir recorre un ciclo diario de calentamiento; el Sol marca la hora. En el tiempo real, la inversión nocturna no siempre ocurre.",
+  "Press Play to follow the Sun through the day. On a real coast, strong winds can keep the breeze from reversing at night.":
+    "Pulsa Reproducir para seguir al Sol durante el día. En una costa real, un viento fuerte puede impedir que la brisa cambie de dirección de noche.",
   N: "N",
   NE: "NE",
   E: "E",
@@ -1527,29 +1527,29 @@ export const ES: Record<string, string> = {
   "Air is pushed from high toward low pressure, at right angles to the isobars: 0.001 m/s² here, per kilogram of air.":
     "El aire es empujado de la presión alta hacia la baja, perpendicular a las isobaras: aquí 0.001 m/s² por kilogramo de aire.",
   Coriolis: "Coriolis",
-  "Earth's rotation deflects moving air to the right in the Northern Hemisphere and to the left in the Southern, at right angles to the wind. It grows with wind speed and is zero for still air.":
-    "La rotación de la Tierra desvía el aire en movimiento hacia la derecha en el hemisferio norte y hacia la izquierda en el sur, perpendicular al viento. Crece con la velocidad del viento y es cero para el aire en calma.",
+  "The Coriolis force acts at right angles to the wind. It points right in the Northern Hemisphere and left in the Southern Hemisphere. The faster the air moves, the stronger the force.":
+    "La fuerza de Coriolis actúa en ángulo recto con el viento. Apunta a la derecha en el hemisferio norte y a la izquierda en el sur. Aumenta con la velocidad del aire.",
   Friction: "Fricción",
   "Near the ground, friction with the surface slows the wind and acts against its direction.":
     "Cerca del suelo, la fricción con la superficie frena el viento y actúa en contra de su dirección.",
-  "East–north plane · forces share one scale, wind another · relief, trees and towns not to scale":
-    "Plano este–norte · las fuerzas comparten una escala, y el viento otra · relieve, árboles y pueblos no a escala",
-  "Forces: 0.001 m/s² per 1.1 units · wind: 10 m/s per 0.7 units":
-    "Fuerzas: 0.001 m/s² por 1.1 unidades · viento: 10 m/s por 0.7 unidades",
+  "North is up. The wind arrow has its own scale. The landscape shows where the wind blows":
+    "El norte queda arriba. La flecha del viento tiene su propia escala. El paisaje sirve de referencia",
+  "A force arrow 1.1 units long represents 0.001 m/s². A wind arrow 0.7 units long represents 10 m/s":
+    "Una flecha de fuerza de 1.1 unidades representa 0.001 m/s². Una flecha de viento de 0.7 unidades representa 10 m/s",
   "{z} hPa": "{z} hPa",
-  "Isobars join points of equal surface pressure. With the lab's pressure-gradient acceleration of 0.001 m/s² and air density 1.2 kg/m³, neighboring lines 150 km apart differ by about {ISOBARHPA} hPa. The pressure values themselves are only examples.":
-    "Las isobaras unen puntos de igual presión en superficie. Con la aceleración del gradiente de presión del laboratorio, de 0.001 m/s², y una densidad del aire de 1.2 kg/m³, las líneas vecinas, separadas 150 km, difieren en unos {ISOBARHPA} hPa. Los valores de presión son solo ejemplos.",
-  "Lower pressure · north": "Presión más baja · norte",
-  "Low · north": "Baja · norte",
+  "Each isobar joins points of equal pressure. Here the lines are 150 km apart. Pressure changes by about {ISOBARHPA} hPa from one line to the next. We use an air density of 1.2 kg/m³ and an acceleration of 0.001 m/s².":
+    "Cada isobara une puntos de igual presión. Las líneas están separadas por 150 km. La presión cambia unos {ISOBARHPA} hPa de una a otra. Usamos una densidad de 1.2 kg/m³ y una aceleración de 0.001 m/s².",
+  "Lower pressure to the north": "Menor presión al norte",
+  "Low to the north": "Baja al norte",
   "The fixed pressure gradient points north, across these parallel isobars. No fronts or curved pressure centers are included.":
     "El gradiente de presión fijo apunta al norte, a través de estas isobaras paralelas. No se incluyen frentes ni centros de presión curvos.",
-  "Higher pressure · south": "Presión más alta · sur",
-  "High · south": "Alta · sur",
+  "Higher pressure to the south": "Mayor presión al sur",
+  "High to the south": "Alta al sur",
   "The pressure-gradient force is 0.001 m/s² (force per kilogram of air). All force arrows show force per unit mass.":
     "La fuerza del gradiente de presión es de 0.001 m/s² (fuerza por kilogramo de aire). Todas las flechas de fuerza muestran la fuerza por unidad de masa.",
   "Wind {w} m/s": "Viento {w} m/s",
-  "The white arrow is the wind's velocity, not another force, and uses its own scale: 10 m/s per 0.7 units. In steady flow it lies where the forces balance: along the isobars without friction, angled toward low pressure with it.":
-    "La flecha blanca es la velocidad del viento, no otra fuerza, y usa su propia escala: 10 m/s por 0.7 unidades. En un flujo estable queda donde se equilibran las fuerzas: a lo largo de las isobaras sin fricción, y en ángulo hacia la presión baja con ella.",
+  "The white arrow shows wind speed and direction. A length of 0.7 units means 10 m/s. In steady flow, turn on Friction and watch the arrow tilt toward lower pressure.":
+    "La flecha blanca muestra la velocidad y la dirección del viento. Una longitud de 0.7 unidades equivale a 10 m/s. Con viento estable, activa Fricción y observa cómo gira hacia la presión baja.",
   "Southern hemisphere: wind {speed} m/s": "Hemisferio sur: viento de {speed} m/s",
   "Northern hemisphere: wind {speed} m/s": "Hemisferio norte: viento de {speed} m/s",
   "(air at rest)": "(aire en calma)",
@@ -1804,27 +1804,26 @@ export const ES: Record<string, string> = {
   "Read the combined setup on the striped tide-gauge post at the coast. Flooding shown inland is a bathtub estimate; tides, waves and flood duration are left out, so this is not a flood forecast.":
     "Lee la sobreelevación total en el poste a rayas del mareógrafo de la costa. La inundación que se ve tierra adentro es una estimación tipo bañera; no se incluyen las mareas, las olas ni la duración de la inundación, así que no es un pronóstico de inundaciones.",
   "Cloud base ≈ {height} m": "Base de las nubes ≈ {height} m",
-  "Relief ×2.5 · parcel ascent and descent · simplified lapse rates · plants and clouds not to scale":
-    "Relieve ×2.5 · ascenso y descenso de la parcela · gradientes térmicos simplificados · plantas y nubes sin escala",
-  "1 scene unit = 3 km in every direction · parcel marker, plants and clouds enlarged":
-    "1 unidad de escena = 3 km en todas las direcciones · marcador de la parcela, plantas y nubes agrandados",
-  "{parcel} °C · {parcel2}% RH": "{parcel} °C · HR {parcel2}%",
+  "The ridge is 2.5 times taller here. Cooling rates are fixed. Trees and clouds are enlarged":
+    "La altura se multiplica por 2.5. Las tasas de enfriamiento son fijas. Los árboles y las nubes se ven más grandes",
+  "One unit represents 3 km in every direction. The marker, plants and clouds are enlarged":
+    "Una unidad equivale a 3 km en todas las direcciones. El marcador, las plantas y las nubes se ven más grandes",
+  "{parcel} °C {parcel2}% RH": "{parcel} °C {parcel2}% HR",
   "The air parcel's temperature and relative humidity at this point, from the lab's parcel model.":
     "La temperatura y la humedad relativa (HR) de la parcela de aire en este punto, según el modelo de parcela del laboratorio.",
-  "Rising air cools until it reaches its dew point. Condensation then starts: the lifting condensation level. The model puts it about 125 m higher for every 1 °C between the starting temperature and dew point.":
-    "El aire que asciende se enfría hasta alcanzar su punto de rocío. Entonces empieza la condensación: es el nivel de condensación por ascenso. El modelo lo sitúa unos 125 m más arriba por cada 1 °C de diferencia entre la temperatura inicial y el punto de rocío.",
-  "Wind · windward side rising": "Viento · ascenso por barlovento",
-  "1 · Wind · windward side rising": "1 · Viento · ascenso por barlovento",
-  "Unsaturated air cools at about 9.8 °C/km. Above cloud base the model uses 6 °C/km; real saturated rates vary with temperature and pressure. Forest grows on the wetter windward slopes.":
-    "El aire no saturado se enfría unos 9.8 °C/km. Por encima de la base de las nubes, el modelo usa 6 °C/km; los gradientes saturados reales varían con la temperatura y la presión. En las laderas de barlovento, más húmedas, crece el bosque.",
-  "Leeward · descending": "Sotavento · descenso",
-  "2 · Leeward · descending": "2 · Sotavento · descenso",
-  "Once its condensed water has rained out, the sinking air warms at about 9.8 °C/km, so it arrives warmer and drier. The lee slopes get less rain: steppe, sagebrush and scattered junipers instead of forest.":
-    "Una vez que su agua condensada ha caído como lluvia, el aire que desciende se calienta unos 9.8 °C/km, así que llega más cálido y seco. Las laderas de sotavento reciben menos lluvia: estepa, artemisa y enebros dispersos en lugar de bosque.",
-  "1 · Wind, windward side rising · 2 · Leeward, descending":
-    "1 · Viento, ascenso por barlovento · 2 · Sotavento, descenso",
-  "Parcel {height} m · {temp} °C · RH {rh}%. Cloud base ≈ {base} m. Leeward foot: {leeTemp} °C, {leeRh}% RH.":
-    "Parcela a {height} m · {temp} °C · HR {rh}%. Base de las nubes ≈ {base} m. Pie de sotavento: {leeTemp} °C, HR {leeRh}%.",
+  "Clouds start forming when rising air cools to its dew point. Each degree between the starting temperature and the dew point adds about 125 m to that climb.":
+    "Las nubes empiezan a formarse cuando el aire se enfría hasta el punto de rocío. Por cada grado de diferencia al inicio, el aire debe subir unos 125 m más.",
+  "Air rises on the windward slope": "El aire sube a barlovento",
+  "1  Air rises on the windward slope": "1  El aire sube a barlovento",
+  "Below the cloud, rising air cools by about 9.8 °C per kilometer. Inside the cloud we use 6 °C per kilometer. The actual rate depends on temperature and pressure.":
+    "Bajo la nube, el aire se enfría unos 9.8 °C por kilómetro al subir. Dentro de la nube usamos 6 °C por kilómetro. El valor real depende de la temperatura y la presión.",
+  "Air sinks on the lee side": "El aire baja a sotavento",
+  "2  Air sinks on the lee side": "2  El aire baja a sotavento",
+  "After the rain falls, the air warms by about 9.8 °C for each kilometer it descends. Look at the dry grass and scattered trees on this slope.":
+    "Después de la lluvia, el aire se calienta unos 9.8 °C por cada kilómetro que baja. Fíjate en el pasto seco y los pocos árboles de esta ladera.",
+  "1  Air rises 2  Air sinks": "1  El aire sube 2  El aire baja",
+  "At {height} m the air is {temp} °C with {rh}% humidity. Cloud base is near {base} m. At the foot of the other slope it reaches {leeTemp} °C and {leeRh}% humidity.":
+    "A {height} m el aire está a {temp} °C con un {rh}% de humedad. La base de la nube está cerca de {base} m. Al pie de la otra ladera llega a {leeTemp} °C con un {leeRh}% de humedad.",
   "Windward foot (start): 20 °C, {rh}% RH.": "Pie de barlovento (inicio): 20 °C, HR {rh}%.",
   "This ridge is too low for the air to reach cloud base.":
     "Esta cordillera es demasiado baja para que el aire llegue a la base de las nubes.",
@@ -5708,8 +5707,8 @@ export const ES: Record<string, string> = {
   "Water table meets the surface: river or spring":
     "El nivel freático toca la superficie: río o manantial",
   "How a hotspot builds a chain of islands": "Cómo un punto caliente forma una cadena de islas",
-  "A plume of hot rock rises from deep in the mantle and stays in roughly the same place. As the plate moves over it, magma breaks through to build a volcano. The plate carries that volcano away, it goes extinct and wears down, and a new one forms over the plume. The Hawaiian Islands formed this way: the Big Island is active and the islands to the northwest are older.":
-    "Una pluma de roca caliente sube desde lo profundo del manto y se queda más o menos en el mismo lugar. Cuando la placa se mueve sobre ella, el magma se abre paso y forma un volcán. La placa se lleva ese volcán, que se apaga y se desgasta, y se forma uno nuevo sobre la pluma. Así se formaron las islas de Hawái: la Isla Grande está activa y las islas hacia el noroeste son más antiguas.",
+  "Find the volcano above the plume. The plate carries it away, and another volcano starts to grow in its place. Which island has traveled farthest?":
+    "Busca el volcán sobre la pluma. La placa se lo lleva y otro volcán empieza a crecer en su lugar. ¿Qué isla ha viajado más lejos?",
   "{n} Ma": "{n} Ma",
   "Mantle plume stays in place": "La pluma del manto no se mueve",
   "Active volcano over the hotspot": "Volcán activo sobre el punto caliente",
@@ -5732,8 +5731,8 @@ export const ES: Record<string, string> = {
   "Lowland: thinner crust": "Llanura baja: corteza más delgada",
   "Ocean floor: thin, dense crust": "Fondo oceánico: corteza delgada y densa",
   "Isostasy: crust floats on the mantle": "Isostasia: la corteza flota sobre el manto",
-  "Earth's crust floats on the denser mantle, a little like wood on water. Thick crust stands higher and also reaches deeper, with a root below mountains. When a heavy load such as an ice sheet melts, or erosion strips rock away, the crust slowly rises; when a load is added, it sinks.":
-    "La corteza terrestre flota sobre el manto, que es más denso, un poco como la madera sobre el agua. La corteza gruesa sobresale más y también llega más hondo, con una raíz bajo las montañas. Cuando se derrite una carga pesada, como una capa de hielo, o la erosión quita roca, la corteza sube poco a poco; cuando se añade una carga, se hunde.",
+  "Look beneath the mountains. Where the crust is thickest, its base reaches deepest into the mantle. Ice adds weight and pushes the crust down. As the ice melts, the land slowly rises.":
+    "Mira bajo las montañas. Donde la corteza es más gruesa, su base se hunde más en el manto. El peso del hielo empuja la corteza hacia abajo. Cuando el hielo se derrite, el terreno sube poco a poco.",
   "Erosion or melting ice: crust rises": "Erosión o deshielo: la corteza sube",
   "Mantle: denser rock that flows very slowly": "Manto: roca más densa que fluye muy despacio",
   "Limestone landforms above and below ground":
@@ -5856,8 +5855,8 @@ export const ES: Record<string, string> = {
   "Oceanic plate sinks (subduction)": "La placa oceánica se hunde (subducción)",
   "Seen from above: earthquakes, no volcanoes": "Visto desde arriba: sismos, sin volcanes",
   "How a rain shadow forms": "Cómo se forma una sombra pluviométrica",
-  "Moist air from the ocean is forced up the windward slope. It cools as it rises, its water vapor condenses into cloud, and rain or snow falls. Having lost much of its moisture, the air sinks down the leeward side and warms, so the land beyond is dry. The Sierra Nevada and Nevada's Great Basin are a US example.":
-    "El aire húmedo del océano se ve obligado a subir por la ladera de barlovento. Se enfría al subir, su vapor de agua se condensa en nubes y cae lluvia o nieve. Tras perder gran parte de su humedad, el aire baja por la ladera de sotavento y se calienta, así que las tierras de más allá son secas. La Sierra Nevada y la Gran Cuenca de Nevada son un ejemplo en EE. UU.",
+  "Follow the air up the green slope. It cools until clouds form and rain falls. As the air descends on the other side it warms. Less moisture reaches that slope.":
+    "Sigue el aire por la ladera verde. Se enfría hasta formar nubes y cae lluvia. Al bajar por la otra ladera, el aire se calienta. A ese lado llega menos humedad.",
   "Moist ocean air": "Aire húmedo del océano",
   "Rising air cools: cloud and rain": "El aire que sube se enfría: nubes y lluvia",
   "Sinking air warms and dries": "El aire que baja se calienta y se seca",
@@ -6027,8 +6026,8 @@ export const ES: Record<string, string> = {
   "Low angle: energy spread over a large area": "Ángulo bajo: energía repartida en un área grande",
   "High angle: energy on a small area": "Ángulo alto: energía en un área pequeña",
   "A sea breeze on a sunny afternoon": "Una brisa marina en una tarde soleada",
-  "Land heats up faster than water. Air over the warm land expands and rises, leaving lower pressure at the surface; cooler, denser air over the sea sinks, giving higher pressure. Surface air flows from high to low pressure, so a cool breeze blows in from the sea. At night the loop reverses as a land breeze.":
-    "La tierra se calienta más rápido que el agua. El aire sobre la tierra caliente se expande y sube, y deja menor presión en la superficie; el aire más fresco y denso sobre el mar baja y da mayor presión. El aire en superficie va de la presión alta a la baja, así que sopla una brisa fresca desde el mar. De noche, el circuito se invierte y se forma una brisa terrestre.",
+  "Start at the beach. Cool air blows in from the sea and rises over the warmer land. Follow the upper arrow back to sea. At night the land may cool enough to reverse the breeze.":
+    "Empieza en la playa. El aire fresco llega del mar y sube sobre la tierra caliente. Sigue la flecha superior de regreso al mar. De noche la tierra puede enfriarse lo suficiente para invertir la brisa.",
   "Land heats quickly": "La tierra se calienta rápido",
   "Sea stays cooler": "El mar se mantiene más fresco",
   "Warm air rises": "El aire cálido sube",
@@ -6135,8 +6134,8 @@ export const ES: Record<string, string> = {
   "3. Ocean crust sinks: the ocean closes": "3. La corteza oceánica se hunde: el océano se cierra",
   "4. Continents collide: mountains rise": "4. Los continentes chocan: se levantan montañas",
   "Why wind blows across the isobars at an angle": "Por qué el viento cruza las isobaras en ángulo",
-  "Air starts moving from high toward low pressure (the pressure-gradient force). Earth's rotation deflects it to the right in the Northern Hemisphere (Coriolis effect). High above the ground the two balance and the wind blows along the isobars; near the ground friction slows it, so it crosses them toward low pressure.":
-    "El aire empieza a moverse de la presión alta hacia la baja (la fuerza del gradiente de presión). La rotación de la Tierra lo desvía hacia la derecha en el hemisferio norte (efecto Coriolis). En lo alto, ambas fuerzas se equilibran y el viento sopla a lo largo de las isobaras; cerca del suelo, la fricción lo frena, así que las cruza hacia la presión baja.",
+  "The pressure difference pushes air toward lower pressure. In the Northern Hemisphere, Earth’s rotation turns moving air to the right. Near the ground, friction slows the wind. See how it cuts across the isobars.":
+    "La diferencia de presión empuja el aire hacia la presión baja. En el hemisferio norte, la rotación terrestre desvía el aire hacia la derecha. Cerca del suelo, la fricción frena el viento. Fíjate en cómo cruza las isobaras.",
   "Pressure-gradient force": "Fuerza del gradiente de presión",
   "Wind aloft: along the isobars": "Viento en altura: a lo largo de las isobaras",
   "Surface wind: friction turns it toward low pressure":

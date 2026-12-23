@@ -362,3 +362,118 @@
   color: var(--color-void, #080b0d);
   background: color-mix(in srgb, var(--gl-accent) 85%, var(--gl-text));
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gl-live[data-sky] .gl-presets button {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+  .gl-live[data-sky] dialog[open] .gl-side {
+    animation: gl-sky-enter 220ms ease-out both;
+  }
+  @keyframes gl-sky-enter {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+.gl-live .sky-notes {
+  --gl-gold: light-dark(#904300, #ffca82);
+  border-block: 1px solid var(--gl-line);
+  margin: 12px 0;
+  font-size: 14px;
+}
+.sky-notes summary {
+  padding: 12px 0;
+  cursor: pointer;
+  color: var(--gl-accent);
+  font-weight: 600;
+}
+.gl-live .sky-graph {
+  position: relative;
+  display: block;
+  margin: 6px 0;
+}
+.sky-graph svg {
+  font-size: 11px;
+  fill: var(--gl-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sky-graph input[type="range"] {
+  position: absolute;
+  top: 0;
+  left: 9.44%;
+  width: 85%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.sky-graph:focus-within {
+  outline: 2px solid var(--gl-accent);
+  outline-offset: 2px;
+}
+.gl-live .sky-keys {
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.sky-keys i {
+  display: inline-block;
+  margin-right: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.gl-live .sky-keys button[aria-pressed="false"] {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+.gl-live .sky-phases {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+}
+.gl-live .sky-phases button {
+  min-width: 0;
+  padding: 2px;
+}
+.gl-live .sky-phases svg {
+  margin: auto;
+  max-width: 32px;
+}
+.gl-live .sky-log {
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.gl-live .sky-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: 6px 0;
+  border-top: 1px solid var(--gl-line);
+}
+.sky-row button:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.sky-row small {
+  display: block;
+  font-size: 13px;
+  color: var(--gl-muted);
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky-graph path,
+  .sky-keys button {
+    transition: opacity 180ms ease;
+  }
+  .sky-notes[open] .sky-graph {
+    animation: gl-sky-enter 180ms ease-out;
+  }
+}

@@ -1,24 +1,24 @@
 {
   "title": "La isostasia",
-  "hook": "Añadir una carga de hielo cambia la altura de equilibrio de la corteza.",
-  "objective": "Explica cómo responde la corteza a la carga y la descarga, usando un manto de hielo para explorar el hundimiento y el rebote.",
-  "modelDescription": "Un corte a través de la corteza muestra sus capas apoyadas sobre el manto, más denso, con el Moho como límite entre ellos. Añadir un manto de hielo encima hunde la corteza en el manto, y quitarlo deja que la corteza vuelva a subir. Las alturas están exageradas cinco veces, y el ancho del manto de hielo es esquemático.",
+  "hook": "El hielo ya se derritió. ¿Por qué sigue subiendo el terreno?",
+  "objective": "¿Cuánto puede hundirse el terreno bajo tres kilómetros de hielo?",
+  "modelDescription": "El hielo cubre una corteza de 35 km de grosor sobre el manto. Una línea discontinua marca la superficie original. Al añadir hielo bajan tanto la superficie como el Moho. El dibujo multiplica por cinco el grosor del hielo y el descenso.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Identifica la corteza, el Moho y el manto sólido. Pon el Grosor del hielo en 0 m, predice hacia dónde se moverá la corteza y luego ponlo en 3000 m."
+      "body": "Pon el grosor del hielo en 0 m. Busca el Moho, el límite entre la corteza y el manto. Obsérvalo mientras añades 3,000 m de hielo."
     },
     {
       "title": "Experimentar",
-      "body": "Calcula 3000 × 917/3300 y compáralo con el hundimiento que muestran los resultados. Cambia a la Escala real para quitar la exageración vertical ×5; el ancho del manto de hielo sigue siendo esquemático."
+      "body": "Multiplica 3,000 por 917 y divide entre 3,300. ¿Cuánto se acerca el resultado al descenso del terreno? Activa Escala real y revisa la lectura."
     },
     {
       "title": "Explicar",
-      "body": "Explica por qué añadir una carga de hielo hunde la corteza y por qué quitarla permite el rebote."
+      "body": "Retira el hielo. ¿Por qué sube el terreno? ¿Por qué tardaría mucho más en la naturaleza?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Compara el grosor de la corteza antes y después de añadir hielo. ¿Qué cambió?"
     }
   ],
   "questions": [
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "Añadir una carga de hielo cambia la altura de equilibrio de la corteza. En el modelo local de Airy, un manto más denso sostiene una columna de corteza menos densa, y al quitar la carga su posición de equilibrio sube.",
-    "En equilibrio, cada columna debe tener la misma masa por encima de un nivel de compensación profundo. El hielo añade masa, así que la columna se hunde hasta apartar una masa igual de manto: 1 m de hielo (917 kg/m³) desplaza unos 0.28 m de manto (3300 kg/m³). Como el hielo es mucho menos denso que la roca del manto, incluso 3000 m de hielo bajan el terreno solo unos 830 m.",
-    "El experimento calcula un desplazamiento de equilibrio; el rebote real lleva tiempo, porque el manto sólido se deforma despacio."
+    "El hielo añade peso. La corteza se hunde en el manto, que es más denso, hasta desplazar una masa igual a la del hielo. La corteza conserva su grosor.",
+    "Un metro cúbico de hielo pesa unos 917 kg. El mismo volumen de roca del manto pesa unos 3,300 kg. Por eso un metro de hielo hunde el terreno unos 28 cm. Con 3,000 m de hielo, el descenso ronda los 830 m.",
+    "Al volver a cero, el terreno sube de inmediato en la pantalla. El modelo muestra directamente el nuevo equilibrio. En la naturaleza, la roca sólida del manto fluye despacio. El terreno puede tardar miles de años en recuperarse."
   ],
   "misconceptions": [
     {
@@ -85,7 +85,7 @@
     },
     {
       "claim": "Desde la última glaciación, las costas solo han cambiado porque subió el nivel del mar.",
-      "truth": "El nivel del terreno también cambió. Las zonas que estaban bajo hielo grueso, como la bahía de Hudson, Escocia y Escandinavia, todavía suben, mientras que algunas zonas más allá del antiguo borde del hielo, entre ellas la región de la bahía de Chesapeake y partes del sur de Inglaterra, se hunden despacio. Las costas registran la combinación."
+      "truth": "El terreno también se movió. Alrededor de la bahía de Hudson y en partes de Escocia y Escandinavia, el suelo sigue subiendo. Más allá del antiguo borde del hielo, algunas zonas se hunden. Dos ejemplos son la bahía de Chesapeake y partes del sur de Inglaterra. Ambos cambios afectan a la costa."
     }
   ],
   "glossary": [
@@ -119,16 +119,16 @@
     }
   ],
   "predict": {
-    "prompt": "Un manto de hielo grueso cubre un continente. ¿Crees que el terreno de debajo se queda donde está, se hunde o sube? ¿Qué pasa después de que el hielo se funde?"
+    "prompt": "Imagina un continente cubierto de hielo. ¿Qué le pasa al suelo cuando el hielo se hace más grueso?"
   },
   "cer": {
     "prompt": "¿Por qué el terreno que estuvo cubierto de hielo grueso durante la última glaciación sigue subiendo hoy?",
-    "claim": "El peso de un manto de hielo hunde la corteza en el manto, y después de que el hielo se funde, el terreno vuelve a subir despacio mientras la roca del manto regresa por debajo.",
-    "evidence": "Subir el Grosor del hielo a 3,000 m baja la columna de corteza unos 830 m en los resultados, lo que coincide con 3,000 × 917 ÷ 3,300. Quitar el hielo devuelve la columna a su nivel inicial. El terreno alrededor de la bahía de Hudson y del golfo de Botnia todavía sube hoy.",
+    "claim": "El peso del hielo hundió la corteza. Tras el deshielo, la roca del manto empezó a fluir de nuevo bajo ella. El terreno aún se eleva.",
+    "evidence": "Con 3,000 m de hielo, la superficie bajó unos 830 m. El resultado coincide con 3,000 × 917 ÷ 3,300. Al retirar el hielo, el terreno recuperó su altura original. En la bahía de Hudson y el golfo de Botnia aún se eleva.",
     "reasoning": "La corteza flota en equilibrio sobre el manto, más denso. Añadir hielo añade masa, así que la columna se hunde hasta desplazar una masa igual de manto. Como el manto fluye muy despacio, el rebote después de la fusión tarda miles de años."
   },
   "teacher": {
-    "script": "Identifica la corteza, el Moho y el manto sólido. Pon el Grosor del hielo en 0 m, predice hacia dónde se moverá la corteza y luego ponlo en 3000 m.\n\nCalcula 3000 × 917/3300 y compáralo con el hundimiento que muestran los resultados. Cambia a la Escala real para quitar la exageración vertical ×5; el ancho del manto de hielo sigue siendo esquemático.",
+    "script": "Empieza sin hielo. Pide al grupo que marque la superficie y el Moho. Añade 3,000 m de hielo. ¿Se adelgazó la corteza o bajaron juntas las dos marcas?\n\nCompara el descenso con el cálculo de la clase. Retira el hielo. ¿Por qué la pantalla muestra en un segundo lo que en la naturaleza tarda miles de años?",
     "pitfalls": [
       "Explica cómo responde la litosfera a una carga, en lugar de tratar la corteza como si descansara sobre un piso rígido.",
       "Describe el manto como material mayormente sólido que puede fluir lentamente en escalas de tiempo largas.",

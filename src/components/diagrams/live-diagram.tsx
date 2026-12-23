@@ -1,3 +1,5 @@
+import { SkyObservations } from "./sky-observations";
+import { skyPanels, skyPairs } from "./sky-guides";
 import { Palette, Coast, Loop, Range, Glacier, OceanPlate, WindMap } from "./landscapes";
 import { useRef, useState, useMemo, type ReactNode } from "react";
 import { useLabControls, type LabParams } from "../../lib/store/lab-controls";
@@ -12,9 +14,9 @@ import "./live-diagram.css";
 const ink = "#18343d",
   red = "#b24424",
   blue = "#126398";
-type Tr = (en: string, es: string, zh: string) => string;
+export type Tr = (en: string, es: string, zh: string) => string;
 type Choice = [label: string, patch: LabParams, time?: number];
-type Panel = {
+export type Panel = {
   condition: string;
   metric: [name: string, value: number, unit: string, decimals: number];
   title: string;
@@ -143,8 +145,8 @@ function thermal(p: LabParams, t: number, L: Tr): Panel {
       " °C",
     reason: calm
       ? L(
-          "No thermal contrast, so this model has no circulation.",
-          "Sin contraste térmico no hay circulación.",
+          "Both sides are at the same temperature. What happened to the breeze?",
+          "Los dos lados están a la misma temperatura. ¿Qué pasó con la brisa?",
           "两地几乎没有温差，模型中不形成热力环流。",
         )
       : urban
@@ -195,7 +197,11 @@ function rain(p: LabParams, t: number, L: Tr): Panel {
     condition:
       L("Initial RH", "HR inicial", "初始湿度") + " " + Math.round(rh * 100) + "%\u2003" + h + " m",
     metric: [L("Leeward foot", "Pie de sotavento", "背风坡山脚气温"), end.temperature, "°C", 1],
-    title: L("Will this air make rain?", "¿Dará lluvia este aire?", "这团空气能形成降水吗？"),
+    title: L(
+      "Will a cloud form over the ridge?",
+      "¿Se formará una nube sobre la montaña?",
+      "这团空气能形成降水吗？",
+    ),
     art: (
       <>
         <Range crest={h} wet={cloud} edge={edge} />
@@ -232,8 +238,8 @@ function rain(p: LabParams, t: number, L: Tr): Panel {
       "% RH",
     reason: cloud
       ? L(
-          `Cloud base is near ${Math.round(parcel.lcl)} m. The air loses moisture and warms as it descends.`,
-          `Base de la nube a unos ${Math.round(parcel.lcl)} m. El aire pierde agua y se calienta al bajar.`,
+          `The cloud starts near ${Math.round(parcel.lcl)} m. The air loses water on the way up and warms on the way down.`,
+          `La nube empieza a unos ${Math.round(parcel.lcl)} m. El aire pierde agua al subir y se calienta al bajar.`,
           `云底约在 ${Math.round(parcel.lcl)} 米。气团上升凝结失水，下山时增温。对比两侧山脚的温度。`,
         )
       : L(
@@ -307,13 +313,13 @@ function wind(p: LabParams, t: number, L: Tr): Panel {
           )
         : drag
           ? L(
-              "Drag slows the wind, weakening the Coriolis force. Blue now crosses toward low pressure.",
-              "El rozamiento reduce la velocidad y la fuerza de Coriolis. El viento cruza hacia la baja presión.",
+              "Friction slows the wind and weakens the Coriolis force. The blue arrow now points across the lines toward lower pressure.",
+              "La fricción frena el viento y debilita la fuerza de Coriolis. La flecha azul cruza las líneas hacia la presión baja.",
               "摩擦使风速降低，科里奥利力减弱。蓝色风箭头开始斜穿等压线，指向低压。",
             )
           : L(
-              "Coriolis balances the red pressure force. Blue wind runs along an isobar.",
-              "Coriolis equilibra la fuerza roja de presión. El viento azul sigue la isobara.",
+              "The two forces balance. The blue arrow follows a line of equal pressure.",
+              "Las dos fuerzas se equilibran. La flecha azul sigue una línea de igual presión.",
               "科里奥利力与红色气压梯度力平衡，蓝色风箭头沿等压线延伸。",
             ),
     choices: [
@@ -348,8 +354,8 @@ function ice(p: LabParams, _t: number, L: Tr): Panel {
     ),
     reading: L("Depression", "Hundimiento", "地壳下沉") + " " + Math.round(drop) + " m",
     reason: L(
-      "The dashed line marks unloaded land. Compare equilibrium heights before and after melting. Real rebound takes time.",
-      "La línea marca el terreno sin hielo. Compara alturas de equilibrio. El rebote real tarda.",
+      "The dashed line shows where the ground was before the ice arrived. Remove the ice. How far does the ground rise?",
+      "La línea discontinua marca el suelo antes de la llegada del hielo. Quita el hielo. ¿Cuánto sube el terreno?",
       "虚线是无冰时的地面。试着从厚冰盖开始，把冰层减半，再全部融化。这里比较的是平衡高度，真实回弹需要时间。",
     ),
     choices: [
@@ -415,8 +421,8 @@ function volcano(p: LabParams, t: number, L: Tr): Panel {
           "板块携带较老的破火山口向西南移动。",
         )
       : L(
-          "Track the first vent. As it leaves the plume its lava fades and a new seamount grows above the plume.",
-          "Al alejarse el volcán se apaga y sobre la pluma nace otro volcán submarino.",
+          "Keep your eye on the first vent. As its glow fades, look for a new volcano on the seafloor.",
+          "Sigue el primer cráter. Cuando se apague, busca un nuevo volcán en el fondo del mar.",
           "盯住最初发亮的火山口。它随板块离开热源，熔岩逐渐暗下去，原地的海底开始长出新火山。",
         ),
     choices: [
@@ -429,6 +435,7 @@ function volcano(p: LabParams, t: number, L: Tr): Panel {
   };
 }
 const panels: Record<string, typeof thermal> = {
+  ...skyPanels,
   "thermal-circulation": thermal,
   "rain-shadow": rain,
   wind,
@@ -439,6 +446,16 @@ type Frame = { params: LabParams; t: number };
 // Keep one reference per experiment when the mobile guide unmounts between tabs.
 const saved = new Map<string, Frame>();
 function counterpart(slug: string, { params: p, t }: Frame): Frame {
+  if (skyPairs[slug]) {
+    const [a, b] = skyPairs[slug];
+    const other =
+      Math.abs((a.key ? p[a.key] : t) - a.value) < Math.abs((a.key ? p[a.key] : t) - b.value)
+        ? b
+        : a;
+    return other.key
+      ? { params: { ...p, [other.key]: other.value }, t }
+      : { params: p, t: other.value };
+  }
   switch (slug) {
     case "rain-shadow":
       return { params: { ...p, wind: (p.wind ?? 70) >= 50 ? 20 : 85 }, t };
@@ -457,6 +474,12 @@ function example(slug: string, current: Frame): [Frame, Frame] {
     t,
     params: { ...current.params, ...patch },
   });
+  const pair = skyPairs[slug];
+  if (pair) {
+    const frame = ({ key, value, defaults }: (typeof pair)[number]) =>
+      at(key ? current.t : value, { ...defaults, ...(key ? { [key]: value } : {}) });
+    return [frame(pair[0]), frame(pair[1])];
+  }
   switch (slug) {
     case "rain-shadow":
       return [at(0.5, { ridge: 2100, wind: 20 }), at(0.5, { ridge: 2100, wind: 85 })];
@@ -585,6 +608,7 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
           onChange={(e) => {
             const s = useLabControls.getState(),
               n = e.currentTarget.valueAsNumber;
+            if (skyPairs[slug]) s.pause();
             if (range[5]) s.setParam(range[5], n);
             else s.setT(n);
           }}
@@ -603,7 +627,7 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
   const swap = L("Swap A and B", "Intercambiar A y B", "交换 A 和 B");
   const unavailable = slug === "hotspots" && !live.range;
   return (
-    <figure className="gl-live" data-playing={playing}>
+    <figure className="gl-live" data-sky={skyPairs[slug] ? "" : undefined} data-playing={playing}>
       <svg
         width="0"
         height="0"
@@ -642,6 +666,7 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
         </div>
       )}
       <p>{live.reason}</p>
+      {skyPairs[slug] && <SkyObservations {...{ slug, params, t, L, apply, pin }} />}
       <a href={source[1]} target="_blank" rel="noopener noreferrer">
         {L("Diagram reference", "Referencia", "示意图参考")} <span>{source[0]} ↗</span>
       </a>

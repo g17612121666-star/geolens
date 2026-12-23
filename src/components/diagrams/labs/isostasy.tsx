@@ -13,7 +13,7 @@ export default function IsostasyDiagram() {
     <DiagramFigure
       title={t("Isostasy: crust floats on the mantle")}
       caption={t(
-        "Earth's crust floats on the denser mantle, a little like wood on water. Thick crust stands higher and also reaches deeper, with a root below mountains. When a heavy load such as an ice sheet melts, or erosion strips rock away, the crust slowly rises; when a load is added, it sinks.",
+        "Look beneath the mountains. Where the crust is thickest, its base reaches deepest into the mantle. Ice adds weight and pushes the crust down. As the ice melts, the land slowly rises.",
       )}
     >
       <rect width={480} height={300} fill={C.sky} />

@@ -1,3 +1,5 @@
+import { seasonAngle } from "@/lib/sky-lab";
+import { daylight } from "@/lib/solar";
 import { memo, useMemo, useState } from "react";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import * as THREE from "three";
@@ -68,12 +70,8 @@ export default function Seasons() {
     position = orbitPosition(t, ecc, 2.65);
   // March origin; north leans toward +Z. At June Earth's position is −Z.
   const sun = new THREE.Vector3(...position).negate().normalize();
-  const axis = new THREE.Vector3(
-    0,
-    Math.cos((tilt * Math.PI) / 180),
-    Math.sin((tilt * Math.PI) / 180),
-  );
-  const declination = (Math.asin(axis.dot(sun)) * 180) / Math.PI;
+  const delta = seasonAngle(position[0], position[2], tilt);
+  const declination = (delta * 180) / Math.PI;
   // Close-up: turn the whole Earth–sunlight system about the vertical so sunlight always comes
   // from the right of the default view. The geometry relative to the Sun is unchanged; the
   // tilted axis then visibly leans toward the Sun in June and away from it in December.
@@ -96,10 +94,20 @@ export default function Seasons() {
     [tilt, radius],
   );
   const center: [number, number, number] = close ? [0, 0, 0] : position;
-  const daylight = (lat: number) => {
-    const h = -Math.tan((lat * Math.PI) / 180) * Math.tan((declination * Math.PI) / 180);
-    return h <= -1 ? 24 : h >= 1 ? 0 : (24 * Math.acos(h)) / Math.PI;
-  };
+  // Trace the sunlit part of each city's latitude circle, in the tilted Earth frame.
+  const noon =
+    (Math.atan2(
+      -sun.x,
+      -(sun.y * Math.sin((tilt * Math.PI) / 180) + sun.z * Math.cos((tilt * Math.PI) / 180)),
+    ) *
+      180) /
+    Math.PI;
+  const litPaths = [40.7, -33.87].map((lat) => {
+    const span = daylight(lat, delta).hours * 15;
+    return Array.from({ length: 81 }, (_, i) =>
+      latLonToXYZ(lat, noon + span * (i / 80 - 0.5), radius * 1.027),
+    );
+  });
   return (
     <>
       <ScienceStudio
@@ -107,23 +115,23 @@ export default function Seasons() {
         slug="seasons"
         scale={
           close
-            ? tr("Earth close-up · rays show sunlight direction · same tilt and year controls")
+            ? tr(
+                "The arrows show where sunlight comes from. Changing views keeps the same tilt and time of year",
+              )
             : tr(
-                "Earth enlarged · smaller Earths mark the solstices and equinoxes · the axis keeps one direction in space · physical scale shows true sizes and distances",
+                "Earth is enlarged. The smaller globes mark the solstices and equinoxes. Compare their axes as Earth moves",
               )
         }
         trueScale={
           close
-            ? tr("Spherical Earth · surface locations to scale · arrows are direction symbols")
-            : tr(
-                "Earth radius and orbit distance share one scale · Earth is a tiny dot at this scale",
-              )
+            ? tr("The locations on Earth are to scale. The arrows show direction only")
+            : tr("Earth and its orbit now share one scale. Look for the tiny dot")
         }
         lights={false}
         space
         // The orbit is seen from the side, as in textbook diagrams: the axis leans toward +z,
         // so from +x the lean shows, toward the Sun at the June solstice and away in December.
-        camera={close ? [3.8, 1.4, 4.2] : [7.4, 3.1, 0.4]}
+        camera={close ? [3.25, 0.08, 4.9] : [7.4, 3.1, 0.4]}
       >
         {!close && (
           <>
@@ -150,7 +158,7 @@ export default function Seasons() {
                     at={at}
                     ecc={ecc}
                     tilt={tilt}
-                    size={Math.round(THREE.MathUtils.smoothstep(gap, 0.035, 0.075) * 20) / 20}
+                    size={THREE.MathUtils.smoothstep(gap, 0.035, 0.09) * 0.86}
                   />
                 );
               })}
@@ -159,7 +167,7 @@ export default function Seasons() {
               occlude={false}
               text={tr("Sun")}
               note={tr(
-                "The Sun sits at one focus of the orbit. Orbit stretch is a what-if setting; Earth's real eccentricity is about 0.0167.",
+                "The Sun sits at one focus of the ellipse. Try stretching the orbit to see how the distance changes. The real orbit is almost circular, with an eccentricity near 0.0167.",
               )}
             />
           </>
@@ -179,6 +187,22 @@ export default function Seasons() {
               );
             })}
           <group position={center} rotation={[(tilt * Math.PI) / 180, 0, 0]}>
+            {(!trueScale || close) &&
+              litPaths.map((path, i) => (
+                <group key={i}>
+                  <Line
+                    points={path}
+                    color={i ? "#ffb666" : "#56efd3"}
+                    lineWidth={close ? 2.6 : 1.9}
+                  />
+                  {[0, 80].map((j) => (
+                    <mesh key={j} position={path[j]}>
+                      <sphereGeometry args={[radius * 0.026, 12, 12]} />
+                      <meshBasicMaterial color="#fff7df" />
+                    </mesh>
+                  ))}
+                </group>
+              ))}
             {/* 366.2422 turns relative to the stars give 365.2422 solar days. */}
             <group rotation={[0, t * Math.PI * 2 * 366.2422, 0]}>
               <EarthMesh radius={radius} sunDirection={shownSun} />
@@ -207,10 +231,10 @@ export default function Seasons() {
               // At the southern end of the axis, clear of the declination label above.
               <Tag
                 pos={[0, -radius * 1.5, 0]}
-                text={tr("Axis · {tilt}° tilt", { tilt: tilt.toFixed(1) })}
+                text={tr("Axis tilted {tilt}°", { tilt: tilt.toFixed(1) })}
                 short={tr("Axis")}
                 note={tr(
-                  "Earth spins about this axis once a day. It keeps pointing the same way in space (toward Polaris) all year, so the Northern Hemisphere leans toward the Sun in June and away from it in December.",
+                  "Watch the north end of the axis. It keeps pointing toward Polaris. In June the north leans toward the Sun. In December it leans away.",
                 )}
                 occlude={false}
               />
@@ -222,10 +246,10 @@ export default function Seasons() {
           // it faces the default view.
           <Tag
             pos={new THREE.Vector3(0.121, -0.3, 0.993).normalize().multiplyScalar(1.1).toArray()}
-            text={tr("Terminator · day–night line")}
+            text={tr("Edge of daylight")}
             short={tr("Terminator")}
             note={tr(
-              "The edge between day and night. Where it crosses a line of latitude shows how long the day is there; at the equinoxes it cuts every parallel in half, giving 12 hours of daylight everywhere.",
+              "The terminator marks the edge of daylight. Look at where it crosses each latitude. At the equinox it divides each circle in half.",
             )}
             occlude={false}
           />
@@ -285,11 +309,11 @@ export default function Seasons() {
           </button>
         </div>
         {tr(
-          "Declination {deg}° · New York {ny} h daylight · Sydney {syd} h · geometric horizon. Gold: tropics · blue: polar circles. Tilt {tilt}°; distance {au} AU.",
+          "Daylight lasts {ny} h in New York and {syd} h in Sydney. Follow the green and orange arcs on the globe. Solar declination is {deg}°. Earth’s tilt is {tilt}° and its distance from the Sun is {au} AU.",
           {
             deg: declination.toFixed(1),
-            ny: daylight(40.7).toFixed(1),
-            syd: daylight(-33.87).toFixed(1),
+            ny: daylight(40.7, delta).hours.toFixed(1),
+            syd: daylight(-33.87, delta).hours.toFixed(1),
             tilt: tilt.toFixed(1),
             au: (new THREE.Vector3(...position).length() / 2.65).toFixed(3),
           },

@@ -395,7 +395,7 @@ function Track({
       )}
       <Tag
         pos={[-2.2, (continental ? top : SEA) + 1.3 + tagLift, -0.6]}
-        text={continental ? tr("Yellowstone · NE") : tr("Hawaiʻi · SE")}
+        text={continental ? tr("Yellowstone (NE)") : tr("Hawaiʻi (SE)")}
         short={continental ? tr("Yellowstone") : tr("Hawaiʻi")}
         priority={3}
         note={
@@ -404,19 +404,19 @@ function Track({
                 "Young end of the Yellowstone volcanic track: a caldera with a lake, geysers and a magma reservoir in the crust. Older volcanic centers extend southwest along the flat basalt Snake River Plain.",
               )
             : tr(
-                "The southeastern end is the active shield volcano, the broadest and tallest on the track: thousands of thin, runny basalt flows build its gentle slopes. Black recent lava runs down the flank to the sea, a lava lake glows in the summit caldera, and rain forest grows on the wet northeast side. The caldera and flows are drawn larger than they really are. Kauaʻi, to the northwest, preserves rocks about 5–5.5 million years old.",
+                "Look for the glow at the summit. Thin flows of basalt built this broad shield volcano. The black rock marks recent flows. The model enlarges the crater and the lava flows. Farther northwest, rocks on Kauaʻi are about 5 to 5.5 million years old.",
               )
         }
         occlude={false}
       />
       <Tag
         pos={[1.9, (continental ? top : SEA) + 0.85 + tagLift, 0.6]}
-        text={continental ? tr("Older · SW") : tr("Older · NW")}
+        text={continental ? tr("Older to the southwest") : tr("Older to the northwest")}
         short={tr("Older")}
         note={
           continental
             ? tr(
-                "The southwest end of the recognized Yellowstone track reaches roughly 17 Ma. Older calderas are buried by later basalt; these depressions are symbols, not surveyed caldera outlines.",
+                "The oldest part of this track lies southwest of Yellowstone. It dates back about 17 million years. Later lava flows buried some calderas. The hollows show their approximate positions.",
               )
             : tr(
                 "Moving away from the plume, islands cool, sink and erode: green valleys, then a coral atoll ring around a lagoon, then a drowned flat-topped seamount. Shapes are illustrative, not real coastlines.",
@@ -452,7 +452,7 @@ function Track({
         priority={1}
         tone="magma"
         note={tr(
-          "In the plume hypothesis, hot but mostly solid mantle rises slowly. Partial melting near the top feeds magma up through the plate; it is not a hollow pipe or a column of liquid magma. Geometry and colors are schematic.",
+          "The orange plume represents hot mantle rock. Most of it stays solid as it rises. Near the top some rock melts, supplying magma to the volcano.",
         )}
         occlude={false}
       />
@@ -473,9 +473,11 @@ export default function Hotspots() {
         slug="hotspots"
         camera={[2.4, 3.6, 7.6]}
         scale={tr(
-          "Separate hotspot sections · track directions are real · relief, plate and plume not to scale",
+          "Each chain has its own hotspot. The directions match the real chains. Sizes are approximate",
         )}
-        trueScale={tr("No true depth or distance scale · plate thickness and plume are schematic")}
+        trueScale={tr(
+          "The drawing exaggerates the thickness of the plate and the width of the plume. Use it to compare directions",
+        )}
       >
         {hawaii && <Track setting={OCEAN} z={both ? -1.25 : 0} t={t} stacked={both} />}
         {yellowstone && <Track setting={LAND} z={both ? 1.25 : 0} t={t} stacked={both} />}
@@ -493,7 +495,7 @@ export default function Hotspots() {
       <ScienceReadout>
         {hawaii
           ? tr(
-              "Hawaiʻi's volcanic islands become older toward the northwest; Kauaʻi's rocks are about 5–5.5 million years old.",
+              "In Hawaiʻi the islands get older toward the northwest. Rocks on Kauaʻi are about 5 to 5.5 million years old.",
             ) + " "
           : ""}
         {yellowstone

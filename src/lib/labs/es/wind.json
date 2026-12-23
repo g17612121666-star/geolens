@@ -1,24 +1,24 @@
 {
-  "title": "El viento, la FGP y Coriolis",
-  "hook": "El aire se acelera en respuesta a las diferencias de presión.",
-  "objective": "Explica cómo las diferencias de presión ponen el aire en movimiento y cómo la rotación de la Tierra y la fricción con la superficie cambian su dirección.",
-  "modelDescription": "Un terreno llano está cruzado por isobaras discontinuas, líneas de igual presión, con la presión más baja a un lado. Un dial en el centro muestra como flechas las fuerzas sobre el aire en movimiento: la fuerza del gradiente de presión, la fuerza de Coriolis y, cuando está activada, la fricción. Con Coriolis activado, el viento estable sopla a lo largo de las isobaras; con fricción, las cruza hacia la presión más baja.",
+  "title": "¿Qué desvía el viento?",
+  "hook": "¿Por qué a veces el viento sigue una línea de igual presión?",
+  "objective": "Busca la presión más baja en el mapa. ¿Qué hace que el viento se desvíe en vez de ir directo hacia ella?",
+  "modelDescription": "La presión es menor al norte. Las flechas representan el viento y las fuerzas que actúan sobre el aire. Al cambiar de hemisferio se invierte el desvío de Coriolis. Con fricción el viento pierde velocidad y cruza las isobaras.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra el lado de presión más baja y predice hacia dónde apunta la flecha del gradiente de presión. Luego activa y desactiva Hemisferio sur y compara el viento estable."
+      "body": "Con Fricción desactivada, compara la flecha del viento con las líneas de igual presión. Activa Hemisferio sur. ¿Qué flecha cambió de dirección?"
     },
     {
       "title": "Experimentar",
-      "body": "Activa Fricción: ¿cruza ahora el viento las isobaras, y hacia qué lado? Luego activa Soltar desde el reposo y arrastra el control Proceso para ver cómo se forma el viento."
+      "body": "Activa Fricción. ¿Hacia dónde cruza el viento las líneas? Activa Soltar desde el reposo y mueve despacio el control Proceso."
     },
     {
       "title": "Explicar",
-      "body": "¿Por qué añadir fricción cambia tanto la velocidad como la dirección del viento?"
+      "body": "¿Qué le pasa a la fuerza de Coriolis cuando el viento pierde velocidad? ¿Cómo cambia la dirección del viento?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Sigue la flecha del viento. Si el aire siguiera ese rumbo, ¿llegaría a una zona de menor presión?"
     }
   ],
   "questions": [
@@ -64,14 +64,14 @@
     }
   ],
   "why": [
-    "El aire se acelera en respuesta a las diferencias de presión. La rotación de la Tierra desvía su movimiento, mientras que la fricción con la superficie cambia tanto la velocidad del viento como el ángulo con que cruza las líneas de presión.",
-    "El aire que parte del reposo empieza a moverse hacia la presión más baja, pero Coriolis lo desvía hacia la derecha en el hemisferio norte (hacia la izquierda en el sur) hasta que el viento corre a lo largo de las isobaras, con Coriolis equilibrando la fuerza del gradiente de presión: es el viento geostrófico. La fricción frena el aire, lo que debilita Coriolis, así que la fuerza del gradiente de presión gana un poco y el viento cruza las isobaras hacia la presión más baja.",
-    "El campo de presión fijo y el rozamiento sencillo aíslan estas fuerzas; el modelo no predice el viento en ningún lugar real."
+    "Las líneas discontinuas unen puntos de igual presión. Se llaman isobaras. La diferencia de presión empuja el aire hacia la zona de menor presión.",
+    "La rotación terrestre desvía el aire en movimiento. Gira a la derecha en el hemisferio norte y a la izquierda en el sur. Sin fricción, las dos fuerzas se equilibran cuando el viento se estabiliza. El viento sigue las isobaras.",
+    "La fricción frena el aire. Así se debilita la fuerza de Coriolis y el viento se desvía hacia la presión baja. Aquí las isobaras permanecen fijas. En un mapa del tiempo real cambian con el tiempo."
   ],
   "misconceptions": [
     {
       "claim": "El viento siempre sopla en línea recta de la presión alta a la baja.",
-      "truth": "La fuerza del gradiente de presión empuja el aire hacia la presión más baja, pero la rotación de la Tierra desvía el aire en movimiento y la fricción lo frena cerca del suelo. Por encima de la capa de superficie, los vientos soplan casi a lo largo de las isobaras; cerca del suelo las cruzan en ángulo hacia la presión más baja."
+      "truth": "La diferencia de presión empuja el aire hacia la zona de menor presión. La rotación de la Tierra desvía el aire en movimiento. En altura, el viento suele seguir las isobaras. Cerca del suelo, la fricción lo frena y el viento cruza las isobaras hacia la presión baja."
     },
     {
       "claim": "Un viento recibe el nombre de la dirección hacia la que sopla.",
@@ -101,7 +101,7 @@
     },
     {
       "term": "Ley de Buys Ballot",
-      "def": "Si te pones de espaldas al viento en el hemisferio norte, la presión más baja suele quedar a tu izquierda; en el hemisferio sur ocurre lo contrario. La fricción con la superficie modifica el ángulo."
+      "def": "Si te pones de espaldas al viento en el hemisferio norte, la presión más baja suele quedar a tu izquierda. En el hemisferio sur ocurre lo contrario. La fricción con la superficie modifica el ángulo."
     },
     {
       "term": "Gradiente de presión",
@@ -109,16 +109,16 @@
     }
   ],
   "predict": {
-    "prompt": "El aire fluye de la presión alta a la baja. ¿Crees que el viento sopla en línea recta a través de las isobaras, de la alta a la baja? ¿Por qué?"
+    "prompt": "El aire empieza a moverse hacia una zona de menor presión. ¿Hacia qué lado se desviará en el hemisferio norte?"
   },
   "cer": {
     "prompt": "¿Por qué el viento, por encima del suelo, sopla a lo largo de las isobaras en lugar de ir directo hacia la presión baja?",
-    "claim": "La rotación de la Tierra desvía el aire en movimiento hasta que el efecto Coriolis equilibra la fuerza del gradiente de presión, así que el viento sopla a lo largo de las isobaras; cerca del suelo, la fricción hace que las cruce hacia la presión baja.",
-    "evidence": "Con Soltar desde el reposo, el aire empieza hacia la presión más baja y gira a la derecha en el hemisferio norte (a la izquierda con Hemisferio sur activado) hasta que corre paralelo a las isobaras. Activar Fricción frena el viento, que entonces cruza las isobaras en ángulo hacia la presión más baja.",
-    "reasoning": "El efecto Coriolis desvía el aire en movimiento hacia la derecha en el hemisferio norte y crece con la velocidad del viento. Se alcanza un viento estable cuando equilibra exactamente la fuerza del gradiente de presión. La fricción frena el aire y debilita la desviación, así que la fuerza de presión gana un poco."
+    "claim": "Cuando se equilibran las fuerzas de presión y de Coriolis, el viento puede seguir las isobaras. Cerca del suelo, la fricción lo desvía hacia la presión baja.",
+    "evidence": "Desde el reposo, el aire se movió hacia la zona de menor presión. Giró a la derecha en el hemisferio norte y a la izquierda en el sur. Con Fricción, el viento estable fue más lento y cruzó las isobaras.",
+    "reasoning": "La diferencia de presión se mantiene. La fricción frena el viento y la fuerza de Coriolis disminuye. El aire puede cruzar las isobaras hacia la presión baja."
   },
   "teacher": {
-    "script": "Encuentra el lado de presión más baja y predice hacia dónde apunta la flecha del gradiente de presión. Luego activa y desactiva Hemisferio sur y compara el viento estable.\n\nActiva Fricción: ¿cruza ahora el viento las isobaras, y hacia qué lado? Luego activa Soltar desde el reposo y arrastra el control Proceso para ver cómo se forma el viento.",
+    "script": "Empieza con viento estable y sin fricción. Pide al grupo que dibuje las flechas del viento y de la fuerza de presión. Cambia de hemisferio. ¿Qué flecha pueden dejar como está?\n\nActiva Fricción. Compara la velocidad del viento y el ángulo que forma con las isobaras. Usa Soltar desde el reposo para ver qué fuerza actúa primero.",
     "pitfalls": [
       "Explica Coriolis como una desviación aparente en el marco de referencia giratorio de la Tierra y comprueba la dirección en cada hemisferio.",
       "Usa ejemplos atmosféricos de gran escala, no lavabos ni inodoros, para demostrar el efecto de Coriolis.",
@@ -127,7 +127,7 @@
   },
   "modelNotes": [
     "La aceleración fija del gradiente de presión hacia el norte es de 0.001 m/s².",
-    "El parámetro de Coriolis f vale ±0.0001 s⁻¹; la fricción en superficie usa un coeficiente de arrastre lineal de 0.00005 s⁻¹.",
+    "El parámetro de Coriolis f vale ±0.0001 s⁻¹. La fricción en superficie usa un coeficiente de arrastre lineal de 0.00005 s⁻¹.",
     "Activa Soltar desde el reposo y luego presiona Reproducir o arrastra el control Proceso para ver las primeras 24 horas."
   ],
   "controls": {

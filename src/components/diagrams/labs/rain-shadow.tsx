@@ -8,7 +8,7 @@ export default function RainShadowDiagram() {
     <DiagramFigure
       title={t("How a rain shadow forms")}
       caption={t(
-        "Moist air from the ocean is forced up the windward slope. It cools as it rises, its water vapor condenses into cloud, and rain or snow falls. Having lost much of its moisture, the air sinks down the leeward side and warms, so the land beyond is dry. The Sierra Nevada and Nevada's Great Basin are a US example.",
+        "Follow the air up the green slope. It cools until clouds form and rain falls. As the air descends on the other side it warms. Less moisture reaches that slope.",
       )}
     >
       <rect width={480} height={300} fill={C.sky} />

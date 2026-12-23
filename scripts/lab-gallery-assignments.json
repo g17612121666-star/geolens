@@ -195,15 +195,15 @@
   "hotspots": [
     {
       "id": "yellowstone-grand-prismatic",
-      "caption": "Grand Prismatic Spring, Yellowstone: hydrothermal activity above a continental hotspot, inside the North American Plate."
+      "caption": "At Yellowstone, groundwater picks up heat from hot rock underground. It reaches the surface here at Grand Prismatic Spring."
     },
     {
       "id": "noaa-arctic-seamount",
-      "caption": "NOAA multibeam survey of an Arctic seamount, shown in 3D with colors for depth; the vertical scale is probably exaggerated. Volcanoes carried away from a hotspot can cool and sink to become seamounts, although not every seamount forms this way."
+      "caption": "The colors show depth in this NOAA sonar map of an Arctic seamount. The slopes may look steeper than they are. Some seamounts were once volcanic islands that sank below the waves."
     },
     {
       "id": "kilauea-lava-fountain",
-      "caption": "A lava fountain on Kīlauea, 1983: the active volcanic end of the Hawaiian hotspot chain."
+      "caption": "Kīlauea sent this fountain of lava into the air in 1983. This volcano sits at the young end of the Hawaiian chain."
     }
   ],
   "seafloor-spreading": [
@@ -251,25 +251,25 @@
   "thermal-circulation": [
     {
       "id": "goes-land-breeze-michigan",
-      "caption": "GOES-19 satellite image: a cloud-free band beside Lake Michigan marks a land breeze, the night-time reversal of the sea breeze."
+      "caption": "Follow the clear strip along Lake Michigan in this GOES-19 image. It marks a nighttime breeze blowing from the land toward the lake."
     },
     {
       "id": "ecostress-london-night",
-      "caption": "ECOSTRESS thermal map of London at night. Built-up areas stay warmer than green spaces: an urban heat island."
+      "caption": "Find the parks on this nighttime heat map of London. They’re cooler than the surrounding streets and buildings. The data come from ECOSTRESS."
     },
     {
       "id": "southsea-beach",
-      "caption": "Southsea beach, Portsmouth. On sunny days the land warms faster than the sea, the contrast that drives a sea breeze."
+      "caption": "On a sunny day at Southsea Beach in Portsmouth, the shore warms faster than the water. Which way would you expect the breeze to blow?"
     }
   ],
   "wind": [
     {
       "id": "nws-surface-1998",
-      "caption": "A US National Weather Service surface chart. Closely spaced isobars mark a strong pressure gradient and strong winds."
+      "caption": "Find the isobars closest together on this National Weather Service map. That’s where pressure changes fastest over a short distance. Expect stronger winds there."
     },
     {
       "id": "japan-extratropical-cyclone",
-      "caption": "MODIS satellite image of a depression northeast of Japan. Clouds spiral counterclockwise around the low, as Coriolis deflection predicts in the Northern Hemisphere."
+      "caption": "Trace the clouds northeast of Japan in this MODIS image. They curl counterclockwise around a low, as they usually do in the Northern Hemisphere."
     }
   ],
   "three-cell": [
@@ -695,11 +695,11 @@
   "rain-shadow": [
     {
       "id": "reunion-foehn-wall",
-      "caption": "A föhn cloud wall over a ridge on Réunion: moist air rises and cools on the windward side, then sinks and warms on the lee side."
+      "caption": "See how the cloud stops at the ridge on Réunion? Moist air cools as it climbs. On the other side it descends and warms."
     },
     {
       "id": "place-jm",
-      "caption": "Fog and cloud on the Blue Mountains of Jamaica, where moist air forced up over high ground produces orographic cloud and rain."
+      "caption": "The Blue Mountains of Jamaica rise into a bank of fog. As moist air climbs these slopes, it cools enough for droplets to form."
     }
   ],
   "groundwater": [
@@ -719,11 +719,11 @@
   "isostasy": [
     {
       "id": "himalaya-iss",
-      "caption": "The Himalaya from the ISS. High mountains are supported by a deep root of thickened crust, as in the model."
+      "caption": "The Himalayas seen from the International Space Station. Beneath these peaks, a deep root of thick crust extends into the mantle."
     },
     {
       "id": "aletsch-glacier",
-      "caption": "The Aletsch Glacier, Switzerland. Ice sheets far thicker than this pressed the crust down, and it rebounds when the ice melts."
+      "caption": "This is the Aletsch Glacier in Switzerland. The ice sheets that once covered much of northern Europe were far thicker. In some places the ground is still rising after the ice melted."
     }
   ],
   "wilson-cycle": [

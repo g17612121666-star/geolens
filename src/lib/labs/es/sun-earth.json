@@ -1,24 +1,24 @@
 {
   "title": "El Sol y la Tierra",
-  "hook": "La misma luz solar se reparte en un área mayor cuando llega a una superficie con un ángulo bajo.",
-  "objective": "Explica cómo la latitud y la declinación del Sol afectan a la energía solar que se recibe al mediodía y a lo largo de un día entero.",
-  "modelDescription": "Un globo terrestre está iluminado por un haz de luz solar dibujado como una banda de rayos, y una zona resaltada muestra dónde cae el haz sobre la superficie. Donde el Sol está bajo, el mismo haz se reparte en una zona más grande que donde está justo encima. La latitud y la declinación solar mueven la zona y cambian el ángulo del Sol.",
+  "hook": "Inclina una linterna hacia el suelo. ¿Por qué se alarga la mancha de luz?",
+  "objective": "¿Cuánto terreno cubre el mismo haz de luz en el ecuador y a 60° norte?",
+  "modelDescription": "Rayos paralelos llegan al globo. Un haz cuadrado ampliado deja una cuadrícula sobre la superficie curva. El arco brillante sigue la parte iluminada del paralelo elegido. El arco discontinuo marca la noche.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Pon la Declinación solar en 0° y usa Latitud para comparar el ecuador, los 60° y un polo."
+      "body": "Pon la declinación solar en 0°. Empieza en el ecuador y mira el cuadrado de luz. Luego elige 60° N. ¿Qué forma tiene ahora?"
     },
     {
       "title": "Experimentar",
-      "body": "Mueve la Declinación solar a ±23.44° (los solsticios) y compara los valores del mediodía y de la media diaria."
+      "body": "Quédate a 60° N y cambia la declinación a 23.44°. Compara la lectura del mediodía con la media diaria. Luego prueba −23.44°."
     },
     {
       "title": "Explicar",
-      "body": "¿Por qué dos lugares pueden recibir cantidades distintas de energía solar incluso el mismo día?"
+      "body": "¿Por qué dos lugares con lecturas parecidas al mediodía pueden recibir distinta cantidad de luz a lo largo del día?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Si se duplica el área iluminada, ¿qué pasa con la potencia por metro cuadrado?"
     }
   ],
   "questions": [
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "La misma luz solar se reparte en un área mayor cuando llega a una superficie con un ángulo bajo. Por eso la latitud, la declinación solar y la duración del día afectan a la energía que recibe una superficie horizontal.",
-    "Cuando la declinación solar es de +23.44°, el Sol del mediodía está justo encima del trópico de Cáncer. Entonces las latitudes del norte reciben más energía por metro cuadrado al mediodía, y la luz del día larga o continua aumenta aún más su media diaria, mientras que el hemisferio sur recibe menos.",
-    "El cálculo describe la luz solar por encima de la atmósfera; las nubes y la absorción atmosférica cambiarían la energía que llega al suelo."
+    "Apunta una linterna hacia una hoja de papel desde arriba. Luego inclínala. La mancha se alarga y pierde brillo porque la misma luz cubre más papel.",
+    "En el equinoccio, el Sol del mediodía cae en vertical sobre el ecuador. A 60° norte solo sube 30° sobre el horizonte. En terreno plano el haz cubre el doble de área. Cada metro cuadrado recibe la mitad de potencia.",
+    "La media diaria también cuenta las horas de oscuridad. Por eso importan tanto los días largos de verano en latitudes altas. Las cifras corresponden al límite superior de la atmósfera, antes de que intervengan las nubes."
   ],
   "misconceptions": [
     {
@@ -95,7 +95,7 @@
     },
     {
       "term": "Insolación",
-      "def": "La radiación solar que llega a una superficie. Su cantidad depende del ángulo del Sol, de la duración de la luz del día y de las condiciones de la atmósfera. La insolación es una entrada de energía; la temperatura del aire también depende de las pérdidas, el almacenamiento y el transporte de energía."
+      "def": "La radiación solar que llega a una superficie. Su cantidad depende del ángulo del Sol, de la duración de la luz del día y de las condiciones de la atmósfera. La insolación es una entrada de energía. La temperatura del aire también depende de las pérdidas, el almacenamiento y el transporte de energía."
     },
     {
       "term": "Incidencia",
@@ -119,7 +119,7 @@
     }
   ],
   "predict": {
-    "prompt": "En un equinoccio, el Sol del mediodía está justo encima del ecuador. ¿Crees que un lugar a 60° de latitud recibe más o menos de la mitad de la luz solar del mediodía por metro cuadrado? ¿Por qué?"
+    "prompt": "En el equinoccio, ¿cuánta luz recibe un metro cuadrado al mediodía a 60° norte en comparación con el ecuador?"
   },
   "cer": {
     "prompt": "¿Por qué un lugar de latitud alta recibe menos energía solar por metro cuadrado al mediodía que un lugar cerca del ecuador?",
@@ -128,7 +128,7 @@
     "reasoning": "Un haz de luz solar lleva una cantidad fija de energía. Cuando llega inclinado, cubre más terreno, así que cada metro cuadrado recibe menos. La energía es proporcional al coseno del ángulo entre los rayos del Sol y la vertical."
   },
   "teacher": {
-    "script": "Pon la Declinación solar en 0° y usa Latitud para comparar el ecuador, los 60° y un polo.\n\nMueve la Declinación solar a ±23.44° (los solsticios) y compara los valores del mediodía y de la media diaria.",
+    "script": "Pide que dibujen las manchas de luz antes de leer las cifras. Si el área se duplica, ¿qué pasa con la potencia por metro cuadrado?\n\nLuego comparen las medias diarias de junio y diciembre a 60° norte. ¿Cómo ayuda la longitud del arco brillante a explicar la diferencia?",
     "pitfalls": [
       "Distingue la luz solar medida perpendicular al haz de la energía que recibe una superficie horizontal.",
       "Incluye las horas de la noche al interpretar un promedio diario de la energía solar que llega.",

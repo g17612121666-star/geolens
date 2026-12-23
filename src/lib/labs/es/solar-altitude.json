@@ -1,24 +1,24 @@
 {
   "title": "La altura del Sol y su trayectoria",
-  "hook": "La altura del Sol es su ángulo sobre el horizonte.",
-  "objective": "Compara la trayectoria diaria del Sol en distintas latitudes y explica cómo la estación cambia la altura del Sol al mediodía y la duración del día.",
-  "modelDescription": "Un trozo redondo de terreno con árboles está bajo una cúpula de cielo transparente. La trayectoria del Sol en el día elegido se dibuja como un arco sobre la cúpula, con el Sol en la hora seleccionada, y una curva discontinua bajo el suelo muestra la parte de su círculo que queda bajo el horizonte. La latitud y la época del año cambian cuánto sube el arco y cuánto tiempo está el Sol sobre el horizonte.",
+  "hook": "¿Qué te dice una sombra sobre la hora del día?",
+  "objective": "Observa la sombra de la varilla. ¿Cuándo está más cerca de desaparecer?",
+  "modelDescription": "Un Sol ampliado sigue un arco sobre una cúpula transparente. Un arco dorado mide su altura sobre el horizonte. Una varilla vertical proyecta una sombra sobre un disco. Las sombras largas se cortan en el borde del terreno.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Localiza el horizonte, la trayectoria del Sol y la posición elegida del Sol. Mueve la Hora solar local de la mañana a la tarde y sigue al Sol por el cielo."
+      "body": "Elige las 08:00 y busca la punta de la sombra. Luego prueba el mediodía. ¿Qué pasó con la sombra al subir el Sol?"
     },
     {
       "title": "Experimentar",
-      "body": "Cambia la Latitud y el control Año, y luego compara la mayor altura del Sol y la duración de la luz del día. Encuentra los días más largos y más cortos que permite el modelo."
+      "body": "Deja el reloj al mediodía. Mueve el control Año de junio a diciembre. Luego prueba las mismas fechas al sur del ecuador."
     },
     {
       "title": "Explicar",
-      "body": "¿Cómo se combinan la altura del Sol al mediodía y la duración del día para cambiar la energía que se recibe en un día?"
+      "body": "Si la hora es la misma, ¿por qué la sombra de la varilla es larga en un mes y corta en otro?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Prueba el ecuador cerca del equinoccio de marzo. ¿Qué cambia al mediodía?"
     }
   ],
   "questions": [
@@ -64,9 +64,9 @@
     }
   ],
   "why": [
-    "La altura del Sol es su ángulo sobre el horizonte. Cambia a lo largo del día y del año, mientras que la latitud determina cuánto puede subir el Sol y si llega a salir o a ponerse.",
-    "El eje de la Tierra está inclinado unos 23.4°, así que la declinación del Sol se mueve entre unos 23.4° N y 23.4° S a lo largo del año. Cuando el Sol está sobre tu hemisferio, su trayectoria es más alta y más larga, y los días son más largos; en tu invierno, la trayectoria es más baja y más corta. Cuanto más lejos del ecuador está un lugar, mayor es esta variación estacional.",
-    "El modelo muestra direcciones geométricas del Sol; el relieve local y la refracción atmosférica pueden cambiar la salida o la puesta del Sol que se observa."
+    "La altura solar es el ángulo entre el Sol y el horizonte. Al amanecer está cerca de cero. Un Sol bajo produce una sombra larga.",
+    "A medida que sube el Sol, la sombra se acorta. Al mediodía solar alcanza su longitud mínima. Después vuelve a alargarse al otro lado de la varilla.",
+    "Solo entre los trópicos puede pasar el Sol justo por encima de tu cabeza. Nueva York está más al norte. Por eso, en un día soleado, la varilla allí siempre proyecta sombra."
   ],
   "misconceptions": [
     {
@@ -75,7 +75,7 @@
     },
     {
       "claim": "El Sol siempre sale justo por el este y se pone justo por el oeste.",
-      "truth": "Eso solo ocurre cerca de los equinoccios. En el verano de Estados Unidos, el Sol sale por el noreste y se pone por el noroeste, con una trayectoria larga y alta; en invierno sale por el sureste y se pone por el suroeste."
+      "truth": "Eso solo ocurre cerca de los equinoccios. En el verano de Estados Unidos, el Sol sale por el noreste y se pone por el noroeste, con una trayectoria larga y alta. En invierno sale por el sureste y se pone por el suroeste."
     }
   ],
   "glossary": [
@@ -113,18 +113,18 @@
     }
   ],
   "predict": {
-    "prompt": "¿Está el Sol del mediodía justo encima en todos los lugares de la Tierra? Predice la altura del Sol del mediodía en Nueva York en el equinoccio de marzo."
+    "prompt": "En Nueva York, ¿alguna vez desaparece por completo la sombra de una varilla vertical al mediodía?"
   },
   "cer": {
     "prompt": "¿Cómo cambian la latitud y la época del año la altura del Sol al mediodía y la duración del día?",
-    "claim": "El Sol del mediodía está más alto y los días son más largos cuando la declinación del Sol está cerca de tu latitud; alejarse del ecuador aumenta la variación estacional.",
+    "claim": "El Sol del mediodía está más alto y los días son más largos cuando la declinación del Sol está cerca de tu latitud. Alejarse del ecuador aumenta la variación estacional.",
     "evidence": "En Nueva York (40.7° N), la altura al mediodía es 90° − 40.7° = 49.3° en los equinoccios, unos 73° en junio y unos 26° en diciembre, con días que duran de unas 9 a 15 horas. Cerca del ecuador, la duración del día se mantiene cerca de 12 horas todo el año.",
     "reasoning": "La altura al mediodía es 90° menos la diferencia entre la latitud y la declinación solar. Como el eje de la Tierra está inclinado 23.44°, la declinación se mueve entre 23.44° N y S a lo largo del año, y cambia más la trayectoria del Sol en las latitudes altas."
   },
   "teacher": {
-    "script": "Localiza el horizonte, la trayectoria del Sol y la posición elegida del Sol. Mueve la Hora solar local de la mañana a la tarde y sigue al Sol por el cielo.\n\nCambia la Latitud y el control Año, y luego compara la mayor altura del Sol y la duración de la luz del día. Encuentra los días más largos y más cortos que permite el modelo.",
+    "script": "Compara las ocho de la mañana con las cuatro de la tarde del mismo día. Si la longitud parece igual, ¿qué cambió en la sombra?\n\nDeja el reloj al mediodía. Compara Nueva York con el ecuador cerca del equinoccio de marzo. ¿Dónde casi desaparece la sombra?",
     "pitfalls": [
-      "Usa el norte y el sur geográficos al describir la trayectoria del Sol; una brújula magnética puede requerir una corrección local.",
+      "Usa el norte y el sur geográficos al describir la trayectoria del Sol. Una brújula magnética puede requerir una corrección local.",
       "Explica que el Sol solo puede estar en el cenit al mediodía dentro de los trópicos.",
       "Compara tanto la altura del Sol al mediodía como la duración de la luz del día al cambiar la latitud o la estación."
     ]

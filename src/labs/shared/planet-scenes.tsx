@@ -7,7 +7,8 @@ import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { ScienceStudio, ScienceReadout } from "./science-kit";
 import { Tag } from "./kit";
-import { solarEphemeris, daylight } from "@/lib/solar";
+import { localSky, shadowMetres } from "@/lib/sky-lab";
+import { daylight } from "@/lib/solar";
 import { TerrainMaterial, PlantStand } from "./natural-world";
 import { skyPosition } from "../solar-altitude/sky";
 import { useT } from "@/lib/i18n";
@@ -19,21 +20,17 @@ export function SolarAltitudeScene() {
   const { t, params } = useLabState("t", "params");
   useLabTick(1 / 36);
   const lat = params.latitude ?? 40.7,
-    date = new Date(Date.UTC(2026, 0, 1) + t * 365 * 86400000),
-    declination = solarEphemeris(date).declination;
+    hour = params.hour ?? 12,
+    { date, declination, selected, altitude } = localSky(t, lat, hour);
   const points = Array.from({ length: 145 }, (_, i) =>
     skyPosition(lat, declination, (i / 144) * 24),
   );
   const noon = points[72],
-    length = daylight(lat, declination),
-    hour = params.hour ?? 12,
-    selected = skyPosition(lat, declination, hour);
-  const shadowLength =
-      selected[1] > 0.005
-        ? Math.min(1.72, (0.22 * Math.hypot(selected[0], selected[2])) / selected[1])
-        : 0,
+    length = daylight(lat, declination);
+  const height = params.rodHeight ?? 1,
+    pin = height * 0.22,
+    shadowLength = Math.min(1.72, 0.22 * (shadowMetres(altitude, height) ?? 0)),
     azimuth = Math.atan2(selected[2], selected[0]),
-    altitude = (Math.asin(selected[1] / 1.8) * 180) / Math.PI,
     noonAltitude = 90 - Math.abs(lat - (declination * 180) / Math.PI),
     minutes = Math.round(hour * 60) % 1440,
     clock = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
@@ -42,9 +39,11 @@ export function SolarAltitudeScene() {
       <ScienceStudio
         slug="solar-altitude"
         horizon
-        scale={tr("Local sky sphere · horizon and solar path use true angles")}
+        scale={tr(
+          "The arc measures the Sun’s angle above the local horizon. The marks on the dial show directions",
+        )}
         trueScale={tr(
-          "Sky directions are angular · the Sun is drawn larger than its angular diameter",
+          "The path preserves the Sun’s direction. The Sun itself is enlarged so you can follow it",
         )}
         // Look from the poleward side, so the noon Sun is beyond the dial in both hemispheres.
         key={lat < 0 ? "south" : "north"}
@@ -52,17 +51,48 @@ export function SolarAltitudeScene() {
       >
         <SunLight position={selected} />
         <SolarGround />
-        <Sundial />
+        <Sundial pin={pin} />
         <SkyDome sun={selected} />
         <Line points={points.filter((p) => p[1] > -0.02)} color="#f2c777" lineWidth={2.4} />
-        <Line
-          points={points.filter((p) => p[1] <= 0)}
-          color="#7d6c4e"
-          lineWidth={1}
-          dashed
-          dashSize={0.06}
-          gapSize={0.05}
-        />
+        {/* Keep the two night arcs separate so no chord cuts across the horizon. */}
+        {[points.slice(0, 73), points.slice(72)].map((half, i) => {
+          const arc = half.filter((p) => p[1] <= 0);
+          return arc.length > 1 ? (
+            <Line
+              key={i}
+              points={arc}
+              color="#7d6c4e"
+              lineWidth={1}
+              dashed
+              dashSize={0.06}
+              gapSize={0.05}
+            />
+          ) : null;
+        })}
+        {altitude > 0 && (
+          <>
+            <Line
+              points={[selected, [0, 0.012 + pin, 0]]}
+              color="#ffc86a"
+              dashed
+              dashSize={0.045}
+              gapSize={0.03}
+              lineWidth={1.3}
+            />
+            <Line
+              points={Array.from({ length: 41 }, (_, i): [number, number, number] => {
+                const a = (((altitude * Math.PI) / 180) * i) / 40;
+                return [
+                  0.78 * Math.cos(a) * Math.cos(azimuth),
+                  0.02 + 0.78 * Math.sin(a),
+                  0.78 * Math.cos(a) * Math.sin(azimuth),
+                ];
+              })}
+              color="#ffcf78"
+              lineWidth={2.4}
+            />
+          </>
+        )}
         {Array.from({ length: 24 }, (_, h) => skyPosition(lat, declination, h))
           .filter((p) => p[1] > 0.01)
           .map((p, i) => (
@@ -88,7 +118,7 @@ export function SolarAltitudeScene() {
               [0, 0.014, 0],
               [-Math.cos(azimuth) * shadowLength, 0.014, -Math.sin(azimuth) * shadowLength],
             ]}
-            color="#20322b"
+            color="#102025"
             lineWidth={5}
           />
         )}
@@ -112,7 +142,7 @@ export function SolarAltitudeScene() {
       </ScienceStudio>
       <ScienceReadout>
         {tr(
-          "{date} · latitude {lat}° · daylight {hours} h at a geometric horizon. Selected local solar time {clock}; altitude {altitude}°.",
+          "On {date} at latitude {lat}°, daylight lasts {hours} h. At {clock} local solar time, the Sun’s altitude is {altitude}°.",
           {
             date: date.toISOString().slice(0, 10),
             lat: lat.toFixed(1),
@@ -268,15 +298,46 @@ function SolarGround() {
 
 /** A stone pedestal with a plain dial plate and a vertical pin gnomon. A flat dial with a
  * vertical pin needs unevenly spaced hour lines, so none are drawn. */
-function Sundial() {
+function Sundial({ pin }: { pin: number }) {
   return (
     <group>
       <mesh position={[0, 0.006, 0]} receiveShadow>
-        <cylinderGeometry args={[0.2, 0.2, 0.012, 64]} />
-        <meshStandardMaterial color="#c9c0aa" roughness={0.85} />
+        <cylinderGeometry args={[0.395, 0.395, 0.012, 96]} />
+        <meshStandardMaterial color="#68786f" roughness={0.85} />
       </mesh>
-      <mesh position={[0, 0.12, 0]} castShadow>
-        <cylinderGeometry args={[0.012, 0.018, 0.22, 24]} />
+      {[0.11, 0.22, 0.33, 0.388].map((r) => (
+        <mesh key={r} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0124, 0]}>
+          <ringGeometry args={[r - 0.005, r, 96]} />
+          <meshBasicMaterial color="#edd5a1" />
+        </mesh>
+      ))}
+      <lineSegments position={[0, 0.013, 0]}>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            args={[
+              new Float32Array(
+                Array.from({ length: 72 }, (_, i) => {
+                  const a = (i * Math.PI) / 36;
+                  return [i % 9 === 0 ? 0.25 : i % 3 === 0 ? 0.335 : 0.36, 0.384].flatMap((r) => [
+                    Math.sin(a) * r,
+                    0,
+                    Math.cos(a) * r,
+                  ]);
+                }).flat(),
+              ),
+              3,
+            ]}
+          />
+        </bufferGeometry>
+        <lineBasicMaterial color="#ffe0a6" />
+      </lineSegments>
+      <mesh position={[0, 0.012 + pin, 0]}>
+        <sphereGeometry args={[0.019, 20, 12]} />
+        <meshBasicMaterial color="#ffdf90" />
+      </mesh>
+      <mesh position={[0, 0.012 + pin / 2, 0]} castShadow>
+        <cylinderGeometry args={[0.012, 0.018, pin, 24]} />
         <meshStandardMaterial color="#b08d4a" metalness={0.6} roughness={0.35} />
       </mesh>
     </group>

@@ -1,3 +1,4 @@
+import { newYorkHour } from "@/lib/sky-lab";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { EarthMesh, AxisLine, Graticule, Atmosphere } from "@/components/globe/earth";
@@ -27,12 +28,20 @@ const ZONES = Array.from({ length: 24 }, (_, i) =>
   Array.from({ length: 65 }, (_, j) => latLonToXYZ(-90 + (j / 64) * 180, i * 15, 1.255)),
 );
 
+// One solar hour between adjacent beads. The trail rotates with New York.
+const trail = Array.from({ length: 49 }, (_, i) =>
+  latLonToXYZ(CITY.lat, CITY.lon - 60 + i * 1.25, 1.27),
+);
+const sweep = Array.from({ length: 61 }, (_, i): [number, number, number] => {
+  const a = ((i - 30) * Math.PI) / 180;
+  return [1.38 * Math.sin(a), -0.21, 1.38 * Math.cos(a)];
+});
 export default function RotationScene() {
   const tr = useT();
   const { t, params } = useLabState("t", "params");
   useLabTick(1 / 28);
   // At t = 0 the 90°E meridian faces the Sun, so Greenwich is at 06:00 local solar time.
-  const solar = (((6 + t * 24 + CITY.lon / 15) % 24) + 24) % 24,
+  const solar = newYorkHour(t),
     minutes = Math.round(solar * 60) % 1440,
     clock = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`,
     // Equinox: the Sun is above the horizon from 06:00 to 18:00 local solar time everywhere.
@@ -52,10 +61,10 @@ export default function RotationScene() {
         space
         camera={[0, 1, 4.8]}
         scale={tr(
-          "Earth rotates eastward · 15° per mean solar hour · Sun direction held fixed · Equinox geometry: axial tilt left out, so the terminator passes through both poles · City marker enlarged",
+          "Earth turns east by 15° each solar hour. The Sun stays fixed. The dots are enlarged. The light boundary passes through both poles at the equinox",
         )}
         trueScale={tr(
-          "Spherical Earth · time-zone lines are ideal 15° meridians, not real borders · Equinox geometry: axial tilt left out",
+          "At the equinox the light boundary crosses both poles. The meridians are 15° apart. Actual time zones follow local borders too",
         )}
       >
         {/* Sun direction marker: same direction as the shader's light, well outside Earth. */}
@@ -71,8 +80,37 @@ export default function RotationScene() {
           />
         </group>
         <Atmosphere radius={1.3} />
+        {[-0.43, 0, 0.43].map((y) => (
+          <Line
+            key={y}
+            points={[
+              [-2.14, y, 0],
+              [-Math.sqrt(1.25 ** 2 - y * y), y, 0],
+            ]}
+            color="#ffca78"
+            transparent
+            opacity={0.58}
+            lineWidth={1.15}
+          />
+        ))}
+        <Line points={sweep} color="#78e6d9" lineWidth={1.6} />
+        <mesh position={sweep[60]} rotation={[0, Math.PI / 6, -Math.PI / 2]}>
+          <coneGeometry args={[0.038, 0.11, 16]} />
+          <meshBasicMaterial color="#78e6d9" />
+        </mesh>
         <group rotation={[0, t * Math.PI * 2, 0]}>
           <EarthMesh radius={1.25} sunDirection={SUN} />
+          <Line points={trail} color="#65e6d2" lineWidth={2} />
+          {[0, 12, 24, 36].map((i) => (
+            <mesh key={i} position={trail[i]}>
+              <sphereGeometry args={[0.017, 12, 10]} />
+              <meshBasicMaterial color="#dafbf4" />
+            </mesh>
+          ))}
+          <mesh position={latLonToXYZ(51.48, 0, 1.266)}>
+            <sphereGeometry args={[0.032, 16, 12]} />
+            <meshBasicMaterial color="#fff5d0" />
+          </mesh>
           <AxisLine radius={1.48} tiltDeg={0} />
           <mesh position={latLonToXYZ(CITY.lat, CITY.lon, 1.265)}>
             <sphereGeometry args={[0.035, 16, 12]} />
@@ -103,16 +141,17 @@ export default function RotationScene() {
         <Tag
           pos={[0, -0.62, 1.15]}
           text={tr("Terminator (sunset)")}
+          short={tr("Terminator")}
           title={tr("Terminator")}
           note={tr(
-            "The boundary between the lit and dark halves of Earth. On this side, rotation carries places from day into night; on the far side, places cross it from night into day at sunrise.",
+            "Follow the green dot across this edge. On the near side it leaves daylight at sunset. On the far side it comes back into daylight at sunrise.",
           )}
           occlude={false}
         />
       </ScienceStudio>
       <ScienceReadout>
         {tr(
-          "{hours} hours of rotation · {deg}° · {city} local solar time {clock} ({phase}). West-to-east rotation brings successive places into sunlight.",
+          "After {hours} hours Earth has turned {deg}°. In {city} the local solar time is {clock} ({phase}). Each small bead marks one hour of rotation.",
           {
             hours: (t * 24).toFixed(2),
             deg: (t * 360).toFixed(1),
