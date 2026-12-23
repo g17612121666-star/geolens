@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { YouTubeFilm } from "@/components/youtube-film";
 import { ScientificText } from "@/components/scientific-text";
 import { Link } from "@tanstack/react-router";
@@ -18,6 +19,10 @@ import { useLang, useT } from "@/lib/i18n";
 import { useSpanishCaseIndex } from "@/lib/cases-es";
 import { LABS, useLabSummary } from "@/lib/labs/catalog";
 import { labThumbSrc } from "@/lib/lab-thumbs";
+
+import { diagramLabs } from "./diagram-labs";
+
+const LiveDiagram = lazy(() => import("../diagrams/live-diagram"));
 
 const WHY_LABELS = ["Why it happens", "Try a comparison", "Reading the result"] as const;
 
@@ -71,6 +76,11 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
       <div className="p-4 text-sm leading-6" role="tabpanel">
         {tab === "why" && (
           <div className="space-y-4">
+            {diagramLabs.has(lab.slug) && (
+              <Suspense fallback={null}>
+                <LiveDiagram key={lab.slug} slug={lab.slug} lang={lang} />
+              </Suspense>
+            )}
             {lab.why.map((w, i) => (
               <div key={w.slice(0, 56)}>
                 <p className="section-label">
@@ -79,7 +89,17 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
                 <p className="mt-2 text-sm leading-6 text-chalk/90">
                   <ScientificText>{w}</ScientificText>
                 </p>
-                {i === 0 && <LabDiagram slug={lab.slug} />}
+                {i === 0 &&
+                  (diagramLabs.has(lab.slug) ? (
+                    <details className="mt-3">
+                      <summary className="cursor-pointer text-glacier">
+                        {lang === "es" ? "Diagrama de referencia" : "Reference diagram"}
+                      </summary>
+                      <LabDiagram slug={lab.slug} />
+                    </details>
+                  ) : (
+                    <LabDiagram slug={lab.slug} />
+                  ))}
                 {i === 0 && figs[0] && <Figure {...figs[0]} />}
               </div>
             ))}
@@ -288,7 +308,10 @@ function CheckList({ lab }: { lab: LabMeta }) {
     const idx = siblings.findIndex((l) => l.slug === lab.slug);
     if (siblings.length <= 1) return [];
     const ordered = idx >= 0 ? [...siblings.slice(idx + 1), ...siblings.slice(0, idx)] : siblings;
-    return ordered.filter((l) => l.slug !== lab.slug).slice(0, 2).map(summary);
+    return ordered
+      .filter((l) => l.slug !== lab.slug)
+      .slice(0, 2)
+      .map(summary);
   })();
   return (
     <div className="space-y-5">

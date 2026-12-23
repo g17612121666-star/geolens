@@ -62,7 +62,7 @@ export function ScienceStudio({
             : "calc(var(--lab-controls-height, 130px) + var(--science-readout-height, 64px) + 2rem)",
         }}
         // On laptops the view-tools rail sits at the left edge, so the model starts beside it.
-        className={`absolute ${compact ? "inset-x-0" : projector ? "inset-x-6" : panelOpen ? "left-[4.5rem] right-[25rem]" : "left-[4.5rem] right-6"}`}
+        className={`absolute ${compact ? "inset-x-0" : projector ? "inset-x-6" : panelOpen ? "left-[4.5rem] right-[calc(var(--guide-width,22rem)+3rem)]" : "left-[4.5rem] right-6"}`}
         // scripts/capture-lab-thumbs.mjs enlarges this box to take the model pictures on lab cards.
         data-studio=""
       >
@@ -92,7 +92,7 @@ export function ScienceStudio({
               ? "calc(var(--lab-heading-bottom, 104px) + 8px)"
               : "calc(var(--lab-heading-bottom, 160px) + 4px)",
         }}
-        className={`absolute z-20 max-w-sm rounded-xl border border-white/15 bg-basalt/95 text-sm text-mist ${compact ? "left-3 right-3" : projector || !panelOpen ? "right-6" : "right-[25rem]"}`}
+        className={`absolute z-20 max-w-sm rounded-xl border border-white/15 bg-basalt/95 text-sm text-mist ${compact ? "left-3 right-3" : projector || !panelOpen ? "right-6" : "right-[calc(var(--guide-width,22rem)+3rem)]"}`}
       >
         <summary className="min-h-11 cursor-pointer px-3 py-2.5">{t("Model scale")}</summary>
         <div className="space-y-3 px-4 pb-4">
@@ -153,7 +153,7 @@ export function ScienceReadout({ children }: { children: ReactNode }) {
     <div
       ref={ref}
       style={compact ? undefined : { bottom: "calc(var(--lab-controls-height, 130px) + 1.5rem)" }}
-      className={`pointer-events-auto absolute ${compact || layout === "projector" ? "inset-x-3 mx-auto max-w-3xl" : panelOpen ? "left-6 right-[25rem]" : "left-6 right-6"} rounded-xl border border-white/15 bg-basalt/95 px-4 py-3 text-chalk ${layout === "projector" ? "text-base" : "text-sm"} ${compact ? "bottom-3" : ""}`}
+      className={`pointer-events-auto absolute ${compact || layout === "projector" ? "inset-x-3 mx-auto max-w-3xl" : panelOpen ? "left-6 right-[calc(var(--guide-width,22rem)+3rem)]" : "left-6 right-6"} rounded-xl border border-white/15 bg-basalt/95 px-4 py-3 text-chalk ${layout === "projector" ? "text-base" : "text-sm"} ${compact ? "bottom-3" : ""}`}
     >
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
         <div

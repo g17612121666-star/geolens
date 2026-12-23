@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mountainParcel } from "../src/lib/atmosphere-science.ts";
 import {
+  DEPTH,
   airTemperature,
   climate,
   ground,
   ridge,
+  cloudEdge,
   temperatureColor,
   toScene,
   windwardHeightAt,
@@ -74,5 +76,41 @@ test("temperature colors run from blue when cold to orange-red when warm", () =>
     const a = temperatureColor(t),
       b = temperatureColor(t + 0.5);
     assert.ok(Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 0.1, "no jumps");
+  }
+});
+
+test("erosion stays below the parcel path at both relief scales", () => {
+  for (const crest of [900, 2100, 3000]) {
+    for (const f of [1, 2.5]) {
+      for (let ix = -30; ix <= 30; ix++) {
+        const x = ix / 10;
+        const reference = toScene(ridge(x, crest), f);
+        for (let iz = -12; iz <= 12; iz++) {
+          const z = iz / 10;
+          const y = ground(x, z, crest, f);
+          assert.ok(y >= 0 && y <= reference);
+          if (Math.abs(z) <= 0.18) assert.equal(y, reference);
+        }
+      }
+    }
+  }
+});
+
+test("cloud base stays on the section even in saturated air", () => {
+  assert.equal(cloudEdge(2100, 0), -3);
+  assert.equal(cloudEdge(2100, 2500), 0);
+  for (const lcl of [1, 500, 2099]) {
+    assert.ok(Math.abs(ridge(cloudEdge(2100, lcl), 2100) - lcl) < 1e-7);
+  }
+});
+
+test("both ends of the ridge descend to the plain without an exposed section", () => {
+  for (const f of [1, 2.5]) {
+    for (const sign of [-1, 1]) {
+      for (let x = -3; x <= 3; x += 0.125) {
+        assert.equal(ground(x, (sign * DEPTH) / 2, 3000, f), 0);
+        assert.ok(ground(x, sign * (DEPTH / 2 - 0.01), 3000, f) < 0.001);
+      }
+    }
   }
 });

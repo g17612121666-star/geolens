@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSPropertie
 import type { LabMeta } from "@/lib/labs/types";
 import { defaultParams } from "@/lib/labs/defaults";
 import { useLabControls } from "@/lib/store/lab-controls";
+import { PanelSplitter } from "./panel-splitter";
 import { StepRail } from "./step-rail";
 import { WhyPanel } from "./why-panel";
 import { GuidedGate, GuidedPanel } from "./guided";
@@ -15,7 +16,8 @@ import { ClassroomShare } from "@/components/classroom-share";
 import { absUrl } from "@/lib/seo";
 import { recordLabVisit } from "@/lib/recent-labs";
 import { MODEL_DESCRIPTION_ID, MODEL_LABEL_ID, ORBIT_KEYS } from "@/labs/shared/model-access";
-import { LangScope, useT, type Lang } from "@/lib/i18n";
+import { diagramLabs } from "./diagram-labs";
+import { TextSpacingScope, LangScope, useT, type Lang } from "@/lib/i18n";
 import { usePreferences } from "@/lib/preferences";
 import { hasSpanish, inSpanish, useSpanishLab } from "@/lib/labs/spanish";
 import { LabContext } from "./lab-context";
@@ -76,15 +78,17 @@ export function LabPlayer({
   }, [lang]);
   return (
     <LangScope value={lang}>
-      <LabContext.Provider value={lab}>
-        <LabPlayerView
-          lab={lab}
-          scene={scene}
-          lang={lang}
-          untranslated={preferred === "es" && !hasSpanish(source.slug)}
-          embedded={embedded}
-        />
-      </LabContext.Provider>
+      <TextSpacingScope value={diagramLabs.has(lab.slug)}>
+        <LabContext.Provider value={lab}>
+          <LabPlayerView
+            lab={lab}
+            scene={scene}
+            lang={lang}
+            untranslated={preferred === "es" && !hasSpanish(source.slug)}
+            embedded={embedded}
+          />
+        </LabContext.Provider>
+      </TextSpacingScope>
     </LangScope>
   );
 }
@@ -317,9 +321,7 @@ function LabPlayerView({
       <ul className="mt-3 space-y-1.5 font-mono text-sm text-chalk">
         {[
           ...KEYS.filter((row) => playback || !["Space", "← →"].includes(row.key)).map((row) =>
-            row.key === "Ctrl + scroll" && !compact && !embedded
-              ? { ...row, key: "Scroll" }
-              : row,
+            row.key === "Ctrl + scroll" && !compact && !embedded ? { ...row, key: "Scroll" } : row,
           ),
           ...extraKeys,
         ].map((row) => (
@@ -492,13 +494,17 @@ function LabPlayerView({
             <div
               className="relative"
               style={{
-                height: "calc(clamp(220px, 40svh, 340px) + var(--science-readout-height, 0px))",
+                height:
+                  "calc(var(--model-height, clamp(220px, 40svh, 340px)) + var(--science-readout-height, 0px))",
               }}
             >
               {scene}
               <GuidedGate lab={lab} />
             </div>
           ) : null}
+          {mobileModelVisible && diagramLabs.has(lab.slug) && (
+            <PanelSplitter horizontal lang={lang} />
+          )}
           <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-basalt/95 px-3 py-1.5 backdrop-blur-md">
             <div
               role="tablist"
@@ -519,9 +525,7 @@ function LabPlayerView({
                   aria-selected={mobileTab === id}
                   onClick={() => setMobileTab(id)}
                   className={`min-h-9 flex-1 rounded-full px-2.5 text-xs font-medium transition-colors ${
-                    mobileTab === id
-                      ? "bg-glacier text-void"
-                      : "text-mist hover:text-chalk"
+                    mobileTab === id ? "bg-glacier text-void" : "text-mist hover:text-chalk"
                   }`}
                 >
                   {t(label)}
@@ -574,7 +578,7 @@ function LabPlayerView({
                 >
                   {t(shareStatus)}
                 </button>
-                {" · "}
+                {diagramLabs.has(lab.slug) ? "\u2003" : " · "}
                 <button
                   type="button"
                   className="text-glacier underline"
@@ -629,7 +633,7 @@ function LabPlayerView({
       {!projector && (
         <>
           <div
-            className={`pointer-events-auto absolute left-6 z-10 ${panelOpen ? "right-[25rem]" : "right-6"} ${embedded ? "top-4" : "top-20"}`}
+            className={`pointer-events-auto absolute left-6 z-10 ${panelOpen ? "right-[calc(var(--guide-width,22rem)+3rem)]" : "right-6"} ${embedded ? "top-4" : "top-20"}`}
           >
             {titleBlock}
           </div>
@@ -644,10 +648,13 @@ function LabPlayerView({
               onOpenKeys={() => setKeysOpen((v) => !v)}
             />
           </div>
+          {panelOpen && diagramLabs.has(lab.slug) && (
+            <PanelSplitter lang={lang} embedded={embedded} />
+          )}
           {panelOpen && (
             <div
               style={{ scrollbarWidth: "thin" }}
-              className={`pointer-events-auto absolute bottom-4 right-6 z-10 flex w-[22rem] flex-col gap-4 overflow-x-hidden overflow-y-auto pr-1 ${embedded ? "top-4" : "top-20"}`}
+              className={`${diagramLabs.has(lab.slug) ? "lab-study-guide" : ""} pointer-events-auto absolute bottom-4 right-6 z-10 flex w-[var(--guide-width,22rem)] flex-col gap-4 overflow-x-hidden overflow-y-auto pr-1 ${embedded ? "top-4" : "top-20"}`}
             >
               <GuidedPanel lab={lab} />
               <LiveData slug={lab.slug} />
@@ -700,7 +707,7 @@ function LabPlayerView({
       )}
 
       <div
-        className={`pointer-events-none absolute bottom-4 z-10 ${projector ? "inset-x-6 mx-auto max-w-[1100px]" : panelOpen ? "left-6 right-[25rem]" : "left-6 right-6"}`}
+        className={`pointer-events-none absolute bottom-4 z-10 ${projector ? "inset-x-6 mx-auto max-w-[1100px]" : panelOpen ? "left-6 right-[calc(var(--guide-width,22rem)+3rem)]" : "left-6 right-6"}`}
       >
         <ControlBar
           lab={lab}

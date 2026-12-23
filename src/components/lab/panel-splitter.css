@@ -1,0 +1,72 @@
+.lab-split {
+  --grip: var(--color-glacier, #4fe3c9);
+  position: absolute;
+  top: 5rem;
+  bottom: 1rem;
+  right: calc(var(--guide-width, 22rem) + 1.5rem);
+  width: 1.5rem;
+  z-index: 15;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  display: grid;
+  place-items: center;
+}
+.lab-split[data-embedded="true"] {
+  top: 1rem;
+}
+.lab-split::before,
+.lab-split::after {
+  content: "";
+  grid-area: 1/1;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.lab-split::before {
+  height: 100%;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-mist, #97a8a4) 30%, transparent);
+}
+.lab-split::after {
+  height: 56px;
+  width: 5px;
+  background: var(--color-mist, #97a8a4);
+}
+.lab-split[aria-orientation="horizontal"] {
+  position: relative;
+  inset: auto;
+  height: 24px;
+  width: 100%;
+  cursor: row-resize;
+}
+.lab-split[aria-orientation="horizontal"]::before {
+  width: 100%;
+  height: 1px;
+}
+.lab-split[aria-orientation="horizontal"]::after {
+  width: 58px;
+  height: 5px;
+}
+.lab-split:is(:hover, :focus-visible, [data-dragging="true"])::after {
+  background: var(--grip);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--grip) 14%, transparent);
+}
+.lab-split:is(:hover, :focus-visible, [data-dragging="true"])::before {
+  background: var(--grip);
+}
+.lab-split:focus-visible {
+  outline: 1px solid var(--grip);
+  outline-offset: -3px;
+}
+.lab-study-guide {
+  container-type: inline-size;
+}
+.lab-study-guide aside > p.text-sm {
+  font-size: 16px;
+  line-height: 1.55;
+}
+@container (min-width: 460px) {
+  .lab-study-guide:lang(en) aside > ol.grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

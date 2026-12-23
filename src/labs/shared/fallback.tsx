@@ -1,3 +1,4 @@
+import { diagramLabs } from "@/components/lab/diagram-labs";
 import { LabThumb } from "@/components/lab-thumb";
 
 export function GenericFallback({
@@ -17,8 +18,18 @@ export function GenericFallback({
         </div>
       </div>
       <p className="mt-4 font-mono text-sm text-mist">
-        {"2D fallback · "}
-        {title} {"· WebGL unavailable"}
+        {diagramLabs.has(slug) ? (
+          <span className="inline-flex flex-wrap justify-center gap-x-3">
+            <strong>{title}</strong>
+            <span>2D view</span>
+            <span>WebGL unavailable</span>
+          </span>
+        ) : (
+          <>
+            {"2D fallback · "}
+            {title} {"· WebGL unavailable"}
+          </>
+        )}
       </p>
       {caption && <p className="mt-2 max-w-md text-center text-sm text-chalk/80">{caption}</p>}
     </div>

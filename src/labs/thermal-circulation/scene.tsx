@@ -38,21 +38,34 @@ function heightFn(coast: boolean) {
 function City({ ground }: { ground: (x: number, z: number) => number }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const items = useMemo(() => {
-    const out: { x: number; z: number; w: number; d: number; h: number; c: string }[] = [];
+    const out: { x: number; z: number; y: number; w: number; d: number; h: number; c: string }[] =
+      [];
     for (let i = 0; i < 8; i++)
       for (let j = 0; j < 7; j++) {
         const x = -0.95 + i * 0.27,
           z = -1.05 + j * 0.32,
           k = Math.abs(Math.sin(i * 12.9 + j * 78.2) * 43758.5) % 1,
           center = Math.exp(-((x / 0.8) ** 2) - (z / 0.9) ** 2);
-        out.push({
-          x,
-          z,
-          w: 0.15 + 0.06 * k,
-          d: 0.16 + 0.05 * ((k * 7) % 1),
-          h: 0.08 + 0.5 * center * (0.5 + k),
-          c: ["#9aa3a6", "#b4b0a6", "#7f8a90", "#c2c4c0", "#8e8475"][Math.floor(k * 5)],
-        });
+        const w = 0.14 + 0.055 * k,
+          d = 0.14 + 0.055 * ((k * 7) % 1);
+        const height = 0.08 + 0.56 * center * (0.55 + k);
+        // Paving, podium, recessed ribbon glazing and a stepped roof. Heights
+        // below are relative to the lot, so the whole stack follows the ground.
+        const add = (y: number, width: number, depth: number, h: number, c: string) =>
+          out.push({ x, z, w: width, d: depth, h, c, y: y + h / 2 });
+        const wall = ["#e3ceac", "#c9bda9", "#97abb2", "#d6d7cd", "#bc8261"][Math.floor(k * 5)];
+        const glass = k < 0.5 ? "#264353" : "#425a68";
+        add(-0.009, 0.237, 0.28, 0.02, "#989288");
+        add(0.011, w + 0.024, d + 0.022, 0.043, wall);
+        const floors = Math.max(1, Math.round((height - 0.054) / 0.046));
+        const pitch = (height - 0.054) / floors;
+        add(0.054, w, d, height - 0.054, glass);
+        for (let floor = 0; floor < floors; floor++) {
+          add(0.054 + floor * pitch, w + 0.009, d + 0.009, pitch * 0.4, wall);
+        }
+        add(height, w + 0.012, d + 0.012, 0.012, "#ede1c9");
+        if (k > 0.32) add(height + 0.012, w * 0.52, d * 0.56, 0.026, glass);
+        if (center > 0.6 && k > 0.32) add(height + 0.038, 0.014, 0.014, 0.06, "#b8b4a7");
       }
     return out;
   }, []);
@@ -60,7 +73,7 @@ function City({ ground }: { ground: (x: number, z: number) => number }) {
     const m = new THREE.Object3D(),
       col = new THREE.Color();
     items.forEach((b, i) => {
-      m.position.set(b.x, ground(b.x, b.z) + b.h / 2, b.z);
+      m.position.set(b.x, ground(b.x, b.z) + b.y, b.z);
       m.scale.set(b.w, b.h, b.d);
       m.updateMatrix();
       ref.current?.setMatrixAt(i, m.matrix);
@@ -107,7 +120,7 @@ export default function ThermalCirculation() {
         z = p.getZ(i);
       if (y < -0.005) cc.set("#6d7a74").lerp(tone.set("#c9b58c"), ss(y, -0.14, -0.01));
       else if (coast && y < 0.035 && x < 0.4) cc.set("#e0cfa4");
-      else if (urban && Math.abs(x) < 1.15) cc.set("#6c7072").lerp(tone.set("#6f8a4c"), 0.25);
+      else if (urban && Math.abs(x) < 1.15) cc.set("#454b50");
       else cc.copy(farmland(x, z, 0.38));
       if (y > 0.12) cc.lerp(tone.set("#55703f"), 0.6);
       col.set([cc.r, cc.g, cc.b], i * 3);

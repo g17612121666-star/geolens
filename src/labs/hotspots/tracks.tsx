@@ -30,6 +30,7 @@ import {
   plateHeight,
   type Setting,
 } from "./islands";
+import { hotspotProgress } from "./progress";
 import { useT } from "@/lib/i18n";
 
 const COOLED = new THREE.Color("#2d2a2b"),
@@ -189,16 +190,13 @@ function Track({
   const { continental, top, plateBase } = setting;
   const height = useMemo(() => plateHeight(setting), [setting]);
   const plate = useMemo(() => {
-    const g = terrainBlockGeometry(height, W, D, 220, plateBase);
+    const g = terrainBlockGeometry(height, W, D, setting.continental ? 220 : 284, plateBase);
     paint(g, setting);
     return g;
   }, [height, setting, plateBase]);
   useEffect(() => () => plate.dispose(), [plate]);
-  const shift = t * 0.65;
-  // The old vent dies as the plate carries it off the plume; a new one starts above the plume.
-  const dying = 1 - THREE.MathUtils.smoothstep(shift, 0.18, 0.45),
-    newborn = THREE.MathUtils.smoothstep(shift, 0.3, 0.65),
-    tagLift = stacked && !continental ? 0.45 : 0;
+  const { shift, dying, newborn } = hotspotProgress(t);
+  const tagLift = stacked && !continental ? 0.45 : 0;
   const plateUniforms = useSectionUniforms({
     uContinental: continental ? 1 : 0,
     uTop: top,
@@ -285,11 +283,11 @@ function Track({
       </group>
       {!continental && (
         <>
-          <mesh position={[0, SEA, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh position={[shift, SEA, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[W, D]} />
-            <FlowWaterMaterial color="#1a5d7a" opacity={0.5} flow={[0.3, 0.15]} speed={0.4} />
+            <FlowWaterMaterial color="#115878" opacity={0.32} flow={[0.3, 0.15]} speed={0.4} />
           </mesh>
-          <mesh position={[0, (SEA + top - 0.05) / 2, D / 2]}>
+          <mesh position={[shift, (SEA + top - 0.05) / 2, D / 2]}>
             <planeGeometry args={[W, SEA - top + 0.05]} />
             <meshPhysicalMaterial
               color="#2a7896"

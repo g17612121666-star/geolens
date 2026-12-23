@@ -66,3 +66,27 @@ test("one lava flow is active, and every flow runs downhill from its vent", () =
   assert.equal(FLOWS.filter((f) => "active" in f).length, 1);
   for (const f of FLOWS) assert.ok(f.start < f.end, String(f.a));
 });
+
+test("the reef encloses a flooded lagoon with both a pass and emergent islets", () => {
+  const x = PLUME_X + 3 * SPACING;
+  assert.ok(height(x, 0) < SEA);
+  const rim = Array.from({ length: 72 }, (_, i) => {
+    const a = (i * Math.PI) / 36;
+    let highest = -Infinity;
+    for (let r = 0.14; r < 0.31; r += 0.005) {
+      highest = Math.max(highest, height(x + r * Math.cos(a), r * Math.sin(a)));
+    }
+    return highest;
+  });
+  assert.ok(Math.min(...rim) < SEA);
+  assert.ok(Math.max(...rim) > SEA);
+});
+
+import { hotspotProgress } from "../src/labs/hotspots/progress.ts";
+test("the old vent dims before the next seamount grows", () => {
+  assert.deepEqual(hotspotProgress(0), { shift: 0, dying: 1, newborn: 0 });
+  assert.deepEqual(hotspotProgress(1), { shift: 0.65, dying: 0, newborn: 1 });
+  const mid = hotspotProgress(0.4);
+  assert.ok(mid.dying < 1 && mid.dying > 0);
+  assert.equal(mid.newborn, 0);
+});
