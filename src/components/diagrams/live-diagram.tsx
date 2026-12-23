@@ -1,3 +1,4 @@
+import { skyPanels, skyPairs } from "./sky-guides";
 import { Palette, Coast, Loop, Range, Glacier, OceanPlate, WindMap } from "./landscapes";
 import { useRef, useState, useMemo, type ReactNode } from "react";
 import { useLabControls, type LabParams } from "../../lib/store/lab-controls";
@@ -12,9 +13,9 @@ import "./live-diagram.css";
 const ink = "#18343d",
   red = "#b24424",
   blue = "#126398";
-type Tr = (en: string, es: string, zh: string) => string;
+export type Tr = (en: string, es: string, zh: string) => string;
 type Choice = [label: string, patch: LabParams, time?: number];
-type Panel = {
+export type Panel = {
   condition: string;
   metric: [name: string, value: number, unit: string, decimals: number];
   title: string;
@@ -433,6 +434,7 @@ function volcano(p: LabParams, t: number, L: Tr): Panel {
   };
 }
 const panels: Record<string, typeof thermal> = {
+  ...skyPanels,
   "thermal-circulation": thermal,
   "rain-shadow": rain,
   wind,
@@ -443,6 +445,16 @@ type Frame = { params: LabParams; t: number };
 // Keep one reference per experiment when the mobile guide unmounts between tabs.
 const saved = new Map<string, Frame>();
 function counterpart(slug: string, { params: p, t }: Frame): Frame {
+  if (skyPairs[slug]) {
+    const [a, b] = skyPairs[slug];
+    const other =
+      Math.abs((a.key ? p[a.key] : t) - a.value) < Math.abs((a.key ? p[a.key] : t) - b.value)
+        ? b
+        : a;
+    return other.key
+      ? { params: { ...p, [other.key]: other.value }, t }
+      : { params: p, t: other.value };
+  }
   switch (slug) {
     case "rain-shadow":
       return { params: { ...p, wind: (p.wind ?? 70) >= 50 ? 20 : 85 }, t };
@@ -461,6 +473,12 @@ function example(slug: string, current: Frame): [Frame, Frame] {
     t,
     params: { ...current.params, ...patch },
   });
+  const pair = skyPairs[slug];
+  if (pair) {
+    const frame = ({ key, value, defaults }: (typeof pair)[number]) =>
+      at(key ? current.t : value, { ...defaults, ...(key ? { [key]: value } : {}) });
+    return [frame(pair[0]), frame(pair[1])];
+  }
   switch (slug) {
     case "rain-shadow":
       return [at(0.5, { ridge: 2100, wind: 20 }), at(0.5, { ridge: 2100, wind: 85 })];
@@ -589,6 +607,7 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
           onChange={(e) => {
             const s = useLabControls.getState(),
               n = e.currentTarget.valueAsNumber;
+            if (skyPairs[slug]) s.pause();
             if (range[5]) s.setParam(range[5], n);
             else s.setT(n);
           }}
@@ -607,7 +626,7 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
   const swap = L("Swap A and B", "Intercambiar A y B", "交换 A 和 B");
   const unavailable = slug === "hotspots" && !live.range;
   return (
-    <figure className="gl-live" data-playing={playing}>
+    <figure className="gl-live" data-sky={skyPairs[slug] ? "" : undefined} data-playing={playing}>
       <svg
         width="0"
         height="0"

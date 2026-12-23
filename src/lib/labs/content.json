@@ -3,8 +3,8 @@
     {
       "slug": "seasons",
       "title": "Why seasons happen",
-      "hook": "Earth’s tilted axis changes the angle of sunlight and the length of the day as Earth travels around the Sun.",
-      "objective": "Explain how axial tilt changes daylight and solar angle, then predict which hemisphere experiences summer at a chosen point in the year.",
+      "hook": "In June you can eat dinner in daylight in New York. What about Sydney?",
+      "objective": "When the days get longer in New York, what happens in Sydney?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -25,22 +25,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Keep Orbit stretch at 0 and set Axial tilt to 0°. Play a year and read the two 12-hour daylight values. Switch to Earth close-up to inspect the terminator and axis."
+          "body": "Start in March with the usual tilt of 23.44°. Compare the two daylight bars. Then jump to June. Which city gained daylight?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Axial tilt to 23.44° and pause at the June solstice, then the December solstice. Compare New York with Sydney and trace the fixed axis direction."
+          "body": "Switch to December. Follow the north end of the axis as Earth moves. Now set Axial tilt to 0° and try June again."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Why do the hemispheres experience opposite seasons, even though both are nearly the same distance from the Sun?"
+          "body": "Both cities travel around the Sun together. Why do their summers come six months apart?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Which hemisphere has the longer days in December? Check the bars before you answer."
         }
       ],
       "questions": [
@@ -70,7 +70,7 @@
           "prompt": "Earth is slightly nearer the Sun in early January. Does that cause northern winter?",
           "choices": [
             "Yes. Being closer to the Sun makes the north colder.",
-            "No. Northern winter comes from tilt; the south has summer then.",
+            "No. Northern winter comes from tilt. The south has summer then.",
             "Yes. Perihelion always brings winter to both hemispheres at once.",
             "No. Earth is at aphelion, its farthest point, in January."
           ],
@@ -81,8 +81,8 @@
           "prompt": "At the equator, how do day length and solar altitude change through the year compared with New York?",
           "choices": [
             "The equator has long days in June and short days in December, like New York.",
-            "Both places change by the same amount; only temperature differs.",
-            "Equator days stay near 12 h; New York’s range from about 9 to 15 h.",
+            "Both places change by the same amount. Only temperature differs.",
+            "Equator days stay near 12 h. New York’s range from about 9 to 15 h.",
             "The equator’s noon Sun is always directly overhead, all year."
           ],
           "answer": 2,
@@ -101,9 +101,9 @@
         }
       ],
       "why": [
-        "Earth’s tilted axis changes the angle of sunlight and the length of the day as Earth travels around the Sun. The hemisphere tilted toward the Sun has summer while the other has winter.",
-        "The axis keeps pointing the same way in space. At the June solstice the Northern Hemisphere leans toward the Sun, so its noon Sun is higher, the same sunlight is concentrated on less ground, and days are longer. Six months later Earth is on the other side of the Sun and the Southern Hemisphere leans toward it.",
-        "Orbit stretch is a what-if setting for separating tilt from distance; its dates do not match Earth’s real orbit."
+        "Earth’s axis keeps pointing much the same way as Earth moves around the Sun. In June the North Pole leans toward the Sun. Six months later it leans away.",
+        "In June, New York spends more of each turn in sunlight. The Sun also climbs higher at noon. Together, the longer day and the higher Sun bring more energy to the ground.",
+        "Meanwhile Sydney has shorter days and a lower midday Sun. By December the two cities have traded places in the chart. The bars show daylight at a flat horizon and leave out atmospheric refraction."
       ],
       "glossary": [
         {
@@ -136,7 +136,7 @@
         },
         {
           "claim": "In a US summer the Sun is directly overhead at midday.",
-          "truth": "The Sun can only be overhead between the Tropics of Cancer and Capricorn, so it is never directly overhead anywhere in the contiguous United States; of the 50 states, only Hawaii lies inside the tropics. Even at the June solstice, New York’s noon Sun reaches only about 73° above the horizon."
+          "truth": "The Sun can only be overhead between the Tropics of Cancer and Capricorn, so it is never directly overhead anywhere in the contiguous United States. Of the 50 states, only Hawaii lies inside the tropics. Even at the June solstice, New York’s noon Sun reaches only about 73° above the horizon."
         }
       ],
       "cases": [
@@ -150,7 +150,7 @@
         }
       ],
       "teacher": {
-        "script": "Keep Orbit stretch at 0 and set Axial tilt to 0°. Play a year and read the two 12-hour daylight values. Switch to Earth close-up to inspect the terminator and axis.\n\nSet Axial tilt to 23.44° and pause at the June solstice, then the December solstice. Compare New York with Sydney and trace the fixed axis direction.",
+        "script": "Have students point toward the north end of the axis. Keep their fingers pointed that way while you move from June to December.\n\nThen remove the tilt. Ask which part of the explanation still works if Earth stays the same distance from the Sun.",
         "pitfalls": [
           "Use the model’s position in the year to compare seasonal geometry rather than to identify an exact calendar date.",
           "Distinguish the pattern of incoming sunlight from a prediction of local temperature.",
@@ -191,16 +191,16 @@
       },
       "modelNotes": [
         "Orbit stretch changes a hypothetical eccentricity from 0 to 0.4.",
-        "Earth’s real eccentricity is about 0.0167, with perihelion in early January; this experiment starts in March and does not reproduce that timing.",
+        "Earth’s real eccentricity is about 0.0167, with perihelion in early January. This experiment starts in March and does not reproduce that timing.",
         "With Axial tilt and Orbit stretch both at 0, every place except the poles has 12-hour days."
       ],
-      "modelDescription": "The Sun sits within Earth's orbit, with Earth shown at four points labeled with the solstices and equinoxes. Each Earth has its tilted axis drawn as a line that keeps pointing the same way in space, so first one hemisphere and then the other leans toward the Sun. The Earth close-up shows one globe with its lit half and the line between day and night. Sizes and distances are drawn for teaching, not to scale.",
+      "modelDescription": "An enlarged Earth moves around the Sun. Smaller globes mark four positions along the orbit. The axes point the same way. Colored arcs show the sunlit parts of the latitude circles through New York and Sydney.",
       "predict": {
-        "prompt": "If Earth's axis had no tilt at all, what would happen to the length of a June day in New York? Explain your guess."
+        "prompt": "With the tilt at zero, how many hours of daylight would New York get in June?"
       },
       "cer": {
         "prompt": "Does the changing distance between Earth and the Sun, or the tilt of Earth's axis, cause the seasons?",
-        "claim": "The tilt of Earth's axis causes the seasons; the small change in distance does not.",
+        "claim": "The tilt of Earth's axis causes the seasons. The small change in distance does not.",
         "evidence": "With Axial tilt at 0° and Orbit stretch at 0, every place except the poles has 12-hour days all year. At 23.44° tilt, New York's daylight changes from about 9 hours in December to about 15 hours in June, while Sydney has the opposite pattern. Earth is actually closest to the Sun in early January, during northern winter.",
         "reasoning": "When a hemisphere is tilted toward the Sun it gets longer days and a higher noon Sun, so each square meter of ground receives more energy. Both hemispheres are the same distance from the Sun at any moment, so distance cannot explain why they have opposite seasons."
       }
@@ -208,8 +208,8 @@
     {
       "slug": "rotation",
       "title": "Earth rotation and the terminator",
-      "hook": "Earth turns eastward, carrying each location into sunlight and then darkness.",
-      "objective": "Explain how Earth’s eastward rotation produces day and night, and relate a 15° difference in longitude to one hour of solar time.",
+      "hook": "Why does London see the sunrise before New York?",
+      "objective": "Watch New York cross the line between day and night. How long does it take to get back into sunlight?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -224,22 +224,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Watch Earth turn eastward and follow a marked city from daylight into darkness. Identify the terminator before turning on Time zones."
+          "body": "Select Sunrise in the diagram. Find New York on the map, then check the clock in Greenwich. Is it still early morning there?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Pause and move the Day slider. Check that a quarter-turn takes six hours, then explain why time zones do not cause day and night."
+          "body": "Now switch on Time zones. Move the Day slider until the globe has turned 90°. How many hours went by?"
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "How does following one city across the terminator help explain the relationship between rotation and local solar time?"
+          "body": "Turn off the time zones again. Why does the boundary between day and night stay put as Earth turns?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "How many degrees does the globe turn in an hour?"
         }
       ],
       "questions": [
@@ -247,7 +247,7 @@
           "prompt": "Which way does Earth rotate, viewed from above the North Pole?",
           "choices": [
             "Clockwise (east to west).",
-            "It does not rotate; the Sun orbits Earth.",
+            "It does not rotate. The Sun orbits Earth.",
             "It alternates each six months.",
             "Counterclockwise (west to east)."
           ],
@@ -274,7 +274,7 @@
             "Time zones decide the hours when each place on Earth gets daylight."
           ],
           "answer": 1,
-          "explain": "Rotation carries a location into and out of sunlight, producing day and night. Time zones assign clock readings to locations; they do not cause the illumination to change."
+          "explain": "Rotation carries a location into and out of sunlight, producing day and night. Time zones assign clock readings to locations. They do not cause the illumination to change."
         },
         {
           "prompt": "If it is solar noon in Denver (~105°W), about what local solar time is it in New York (~74°W)?",
@@ -300,9 +300,9 @@
         }
       ],
       "why": [
-        "Earth turns eastward, carrying each location into sunlight and then darkness. The boundary between day and night is called the terminator; it separates the illuminated and unilluminated halves of Earth.",
-        "Relative to the Sun, Earth turns 360° in about 24 hours, so each place moves through 15° of longitude every hour. A quarter-turn of 90° therefore takes six hours: in the model, New York goes from sunrise to solar noon. Time zones only label clock times; they do not cause day and night.",
-        "The time-zone bands divide longitude into ideal 15° intervals; actual civil time zones follow local decisions and borders. The model shows equinox geometry, with Earth's axis upright to the sunlight, so the terminator passes through both poles and every place gets about 12 hours of daylight. At other times of year the tilted axis tilts the terminator and day length changes with latitude."
+        "The Sun lights half of Earth at a time. The edge of that light is called the terminator. On one side of the globe it marks sunrise. On the other it marks sunset.",
+        "Earth turns eastward, so places farther east reach the morning light first. In 24 hours the globe turns 360° relative to the Sun. That works out to 15° an hour.",
+        "Greenwich lies 74° east of New York. Divide 74 by 15 and you get just under five hours. The clocks here show local solar time. Official time zones follow borders too."
       ],
       "glossary": [
         {
@@ -327,11 +327,11 @@
       "misconceptions": [
         {
           "claim": "Time zones determine where day and night occur.",
-          "truth": "Earth’s rotation carries places into and out of sunlight. Time zones assign civil clock times to regions; their boundaries reflect political and practical choices. Changing a time-zone boundary would change the clock label, while sunrise and sunset would still follow Earth’s rotation and the Sun’s direction."
+          "truth": "Earth’s rotation carries places into and out of sunlight. Time zones assign civil clock times to regions. Their boundaries reflect political and practical choices. Changing a time-zone boundary would change the clock label, while sunrise and sunset would still follow Earth’s rotation and the Sun’s direction."
         },
         {
           "claim": "The Sun moves across the sky because it travels around Earth each day.",
-          "truth": "Earth spins from west to east once a day, so the Sun appears to rise in the east and set in the west. The Sun does not orbit Earth; Earth orbits the Sun once a year."
+          "truth": "Earth spins from west to east once a day, so the Sun appears to rise in the east and set in the west. The Sun does not orbit Earth. Earth orbits the Sun once a year."
         }
       ],
       "cases": [
@@ -345,7 +345,7 @@
         }
       ],
       "teacher": {
-        "script": "Play the animation and watch Earth turn eastward and follow a marked city from daylight into darkness. Identify the terminator before turning on Time zones.\n\nPause and move the Day slider. Check that a quarter-turn takes six hours, then explain why time zones do not cause day and night.",
+        "script": "Pause at sunrise in New York. Ask someone to read both clocks aloud. Which clock is ahead?\n\nNow show the longitude lines. Count the gaps between the cities and compare that count with the difference in solar time.",
         "pitfalls": [
           "Check that Earth rotates from west to east when students describe the motion.",
           "Distinguish the approximately 24-hour solar day from the slightly shorter sidereal day.",
@@ -374,11 +374,11 @@
       "modelNotes": [
         "Places farther east see the Sun rise first: Dallas, about 15° east of Phoenix, sees sunrise roughly an hour earlier.",
         "Relative to the Sun, Earth turns 360° in about 24 hours: 15° per hour.",
-        "A sidereal day is about 23 h 56 min; a mean solar day is 24 h."
+        "A sidereal day is about 23 h 56 min. A mean solar day is 24 h."
       ],
-      "modelDescription": "A globe of Earth turns eastward with sunlight coming from one side, so half of it is in daylight and half in night. The boundary between them, the terminator, runs from pole to pole, and a marked city is carried from day into night as Earth turns. Time zones can be drawn as bands on the globe.",
+      "modelDescription": "An enlarged Sun shines from the left. Earth turns east beneath a fixed line separating day and night. A green dot marks New York. Each bead behind it marks an hour of rotation. The map shows both cities even when they turn out of view.",
       "predict": {
-        "prompt": "Dallas is about 15° of longitude east of Phoenix. Will the Sun rise earlier or later in Dallas, and by about how much?"
+        "prompt": "Dallas lies about 15° east of Phoenix. Which city gets sunrise first in this model? By how much?"
       },
       "cer": {
         "prompt": "What causes day and night, and why do places at different longitudes reach noon at different times?",
@@ -390,8 +390,8 @@
     {
       "slug": "moon-phases",
       "title": "Moon phases and Sun–Earth–Moon geometry",
-      "hook": "Sunlight illuminates half the Moon.",
-      "objective": "Use the positions of the Sun, Earth and Moon to explain the changing illuminated shape we see during a lunar month.",
+      "hook": "A week after a new Moon, why can we see half a disk?",
+      "objective": "Follow the Moon around Earth. How does the bright part change as you move from one quarter to the next?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -406,22 +406,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Play a month in Orbit geometry and watch the Moon’s sunlit half. Then switch to Moon close-up to see the phase as it looks from Earth’s Northern Hemisphere."
+          "body": "Choose First quarter. Find the Moon inside the green ring. Now look at the disk on the right. Which side looks bright?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Pause at first quarter and full Moon. Compare the solid orbit with the dashed line (Earth’s orbital plane): at most full Moons the Moon sits above or below it. Turn on Eclipse alignment to flatten the orbit, then explain why the 5° tilt usually prevents an eclipse."
+          "body": "Move through Full to Last quarter. Compare the two quarter moons. Does the bright part change size, switch sides or both?"
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Why does the shape of the Moon’s visible bright region change while sunlight continues to illuminate roughly half its surface?"
+          "body": "Return to full Moon and look at the orbit edge on. Why does the Moon usually miss Earth’s shadow?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Sketch the Moon at first quarter. Which side would you shade in the Northern Hemisphere?"
         }
       ],
       "questions": [
@@ -445,7 +445,7 @@
             "No. The dark part is the Moon’s own night side."
           ],
           "answer": 3,
-          "explain": "An ordinary crescent shows only a small part of the Moon's sunlit hemisphere; the rest of the visible disc is its own night side. Earth's shadow darkens the Moon only during a lunar eclipse."
+          "explain": "An ordinary crescent shows only a small part of the Moon's sunlit hemisphere. The rest of the visible disc is its own night side. Earth's shadow darkens the Moon only during a lunar eclipse."
         },
         {
           "prompt": "Why are eclipses rarer than full and new Moons?",
@@ -482,9 +482,9 @@
         }
       ],
       "why": [
-        "Sunlight illuminates half the Moon. As the Moon orbits Earth, we see different proportions of that illuminated half, producing the phases; Earth’s shadow is involved only in a lunar eclipse.",
-        "Because the Moon’s orbit is tilted about 5° to Earth’s orbital plane, most new and full Moons pass just above or below the Sun–Earth line. An eclipse happens only when a new or full Moon falls near a node, where the two planes cross.",
-        "Sizes and separations are enlarged for inspection, and the Sun is drawn small and close only to show where sunlight comes from. Switch to Physical scale to see how widely separated Earth and Moon really are."
+        "The Moon reflects sunlight. Except during an eclipse, sunlight reaches half its surface. As the Moon travels around us, we see that half from different angles.",
+        "At new Moon the bright half faces away from us. A quarter of an orbit later, we see half a bright disk. By full Moon, nearly the entire bright half faces us.",
+        "So where does Earth’s shadow come in? The Moon’s orbit tilts about 5° from Earth’s orbital plane. Most full Moons pass above or below the shadow. A lunar eclipse happens when the Moon passes through it."
       ],
       "glossary": [
         {
@@ -515,7 +515,7 @@
       "misconceptions": [
         {
           "claim": "A crescent Moon forms when Earth’s shadow covers part of the Moon.",
-          "truth": "Sunlight normally illuminates half the Moon. A crescent occurs when we see only a narrow part of that illuminated half from Earth; the rest of the visible disc is the Moon’s night side. Earth’s shadow darkens the Moon during a lunar eclipse."
+          "truth": "Sunlight normally illuminates half the Moon. A crescent occurs when we see only a narrow part of that illuminated half from Earth. The rest of the visible disc is the Moon’s night side. Earth’s shadow darkens the Moon during a lunar eclipse."
         },
         {
           "claim": "The Moon can only be seen at night.",
@@ -533,9 +533,9 @@
         }
       ],
       "teacher": {
-        "script": "Play a month in Orbit geometry and watch the Moon’s sunlit half. Then switch to Moon close-up to see the phase as it looks from Earth’s Northern Hemisphere.\n\nPause at first quarter and full Moon. Compare the solid orbit with the dashed line (Earth’s orbital plane): at most full Moons the Moon sits above or below it. Turn on Eclipse alignment to flatten the orbit, then explain why the 5° tilt usually prevents an eclipse.",
+        "script": "Ask the class to draw the first quarter Moon before showing the close-up. Now move to last quarter. What needs to change in the drawing?\n\nKeep the Moon full and switch Eclipse alignment on and off. Ask what the tilt changes about the path through Earth’s shadow.",
         "pitfalls": [
-          "Explain phases as changing views of the Moon’s sunlit half; Earth’s shadow is involved in a lunar eclipse.",
+          "Explain phases as changing views of the Moon’s sunlit half. Earth’s shadow is involved in a lunar eclipse.",
           "Remind students that the average Earth–Moon separation is about 30 Earth diameters, much larger than a compact classroom display suggests.",
           "Keep the observer’s position on Earth clear when comparing the orbital view with the visible phase."
         ]
@@ -560,20 +560,20 @@
       },
       "modelNotes": [
         "The Moon’s orbit is tilted about 5° to the ecliptic, so most months it misses Earth’s shadow.",
-        "Sizes are exaggerated so the model reads from the back of the room; the real Moon is about 30 Earth diameters away.",
+        "Sizes are exaggerated so the model reads from the back of the room. The real Moon is about 30 Earth diameters away.",
         "Synodic month, new to new, is about 29.53 days, longer than the sidereal month because Earth has moved.",
         "Turn on Eclipse alignment (it sets the 5° tilt to zero, so every full Moon would line up with Earth’s shadow), then ask why real full Moons are usually not eclipses.",
-        "Without the 3D view: half the Moon is always sunlit; phases are the viewing angle from Earth; eclipses need the Moon near a node of its tilted orbit.",
+        "Without the 3D view: half the Moon is always sunlit. Phases are the viewing angle from Earth. Eclipses need the Moon near a node of its tilted orbit.",
         "The Moon close-up shows the phase as seen from the Northern Hemisphere. From the Southern Hemisphere the view is rotated, so a waxing Moon is lit on the left."
       ],
-      "modelDescription": "In the orbit view, the Moon circles Earth while sunlight comes from one side, so the Moon always has a sunlit half facing the Sun. A dashed line marks Earth's orbital plane, and the Moon's orbit is tilted about 5 degrees to it. The Moon close-up shows the phase as it looks from Earth's Northern Hemisphere. Sizes and distances are exaggerated.",
+      "modelDescription": "The Sun is on the right. A green ring follows the enlarged Moon around Earth. The dotted sightline connects the two bodies. The close-up shows the lunar disk as seen from the Northern Hemisphere.",
       "predict": {
-        "prompt": "Does Earth's shadow cause the Moon's crescent phase? Write yes or no and give a reason."
+        "prompt": "At first quarter, how much of the whole Moon does the Sun light? How much of the disk looks bright from Earth?"
       },
       "cer": {
         "prompt": "Why does the Moon's shape seem to change during a month?",
         "claim": "The Moon's phases happen because we see different amounts of the Moon's sunlit half as it orbits Earth, not because of Earth's shadow.",
-        "evidence": "In the orbit view, the Sun always lights half of the Moon. At new Moon the lit half faces away from Earth; at first quarter, about 90° from the Sun–Earth line, half of the lit half faces us; at full Moon, opposite the Sun, the whole lit half faces us. The phase cycle takes about 29.5 days.",
+        "evidence": "In the orbit view, the Sun always lights half of the Moon. At new Moon the lit half faces away from Earth. At first quarter, about 90° from the Sun–Earth line, half of the lit half faces us. At full Moon, opposite the Sun, the whole lit half faces us. The phase cycle takes about 29.5 days.",
         "reasoning": "The dark part of a crescent is the Moon's own night side. Earth's shadow only reaches the Moon during a lunar eclipse, when the full Moon lines up with the Sun and Earth near a node of its tilted orbit."
       }
     },
@@ -1984,8 +1984,8 @@
     {
       "slug": "sun-earth",
       "title": "Sun and Earth",
-      "hook": "The same sunlight spreads across a larger area when it strikes a surface at a shallow angle.",
-      "objective": "Explain how latitude and the Sun’s declination affect the solar energy received at noon and across a whole day.",
+      "hook": "Tilt a flashlight toward the floor. Why does the bright patch spread out?",
+      "objective": "How much ground does the same beam of sunlight cover at the equator and at 60° north?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -2004,22 +2004,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Set Solar declination to 0° and use Latitude to compare the equator, 60° and a pole."
+          "body": "Set Solar declination to 0°. Start at the equator and look at the square of light. Then choose 60° N. What shape does it make now?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Move Solar declination to ±23.44° (the solstices) and compare the noon and daily-mean values."
+          "body": "Stay at 60° N and set Solar declination to 23.44°. Compare the noon reading with the daily mean. Now try −23.44°."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Why can two places receive different amounts of solar energy even on the same day?"
+          "body": "Why can two places with similar noon readings receive different amounts of sunlight over a whole day?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "If the lit area doubles, what happens to the power per square meter?"
         }
       ],
       "questions": [
@@ -2080,9 +2080,9 @@
         }
       ],
       "why": [
-        "The same sunlight spreads across a larger area when it strikes a surface at a shallow angle. Latitude, solar declination and day length therefore affect the energy received by a horizontal surface.",
-        "When the solar declination is +23.44°, the noon Sun is overhead at the Tropic of Cancer. Northern latitudes then receive more energy per square meter at noon, and long or continuous daylight raises their daily mean further, while the southern hemisphere receives less.",
-        "The calculation describes sunlight above the atmosphere; clouds and atmospheric absorption would change the energy reaching the ground."
+        "Hold a flashlight straight above a sheet of paper. Now tilt it. The spot gets longer and dimmer because the same light spreads across more paper.",
+        "At the equinox, the noon Sun is overhead at the equator. At 60° north it stands just 30° above the horizon. On flat ground the beam covers twice the area, so each square meter gets half the power.",
+        "The daily mean also counts the hours of darkness. That’s why long summer days matter so much at high latitudes. The readings here are above the atmosphere, before clouds absorb or reflect any light."
       ],
       "glossary": [
         {
@@ -2131,7 +2131,7 @@
         }
       ],
       "teacher": {
-        "script": "Set Solar declination to 0° and use Latitude to compare the equator, 60° and a pole.\n\nMove Solar declination to ±23.44° (the solstices) and compare the noon and daily-mean values.",
+        "script": "Ask students to sketch both light patches before reading the numbers. If the area doubles, what happens to the power per square meter?\n\nNext, compare the daily means in June and December at 60° north. Ask how the length of the bright arc helps explain the difference.",
         "pitfalls": [
           "Distinguish sunlight measured perpendicular to a beam from energy received by a horizontal surface.",
           "Include the night-time interval when interpreting a daily average of incoming solar energy.",
@@ -2182,9 +2182,9 @@
         "For a horizontal surface at local noon, the geometric input is 1361 × max(0, cos(latitude − solar declination)).",
         "Declination moves the subsolar latitude between about 23.44° south and north over a year."
       ],
-      "modelDescription": "A globe of Earth is lit by a beam of sunlight drawn as a band of rays, and a highlighted patch shows where the beam lands on the surface. Where the Sun is low, the same beam spreads over a larger patch than where it is overhead. Latitude and solar declination move the patch and change the angle of the Sun.",
+      "modelDescription": "Parallel rays strike a globe. An enlarged square beam leaves a grid of light on the curved surface. The bright arc follows the sunlit part of the selected latitude. The dashed arc shows the rest of the day in darkness.",
       "predict": {
-        "prompt": "At an equinox, the noon Sun is overhead at the equator. Do you think a place at 60° latitude gets more or less than half as much noon sunlight per square meter? Why?"
+        "prompt": "At the equinox, how much sunlight reaches a square meter at noon at 60° north compared with the equator?"
       },
       "cer": {
         "prompt": "Why does a place at high latitude receive less solar energy per square meter at noon than a place near the equator?",
@@ -3041,8 +3041,8 @@
     {
       "slug": "solar-altitude",
       "title": "Solar altitude and sun path",
-      "hook": "Solar altitude is the Sun’s angle above the horizon.",
-      "objective": "Compare the Sun’s daily path at different latitudes and explain how the season changes noon altitude and day length.",
+      "hook": "What can a shadow tell you about the time of day?",
+      "objective": "Watch the shadow of the pin. When does it come closest to disappearing?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -3061,22 +3061,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Locate the horizon, solar path and selected Sun position. Move Local solar time from morning to afternoon and follow the Sun across the sky."
+          "body": "Choose 08:00 and find the tip of the shadow. Now try noon. What happened to the shadow as the Sun climbed?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Change Latitude and the Year slider, then compare the highest solar altitude and length of daylight. Find the longest and shortest days the model allows."
+          "body": "Keep the clock at noon. Move the Year slider from June to December. Then try the same dates south of the equator."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "How do noon solar altitude and day length work together to change the energy received during a day?"
+          "body": "At the same hour, why can a pin cast a long shadow in one month and a short one in another?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Try the equator near the March equinox. What changes at noon?"
         }
       ],
       "questions": [
@@ -3137,9 +3137,9 @@
         }
       ],
       "why": [
-        "Solar altitude is the Sun’s angle above the horizon. It changes through the day and year, while latitude determines how high the Sun can climb and whether it rises or sets at all.",
-        "Earth’s axis is tilted by about 23.4°, so the Sun’s declination moves between about 23.4° N and 23.4° S during the year. When the Sun is over your own hemisphere its path is higher and longer, giving longer days; in your winter the path is lower and shorter. The further a place is from the equator, the larger this seasonal swing.",
-        "The model shows geometric solar directions; local terrain and atmospheric refraction can change an observed sunrise or sunset."
+        "Solar altitude is the angle between the Sun and the horizon. At sunrise the angle is close to zero. A low Sun casts a long shadow.",
+        "As the Sun climbs, the shadow shortens. It reaches its shortest length at local solar noon. Later it stretches out again on the other side of the pin.",
+        "Even at noon the Sun can only pass directly overhead within the tropics. New York lies farther north, so a vertical pin there always casts a shadow on a sunny day."
       ],
       "glossary": [
         {
@@ -3176,7 +3176,7 @@
         },
         {
           "claim": "The Sun always rises due east and sets due west.",
-          "truth": "That happens only near the equinoxes. In a US summer the Sun rises in the north-east and sets in the north-west, giving a long, high path; in winter it rises in the south-east and sets in the south-west."
+          "truth": "That happens only near the equinoxes. In a US summer the Sun rises in the north-east and sets in the north-west, giving a long, high path. In winter it rises in the south-east and sets in the south-west."
         }
       ],
       "cases": [
@@ -3190,9 +3190,9 @@
         }
       ],
       "teacher": {
-        "script": "Locate the horizon, solar path and selected Sun position. Move Local solar time from morning to afternoon and follow the Sun across the sky.\n\nChange Latitude and the Year slider, then compare the highest solar altitude and length of daylight. Find the longest and shortest days the model allows.",
+        "script": "Compare 8 a.m. with 4 p.m. on the same date. Ask which part of the shadow changed even if its length looks the same.\n\nThen keep the time at noon. Compare New York with the equator near the March equinox. Where would the pin nearly lose its shadow?",
         "pitfalls": [
-          "Use geographic north and south when describing the Sun’s path; a magnetic compass may require a local correction.",
+          "Use geographic north and south when describing the Sun’s path. A magnetic compass may require a local correction.",
           "Explain that an overhead noon Sun is possible only within the tropics.",
           "Compare both noon solar altitude and daylight duration when changing the latitude or season."
         ]
@@ -3232,13 +3232,13 @@
         "Toward the equator: noon stays high, day length sits near 12 h.",
         "Drag Latitude to about 0° for Nairobi, 26° for Miami, or below 0° for the Southern Hemisphere."
       ],
-      "modelDescription": "A round patch of ground with trees stands under a transparent sky dome. The Sun's path for the chosen day is drawn as an arc across the dome with the Sun at the selected time, and a dashed curve below the ground shows the part of its circle that is below the horizon. Latitude and the time of year change how high the arc climbs and how long the Sun stays up.",
+      "modelDescription": "An enlarged Sun follows an arc across a transparent dome. A gold arc measures its altitude above the horizon. A vertical pin casts a shadow across a circular dial. Long shadows stop at the edge of the ground.",
       "predict": {
-        "prompt": "Is the noon Sun directly overhead everywhere on Earth? Predict the noon Sun's height in New York on the March equinox."
+        "prompt": "At noon in New York, will a vertical pin ever lose its shadow completely?"
       },
       "cer": {
         "prompt": "How do latitude and the time of year change the Sun's noon altitude and the length of the day?",
-        "claim": "The noon Sun is highest and days are longest when the Sun's declination is close to your latitude; moving away from the equator increases the seasonal swing.",
+        "claim": "The noon Sun is highest and days are longest when the Sun's declination is close to your latitude. Moving away from the equator increases the seasonal swing.",
         "evidence": "In New York (40.7° N) the noon altitude is 90° − 40.7° = 49.3° at the equinoxes, about 73° in June and about 26° in December, with day length from about 9 to 15 hours. Near the equator, day length stays close to 12 hours all year.",
         "reasoning": "Noon altitude equals 90° minus the difference between latitude and solar declination. Because Earth's axis is tilted 23.44°, the declination moves between 23.44° N and S over the year, changing the Sun's path most at high latitudes."
       }

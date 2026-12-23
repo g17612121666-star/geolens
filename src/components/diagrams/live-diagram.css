@@ -362,3 +362,16 @@
   color: var(--color-void, #080b0d);
   background: color-mix(in srgb, var(--gl-accent) 85%, var(--gl-text));
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gl-live[data-sky] .gl-presets button {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .gl-live[data-sky] dialog[open] .gl-side {
+    animation: gl-sky-enter 220ms ease-out both;
+  }
+  @keyframes gl-sky-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

@@ -1,24 +1,24 @@
 {
   "title": "Las fases de la Luna y la geometría Sol–Tierra–Luna",
-  "hook": "La luz del Sol ilumina la mitad de la Luna.",
-  "objective": "Usa las posiciones del Sol, la Tierra y la Luna para explicar por qué cambia la forma iluminada que vemos durante un mes lunar.",
-  "modelDescription": "En la vista de la órbita, la Luna gira alrededor de la Tierra mientras la luz del Sol llega desde un lado, así que la Luna siempre tiene una mitad iluminada que mira hacia el Sol. Una línea discontinua marca el plano de la órbita de la Tierra, y la órbita de la Luna está inclinada unos 5 grados respecto a él. El primer plano de la Luna muestra la fase tal como se ve desde el hemisferio norte de la Tierra. Los tamaños y las distancias están exagerados.",
+  "hook": "Una semana después de la luna nueva, ¿por qué vemos medio disco?",
+  "objective": "Sigue a la Luna alrededor de la Tierra. ¿Cómo cambia la parte iluminada de un cuarto al otro?",
+  "modelDescription": "El Sol queda a la derecha. Un aro verde sigue a la Luna ampliada alrededor de la Tierra. Una línea de puntos une los dos cuerpos. El primer plano muestra el disco lunar desde el hemisferio norte.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Reproduce un mes en la Geometría de la órbita y observa la mitad iluminada de la Luna. Luego cambia al Primer plano de la Luna para ver la fase tal como se ve desde el hemisferio norte de la Tierra."
+      "body": "Elige Creciente. Busca la Luna dentro del aro verde. Luego mira el disco de la derecha. ¿Qué lado se ve iluminado?"
     },
     {
       "title": "Experimentar",
-      "body": "Haz una pausa en el cuarto creciente y en la luna llena. Compara la órbita continua con la línea discontinua (el plano de la órbita de la Tierra): en la mayoría de las lunas llenas, la Luna está por encima o por debajo de ella. Activa la Alineación para eclipses para aplanar la órbita y luego explica por qué la inclinación de 5° suele impedir un eclipse."
+      "body": "Pasa por Llena hasta Menguante. Compara los dos cuartos. ¿Cambia el tamaño de la parte iluminada, cambia de lado o pasan ambas cosas?"
     },
     {
       "title": "Explicar",
-      "body": "¿Por qué cambia la forma de la parte brillante de la Luna que vemos, si la luz del Sol sigue iluminando más o menos la mitad de su superficie?"
+      "body": "Vuelve a la luna llena y mira la órbita de canto. ¿Por qué la Luna suele pasar fuera de la sombra de la Tierra?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Dibuja el cuarto creciente. ¿Qué lado oscurecerías en el hemisferio norte?"
     }
   ],
   "questions": [
@@ -40,7 +40,7 @@
         "Solo en invierno, cuando la sombra de la Tierra es más larga.",
         "No. La parte oscura es el propio lado nocturno de la Luna."
       ],
-      "explain": "Una luna creciente común muestra solo una pequeña parte del hemisferio iluminado de la Luna; el resto del disco visible es su propio lado nocturno. La sombra de la Tierra oscurece la Luna solo durante un eclipse lunar."
+      "explain": "Una luna creciente común muestra solo una pequeña parte del hemisferio iluminado de la Luna. El resto del disco visible es su propio lado nocturno. La sombra de la Tierra oscurece la Luna solo durante un eclipse lunar."
     },
     {
       "prompt": "¿Por qué los eclipses son más raros que las lunas llenas y nuevas?",
@@ -74,14 +74,14 @@
     }
   ],
   "why": [
-    "La luz del Sol ilumina la mitad de la Luna. A medida que la Luna gira alrededor de la Tierra, vemos distintas proporciones de esa mitad iluminada, y así se producen las fases; la sombra de la Tierra solo interviene en un eclipse lunar.",
-    "Como la órbita de la Luna está inclinada unos 5° respecto al plano de la órbita de la Tierra, la mayoría de las lunas nuevas y llenas pasan justo por encima o por debajo de la línea Sol–Tierra. Solo hay eclipse cuando una luna nueva o llena cae cerca de un nodo, donde se cruzan los dos planos.",
-    "Los tamaños y las separaciones están ampliados para poder examinarlos, y el Sol está dibujado pequeño y cerca solo para mostrar de dónde viene la luz. Cambia a la Escala real para ver lo separadas que están en realidad la Tierra y la Luna."
+    "La Luna refleja la luz solar. Salvo durante un eclipse, el Sol ilumina la mitad de su superficie. Al recorrer su órbita, vemos esa mitad desde distintos ángulos.",
+    "En luna nueva, la parte iluminada queda de espaldas a la Tierra. Un cuarto de vuelta después vemos medio disco brillante. En luna llena vemos casi toda la cara iluminada.",
+    "¿Y la sombra terrestre? La órbita lunar se inclina unos 5° respecto al plano de la órbita terrestre. Casi todas las lunas llenas pasan por encima o por debajo de la sombra. Al cruzarla ocurre un eclipse lunar."
   ],
   "misconceptions": [
     {
       "claim": "Una luna creciente se forma cuando la sombra de la Tierra cubre parte de la Luna.",
-      "truth": "La luz del Sol normalmente ilumina la mitad de la Luna. Una creciente ocurre cuando desde la Tierra vemos solo una parte estrecha de esa mitad iluminada; el resto del disco visible es el lado nocturno de la Luna. La sombra de la Tierra oscurece la Luna durante un eclipse lunar."
+      "truth": "La luz del Sol normalmente ilumina la mitad de la Luna. Una creciente ocurre cuando desde la Tierra vemos solo una parte estrecha de esa mitad iluminada. El resto del disco visible es el lado nocturno de la Luna. La sombra de la Tierra oscurece la Luna durante un eclipse lunar."
     },
     {
       "claim": "La Luna solo se puede ver de noche.",
@@ -91,7 +91,7 @@
   "glossary": [
     {
       "term": "Fase",
-      "def": "La fracción y la forma del hemisferio iluminado de la Luna que se ve desde la Tierra, que cambian según la geometría a lo largo de su órbita. Las fases lunares comunes no se deben a la sombra de la Tierra; esa sombra interviene en un eclipse lunar."
+      "def": "La fracción y la forma del hemisferio iluminado de la Luna que se ve desde la Tierra, que cambian según la geometría a lo largo de su órbita. Las fases lunares comunes no se deben a la sombra de la Tierra. Esa sombra interviene en un eclipse lunar."
     },
     {
       "term": "Mes sinódico",
@@ -123,28 +123,28 @@
     }
   ],
   "predict": {
-    "prompt": "¿La sombra de la Tierra causa la fase creciente de la Luna? Escribe sí o no y da una razón."
+    "prompt": "En cuarto creciente, ¿cuánta superficie lunar ilumina el Sol? ¿Qué fracción del disco vemos iluminada desde la Tierra?"
   },
   "cer": {
     "prompt": "¿Por qué parece que la forma de la Luna cambia durante un mes?",
     "claim": "Las fases de la Luna ocurren porque vemos distintas partes de la mitad iluminada de la Luna mientras gira alrededor de la Tierra, no por la sombra de la Tierra.",
-    "evidence": "En la vista de la órbita, el Sol siempre ilumina la mitad de la Luna. En la luna nueva, la mitad iluminada mira lejos de la Tierra; en el cuarto creciente, a unos 90° de la línea Sol–Tierra, vemos la mitad de la mitad iluminada; en la luna llena, opuesta al Sol, toda la mitad iluminada mira hacia nosotros. El ciclo de fases dura unos 29.5 días.",
+    "evidence": "En la vista de la órbita, el Sol siempre ilumina la mitad de la Luna. En la luna nueva, la mitad iluminada mira lejos de la Tierra. En el cuarto creciente, a unos 90° de la línea Sol–Tierra, vemos la mitad de la mitad iluminada. En la luna llena, opuesta al Sol, toda la mitad iluminada mira hacia nosotros. El ciclo de fases dura unos 29.5 días.",
     "reasoning": "La parte oscura de una creciente es el propio lado nocturno de la Luna. La sombra de la Tierra solo llega a la Luna durante un eclipse lunar, cuando la luna llena se alinea con el Sol y la Tierra cerca de un nodo de su órbita inclinada."
   },
   "teacher": {
-    "script": "Reproduce un mes en la Geometría de la órbita y observa la mitad iluminada de la Luna. Luego cambia al Primer plano de la Luna para ver la fase tal como se ve desde el hemisferio norte de la Tierra.\n\nHaz una pausa en el cuarto creciente y en la luna llena. Compara la órbita continua con la línea discontinua (el plano de la órbita de la Tierra): en la mayoría de las lunas llenas, la Luna está por encima o por debajo de ella. Activa la Alineación para eclipses para aplanar la órbita y luego explica por qué la inclinación de 5° suele impedir un eclipse.",
+    "script": "Antes de mostrar el primer plano, pide que dibujen el cuarto creciente. Pasa al menguante. ¿Qué deben cambiar en el dibujo?\n\nCon luna llena, activa y desactiva Alineación para eclipses. Pregunta cómo influye la inclinación en el paso por la sombra terrestre.",
     "pitfalls": [
-      "Explica las fases como vistas cambiantes de la mitad iluminada de la Luna; la sombra de la Tierra solo interviene en un eclipse lunar.",
+      "Explica las fases como vistas cambiantes de la mitad iluminada de la Luna. La sombra de la Tierra solo interviene en un eclipse lunar.",
       "Recuerda a los estudiantes que la distancia media entre la Tierra y la Luna es de unos 30 diámetros terrestres, mucho mayor de lo que sugiere una pantalla compacta en el salón.",
       "Deja clara la posición del observador en la Tierra al comparar la vista de la órbita con la fase visible."
     ]
   },
   "modelNotes": [
     "La órbita de la Luna está inclinada unos 5° respecto a la eclíptica, así que la mayoría de los meses no pasa por la sombra de la Tierra.",
-    "Los tamaños están exagerados para que el modelo se vea desde el fondo del salón; la Luna real está a unos 30 diámetros terrestres.",
+    "Los tamaños están exagerados para que el modelo se vea desde el fondo del salón. La Luna real está a unos 30 diámetros terrestres.",
     "El mes sinódico, de luna nueva a luna nueva, dura unos 29.53 días, más que el mes sideral porque la Tierra se ha desplazado.",
     "Activa Alineación para eclipses (pone en cero la inclinación de 5°, así que cada luna llena quedaría alineada con la sombra de la Tierra) y luego pregunta por qué las lunas llenas reales por lo general no son eclipses.",
-    "Sin la vista 3D: la mitad de la Luna siempre está iluminada por el Sol; las fases dependen del ángulo desde el que la vemos en la Tierra; los eclipses requieren que la Luna esté cerca de un nodo de su órbita inclinada.",
+    "Sin la vista 3D: la mitad de la Luna siempre está iluminada por el Sol. Las fases dependen del ángulo desde el que la vemos en la Tierra. Los eclipses requieren que la Luna esté cerca de un nodo de su órbita inclinada.",
     "El Primer plano de la Luna muestra la fase como se ve desde el hemisferio norte. Desde el hemisferio sur la vista está girada, así que una luna creciente se ve iluminada por la izquierda."
   ],
   "controls": {

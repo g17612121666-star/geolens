@@ -1,24 +1,24 @@
 {
   "title": "Por qué hay estaciones",
-  "hook": "La inclinación del eje de la Tierra cambia el ángulo de la luz solar y la duración del día a medida que la Tierra viaja alrededor del Sol.",
-  "objective": "Explica cómo la inclinación del eje cambia las horas de luz y el ángulo del Sol, y luego predice qué hemisferio tiene verano en un momento elegido del año.",
-  "modelDescription": "El Sol está dentro de la órbita de la Tierra, y la Tierra aparece en cuatro puntos rotulados con los solsticios y los equinoccios. Cada Tierra tiene su eje inclinado dibujado como una línea que siempre apunta en la misma dirección en el espacio, así que primero un hemisferio y luego el otro se inclinan hacia el Sol. El primer plano de la Tierra muestra un globo con su mitad iluminada y la línea entre el día y la noche. Los tamaños y las distancias están dibujados para enseñar, no a escala.",
+  "hook": "En junio puedes cenar con luz de día en Nueva York. ¿Y en Sídney?",
+  "objective": "Cuando los días se alargan en Nueva York, ¿qué pasa en Sídney?",
+  "modelDescription": "Una Tierra ampliada gira alrededor del Sol. Cuatro globos pequeños marcan posiciones de la órbita. Sus ejes apuntan en la misma dirección. Los arcos de color marcan los tramos iluminados de los paralelos de Nueva York y Sídney.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Deja el Estiramiento de la órbita en 0 y pon la Inclinación del eje en 0°. Reproduce un año y lee los dos valores de 12 horas de luz. Cambia al Primer plano de la Tierra para examinar el terminador y el eje."
+      "body": "Empieza en marzo con la inclinación habitual de 23.44°. Compara las barras de luz. Luego pasa a junio. ¿Qué ciudad ganó horas de luz?"
     },
     {
       "title": "Experimentar",
-      "body": "Pon la Inclinación del eje en 23.44° y haz una pausa en el solsticio de junio y luego en el de diciembre. Compara Nueva York con Sídney y sigue la dirección fija del eje."
+      "body": "Pasa a diciembre. Sigue el extremo norte del eje mientras la Tierra avanza. Ahora pon la inclinación en 0° y vuelve a junio."
     },
     {
       "title": "Explicar",
-      "body": "¿Por qué los dos hemisferios tienen estaciones opuestas, aunque ambos están casi a la misma distancia del Sol?"
+      "body": "Las dos ciudades viajan juntas alrededor del Sol. ¿Por qué sus veranos llegan con seis meses de diferencia?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "¿En qué hemisferio son más largos los días de diciembre? Comprueba las barras antes de responder."
     }
   ],
   "questions": [
@@ -46,7 +46,7 @@
       "prompt": "A principios de enero la Tierra está un poco más cerca del Sol. ¿Es eso lo que causa el invierno del norte?",
       "choices": [
         "Sí. Estar más cerca del Sol enfría el hemisferio norte.",
-        "No. El invierno del norte se debe a la inclinación; el sur está en verano.",
+        "No. El invierno del norte se debe a la inclinación. El sur está en verano.",
         "Sí. El perihelio siempre trae invierno a ambos hemisferios a la vez.",
         "No. En enero la Tierra está en el afelio, su punto más lejano."
       ],
@@ -56,8 +56,8 @@
       "prompt": "En el ecuador, ¿cómo cambian la duración del día y la altura del Sol durante el año en comparación con Nueva York?",
       "choices": [
         "El ecuador tiene días largos en junio y cortos en diciembre, como Nueva York.",
-        "Ambos lugares cambian lo mismo; solo es distinta la temperatura.",
-        "En el ecuador los días duran cerca de 12 h; en Nueva York, de unas 9 a 15 h.",
+        "Ambos lugares cambian lo mismo. Solo es distinta la temperatura.",
+        "En el ecuador los días duran cerca de 12 h. En Nueva York, de unas 9 a 15 h.",
         "En el ecuador el Sol del mediodía siempre está justo encima, todo el año."
       ],
       "explain": "Cerca del ecuador, el límite entre el día y la noche divide cada recorrido diario del Sol en dos mitades casi iguales durante todo el año. La latitud más alta de Nueva York produce cambios estacionales mucho mayores en la duración del día y en la altura del Sol al mediodía."
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "La inclinación del eje de la Tierra cambia el ángulo de la luz solar y la duración del día a medida que la Tierra viaja alrededor del Sol. El hemisferio inclinado hacia el Sol tiene verano mientras el otro tiene invierno.",
-    "El eje siempre apunta en la misma dirección en el espacio. En el solsticio de junio el hemisferio norte se inclina hacia el Sol, así que su Sol del mediodía está más alto, la misma luz solar se concentra en menos terreno y los días son más largos. Seis meses después la Tierra está al otro lado del Sol, y el que se inclina hacia él es el hemisferio sur.",
-    "El Estiramiento de la órbita es un ajuste hipotético para separar el efecto de la inclinación del de la distancia; sus fechas no coinciden con la órbita real de la Tierra."
+    "El eje terrestre sigue apuntando casi en la misma dirección durante la órbita. En junio el polo norte se inclina hacia el Sol. Seis meses después se aleja de él.",
+    "En junio Nueva York pasa más tiempo al sol en cada vuelta. Además, el Sol está más alto al mediodía. Los días largos y el Sol alto hacen que llegue más energía al suelo.",
+    "Mientras tanto, los días son más cortos en Sídney y el Sol queda más bajo al mediodía. En diciembre se invierte la situación. Las barras suponen un horizonte plano y no incluyen la refracción."
   ],
   "misconceptions": [
     {
@@ -85,7 +85,7 @@
     },
     {
       "claim": "En el verano de Estados Unidos, el Sol está justo encima al mediodía.",
-      "truth": "El Sol solo puede estar justo encima entre los trópicos de Cáncer y de Capricornio, así que nunca lo está en ningún lugar de los 48 estados contiguos; de los 50 estados, solo Hawái está dentro de los trópicos. Incluso en el solsticio de junio, el Sol del mediodía en Nueva York solo llega a unos 73° sobre el horizonte."
+      "truth": "El Sol solo puede estar justo encima entre los trópicos de Cáncer y de Capricornio, así que nunca lo está en ningún lugar de los 48 estados contiguos. De los 50 estados, solo Hawái está dentro de los trópicos. Incluso en el solsticio de junio, el Sol del mediodía en Nueva York solo llega a unos 73° sobre el horizonte."
     }
   ],
   "glossary": [
@@ -119,16 +119,16 @@
     }
   ],
   "predict": {
-    "prompt": "Si el eje de la Tierra no tuviera ninguna inclinación, ¿qué le pasaría a la duración de un día de junio en Nueva York? Explica tu predicción."
+    "prompt": "Con el eje sin inclinación, ¿cuántas horas de luz tendría Nueva York en junio?"
   },
   "cer": {
     "prompt": "¿Qué causa las estaciones: la distancia cambiante entre la Tierra y el Sol, o la inclinación del eje de la Tierra?",
-    "claim": "La inclinación del eje de la Tierra causa las estaciones; el pequeño cambio de distancia no.",
+    "claim": "La inclinación del eje de la Tierra causa las estaciones. El pequeño cambio de distancia no.",
     "evidence": "Con la Inclinación del eje en 0° y el Estiramiento de la órbita en 0, todos los lugares excepto los polos tienen días de 12 horas todo el año. Con 23.44° de inclinación, las horas de luz en Nueva York pasan de unas 9 en diciembre a unas 15 en junio, mientras que Sídney tiene el patrón opuesto. En realidad, la Tierra está más cerca del Sol a principios de enero, durante el invierno del norte.",
     "reasoning": "Cuando un hemisferio está inclinado hacia el Sol, recibe días más largos y un Sol más alto al mediodía, así que cada metro cuadrado de suelo recibe más energía. Ambos hemisferios están a la misma distancia del Sol en cada momento, así que la distancia no puede explicar por qué tienen estaciones opuestas."
   },
   "teacher": {
-    "script": "Deja el Estiramiento de la órbita en 0 y pon la Inclinación del eje en 0°. Reproduce un año y lee los dos valores de 12 horas de luz. Cambia al Primer plano de la Tierra para examinar el terminador y el eje.\n\nPon la Inclinación del eje en 23.44° y haz una pausa en el solsticio de junio y luego en el de diciembre. Compara Nueva York con Sídney y sigue la dirección fija del eje.",
+    "script": "Pide al grupo que señale el extremo norte del eje. Que mantengan el dedo en esa dirección mientras pasas de junio a diciembre.\n\nLuego elimina la inclinación. Si la distancia al Sol se mantiene fija, ¿qué explica la diferencia entre las estaciones?",
     "pitfalls": [
       "Usa la posición del modelo en el año para comparar la geometría de las estaciones, no para identificar una fecha exacta del calendario.",
       "Distingue el patrón de la luz solar que llega de una predicción de la temperatura local.",
@@ -137,7 +137,7 @@
   },
   "modelNotes": [
     "El Estiramiento de la órbita cambia una excentricidad hipotética de 0 a 0.4.",
-    "La excentricidad real de la Tierra es de unos 0.0167, con el perihelio a principios de enero; este experimento empieza en marzo y no reproduce ese momento.",
+    "La excentricidad real de la Tierra es de unos 0.0167, con el perihelio a principios de enero. Este experimento empieza en marzo y no reproduce ese momento.",
     "Con la Inclinación del eje y el Estiramiento de la órbita en 0, todos los lugares, salvo los polos, tienen días de 12 horas."
   ],
   "controls": {

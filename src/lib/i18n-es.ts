@@ -289,24 +289,24 @@ export const ES: Record<string, string> = {
   "Total lunar eclipse": "Eclipse lunar total",
   "Partial lunar eclipse": "Eclipse lunar parcial",
   "Penumbral lunar eclipse": "Eclipse lunar penumbral",
-  "Moon near side · LROC color + LOLA measured relief · no vertical exaggeration":
-    "Cara visible de la Luna · color de LROC + relieve medido por LOLA · sin exageración vertical",
+  "The lunar surface combines LROC color images and LOLA elevation data. Heights are to scale":
+    "La superficie combina imágenes en color de LROC y alturas de LOLA. El relieve está a escala",
   "Earth–Moon radii and separation share one scale":
     "Los radios y la separación de la Tierra y la Luna comparten una escala",
-  "Earth and Moon enlarged · Moon drawn 1.8× its size relative to Earth · separation shortened":
-    "La Tierra y la Luna ampliadas · la Luna dibujada 1.8× más grande respecto a la Tierra · separación acortada",
+  "Both bodies are enlarged and the gap is shortened. The Moon looks 1.8 times larger relative to Earth than it really is":
+    "Los dos cuerpos se ven ampliados y más cerca entre sí. La Luna parece 1.8 veces más grande en relación con la Tierra",
   "Earth and Moon enlarged · correct size ratio · separation shortened":
     "La Tierra y la Luna ampliadas · proporción de tamaños correcta · separación acortada",
-  "Reference lunar radius 1737.4 km · relief shares the radius scale":
-    "Radio lunar de referencia: 1737.4 km · el relieve comparte la escala del radio",
-  "The phase is the illuminated fraction viewed from Earth. It is not Earth's shadow falling on the Moon.":
-    "La fase es la fracción iluminada vista desde la Tierra. No es la sombra de la Tierra sobre la Luna.",
+  "The Moon’s radius is 1,737.4 km. The terrain uses the same scale":
+    "El radio lunar es de 1,737.4 km. El relieve usa la misma escala",
+  "The phase tells you how much of the bright half faces Earth. Earth’s shadow only comes into play during a lunar eclipse.":
+    "La fase indica cuánto de la mitad iluminada mira hacia la Tierra. La sombra terrestre solo interviene durante un eclipse lunar.",
   Sunlight: "Luz del Sol",
   "Not to scale: the real Sun is about 109 times Earth's diameter and about 390 times farther away than the Moon. Its light reaches Earth and Moon as parallel rays from this side.":
     "No está a escala: el Sol real mide unas 109 veces el diámetro de la Tierra y está unas 390 veces más lejos que la Luna. Su luz llega a la Tierra y a la Luna como rayos paralelos desde este lado.",
   "As seen from Earth (Northern Hemisphere):": "Vista desde la Tierra (hemisferio norte):",
-  "At day {day} of the model month, the Moon is {lit}% illuminated as seen from Earth ({phase}).":
-    "En el día {day} del mes del modelo, la Luna está iluminada en un {lit} % vista desde la Tierra ({phase}).",
+  "Day {day} of the model month. From Earth, {lit}% of the disk looks bright ({phase}).":
+    "Día {day} del mes lunar. Desde la Tierra vemos un {lit}% del disco iluminado ({phase}).",
   "Earth's shadow now falls on the Moon: {eclipse}.":
     "Ahora la sombra de la Tierra cae sobre la Luna: {eclipse}.",
   "The Moon's orbit is tilted by {deg}°.": "La órbita de la Luna está inclinada {deg}°.",
@@ -334,25 +334,25 @@ export const ES: Record<string, string> = {
   "Lunar tidal strength ∝ 1/r³": "Intensidad de la marea lunar ∝ 1/r³",
   "; the Sun's effect is 0.46 of the Moon's at mean distance. Earth rotates beneath a pattern that follows the Moon and Sun. This is not a forecast of tide times or heights.":
     "; a la distancia media, el efecto del Sol es 0.46 del de la Luna. La Tierra gira bajo un patrón que sigue a la Luna y al Sol. No es un pronóstico de las horas ni de las alturas de las mareas.",
-  "Earth close-up · rays show sunlight direction · same tilt and year controls":
-    "Primer plano de la Tierra · los rayos muestran la dirección de la luz solar · los mismos controles de inclinación y de año",
-  "Earth enlarged · smaller Earths mark the solstices and equinoxes · the axis keeps one direction in space · physical scale shows true sizes and distances":
-    "La Tierra ampliada · Tierras más pequeñas marcan los solsticios y los equinoccios · el eje mantiene una dirección en el espacio · la escala real muestra los tamaños y las distancias verdaderos",
-  "Spherical Earth · surface locations to scale · arrows are direction symbols":
-    "Tierra esférica · lugares de la superficie a escala · las flechas son símbolos de dirección",
-  "Earth radius and orbit distance share one scale · Earth is a tiny dot at this scale":
-    "El radio de la Tierra y la distancia de la órbita comparten una escala · a esta escala la Tierra es un punto diminuto",
+  "The arrows show where sunlight comes from. Changing views keeps the same tilt and time of year":
+    "Las flechas indican de dónde viene la luz. Al cambiar de vista se mantienen la inclinación y la época del año",
+  "Earth is enlarged. The smaller globes mark the solstices and equinoxes. Compare their axes as Earth moves":
+    "La Tierra está ampliada. Los globos pequeños marcan los solsticios y equinoccios. Compara sus ejes durante la órbita",
+  "The locations on Earth are to scale. The arrows show direction only":
+    "Las ubicaciones en la Tierra están a escala. Las flechas solo indican la dirección",
+  "Earth and its orbit now share one scale. Look for the tiny dot":
+    "La Tierra y su órbita tienen la misma escala. Busca un punto diminuto",
   Sun: "Sol",
-  "The Sun sits at one focus of the orbit. Orbit stretch is a what-if setting; Earth's real eccentricity is about 0.0167.":
-    "El Sol está en uno de los focos de la órbita. El Estiramiento de la órbita es un ajuste hipotético; la excentricidad real de la Tierra es de unos 0.0167.",
-  "Axis · {tilt}° tilt": "Eje · inclinación de {tilt}°",
+  "The Sun sits at one focus of the ellipse. Try stretching the orbit to see how the distance changes. The real orbit is almost circular, with an eccentricity near 0.0167.":
+    "El Sol ocupa un foco de la elipse. Estira la órbita y observa la distancia. La órbita real es casi circular, con una excentricidad de 0.0167.",
+  "Axis tilted {tilt}°": "Eje inclinado {tilt}°",
   Axis: "Eje",
-  "Earth spins about this axis once a day. It keeps pointing the same way in space (toward Polaris) all year, so the Northern Hemisphere leans toward the Sun in June and away from it in December.":
-    "La Tierra gira sobre este eje una vez al día. Sigue apuntando en la misma dirección en el espacio (hacia la estrella Polar) todo el año, así que el hemisferio norte se inclina hacia el Sol en junio y en sentido contrario en diciembre.",
-  "Terminator · day–night line": "Terminador · línea entre el día y la noche",
+  "Watch the north end of the axis. It keeps pointing toward Polaris. In June the north leans toward the Sun. In December it leans away.":
+    "Sigue el extremo norte del eje. Siempre apunta hacia la estrella polar. En junio el norte se inclina hacia el Sol y en diciembre se aleja.",
+  "Edge of daylight": "Límite del día",
   Terminator: "Terminador",
-  "The edge between day and night. Where it crosses a line of latitude shows how long the day is there; at the equinoxes it cuts every parallel in half, giving 12 hours of daylight everywhere.":
-    "El borde entre el día y la noche. Dónde cruza un paralelo indica cuánto dura el día allí; en los equinoccios divide cada paralelo por la mitad, lo que da 12 horas de luz en todas partes.",
+  "The terminator marks the edge of daylight. Look at where it crosses each latitude. At the equinox it divides each circle in half.":
+    "El terminador marca el límite del día. Mira dónde corta cada paralelo. En el equinoccio divide cada círculo en dos mitades.",
   "Declination {deg}°": "Declinación {deg}°",
   "Latitude directly under the Sun. North keeps a fixed direction while Earth orbits.":
     "La latitud donde el Sol está justo encima. El norte mantiene una dirección fija mientras la Tierra recorre su órbita.",
@@ -364,8 +364,8 @@ export const ES: Record<string, string> = {
   Jun: "Jun",
   Sep: "Sep",
   Dec: "Dic",
-  "Declination {deg}° · New York {ny} h daylight · Sydney {syd} h · geometric horizon. Gold: tropics · blue: polar circles. Tilt {tilt}°; distance {au} AU.":
-    "Declinación {deg}° · Nueva York {ny} h de luz · Sídney {syd} h · horizonte geométrico. Dorado: trópicos · azul: círculos polares. Inclinación {tilt}°; distancia {au} UA.",
+  "Daylight lasts {ny} h in New York and {syd} h in Sydney. Follow the green and orange arcs on the globe. Solar declination is {deg}°. Earth’s tilt is {tilt}° and its distance from the Sun is {au} AU.":
+    "El día dura {ny} h en Nueva York y {syd} h en Sídney. Sigue los arcos verde y naranja. La declinación solar es de {deg}°. El eje se inclina {tilt}° y la distancia al Sol es de {au} UA.",
   "Stretched orbit: labels mark directions, not equal time intervals.":
     "Órbita estirada: las etiquetas marcan direcciones, no intervalos de tiempo iguales.",
   "No tilt: 12-hour days everywhere except at the poles.":
@@ -715,19 +715,19 @@ export const ES: Record<string, string> = {
   sunset: "atardecer",
   day: "día",
   night: "noche",
-  "Earth rotates eastward · 15° per mean solar hour · Sun direction held fixed · Equinox geometry: axial tilt left out, so the terminator passes through both poles · City marker enlarged":
-    "La Tierra gira hacia el este · 15° por hora solar media · la dirección del Sol se mantiene fija · geometría de equinoccio: sin inclinación del eje, así que el terminador pasa por los dos polos · marcador de la ciudad ampliado",
-  "Spherical Earth · time-zone lines are ideal 15° meridians, not real borders · Equinox geometry: axial tilt left out":
-    "Tierra esférica · las líneas de los husos horarios son meridianos ideales de 15°, no fronteras reales · geometría de equinoccio: sin inclinación del eje",
+  "Earth turns east by 15° each solar hour. The Sun stays fixed. The dots are enlarged. The light boundary passes through both poles at the equinox":
+    "La Tierra gira 15° al este por hora solar. El Sol queda fijo. Los puntos están ampliados. En el equinoccio la línea de luz pasa por ambos polos",
+  "At the equinox the light boundary crosses both poles. The meridians are 15° apart. Actual time zones follow local borders too":
+    "En el equinoccio la línea de luz cruza ambos polos. Los meridianos están separados por 15°. Los husos reales también siguen fronteras",
   "The Sun is drawn much closer and smaller than reality. Its light arrives as almost parallel rays, lighting one half of Earth at a time.":
     "El Sol está dibujado mucho más cerca y más pequeño que en la realidad. Su luz llega como rayos casi paralelos e ilumina una mitad de la Tierra cada vez.",
   "Follow this marked city as Earth turns. It crosses the terminator into darkness at sunset and back into daylight at sunrise.":
     "Sigue esta ciudad marcada mientras gira la Tierra. Cruza el terminador hacia la oscuridad al atardecer y vuelve a la luz del día al amanecer.",
   "Terminator (sunset)": "Terminador (atardecer)",
-  "The boundary between the lit and dark halves of Earth. On this side, rotation carries places from day into night; on the far side, places cross it from night into day at sunrise.":
-    "El límite entre las mitades iluminada y oscura de la Tierra. En este lado, la rotación lleva los lugares del día a la noche; en el lado opuesto, los lugares lo cruzan de la noche al día al amanecer.",
-  "{hours} hours of rotation · {deg}° · {city} local solar time {clock} ({phase}). West-to-east rotation brings successive places into sunlight.":
-    "{hours} horas de rotación · {deg}° · hora solar local en {city}: {clock} ({phase}). La rotación de oeste a este lleva sucesivamente cada lugar a la luz del Sol.",
+  "Follow the green dot across this edge. On the near side it leaves daylight at sunset. On the far side it comes back into daylight at sunrise.":
+    "Sigue el punto verde cuando cruza esta línea. De este lado entra en la noche al atardecer. Del otro vuelve a la luz al amanecer.",
+  "After {hours} hours Earth has turned {deg}°. In {city} the local solar time is {clock} ({phase}). Each small bead marks one hour of rotation.":
+    "En {hours} horas la Tierra giró {deg}°. En {city} son las {clock} en hora solar local ({phase}). Cada punto pequeño marca una hora de giro.",
   "Civil time zones may depart from these ideal meridians.":
     "Los husos horarios civiles pueden apartarse de estos meridianos ideales.",
   "Day and night come from geometry, not time-zone boundaries.":
@@ -764,37 +764,37 @@ export const ES: Record<string, string> = {
     "En este modelo todos los planetas empiezan en el perihelio. Elige la escala real (T) para mostrar los radios verdaderos a la escala de las órbitas, o desactiva Las ocho órbitas para examinar el sistema interior.",
   "Planet textures use enhanced-color Mercury imagery, a NASA/GSFC Jupiter map, and NASA/JPL-Caltech maps for Mars and Saturn. Cloud colors for Venus and the ice giants are modeled. Saturn’s rings consist of particles.":
     "Las texturas de los planetas usan imágenes de Mercurio con colores realzados, un mapa de Júpiter de NASA/GSFC y mapas de NASA/JPL-Caltech para Marte y Saturno. Los colores de las nubes de Venus y de los gigantes helados son modelados. Los anillos de Saturno están formados por partículas.",
-  "Parallel sunlight at 1 AU · 1361 W/m² normal to the beam · local noon meridian":
-    "Luz solar paralela a 1 UA · 1361 W/m² perpendicular al haz · meridiano del mediodía local",
-  "Earth sphere at one scale · beams about 880 km wide · normal arrow enlarged":
-    "Esfera terrestre a una sola escala · haces de unos 880 km de ancho · flecha normal ampliada",
-  "Sun overhead at {hemisphere} · 1× area": "Sol justo encima a {hemisphere} · área 1×",
-  "Overhead · 1×": "Justo encima · 1×",
+  "At one astronomical unit, each square meter facing the Sun receives 1,361 watts above the atmosphere. The rays here arrive in parallel at local noon":
+    "A una unidad astronómica, cada metro cuadrado perpendicular a los rayos recibe 1,361 vatios sobre la atmósfera. Los rayos llegan paralelos al mediodía solar",
+  "Each beam spans about 880 km. The arrow marking the local vertical is enlarged":
+    "Cada haz mide unos 880 km de ancho. La flecha de la vertical local está ampliada",
+  "Overhead at {hemisphere}": "Sol vertical a {hemisphere}",
+  Overhead: "Sol vertical",
   "At the subsolar point the noon Sun is straight overhead: the beam meets the ground square-on and lights the smallest possible patch.":
     "En el punto subsolar, el Sol del mediodía está justo encima: el haz llega de frente al suelo e ilumina la zona más pequeña posible.",
-  "{compare} · {cosine}× area": "{compare} · área {cosine}×",
+  "{compare}  {cosine}× area": "{compare}  {cosine}× el área",
   "Same beam": "El mismo haz",
   "Sun nearly overhead": "Sol casi justo encima",
   "{cosine}× area": "área {cosine}×",
-  "Each beam carries the same power. Where sunlight meets the ground at a low angle, that power is spread over a larger patch, so each square meter receives less: 1/cos of the angle between the sunlight and the vertical. The model's beams are about 880 km wide, so the curving ground stretches the lit patch a little more, and near the day–night line part of the beam passes Earth by.":
-    "Cada haz lleva la misma potencia. Donde la luz solar llega al suelo con un ángulo bajo, esa potencia se reparte en una zona más grande, así que cada metro cuadrado recibe menos: 1/cos del ángulo entre la luz solar y la vertical. Los haces del modelo miden unos 880 km de ancho, así que la curvatura del suelo estira un poco más la zona iluminada, y cerca de la línea entre el día y la noche parte del haz pasa de largo junto a la Tierra.",
+  "Both beams carry the same power. Count the squares and compare their shapes. A shallow angle stretches each square over more ground. Near sunset, part of this wide beam can miss Earth altogether.":
+    "Los dos haces llevan la misma potencia. Cuenta los cuadros y compara sus formas. Con luz rasante, cada cuadro cubre más terreno. Al atardecer, parte del haz puede pasar de largo.",
   "No noon Sun here": "Aquí no hay Sol al mediodía",
   "At this latitude and declination the Sun stays below the horizon all day: polar night.":
     "Con esta latitud y esta declinación, el Sol se queda bajo el horizonte todo el día: noche polar.",
   "Normal at {hemisphere}": "Normal a {hemisphere}",
-  "The arrow points straight out from the ground at the lit patch (the surface normal). Its angle to the sunlight sets the energy per square meter above the atmosphere; the daily mean also counts the night. Neither value includes clouds or the atmosphere.":
-    "La flecha sale en perpendicular del suelo en la zona iluminada (la normal a la superficie). Su ángulo con la luz solar determina la energía por metro cuadrado por encima de la atmósfera; la media diaria también cuenta la noche. Ninguno de los dos valores incluye las nubes ni la atmósfera.",
+  "The arrow points straight up from the ground. As the angle between it and the beam grows, each square meter gets less power. The daily mean also includes the night.":
+    "La flecha marca la vertical local. Cuanto mayor es el ángulo con el haz, menos potencia recibe cada metro cuadrado. La media diaria incluye la noche.",
   "Parallel sunlight": "Luz solar paralela",
-  "The Sun is about 150 million km away, so its rays reach Earth almost exactly parallel. Every beam of the same cross-section carries the same power: 1361 watts per square meter of cross-section.":
-    "El Sol está a unos 150 millones de km, así que sus rayos llegan a la Tierra casi exactamente paralelos. Cada haz con la misma sección lleva la misma potencia: 1361 vatios por metro cuadrado de sección.",
+  "The Sun is about 150 million kilometers away. By the time the rays reach Earth they are almost parallel.":
+    "El Sol está a unos 150 millones de kilómetros. Al llegar a la Tierra, los rayos son casi paralelos.",
   "Daily mean by latitude (W/m²)": "Media diaria según la latitud (W/m²)",
   "Daily mean top-of-atmosphere flux by latitude":
     "Flujo medio diario en el tope de la atmósfera según la latitud",
-  "Selected latitude: local noon {noon} W/m² · daily mean {mean} W/m². Incidence angle {angle}° from the surface normal{below}. Declination {decl}°. These are horizontal top-of-atmosphere values at fixed 1 AU.":
-    "Latitud elegida: mediodía local {noon} W/m² · media diaria {mean} W/m². Ángulo de incidencia de {angle}° respecto a la normal a la superficie{below}. Declinación {decl}°. Son valores sobre una superficie horizontal en el tope de la atmósfera, a 1 UA fija.",
+  "At noon this latitude receives {noon} W/m² above the atmosphere. Over 24 hours the mean is {mean} W/m². The beam is {angle}° from vertical{below}. Solar declination is {decl}°.":
+    "Al mediodía esta latitud recibe {noon} W/m² sobre la atmósfera. En 24 horas la media es de {mean} W/m². El haz forma {angle}° con la vertical{below}. La declinación solar es de {decl}°.",
   "(Sun below the horizon at noon)": "(el Sol está bajo el horizonte al mediodía)",
-  "Real SDO image of the Sun, colored orange in processing. Sunspots are cooler, magnetic regions. This switch does not change the calculation, which uses a fixed solar irradiance.":
-    "Imagen real del Sol tomada por el SDO, coloreada de naranja al procesarla. Las manchas solares son regiones magnéticas más frías. Este interruptor no cambia el cálculo, que usa una irradiancia solar fija.",
+  "Look for dark patches in this SDO image. They are cooler regions with strong magnetic fields. The orange color was added during processing. The image leaves the calculation unchanged.":
+    "Busca las manchas oscuras en esta imagen del SDO. Son regiones más frías con campos magnéticos intensos. El tono naranja se añadió al procesar la imagen. La imagen no modifica el cálculo.",
   "{n} years": "{n} años",
   "{s} seconds (about {m} minutes)": "{s} segundos (unos {m} minutos)",
   "{s} seconds": "{s} segundos",
@@ -924,17 +924,17 @@ export const ES: Record<string, string> = {
     "Reproducir sigue una ventana de 8.5 horas alrededor de la fase lunar elegida. Cambia la Dirección de los nodos para comparar un eclipse con una alineación fallida.",
   "The equilibrium tidal deformation is enlarged. Coastlines, friction and inertia shape the tides at real coasts.":
     "La deformación de la marea de equilibrio está ampliada. Las costas, la fricción y la inercia determinan las mareas en las costas reales.",
-  "Local sky sphere · horizon and solar path use true angles":
-    "Esfera celeste local · el horizonte y la trayectoria del Sol usan ángulos reales",
-  "Sky directions are angular · the Sun is drawn larger than its angular diameter":
-    "Las direcciones del cielo son angulares · el Sol está dibujado más grande que su diámetro angular",
+  "The arc measures the Sun’s angle above the local horizon. The marks on the dial show directions":
+    "El arco mide el ángulo del Sol sobre el horizonte local. Las marcas del disco indican direcciones",
+  "The path preserves the Sun’s direction. The Sun itself is enlarged so you can follow it":
+    "La trayectoria conserva la dirección del Sol. El disco solar está ampliado para que puedas seguirlo",
   North: "Norte",
   South: "Sur",
   East: "Este",
   West: "Oeste",
   "Noon {noonAltitude}°": "Mediodía {noonAltitude}°",
-  "{date} · latitude {lat}° · daylight {hours} h at a geometric horizon. Selected local solar time {clock}; altitude {altitude}°.":
-    "{date} · latitud {lat}° · luz del día {hours} h con un horizonte geométrico. Hora solar local elegida {clock}; altura {altitude}°.",
+  "On {date} at latitude {lat}°, daylight lasts {hours} h. At {clock} local solar time, the Sun’s altitude is {altitude}°.":
+    "El {date} a {lat}° de latitud hay {hours} h de luz. A las {clock} en hora solar local, la altura del Sol es de {altitude}°.",
   "The pin's shadow points away from the Sun and is cut off at the edge of the ground. Refraction is ignored.":
     "La sombra del poste apunta en dirección contraria al Sol y se corta en el borde del terreno. No se tiene en cuenta la refracción.",
   "The Sun is below the horizon, so there is no shadow. Refraction is ignored.":

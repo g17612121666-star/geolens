@@ -689,7 +689,9 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
         }
         scale={
           disc
-            ? tr("Moon near side · LROC color + LOLA measured relief · no vertical exaggeration")
+            ? tr(
+                "The lunar surface combines LROC color images and LOLA elevation data. Heights are to scale",
+              )
             : focus
               ? solar
                 ? tr("New-Moon shadow close-up · kilometers share one scale")
@@ -698,13 +700,13 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
                 ? tr("Earth–Moon radii and separation share one scale")
                 : moonScale > 1
                   ? tr(
-                      "Earth and Moon enlarged · Moon drawn 1.8× its size relative to Earth · separation shortened",
+                      "Both bodies are enlarged and the gap is shortened. The Moon looks 1.8 times larger relative to Earth than it really is",
                     )
                   : tr("Earth and Moon enlarged · correct size ratio · separation shortened")
         }
         trueScale={
           disc
-            ? tr("Reference lunar radius 1737.4 km · relief shares the radius scale")
+            ? tr("The Moon’s radius is 1,737.4 km. The terrain uses the same scale")
             : focus
               ? tr("Same scale in every direction · atmosphere omitted")
               : tr("Earth–Moon radii and separation share one scale")
@@ -735,7 +737,52 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
             <Line points={orbit} color="#8aa3aa" lineWidth={1.3} />
             <EarthMesh radius={radius} sunDirection={new THREE.Vector3(1, 0, 0)} />
             {!physical && <Atmosphere radius={radius * 1.035} />}
-            {slug === "moon-phases" && <PhaseRing points={ring} radius={moonRadius * 0.8} />}
+            {slug === "moon-phases" && (
+              <>
+                <PhaseRing
+                  points={ring.filter(
+                    (v) =>
+                      Math.hypot(v[0] - position[0], v[1] - position[1], v[2] - position[2]) >
+                      moonRadius * 1.85,
+                  )}
+                  radius={moonRadius * 0.62}
+                />
+                {!physical && (
+                  <>
+                    <Billboard position={position}>
+                      <mesh>
+                        <ringGeometry args={[moonRadius * 1.23, moonRadius * 1.31, 96]} />
+                        <meshBasicMaterial
+                          color="#72f1d9"
+                          transparent
+                          opacity={0.9}
+                          depthWrite={false}
+                        />
+                      </mesh>
+                    </Billboard>
+                    <Line
+                      points={[[0, 0, 0], position]}
+                      color="#69ddcb"
+                      dashed
+                      dashSize={0.06}
+                      gapSize={0.043}
+                      lineWidth={1.5}
+                    />
+                    <Line
+                      points={Array.from(
+                        { length: 25 },
+                        (_, i) =>
+                          lunarPosition(t - (24 - i) / 240, node, aligned, distance).map(
+                            (v) => (2.2 * v) / distance,
+                          ) as [number, number, number],
+                      )}
+                      color="#7aeed7"
+                      lineWidth={2.25}
+                    />
+                  </>
+                )}
+              </>
+            )}
             <LunarSurface
               position={position}
               radius={moonRadius}
@@ -758,7 +805,7 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
               text={phaseName}
               occlude={false}
               note={tr(
-                "The phase is the illuminated fraction viewed from Earth. It is not Earth's shadow falling on the Moon.",
+                "The phase tells you how much of the bright half faces Earth. Earth’s shadow only comes into play during a lunar eclipse.",
               )}
             />
             <group position={[3.35, 0, 0]}>
@@ -837,7 +884,7 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
                         "At this moment the Moon is already past the alignment; at 0 h it enters Earth's shadow.",
                       )))
           : tr(
-              "At day {day} of the model month, the Moon is {lit}% illuminated as seen from Earth ({phase}).",
+              "Day {day} of the model month. From Earth, {lit}% of the disk looks bright ({phase}).",
               {
                 day: (t * 29.53059).toFixed(1),
                 lit: (fraction * 100).toFixed(1),
