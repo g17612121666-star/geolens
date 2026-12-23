@@ -3461,8 +3461,8 @@
     {
       "slug": "hotspots",
       "title": "Hotspots",
-      "hook": "A moving plate can carry older volcanoes away from a long-lived region of melting.",
-      "objective": "Use the direction of increasing volcanic age to infer relative plate motion in the Hawaiian and Yellowstone examples.",
+      "hook": "Why are the oldest Hawaiian volcanoes so far from the active ones?",
+      "objective": "Find the youngest volcano in each chain. Which way has the plate carried the older ones?",
       "realm": "interior",
       "ages": [
         "NGSS MS",
@@ -3485,22 +3485,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the young and old ends of the Hawaiian track. Then press Play and watch the plate carry the active volcano away from the plume while a new seamount starts to grow."
+          "body": "Find the glowing vent in Hawaiʻi. Press Play and keep watching that same vent. Where does the next volcano start to grow?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Turn on Yellowstone and compare the direction in which its volcanoes get older."
+          "body": "Turn on Yellowstone. Follow each chain from its youngest volcano to its oldest. Which way are you looking in each case?"
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "How does the direction of increasing volcanic age indicate the plate’s motion relative to the melting region?"
+          "body": "Why does the next volcano grow where the last one used to be?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "If you hid the arrows, how could you tell which way each plate moved?"
         }
       ],
       "questions": [
@@ -3561,9 +3561,9 @@
         }
       ],
       "why": [
-        "A moving plate can carry older volcanoes away from a long-lived region of melting. Comparing the direction of increasing age along a volcanic track helps explain relative plate motion.",
-        "The active volcano sits above the region of melting. As the plate moves, it carries that volcano away, the volcano becomes extinct, cools, subsides and erodes, and a new one forms above the melting region. Volcanoes therefore get older in the direction the plate is moving.",
-        "The sections illustrate motion and age direction; they do not calculate eruption dates or reproduce the full structure of a mantle plume."
+        "The glowing vent sits above a hotspot. Hot mantle rises here and some of the rock melts. Magma feeds the volcano above.",
+        "The moving plate carries the volcano away from its supply of magma. Eruptions stop. The island slowly sinks and waves wear it down. Meanwhile, another volcano grows over the hotspot.",
+        "Follow the older volcanoes northwest in Hawaiʻi and southwest from Yellowstone. Those directions tell you how each plate moved relative to its hotspot. The spacing here can’t tell you when a volcano erupted."
       ],
       "glossary": [
         {
@@ -3613,11 +3613,11 @@
         }
       ],
       "teacher": {
-        "script": "Start with Hawaiʻi only. Ask students to find the youngest (black, glowing) and oldest (atoll, drowned seamount) ends, then press Play: the plate carries the active volcano away and a new seamount begins over the plume.\n\nTurn on Yellowstone. In both sections the arrow points the way the plate moves, so ask which compass direction that is in each case (northwest for the Pacific Plate, southwest for the North American Plate) and why the older centers lie in that direction.",
+        "script": "Pause on the glowing vent. Ask the class to point to the spot where the next volcano will grow. Press Play and see who followed the plate and who followed the plume.\n\nShow Yellowstone alongside Hawaiʻi. Trace each chain toward older volcanoes. The Pacific Plate moved northwest over its hotspot. North America moved southwest over its own.",
         "pitfalls": [
           "Treat the selected hotspot examples as separate volcanic systems rather than one continuous plume.",
           "Describe the warm mantle region as mostly solid material that can produce partial melting.",
-          "Use the illustrated landforms to explain the process; do not read dates or real sizes from them."
+          "Use the illustrated landforms to explain the process. Do not read dates or real sizes from them."
         ]
       },
       "sources": [
@@ -3649,18 +3649,18 @@
         ]
       },
       "modelNotes": [
-        "In the main Hawaiian island chain, older volcanoes generally lie northwest of the currently active southeastern end; Kauaʻi preserves rocks about 5–5.5 Ma old.",
-        "The Yellowstone track becomes older southwestward along the Snake River Plain and extends back roughly 17 Ma."
+        "In the main Hawaiian island chain, older volcanoes generally lie northwest of the currently active southeastern end. Kauaʻi preserves rocks about 5–5.5 Ma old.",
+        "From Yellowstone, follow the Snake River Plain southwest. The oldest part of this volcanic track dates back about 17 million years."
       ],
-      "modelDescription": "A block of ocean floor shows a chain of volcanic islands and seamounts on a moving plate above a fixed plume of hot mantle, drawn in orange below the plate. The active volcano sits over the plume at the young end; older, more worn-down islands and seamounts lie farther along the chain. Playing the model carries the plate along so a new volcano starts to grow. The model is schematic and not to scale.",
+      "modelDescription": "An orange plume rises beneath the Pacific Plate. A glowing vent marks the active volcano. As the plate moves, the vent fades and a new volcano grows underwater. The islands and plume are not to scale.",
       "predict": {
-        "prompt": "Kauaʻi is an old Hawaiian island and the Big Island is young. If the hotspot stays in one place, which way do you think the Pacific Plate is moving?"
+        "prompt": "Kauaʻi is older than the Big Island. If the hotspot stayed put, which way did the Pacific Plate move?"
       },
       "cer": {
         "prompt": "How do the ages of volcanoes along a hotspot track show the direction a plate is moving?",
-        "claim": "The plate moves away from the hotspot toward the older volcanoes: the Pacific Plate moves northwest over the Hawaiian hotspot and the North American Plate moves southwest over Yellowstone.",
-        "evidence": "In the Hawaiian track the youngest, active volcano is at the southeastern end and the islands get older northwestward; Kauaʻi is about 5 million years old. Playing the model carries the active volcano off the plume while a new seamount grows. The Yellowstone track gets older southwestward along the Snake River Plain, back about 17 million years.",
-        "reasoning": "A hotspot is a long-lived source of melting beneath the plate. Each volcano forms over it and is then carried away as the plate moves, so the line of volcanoes ages in the direction of plate motion."
+        "claim": "The older volcanoes tell us which way the plate moved. The Pacific Plate moved northwest over the Hawaiian hotspot. The North American Plate moved southwest over Yellowstone.",
+        "evidence": "In the Hawaiian track the youngest, active volcano is at the southeastern end and the islands get older northwestward. Kauaʻi is about 5 million years old. Playing the model carries the active volcano off the plume while a new seamount grows. The Yellowstone track gets older southwestward along the Snake River Plain, back about 17 million years.",
+        "reasoning": "Each volcano starts above the hotspot. The plate carries it away while a new volcano grows. The oldest volcanoes have had the most time to travel."
       }
     },
     {
@@ -4282,8 +4282,8 @@
     {
       "slug": "thermal-circulation",
       "title": "Thermal circulation",
-      "hook": "Unequal heating can create pressure differences and a circulation.",
-      "objective": "Explain how unequal heating creates a circulation, then apply that reasoning to a coastal breeze and an urban heat island.",
+      "hook": "The wind at the beach can change direction while you sleep.",
+      "objective": "Where does the breeze come from at 3 in the afternoon? What about 3 in the morning?",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -4302,22 +4302,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Drag the Day slider until the readout shows local hour 15, then compare the sea and land temperatures. Trace the surface flow toward the warmer land and the return flow aloft."
+          "body": "Move the Day slider to hour 15. Which is warmer, the land or the sea? Follow a surface arrow inland. Where does the air turn back?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Move to local hour 3: has the surface flow reversed? Then turn on Urban heat (it replaces the coast) and compare the city with the countryside around it."
+          "body": "Set the time to hour 3. Which way do the surface arrows point now? Turn on Urban heat and find the warmest part of the scene."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "How does the temperature contrast between land and sea produce a circulation that may reverse overnight?"
+          "body": "Why might a breeze blow out to sea at night but toward the city at the same hour?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Pick a time of day. Use the two temperatures to predict where the air will rise."
         }
       ],
       "questions": [
@@ -4341,7 +4341,7 @@
             "Stops completely"
           ],
           "answer": 2,
-          "explain": "If land cools below the sea's temperature at night, the local pressure pattern can reverse and drive surface air offshore. Background winds and cloud cover can weaken or prevent this land breeze."
+          "explain": "At night the land can cool below the sea temperature. The pressure difference then reverses and air flows out to sea. Other winds and cloud cover can weaken or prevent this breeze."
         },
         {
           "prompt": "An urban heat island is…",
@@ -4357,7 +4357,7 @@
         {
           "prompt": "Why does this lab leave out the Coriolis effect?",
           "choices": [
-            "To focus on heating; rotation can still turn real breezes.",
+            "To isolate heating from the effects of rotation.",
             "The Coriolis effect is exactly zero along every single coastline.",
             "The sea does not rotate along with Earth.",
             "Pressure differences cannot form near a coast."
@@ -4378,9 +4378,9 @@
         }
       ],
       "why": [
-        "Unequal heating can create pressure differences and a circulation. Warm air expands and rises, and a return flow aloft completes the loop.",
-        "Land heats and cools faster than water, so by afternoon the land is warmer than the sea and surface air flows onshore; at night the land can become cooler and the loop reverses. A city stores heat in concrete and has less evaporative cooling, so it stays warmer than its countryside, most strongly at night, and draws surface air inward.",
-        "The model shows only the effect of uneven heating; real winds also depend on Earth’s rotation, friction and larger weather systems."
+        "Sand can feel hot under your feet while the water still feels cool. Land warms faster than the sea. By afternoon, the air over the land warms and rises.",
+        "The pressure difference draws cooler sea air inland. Higher up, air flows back out to sea. At night the land can cool below the sea temperature, reversing the breeze.",
+        "A city can stay warm after sunset. Pavement releases stored heat, and less water evaporates to cool the surface. Air can flow in from the cooler countryside. Strong regional winds can mask either breeze."
       ],
       "glossary": [
         {
@@ -4426,7 +4426,7 @@
         }
       ],
       "teacher": {
-        "script": "Drag the Day slider to local hour 15 and compare the sea and land temperatures. Trace the surface flow toward the warmer land and the return flow aloft.\n\nMove to hour 3: has the surface flow reversed? Then turn on Urban heat and compare the city with the countryside around it.",
+        "script": "Show the coast at 3 p.m. Ask someone to trace the path of the air back to the sea. Have the class predict the surface wind at 3 a.m. before moving the slider.\n\nKeep the time at 3 a.m. and switch to Urban heat. Which surface held on to more heat overnight? Ask students to point to the evidence.",
         "pitfalls": [
           "The land and sea temperatures are set by the model, not measured at a real coast.",
           "Explain that local temperature contrasts favor breezes, while larger weather systems can change or suppress them.",
@@ -4461,24 +4461,24 @@
         ]
       },
       "modelNotes": [
-        "The loop is drawn four times taller than true; Physical scale shows the true proportions of a model area 20 km wide and 2 km deep."
+        "The loop is drawn four times taller than true. Physical scale shows the true proportions of a model area 20 km wide and 2 km deep."
       ],
-      "modelDescription": "A strip of coast shows the sea beside land, with a loop of arrows for moving air above them. In the afternoon, air flows near the ground from the cooler sea toward the warmer land, rises over the land and returns out to sea higher up; at night the loop reverses. Urban heat replaces the coast with a town and its countryside. Heights are drawn four times taller than true.",
+      "modelDescription": "Arrows trace a loop over the coast. In the afternoon the lower arrows point inland. At night they point out to sea. Urban heat replaces the coast with a city and nearby fields. Heights are exaggerated by a factor of four.",
       "predict": {
-        "prompt": "On a sunny afternoon at the beach, which heats up faster, the land or the sea? Which way do you think the wind will blow at ground level?"
+        "prompt": "You’re standing on the beach on a sunny afternoon. Will you feel the breeze on your face if you look out to sea?"
       },
       "cer": {
         "prompt": "Why does a sea breeze blow onshore by day and often reverse at night?",
-        "claim": "Uneven heating of land and sea makes a circulation: by day the surface wind blows from the cooler sea toward the warmer land, and at night it can reverse into a land breeze.",
-        "evidence": "At local hour 15 the readout shows the land warmer than the sea, with surface flow onshore and a return flow aloft. At hour 3 the land is cooler than the sea and the surface flow reverses. With Urban heat on, the city is warmer than the countryside and air flows in toward it.",
+        "claim": "The afternoon breeze blows in from the cooler sea. At night the land can cool below the sea temperature and the breeze can reverse.",
+        "evidence": "At 3 p.m. the land was warmer. Air flowed inland near the ground and back out to sea higher up. At 3 a.m. the land was cooler and the arrows pointed the other way. With Urban heat on, air flowed toward the warmer city.",
         "reasoning": "Land heats and cools faster than water. Warmer air is less dense and rises, lowering surface pressure, so cooler, denser air flows in underneath. When the heating pattern reverses at night, the pressure difference and the flow reverse too."
       }
     },
     {
       "slug": "wind",
-      "title": "Wind, PGF and Coriolis",
-      "hook": "Air accelerates in response to pressure differences.",
-      "objective": "Explain how pressure differences start air moving and how Earth’s rotation and surface friction change its direction.",
+      "title": "What turns the wind?",
+      "hook": "Why does the wind sometimes blow along a line of equal pressure?",
+      "objective": "Find the low-pressure side of the map. What makes the wind turn instead of blowing straight toward it?",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -4496,22 +4496,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the lower-pressure side and predict which way the pressure-gradient arrow points. Then turn Southern hemisphere on and off and compare the steady wind."
+          "body": "With Friction off, compare the wind arrow with the lines of equal pressure. Switch on Southern hemisphere. Which arrow changed direction?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Turn on Friction: does the wind now cross the isobars, and toward which side? Then turn on Release from rest and drag the Process slider to watch the wind develop."
+          "body": "Turn on Friction. Which way does the wind cross the lines? Now select Release from rest and move the Process slider slowly."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Why does adding friction change both the speed and direction of the wind?"
+          "body": "As the wind slows, what happens to the Coriolis force? How does that change the wind’s direction?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Trace the wind arrow. Would a parcel of air reach lower pressure if it kept going that way?"
         }
       ],
       "questions": [
@@ -4572,9 +4572,9 @@
         }
       ],
       "why": [
-        "Air accelerates in response to pressure differences. Earth’s rotation deflects its motion, while surface friction changes both wind speed and the angle at which it crosses pressure contours.",
-        "Air released from rest starts moving toward lower pressure, but Coriolis turns it to the right in the Northern Hemisphere (left in the Southern) until the wind runs along the isobars, with Coriolis balancing the pressure-gradient force: the geostrophic wind. Friction slows the air, which weakens Coriolis, so the pressure-gradient force wins slightly and the wind crosses the isobars toward lower pressure.",
-        "The fixed pressure field and simple drag isolate these forces; the model does not predict the wind at any real place."
+        "The dashed lines join places with the same pressure. They’re called isobars. The pressure difference pushes air across them toward lower pressure.",
+        "As the air moves, Earth’s rotation deflects it. It turns right in the Northern Hemisphere and left in the Southern Hemisphere. In a steady wind without friction, the two forces balance. The wind then blows along the isobars.",
+        "Friction slows the air. That weakens the Coriolis force, so the wind angles toward lower pressure. The pressure pattern stays fixed here. On a real weather map it changes over time."
       ],
       "glossary": [
         {
@@ -4603,7 +4603,7 @@
       "misconceptions": [
         {
           "claim": "Wind always blows straight from high pressure to low pressure.",
-          "truth": "The pressure-gradient force pushes air toward lower pressure, but Earth’s rotation deflects moving air and friction slows it near the ground. Above the surface layer, winds blow almost along the isobars; near the ground they cross them at an angle toward lower pressure."
+          "truth": "The pressure-gradient force pushes air toward lower pressure, but Earth’s rotation deflects moving air and friction slows it near the ground. Above the surface layer, winds blow almost along the isobars. Near the ground they cross them at an angle toward lower pressure."
         },
         {
           "claim": "A wind is named after the direction it is blowing toward.",
@@ -4621,7 +4621,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the lower-pressure side and predict which way the pressure-gradient arrow points. Then turn Southern hemisphere on and off and compare the steady wind.\n\nTurn on Friction: does the wind now cross the isobars, and toward which side? Then turn on Release from rest and drag the Process slider to watch the wind develop.",
+        "script": "Start with steady wind and no friction. Ask students to draw the wind arrow and the pressure force. Change hemispheres. Which arrow can they leave alone?\n\nTurn on Friction. Compare the wind speed and its angle to the isobars. Use Release from rest to show which force acts first.",
         "pitfalls": [
           "Explain Coriolis as an apparent deflection in Earth’s rotating reference frame and check the direction in each hemisphere.",
           "Use large-scale atmospheric examples rather than sinks or toilets to demonstrate the Coriolis effect.",
@@ -4664,18 +4664,18 @@
       },
       "modelNotes": [
         "The fixed northward pressure-gradient acceleration is 0.001 m/s².",
-        "Coriolis parameter f is ±0.0001 s⁻¹; surface friction uses a linear drag coefficient of 0.00005 s⁻¹.",
+        "Coriolis parameter f is ±0.0001 s⁻¹. Surface friction uses a linear drag coefficient of 0.00005 s⁻¹.",
         "Turn on Release from rest, then press Play or drag the Process slider to see the first 24 hours."
       ],
-      "modelDescription": "A flat stretch of land is crossed by dashed isobars, lines of equal pressure, with lower pressure on one side. A dial in the middle shows the forces on moving air as arrows: the pressure-gradient force, the Coriolis force and, when it is on, friction. With Coriolis on, the steady wind blows along the isobars; with friction, it crosses them toward lower pressure.",
+      "modelDescription": "Pressure is lower to the north. Arrows show the wind and the forces acting on it. Switching hemispheres reverses the Coriolis deflection. Adding friction slows the wind and turns it across the isobars.",
       "predict": {
-        "prompt": "Air flows from high to low pressure. Do you think the wind blows straight across the isobars from high to low? Why or why not?"
+        "prompt": "Air starts moving from high toward low pressure. In the Northern Hemisphere, which way will it turn?"
       },
       "cer": {
         "prompt": "Why does the wind above the ground blow along the isobars instead of straight toward low pressure?",
-        "claim": "Earth's rotation turns moving air until the Coriolis effect balances the pressure-gradient force, so the wind blows along the isobars; near the ground, friction makes it cross them toward low pressure.",
-        "evidence": "With Release from rest, air starts toward lower pressure and turns right in the Northern Hemisphere (left with Southern hemisphere on) until it runs parallel to the isobars. Turning on Friction slows the wind, and it then crosses the isobars at an angle toward lower pressure.",
-        "reasoning": "The Coriolis effect deflects moving air to the right in the Northern Hemisphere and grows with wind speed. A steady wind is reached when it exactly balances the pressure-gradient force. Friction slows the air and weakens the deflection, so the pressure force wins slightly."
+        "claim": "A steady wind can blow along the isobars when the Coriolis and pressure forces balance. Near the ground, friction turns the wind toward lower pressure.",
+        "evidence": "From rest, the air moved toward lower pressure. It turned right in the Northern Hemisphere and left in the Southern Hemisphere. With Friction on, the steady wind was slower and crossed the isobars.",
+        "reasoning": "The pressure difference stays the same. Friction slows the wind, so the Coriolis force weakens. The air can now move across the isobars toward lower pressure."
       }
     },
     {
@@ -11941,8 +11941,8 @@
     {
       "slug": "rain-shadow",
       "title": "Rain shadow",
-      "hook": "Rising air expands and cools.",
-      "objective": "Explain why rising air cools and produces rain on a windward slope, leaving drier conditions on the leeward side.",
+      "hook": "Why is one side of a mountain green while the other is dry?",
+      "objective": "Follow the air over the ridge. How can it reach the other side warmer than it started?",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -11963,22 +11963,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Predict which side the air rises and cools on. Set Initial humidity to 20% and Ridge height to 900 m: why does no cloud form?"
+          "body": "Set the ridge to 900 m and the humidity to 20%. Watch the air rise. Does it cool enough to form a cloud?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Initial humidity to 70% and Ridge height to 2100 m, and follow the parcel through cloud base. Compare the temperatures at the windward and leeward feet and explain the difference."
+          "body": "Raise the ridge to 2,100 m and the humidity to 70%. Where does the cloud begin? Check the temperature at the foot of each slope."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Why can air arrive at the leeward foot of a mountain warmer and drier than when it began rising?"
+          "body": "The air ends up at the same elevation. Why did its temperature change?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Which run left the air drier on the far side? Use the humidity readings to check your answer."
         }
       ],
       "questions": [
@@ -12008,8 +12008,8 @@
           "prompt": "If the ridge is higher than the parcel’s condensation level…",
           "choices": [
             "Both sides get equally wet from the cloud",
-            "Cloud forms; the leeward air arrives warmer and drier",
-            "Cloud forms; the leeward air arrives colder and wetter",
+            "Cloud forms and the leeward air arrives warmer and drier",
+            "Cloud forms and the leeward air arrives colder and wetter",
             "No cloud forms on either side of it"
           ],
           "answer": 1,
@@ -12035,13 +12035,13 @@
             "Eastern Washington is higher above sea level."
           ],
           "answer": 0,
-          "explain": "The prevailing winds come from the Pacific. Moist air rises over the Olympic Mountains and the Cascades, giving heavy rain and snow on their western slopes, and much less is left by the time the air sinks into the Columbia Basin. The same pattern makes eastern England drier than western Scotland or Wales."
+          "explain": "Pacific winds carry moist air up the Olympic Mountains and the Cascades. Much of the rain and snow falls on the western slopes. By the time the air reaches the Columbia Basin, it has lost much of its moisture. A similar rain shadow helps explain why eastern England is drier than Wales."
         }
       ],
       "why": [
-        "Rising air expands and cools. If it reaches saturation, condensation can occur; after moisture is lost, descent on the far side of a ridge can bring warmer, drier air to the same elevation.",
-        "Below cloud base the rising air cools at the dry rate, about 9.8 °C per kilometer. Above it, condensation releases latent heat, so the saturated air cools more slowly (6 °C/km in this model). Once that water has fallen as rain, the sinking air warms at the faster dry rate all the way down, so it reaches the leeward foot warmer and with lower relative humidity than when it started.",
-        "The parcel uses fixed lapse rates and assumes all condensed water rains out; it compares temperatures but does not calculate rainfall."
+        "On the windward slope, the mountain forces air upward. As the pressure drops, the air expands and cools. If it cools enough, water vapor condenses into cloud droplets.",
+        "At first, the air cools by about 9.8 °C per kilometer. Condensation releases heat, so above the cloud base it cools more slowly. Here that rate is 6 °C per kilometer.",
+        "In this model, all the droplets fall as rain. The air warms by 9.8 °C per kilometer as it descends. That’s how it can reach the far side warmer and drier. The model doesn’t measure rainfall."
       ],
       "glossary": [
         {
@@ -12070,17 +12070,17 @@
       "misconceptions": [
         {
           "claim": "A mountain creates the moisture that falls as rain on its windward side.",
-          "truth": "The approaching air already carries water vapor. Forced uplift makes it expand and cool; if it becomes saturated, cloud and rain can form. Having lost moisture, the air warms as it descends, so the leeward side is often warmer and drier."
+          "truth": "The approaching air already carries water vapor. Forced uplift makes it expand and cool. If it becomes saturated, cloud and rain can form. Having lost moisture, the air warms as it descends, so the leeward side is often warmer and drier."
         },
         {
           "claim": "The leeward side is dry because the mountain blocks the wind completely.",
-          "truth": "The wind still blows over the mountain. The leeward side is drier because the air has already lost moisture as rain on the windward side, and it warms as it sinks, so clouds evaporate."
+          "truth": "The wind still crosses the ridge. Some moisture falls as rain on the way up. On the way down, the warming air dries out any remaining cloud droplets."
         }
       ],
       "cases": [
         {
           "slug": "colorado",
-          "label": "Sierra / Owens rain shadow"
+          "label": "The rain shadow in Owens Valley"
         },
         {
           "slug": "atacama",
@@ -12092,9 +12092,9 @@
         }
       ],
       "teacher": {
-        "script": "Predict which side the air rises and cools on. Set Initial humidity to 20% and Ridge height to 900 m: why does no cloud form?\n\nSet Initial humidity to 70% and Ridge height to 2100 m, and follow the parcel through cloud base. Compare the temperatures at the windward and leeward feet and explain the difference.",
+        "script": "Ask the class to watch for the first cloud. Start at 900 m and 20% humidity. Raise the ridge to 2,100 m, then increase the humidity to 70%.\n\nHave students record the temperature at both ends of the trip. Where did the air cool more slowly? What was happening to the water vapor there?",
         "pitfalls": [
-          "Explain that uplift can cool moist air to condensation; a mountain does not create the water vapor.",
+          "Explain that uplift can cool moist air to condensation. A mountain does not create the water vapor.",
           "Distinguish local windward and leeward contrasts from broad climate patterns associated with latitude.",
           "Use long-term climate evidence before classifying a relatively dry valley as a desert."
         ]
@@ -12135,18 +12135,18 @@
       },
       "modelNotes": [
         "Unsaturated air cools at about 9.8 °C per kilometer as it rises.",
-        "Above cloud base, the model uses a fixed saturated lapse rate of 6 °C/km; real values vary with temperature and pressure.",
-        "Relief is drawn 2.5 times taller than true; Physical scale uses the same scale in every direction. Ground color and trees are schematic: the lee side is drawn drier only in proportion to the water the air loses on the way up."
+        "Above cloud base, the model uses a fixed saturated lapse rate of 6 °C/km. Real values vary with temperature and pressure.",
+        "Physical scale removes the 2.5× vertical stretch. Look at the plants on the lee side. The more water the air loses on the way up, the drier we draw that slope."
       ],
-      "modelDescription": "A mountain ridge rises between two lowlands, with wind blowing toward it from one side. An air parcel rises up the windward slope, cools and forms cloud once it is high enough, then sinks and warms on the leeward side, which stays drier. Ridge height and the air's humidity change where cloud forms. Relief is drawn 2.5 times taller than true unless you switch to physical scale.",
+      "modelDescription": "A small marker follows the air up one slope and down the other. A cloud appears if the air reaches saturation. The ridge looks 2.5 times as tall as it would at physical scale.",
       "predict": {
-        "prompt": "Moist ocean air blows over a mountain range. Which side of the mountains do you think will be wetter, and which side warmer?"
+        "prompt": "Moist air blows in from the ocean. Which slope would you expect to get more rain?"
       },
       "cer": {
         "prompt": "Why is the land on the far (leeward) side of a mountain range often drier and warmer?",
-        "claim": "Air loses its moisture as rain on the windward side, then sinks and warms on the leeward side, arriving warmer and drier than it started.",
-        "evidence": "At 20% humidity and a 900 m ridge, the air never reaches cloud base, so no cloud forms. At 70% humidity and a 2,100 m ridge, the parcel reaches cloud base, cools more slowly (6 °C/km) above it while rain falls, then warms at 9.8 °C/km all the way down, reaching the leeward foot warmer than at the windward foot.",
-        "reasoning": "Rising air expands and cools; once saturated, condensation releases latent heat, so it cools more slowly. After the water has rained out, the sinking air warms at the faster dry rate the whole way down, so it ends up warmer with lower relative humidity."
+        "claim": "Some of the water falls as rain on the windward slope. The air warms on the way down and finishes the trip warmer and drier.",
+        "evidence": "At 20% humidity, no cloud formed over the 900 m ridge. At 70% humidity, a cloud formed well below the 2,100 m summit. Above the cloud base the air cooled by 6 °C per kilometer. It warmed by 9.8 °C per kilometer on the way down.",
+        "reasoning": "Condensation releases heat. That slows the cooling on the way up. After rain removes the droplets, the air warms faster on the way down. Its relative humidity falls."
       }
     },
     {
@@ -12363,8 +12363,8 @@
     {
       "slug": "isostasy",
       "title": "Isostasy",
-      "hook": "Adding an ice load changes the equilibrium height of the crust.",
-      "objective": "Explain how the crust responds to loading and unloading, using an ice sheet to explore subsidence and rebound.",
+      "hook": "The ice is gone. Why is the land still rising?",
+      "objective": "How far can three kilometers of ice push the land down?",
       "realm": "interior",
       "ages": [
         "NGSS MS",
@@ -12379,22 +12379,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Identify the crust, the Moho and the solid mantle. Set Ice thickness to 0 m, predict which way the crust will move, then set it to 3000 m."
+          "body": "Set Ice thickness to 0 m. Find the boundary between the crust and mantle, called the Moho. Watch it as you add 3,000 m of ice."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Calculate 3000 × 917/3300 and compare it with the depression shown in the readout. Switch to Physical scale to remove the ×5 vertical exaggeration; the width of the ice sheet stays schematic."
+          "body": "Multiply 3,000 by 917 and divide by 3,300. How close is your answer to the drop in the land surface? Switch to Physical scale and check the reading again."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Explain why adding an ice load depresses the crust and why removing it allows rebound."
+          "body": "Remove the ice. Why does the land rise? Why would that take much longer in the real world?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Compare the thickness of the crust before and after you add ice. What changed?"
         }
       ],
       "questions": [
@@ -12455,9 +12455,9 @@
         }
       ],
       "why": [
-        "Adding an ice load changes the equilibrium height of the crust. In the local Airy model, a denser mantle supports a less dense crustal column, and unloading raises its equilibrium position.",
-        "At equilibrium every column must have the same mass above a deep compensation level. Ice adds mass, so the column sinks until it has pushed aside an equal mass of mantle: 1 m of ice (917 kg/m³) displaces about 0.28 m of mantle (3300 kg/m³). Because ice is far less dense than mantle rock, even 3000 m of ice lowers the land by only about 830 m.",
-        "The experiment calculates an equilibrium displacement; actual rebound takes time as the solid mantle deforms."
+        "Ice adds weight. The crust sinks into the denser mantle until it has displaced as much mass as the ice added. The crust itself stays just as thick.",
+        "A cubic meter of ice weighs about 917 kg. The same volume of mantle rock weighs about 3,300 kg. So a meter of ice pushes the land down about 28 cm. For 3,000 m of ice, that’s about 830 m.",
+        "Move the slider back to zero and the land springs back on screen. The model jumps straight to the new balance. Real mantle rock is solid and flows slowly. Rebound can take thousands of years."
       ],
       "glossary": [
         {
@@ -12490,7 +12490,7 @@
         },
         {
           "claim": "Since the last ice age, coastlines have changed only because sea level rose.",
-          "truth": "Land levels changed too. Areas that were under thick ice, such as Hudson Bay, Scotland and Scandinavia, are still rising, while some areas beyond the old ice margin, including the Chesapeake Bay region and parts of southern England, are slowly sinking. Coastlines record the combination."
+          "truth": "The land moved too. Around Hudson Bay and in parts of Scotland and Scandinavia, the ground is still rising. Beyond the old ice margin, some places are sinking. Chesapeake Bay and parts of southern England are examples. Both land and sea level shape the coastline."
         }
       ],
       "cases": [
@@ -12500,7 +12500,7 @@
         },
         {
           "slug": "lake-district",
-          "label": "Scottish / Lake District rebound"
+          "label": "Rebound in Scotland and the Lake District"
         },
         {
           "slug": "scotland-rebound",
@@ -12508,7 +12508,7 @@
         }
       ],
       "teacher": {
-        "script": "Identify the crust, the Moho and the solid mantle. Set Ice thickness to 0 m, predict which way the crust will move, then set it to 3000 m.\n\nCalculate 3000 × 917/3300 and compare it with the depression shown in the readout. Switch to Physical scale to remove the ×5 vertical exaggeration; the width of the ice sheet stays schematic.",
+        "script": "Start with bare ground. Ask students to mark the surface and the Moho. Add 3,000 m of ice. Did the crust get thinner or did both marks move together?\n\nCompare the measured drop with the class calculation. Remove all the ice. Ask why the screen can show in a second what takes thousands of years in nature.",
         "pitfalls": [
           "Explain how the lithosphere responds to loading rather than treating the crust as resting on a rigid floor.",
           "Describe the mantle as predominantly solid material that can flow slowly over long timescales.",
@@ -12547,14 +12547,14 @@
         "Crust, mantle and ice densities are 2800, 3300 and 917 kg/m³.",
         "Equal mass above a compensation depth gives an equilibrium depression of ice thickness × 917/3300."
       ],
-      "modelDescription": "A section through the crust shows its layers resting on the denser mantle, with the Moho as the boundary between them. Adding an ice sheet on top presses the crust down into the mantle, and removing it lets the crust rise back. Heights are exaggerated five times, and the width of the ice sheet is schematic.",
+      "modelDescription": "Ice sits on a 35 km layer of crust above the mantle. A dashed line marks the land surface before the ice arrived. Adding ice lowers both the surface and the Moho. The model exaggerates the ice thickness and the drop fivefold.",
       "predict": {
-        "prompt": "A thick ice sheet covers a continent. Do you think the land under it stays where it is, sinks or rises? What happens after the ice melts?"
+        "prompt": "Imagine a continent covered by ice. What happens to the ground underneath as the ice grows thicker?"
       },
       "cer": {
         "prompt": "Why is land that was covered by thick ice during the last ice age still rising today?",
-        "claim": "The weight of an ice sheet pushes the crust down into the mantle, and after the ice melts the land slowly rises back as mantle rock flows back underneath.",
-        "evidence": "Raising Ice thickness to 3,000 m lowers the crustal column by about 830 m in the readout, which matches 3,000 × 917 ÷ 3,300. Removing the ice returns the column to its starting level. Land around Hudson Bay and the Gulf of Bothnia is still rising today.",
+        "claim": "The ice pushed the crust down. After the ice melted, mantle rock slowly flowed back underneath. The land is still rising.",
+        "evidence": "With 3,000 m of ice, the surface dropped about 830 m. That matches 3,000 × 917 ÷ 3,300. Removing the ice brought the surface back to its original height. Around Hudson Bay and the Gulf of Bothnia, the land is still rising.",
         "reasoning": "The crust floats in balance on the denser mantle. Adding ice adds mass, so the column sinks until it has displaced an equal mass of mantle. Because the mantle flows very slowly, rebound after melting takes thousands of years."
       }
     },

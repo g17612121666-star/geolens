@@ -9,7 +9,7 @@ export default function WindDiagram() {
     <DiagramFigure
       title={t("Why wind blows across the isobars at an angle")}
       caption={t(
-        "Air starts moving from high toward low pressure (the pressure-gradient force). Earth's rotation deflects it to the right in the Northern Hemisphere (Coriolis effect). High above the ground the two balance and the wind blows along the isobars; near the ground friction slows it, so it crosses them toward low pressure.",
+        "The pressure difference pushes air toward lower pressure. In the Northern Hemisphere, Earth’s rotation turns moving air to the right. Near the ground, friction slows the wind. See how it cuts across the isobars.",
       )}
     >
       <rect width={480} height={300} fill={C.sky} />

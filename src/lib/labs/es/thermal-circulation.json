@@ -1,24 +1,24 @@
 {
   "title": "La circulación térmica",
-  "hook": "Un calentamiento desigual puede crear diferencias de presión y una circulación.",
-  "objective": "Explica cómo un calentamiento desigual crea una circulación, y luego aplica ese razonamiento a una brisa costera y a una isla de calor urbana.",
-  "modelDescription": "Una franja de costa muestra el mar junto a la tierra, con un circuito de flechas que representa el aire en movimiento sobre ellos. Por la tarde, el aire cerca del suelo va desde el mar, más fresco, hacia la tierra, más caliente, sube sobre la tierra y vuelve hacia el mar más arriba; por la noche el circuito se invierte. Calor urbano sustituye la costa por una ciudad y el campo que la rodea. Las alturas están dibujadas cuatro veces más altas de lo real.",
+  "hook": "En la playa, el viento puede cambiar de dirección mientras duermes.",
+  "objective": "¿De dónde viene la brisa a las tres de la tarde? ¿Y a las tres de la madrugada?",
+  "modelDescription": "Las flechas trazan un circuito sobre la costa. Por la tarde, las de abajo apuntan hacia tierra. De noche apuntan al mar. Calor urbano sustituye la costa por una ciudad rodeada de campos. Las alturas se multiplican por cuatro.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Arrastra el control Día hasta que los resultados muestren la hora local 15 y luego compara las temperaturas del mar y de la tierra. Sigue el flujo en superficie hacia la tierra, más caliente, y el flujo de retorno por arriba."
+      "body": "Mueve el control Día hasta la hora 15. ¿Qué está más caliente, la tierra o el mar? Sigue una flecha desde la costa hacia el interior. ¿Por dónde regresa el aire?"
     },
     {
       "title": "Experimentar",
-      "body": "Ve a la hora local 3: ¿se ha invertido el flujo en superficie? Luego activa Calor urbano (sustituye a la costa) y compara la ciudad con el campo que la rodea."
+      "body": "Cambia a la hora 3. ¿Adónde apuntan ahora las flechas de la superficie? Activa Calor urbano y busca la zona más cálida."
     },
     {
       "title": "Explicar",
-      "body": "¿Cómo produce el contraste de temperatura entre la tierra y el mar una circulación que puede invertirse durante la noche?"
+      "body": "¿Por qué de noche puede soplar una brisa hacia el mar y otra hacia el centro de una ciudad?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Elige una hora. Usa las dos temperaturas para predecir dónde subirá el aire."
     }
   ],
   "questions": [
@@ -40,7 +40,7 @@
         "Puede invertirse como brisa terrestre",
         "Se detiene por completo"
       ],
-      "explain": "Si por la noche la tierra se enfría por debajo de la temperatura del mar, el patrón de presión local puede invertirse y empujar el aire de superficie hacia el mar. Los vientos generales y la nubosidad pueden debilitar o impedir esta brisa terrestre."
+      "explain": "De noche la tierra puede enfriarse más que el mar. La diferencia de presión se invierte y el aire sopla hacia el mar. Otros vientos y las nubes pueden debilitar o impedir esta brisa."
     },
     {
       "prompt": "Una isla de calor urbana es…",
@@ -55,7 +55,7 @@
     {
       "prompt": "¿Por qué este laboratorio deja fuera el efecto Coriolis?",
       "choices": [
-        "Para centrarse en el calentamiento; la rotación puede desviar las brisas reales.",
+        "Para aislar el calentamiento del efecto de la rotación.",
         "El efecto Coriolis es exactamente cero en todas las costas.",
         "El mar no gira junto con la Tierra.",
         "No se pueden formar diferencias de presión cerca de una costa."
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "Un calentamiento desigual puede crear diferencias de presión y una circulación. El aire caliente se expande y sube, y un flujo de retorno por arriba cierra el circuito.",
-    "La tierra se calienta y se enfría más rápido que el agua, así que por la tarde la tierra está más caliente que el mar y el aire de superficie va hacia la costa; por la noche la tierra puede quedar más fría y el circuito se invierte. Una ciudad almacena calor en el concreto y se enfría menos por evaporación, así que se mantiene más caliente que su campo, sobre todo de noche, y atrae aire de superficie hacia ella.",
-    "El modelo muestra solo el efecto del calentamiento desigual; los vientos reales también dependen de la rotación de la Tierra, la fricción y sistemas meteorológicos más grandes."
+    "La arena puede quemarte los pies mientras el agua sigue fresca. La tierra se calienta más rápido que el mar. Por la tarde, el aire sobre la tierra se calienta y sube.",
+    "La diferencia de presión impulsa el aire fresco del mar hacia tierra. En altura, el aire vuelve al mar. De noche la tierra puede enfriarse más que el mar y la brisa cambia de dirección.",
+    "El pavimento libera el calor que guardó durante el día. En la ciudad también se evapora menos agua, así que la superficie se enfría menos. Puede entrar aire del campo. Un viento regional fuerte puede ocultar ambas brisas."
   ],
   "misconceptions": [
     {
@@ -119,24 +119,24 @@
     }
   ],
   "predict": {
-    "prompt": "En una tarde soleada en la playa, ¿qué se calienta más rápido, la tierra o el mar? ¿Hacia dónde crees que soplará el viento a ras del suelo?"
+    "prompt": "Estás en la playa una tarde soleada. Si miras al mar, ¿sentirás la brisa en la cara?"
   },
   "cer": {
     "prompt": "¿Por qué una brisa marina sopla hacia la costa de día y a menudo se invierte por la noche?",
-    "claim": "El calentamiento desigual de la tierra y el mar crea una circulación: de día, el viento en superficie sopla del mar, más fresco, hacia la tierra, más caliente, y por la noche puede invertirse como brisa terrestre.",
-    "evidence": "A la hora local 15, los resultados muestran la tierra más caliente que el mar, con flujo en superficie hacia la costa y un flujo de retorno por arriba. A la hora 3, la tierra está más fría que el mar y el flujo en superficie se invierte. Con Calor urbano activado, la ciudad está más caliente que el campo y el aire fluye hacia ella.",
+    "claim": "Por la tarde la brisa llega del mar, que está más fresco. De noche la tierra puede enfriarse más que el mar y la brisa puede cambiar de sentido.",
+    "evidence": "A las tres de la tarde la tierra estaba más caliente. El aire entraba desde el mar y volvía por arriba. A las tres de la madrugada la tierra estaba más fría y las flechas se invertían. Con Calor urbano, el aire iba hacia la ciudad más cálida.",
     "reasoning": "La tierra se calienta y se enfría más rápido que el agua. El aire más caliente es menos denso y sube, lo que baja la presión en superficie, así que entra por debajo aire más fresco y denso. Cuando el patrón de calentamiento se invierte por la noche, la diferencia de presión y el flujo también se invierten."
   },
   "teacher": {
-    "script": "Arrastra el control Día hasta la hora local 15 y compara la temperatura del mar y la de la tierra. Sigue el flujo en superficie hacia la tierra más cálida y el flujo de retorno en altura.\n\nPasa a la hora 3: ¿se invirtió el flujo en superficie? Luego activa Calor urbano y compara la ciudad con el campo que la rodea.",
+    "script": "Muestra la costa a las tres de la tarde. Pide a alguien que siga el aire hasta que vuelva al mar. Antes de mover el control, pregunta de dónde vendrá el viento a las tres de la madrugada.\n\nSin cambiar la hora, activa Calor urbano. ¿Qué superficie conservó más calor durante la noche? Pide al grupo que lo compruebe con las temperaturas.",
     "pitfalls": [
-      "Las temperaturas de la tierra y del mar las fija el modelo; no se midieron en una costa real.",
+      "Las temperaturas de la tierra y del mar las fija el modelo. No se midieron en una costa real.",
       "Explica que los contrastes locales de temperatura favorecen las brisas, mientras que los sistemas meteorológicos más grandes pueden cambiarlas o suprimirlas.",
       "Explica que el efecto de Coriolis se deja fuera porque la circulación es pequeña y dura poco, no porque sea nulo cerca de las costas."
     ]
   },
   "modelNotes": [
-    "El circuito se dibuja cuatro veces más alto de lo real; Escala real muestra las proporciones verdaderas de una zona del modelo de 20 km de ancho y 2 km de alto."
+    "El circuito se dibuja cuatro veces más alto de lo real. Escala real muestra las proporciones verdaderas de una zona del modelo de 20 km de ancho y 2 km de alto."
   ],
   "controls": {
     "landsea": {

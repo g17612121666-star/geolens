@@ -300,9 +300,9 @@ export default function Isostasy() {
       <ScienceStudio
         slug="isostasy"
         scale={tr(
-          "Ice load and vertical displacement ×5 · local Airy equilibrium · width and margin shape schematic",
+          "The ice and the drop in the land surface look five times larger. The ice sheet’s width is approximate",
         )}
-        trueScale={tr("All heights share a scale · 1 scene unit = 10 km vertically")}
+        trueScale={tr("One vertical unit represents 10 km for both ice and rock")}
         camera={[1.9, 3.3, 7.2]}
       >
         <mesh geometry={rock} castShadow receiveShadow>
@@ -377,7 +377,7 @@ export default function Isostasy() {
         )}
         <Tag
           pos={[2.1, topBare - crust - 1.05, D / 2 + 0.05]}
-          text={tr("Mantle · solid, creeping")}
+          text={tr("Solid mantle flows slowly")}
           short={tr("Mantle")}
           note={tr(
             "Under the extra weight the mantle slowly flows aside while remaining solid. The arrows show the direction of that creep, not its speed.",
@@ -386,11 +386,11 @@ export default function Isostasy() {
         />
         <Tag
           pos={[-2.2, topBare - crust * 0.5, D / 2 + 0.05]}
-          text={tr("Crust · 35 km thick")}
-          short={tr("Crust · 35 km")}
+          text={tr("Crust 35 km thick")}
+          short={tr("35 km of crust")}
           priority={1}
           note={tr(
-            "Continental crust, less dense (2800 kg/m³) than the mantle below it. Its upper and lower layers are shown in different colors; its total thickness does not change when ice is added.",
+            "The two colors mark layers of continental crust. Both move down together under the ice. The crust has a density of 2,800 kg/m³, less than the mantle below.",
           )}
           occlude={false}
         />
@@ -431,7 +431,7 @@ export default function Isostasy() {
         )}{" "}
         <br />
         {tr(
-          "Each column keeps its rock thickness and mass, so thicker ice pushes it further down. Unloading raises the equilibrium position; this static experiment does not predict rebound timing or global sea level.",
+          "More ice pushes the same thickness of rock farther down. Remove the ice and the land rises. The model shows how far it rises. It can’t tell us how long that takes or how global sea level changes.",
         )}
       </ScienceReadout>
     </>

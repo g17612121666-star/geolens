@@ -8,7 +8,7 @@ export default function ThermalCirculationDiagram() {
     <DiagramFigure
       title={t("A sea breeze on a sunny afternoon")}
       caption={t(
-        "Land heats up faster than water. Air over the warm land expands and rises, leaving lower pressure at the surface; cooler, denser air over the sea sinks, giving higher pressure. Surface air flows from high to low pressure, so a cool breeze blows in from the sea. At night the loop reverses as a land breeze.",
+        "Start at the beach. Cool air blows in from the sea and rises over the warmer land. Follow the upper arrow back to sea. At night the land may cool enough to reverse the breeze.",
       )}
     >
       <rect width={480} height={300} fill={C.sky} />

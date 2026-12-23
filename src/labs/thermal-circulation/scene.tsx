@@ -173,9 +173,11 @@ export default function ThermalCirculation() {
         slug="thermal-circulation"
         camera={[1.6, 3.3, 7.5]}
         scale={tr(
-          "Height ×4 · temperatures set by the model · trees, buildings and clouds not to scale",
+          "Heights are multiplied by four. The model sets the temperatures. Trees, buildings and clouds are enlarged",
         )}
-        trueScale={tr("Model area 20 km wide and 2 km deep · trees and buildings enlarged")}
+        trueScale={tr(
+          "The scene spans 20 km across and 2 km vertically. Trees and buildings are enlarged",
+        )}
       >
         <mesh geometry={geometry} castShadow receiveShadow>
           <TerrainMaterial attach="material-0" kind="grass" color="#d4d4d4" vertexColors />
@@ -248,7 +250,7 @@ export default function ThermalCirculation() {
             temp: c.left.toFixed(1),
           })}
           note={tr(
-            "These temperatures follow a set daily cycle; they are not calculated from an energy budget. Water warms and cools more slowly than land.",
+            "Watch which temperature changes faster. Water takes longer to warm up and cool down. The model repeats the same temperatures each day.",
           )}
           occlude={false}
         />
@@ -259,7 +261,7 @@ export default function ThermalCirculation() {
             temp: c.right.toFixed(1),
           })}
           note={tr(
-            "Warmer air expands and rises; the pressure differences this creates drive the loop. Cumulus clouds often build where air rises over the warmer side. Real breezes also depend on background wind, moisture and terrain.",
+            "Warm air rises. The resulting pressure difference draws cooler air in along the ground. If the rising air is moist enough, clouds can form above it.",
           )}
           occlude={false}
         />
@@ -267,21 +269,21 @@ export default function ThermalCirculation() {
           pos={[0, 1.7 * f + 0.25, -D / 2]}
           text={
             direction === 0
-              ? tr("Equal heating · no loop")
+              ? tr("Same temperature on both sides")
               : urban
                 ? tr("Surface flow → toward the warmer city")
                 : direction > 0
-                  ? tr("Sea breeze · surface flow → onshore")
-                  : tr("Land breeze · surface flow ← offshore")
+                  ? tr("Sea breeze toward land")
+                  : tr("Land breeze out to sea")
           }
           note={tr(
-            "Heated air expands, so above the warm side the pressure surfaces (white lines at the back) bulge upward: aloft the pressure is higher over the warm side, near the ground lower. Air flows from higher to lower pressure, so it moves toward the warm side along the ground, rises there, returns aloft and sinks over the cool side. Loop height and speed are illustrative.",
+            "Look at the white lines behind the arrows. They bend upward where warm air expands. Near the ground, air flows toward the warmer side. Higher up it flows back. The arrows show direction, not speed.",
           )}
           occlude={false}
         />
       </ScienceStudio>
       <ScienceReadout>
-        {tr("Local hour {hour} · right minus left {contrast} °C.", {
+        {tr("Local hour {hour}. Temperature difference (right minus left) {contrast} °C.", {
           hour: hour.toFixed(1),
           contrast: c.contrast.toFixed(1),
         })}{" "}
@@ -304,7 +306,7 @@ export default function ThermalCirculation() {
                   : tr("Land breeze: land cooler than sea, surface flow offshore.")}{" "}
         <br />
         {tr(
-          "Play runs through a daily heating cycle; the Sun marks the hour. In real weather the night-time reversal does not always happen.",
+          "Press Play to follow the Sun through the day. On a real coast, strong winds can keep the breeze from reversing at night.",
         )}
       </ScienceReadout>
     </>

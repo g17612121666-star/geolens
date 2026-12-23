@@ -228,7 +228,7 @@ export default function Wind() {
       color: "#88cbd8",
       tone: "glacier" as const,
       note: tr(
-        "Earth's rotation deflects moving air to the right in the Northern Hemisphere and to the left in the Southern, at right angles to the wind. It grows with wind speed and is zero for still air.",
+        "The Coriolis force acts at right angles to the wind. It points right in the Northern Hemisphere and left in the Southern Hemisphere. The faster the air moves, the stronger the force.",
       ),
     },
     {
@@ -248,9 +248,11 @@ export default function Wind() {
         slug="wind"
         camera={[1.5, 7, 5]}
         scale={tr(
-          "East–north plane · forces share one scale, wind another · relief, trees and towns not to scale",
+          "North is up. The wind arrow has its own scale. The landscape shows where the wind blows",
         )}
-        trueScale={tr("Forces: 0.001 m/s² per 1.1 units · wind: 10 m/s per 0.7 units")}
+        trueScale={tr(
+          "A force arrow 1.1 units long represents 0.001 m/s². A wind arrow 0.7 units long represents 10 m/s",
+        )}
       >
         <Landscape />
         <PressureField />
@@ -269,7 +271,7 @@ export default function Wind() {
               pos={[2.75, landHeight(2.75, z) + 0.08, z]}
               text={tr("{z} hPa", { z: (1014 + z * ISOBAR_HPA).toFixed(1) })}
               note={tr(
-                "Isobars join points of equal surface pressure. With the lab's pressure-gradient acceleration of 0.001 m/s² and air density 1.2 kg/m³, neighboring lines 150 km apart differ by about {ISOBARHPA} hPa. The pressure values themselves are only examples.",
+                "Each isobar joins points of equal pressure. Here the lines are 150 km apart. Pressure changes by about {ISOBARHPA} hPa from one line to the next. We use an air density of 1.2 kg/m³ and an acceleration of 0.001 m/s².",
                 { ISOBARHPA: ISOBAR_HPA.toFixed(1) },
               )}
               occlude={false}
@@ -278,8 +280,8 @@ export default function Wind() {
         ))}
         <Tag
           pos={[-2.2, 0.1, -2.4]}
-          text={tr("Lower pressure · north")}
-          short={tr("Low · north")}
+          text={tr("Lower pressure to the north")}
+          short={tr("Low to the north")}
           priority={1}
           note={tr(
             "The fixed pressure gradient points north, across these parallel isobars. No fronts or curved pressure centers are included.",
@@ -288,8 +290,8 @@ export default function Wind() {
         />
         <Tag
           pos={[-2.2, 0.1, 2.4]}
-          text={tr("Higher pressure · south")}
-          short={tr("High · south")}
+          text={tr("Higher pressure to the south")}
+          short={tr("High to the south")}
           priority={1}
           note={tr(
             "The pressure-gradient force is 0.001 m/s² (force per kilogram of air). All force arrows show force per unit mass.",
@@ -346,7 +348,7 @@ export default function Wind() {
             short={`${w.speed.toFixed(0)} m/s`}
             priority={4}
             note={tr(
-              "The white arrow is the wind's velocity, not another force, and uses its own scale: 10 m/s per 0.7 units. In steady flow it lies where the forces balance: along the isobars without friction, angled toward low pressure with it.",
+              "The white arrow shows wind speed and direction. A length of 0.7 units means 10 m/s. In steady flow, turn on Friction and watch the arrow tilt toward lower pressure.",
             )}
             occlude={false}
           />
