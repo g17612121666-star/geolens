@@ -63,15 +63,20 @@ export function volcano(i: number, dx: number, z: number) {
   if (i === 3) {
     // Atoll: the volcano has sunk below the sea; the coral reef that fringed it kept growing up to
     // sea level, so a reef ring with low sandy islets encloses a shallow lagoon.
-    const mound = 0.3 * Math.exp(-((r / 0.36) ** 2)),
-      reef = 0.165 * Math.exp(-(((r - 0.21) / 0.045) ** 2));
+    const rim = 0.214 + 0.017 * Math.sin(3 * a) + 0.012 * Math.cos(5 * a + 0.3),
+      mound = 0.3 * Math.exp(-((r / 0.36) ** 2)),
+      reef =
+        (0.165 + 0.012 * Math.sin(8 * a) - 0.06 * Math.max(0, Math.cos(a - 0.5)) ** 40) *
+        Math.exp(-(((r - rim) / 0.048) ** 2));
     return mound + reef;
   }
   // Guyot: a drowned, flat-topped seamount, planed off by waves before it sank.
   if (i === 4) return Math.min(0.23, 0.46 * Math.exp(-((r / 0.34) ** 2)));
   // Extinct shields: streams cut radial valleys as the volcanoes erode and subside.
   const { peak, radius } = SHIELDS[i],
-    gullies = (0.05 + 0.04 * i) * Math.max(0, Math.sin(a * 9 + i * 1.7)) ** 3;
+    bend = 2.6 * (fbm(dx * 5 + i, z * 5) - 0.5),
+    trough = Math.max(0, Math.sin(a * 7 + bend + i * 1.7)),
+    gullies = (0.1 + 0.05 * i) * trough ** 3 + 0.07 * Math.max(0, Math.cos(a * 13 - bend)) ** 4;
   return peak * Math.exp(-((r / radius) ** 2)) * (1 - gullies * Math.min(1, r / 0.15));
 }
 
@@ -191,11 +196,11 @@ export function plateColour(s: Setting, x: number, y: number, z: number, col: TH
   } else {
     const [k] = hawaiianVolcano(x, z);
     if (y < SEA - 0.1) {
-      col.set("#3c4b55").lerp(tone.set("#5b6667"), n);
+      col.set("#193449").lerp(tone.set("#208989"), ss(y, SEA - 0.33, SEA - 0.1) * (0.6 + 0.4 * n));
     } else if (y < SEA - 0.006) {
       // Shallow water: bare dark lava off the young island, coral reef and sand off older ones.
       if (k === 0) col.set("#45474a").lerp(tone.set("#5f6264"), n);
-      else col.set("#7ec3b5").lerp(tone.set("#cfe0c6"), n * 0.6);
+      else col.set("#35c9b3").lerp(tone.set("#cfe0c6"), n * 0.6);
     } else if (y < SEA + 0.03) {
       // Black sand and lava rock on the young island's coast; white coral sand on older ones.
       if (k === 0) paintActiveShield(x - PLUME_X, y, z, n, col).lerp(tone.set("#332d2a"), 0.55);
@@ -203,7 +208,7 @@ export function plateColour(s: Setting, x: number, y: number, z: number, col: TH
     } else if (k === 0) {
       paintActiveShield(x - PLUME_X, y, z, n, col);
     } else {
-      col.set("#4f7a3c").lerp(tone.set("#6d8f45"), n);
+      col.set("#165332").lerp(tone.set("#75a449"), n);
       if (k === 2) col.lerp(tone.set("#7b6a52"), THREE.MathUtils.smoothstep(n, 0.55, 0.8));
     }
   }

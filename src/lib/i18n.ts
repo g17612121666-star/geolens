@@ -62,6 +62,9 @@ const Scope = createContext<Lang | null>(null);
  * English, so its interface matches its content.
  */
 export const LangScope = Scope.Provider;
+// Apply spacing after translation so dictionary keys and mathematical products stay intact.
+const TextSpacing = createContext(false);
+export const TextSpacingScope = TextSpacing.Provider;
 
 /** The reader's interface language here. */
 export function useLang(): Lang {
@@ -76,9 +79,13 @@ export function useLang(): Lang {
  */
 export function useTranslator(lang: Lang) {
   const ready = useSpanishReady();
+  const spaced = useContext(TextSpacing);
   return useCallback(
-    (text: string, vars?: Vars) => translate(ready ? lang : "en", text, vars),
-    [lang, ready],
+    (text: string, vars?: Vars) => {
+      const result = translate(ready ? lang : "en", text, vars);
+      return spaced ? result.replaceAll(" · ", "\u2003") : result;
+    },
+    [lang, ready, spaced],
   );
 }
 

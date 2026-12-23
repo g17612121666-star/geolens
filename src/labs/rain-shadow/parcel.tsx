@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine } from "@/labs/shared/guide-line";
 import { Line } from "@react-three/drei";
@@ -9,46 +9,27 @@ import { mountainParcel } from "@/lib/atmosphere-science";
 import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
 import { Tag } from "../shared/kit";
 import { PlantStand } from "../shared/natural-world";
-import { GeomorphicTerrain, GrassPatch } from "../shared/geomorphic-terrain";
+import { GrassPatch } from "../shared/geomorphic-terrain";
 import { landscapeRandom as random } from "../shared/landscape-noise";
 import { AirStreaks, OrographicCloud, ParcelBubble } from "./parts";
 import {
-  BASE,
   DEPTH,
   WIDTH,
   airTemperature,
   climate,
   ground,
   groundColor,
+  cloudEdge,
   ridge,
   temperatureColor,
   toScene,
 } from "./terrain";
 import { useT } from "@/lib/i18n";
 
-/**
- * The range in section: a granite pluton under the crest, with a lobate contact, intruded into
- * foliated schist that the magma baked darker next to it (a contact aureole).
- */
-const SECTION = {
-  soil: 0.035,
-  regolith: 0.07,
-  soilTone: "thin",
-  custom: `
-  vec2 q=vec2(p.x+p.z,p.y);
-  float lobes=.12*(sFbm(vec2(p.y*2.2,p.z*.8+4.))-.5)+.04*sin(p.y*7.+p.z*2.);
-  float d=abs(p.x-.08)-(.3+.26*max(0.,1.25-p.y)+lobes),core=1.-smoothstep(-.015,.015,d);
-  vec3 granite=mix(vec3(.66,.63,.6),vec3(.57,.55,.53),g)*mix(.93,1.05,sNoise(q*3.));
-  vec2 cq=q*85.,ci=floor(cq),cf=fract(cq)-.5;
-  float hc=sHash(ci+3.),crystal=1.-smoothstep(.17,.25,length(cf-(vec2(sHash(ci),sHash(ci+7.))-.5)*.45));
-  granite=mix(granite,vec3(.3,.3,.31),crystal*step(.72,hc)*.45);
-  granite=mix(granite,vec3(.86,.83,.78),crystal*step(hc,.22)*.3);
-  granite=mix(granite,vec3(.8,.64,.57),crystal*step(.22,hc)*step(hc,.32)*.35);
-  float fol=fract(p.y*6.5-abs(p.x)*.55+.3*sin(p.x*2.4)+.25*sNoise(q*3.));
-  vec3 schist=mix(vec3(.43,.44,.42),vec3(.55,.54,.5),smoothstep(.15,.55,fol)*smoothstep(1.,.75,fol));
-  schist*=mix(.9,1.06,g)*mix(.78,1.,smoothstep(0.,.14,d));
-  return mix(schist,granite,core);`,
-} as const;
+function halfWidth(z: number) {
+  const u = Math.max(0, (Math.abs(z) - 0.9) / (DEPTH / 2 - 0.9));
+  return WIDTH / 2 - 0.65 * (1 - Math.sqrt(Math.max(0, 1 - u * u)));
+}
 
 export default function RainShadow() {
   const tr = useT();
@@ -58,12 +39,26 @@ export default function RainShadow() {
     humidity = (params.wind ?? 70) / 100,
     f = trueScale ? 1 : 2.5;
   const zones = useMemo(() => climate(crest, humidity), [crest, humidity]);
-  const height = useMemo(() => (x: number, z: number) => ground(x, z, crest, f), [crest, f]);
-  const color = useMemo(() => {
+  const terrain = useMemo(() => {
+    const surface = new THREE.PlaneGeometry(WIDTH, DEPTH, 224, 128);
+    surface.rotateX(-Math.PI / 2);
+    const pos = surface.attributes.position;
+    const colors = new THREE.BufferAttribute(new Float32Array(pos.count * 3), 3);
     const c = new THREE.Color();
-    return (x: number, y: number, z: number) =>
-      "#" + groundColor(x, y, z, zones, f, c).getHexString();
-  }, [zones, f]);
+    for (let i = 0; i < pos.count; i++) {
+      const z = pos.getZ(i);
+      // Round the footprint without changing the measured central profile.
+      const x = (pos.getX(i) * halfWidth(z)) / (WIDTH / 2);
+      const y = ground(x, z, crest, f);
+      pos.setXYZ(i, x, y, z);
+      groundColor(x, y, z, zones, f, c);
+      colors.setXYZ(i, c.r, c.g, c.b);
+    }
+    surface.setAttribute("color", colors);
+    surface.computeVertexNormals();
+    return surface;
+  }, [zones, crest, f]);
+  useEffect(() => () => terrain.dispose(), [terrain]);
   // Forest on the windward slopes up to the tree line; scattered junipers, sage and dry grass
   // on the lee, thinning as the rain shadow strengthens. Plants are not to scale.
   const plants = useMemo(() => {
@@ -71,11 +66,11 @@ export default function RainShadow() {
       conifers: [number, number, number][] = [],
       junipers: [number, number, number][] = [],
       shrubs: [number, number, number][] = [];
-    for (let i = 0; i < 420; i++) {
+    for (let i = 0; i < 760; i++) {
       const x = -2.9 + 5.8 * random(i + 475),
-        z = -1.18 + 2.36 * random(i + 491),
+        z = -1.58 + 3.16 * random(i + 491),
         y = ground(x, z, crest, f);
-      if (Math.abs(z) < 0.22 || y > treeTop) continue;
+      if (Math.abs(z) < 0.22 || y > treeTop || Math.abs(x) > halfWidth(z) - 0.08) continue;
       const lee = THREE.MathUtils.smoothstep(x, -0.25, 0.95) * zones.dryness,
         r = random(i + 523);
       if (x < 0.2 && r < 0.5 - 0.35 * lee) conifers.push([x, y - 0.004, z]);
@@ -107,7 +102,7 @@ export default function RainShadow() {
       height: (Math.round(zones.lcl / 10) * 10).toLocaleString("en-US"),
     });
   const cloudBase = toScene(zones.lcl, f),
-    cloudStart = zones.cloud ? -Math.sqrt(-1.05 * Math.log(Math.min(0.999, zones.lcl / crest))) : 0;
+    cloudStart = cloudEdge(crest, zones.lcl);
   return (
     <>
       <ScienceStudio
@@ -120,17 +115,9 @@ export default function RainShadow() {
         )}
         camera={[0.7, 2.2, 8]}
       >
-        <GeomorphicTerrain
-          height={height}
-          color={color}
-          width={WIDTH}
-          depth={DEPTH}
-          base={BASE}
-          resolution={160}
-          section={SECTION}
-          cliff={0.5}
-          mottle={0.1}
-        />
+        <mesh geometry={terrain} receiveShadow>
+          <meshStandardMaterial vertexColors roughness={0.96} side={THREE.DoubleSide} />
+        </mesh>
         <PlantStand positions={plants.conifers} scale={0.075} kind="conifer" seed={5} />
         <PlantStand positions={plants.junipers} scale={0.045} kind="conifer" seed={9} />
         <GrassPatch positions={plants.shrubs} height={0.07} color="#9d9a6b" />
@@ -173,7 +160,7 @@ export default function RainShadow() {
             <Tag
               pos={[compact ? -1.75 : -2.45, cloudBase + 0.13, 0.05]}
               text={compact ? "3" : cloudLabel}
-              title={compact ? `3 · ${cloudLabel}` : undefined}
+              title={compact ? `3\u2003${cloudLabel}` : undefined}
               tone="ice"
               note={tr(
                 "Rising air cools until it reaches its dew point. Condensation then starts: the lifting condensation level. The model puts it about 125 m higher for every 1 °C between the starting temperature and dew point.",
@@ -209,7 +196,7 @@ export default function RainShadow() {
         {compact && (
           <div className="mb-2 text-chalk">
             {tr("1 · Wind, windward side rising · 2 · Leeward, descending")}
-            {zones.cloud ? ` · 3 · ${cloudLabel}` : ""}
+            {zones.cloud ? `\u20033\u2003${cloudLabel}` : ""}
           </div>
         )}
         {tr(

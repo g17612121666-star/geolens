@@ -58,7 +58,20 @@ vec3 sectionColour(vec3 p,vec3 w){
     c=mix(vec3(.40,.43,.37),vec3(.30,.33,.29),flow*.7+g*.3);
   }
   float b=min(abs(below-uCrust*.46),abs(below-uCrust));
-  return c*mix(.6,1.,smoothstep(0.,.015,b));
+  // Shallow tilted beds give way to tightly folded gneiss at depth.
+  // Fade towards the actual boundaries so their measured depths remain legible.
+  vec2 face=vec2(w.x+w.z,below);
+  float fabric=sFbm(face*vec2(2.7,3.6));
+  float fold=below+.09*sin(face.x*3.6+below*2.)+.12*(fabric-.5);
+  float lamina=smoothstep(.66,.96,cos(43.*fold+2.7*fabric));
+  float seam=smoothstep(.84,.99,sin(18.*fold+.4*sin(8.*face.x)));
+  if(below>.06&&below<uCrust){
+    float amount=smoothstep(.015,.14,b);
+    c=mix(c,vec3(.32,.23,.20),.24*lamina*amount);
+    c+=vec3(.13,.115,.09)*seam*amount;
+    c*=.82+.25*fabric;
+  }
+  return c*mix(.54,1.,smoothstep(0.,.021,b));
 }
 vec3 sectionGlow(vec3 p,vec3 w){return vec3(0.);}`;
 
@@ -70,7 +83,7 @@ vec3 sectionColour(vec3 p,vec3 w){
   float bed=uTopBare-thick*uDepress, h=w.y-bed;
   if(thick<=0.||h<.02)return vec3(-1.);
   float layer=step(.5,fract(h*55.+.3*sin(w.x*4.)));
-  vec3 deep=vec3(.55,.74,.84),fresh=vec3(.93,.96,.98);
+  vec3 deep=vec3(.19,.52,.68),fresh=vec3(.93,.96,.98);
   return mix(deep,fresh,smoothstep(0.,thick*uLift,h))*mix(.93,1.,layer);
 }
 vec3 sectionGlow(vec3 p,vec3 w){return vec3(0.);}`;
@@ -113,19 +126,19 @@ vec3 isBump(vec3 pos,vec3 nrm,vec2 dh,float face){
   // dust (a "dark zone").
   vec3 gn=normalize(cross(dFdx(isP),dFdy(isP)));
   float bareIce=max(smoothstep(.5,.68,e+.12*(n-.5)),smoothstep(.3,.55,1.-abs(gn.y)));
-  c=mix(c,mix(vec3(.17,.31,.42),vec3(.36,.49,.58),n),bareIce);
+  c=mix(c,mix(vec3(.09,.3,.43),vec3(.38,.66,.74),n),bareIce);
   float dust=smoothstep(.6,.7,e)*(1.-smoothstep(.84,.94,e))*smoothstep(.35,.75,isNoise(q*2.2+7.));
   c=mix(c,vec3(.23,.24,.25),dust*.65);
   // Meltwater runs straight downslope and pools in lakes.
   float ang=atan(qe.y,qe.x)*16./6.2832+.7*isNoise(q*2.5);
   float stream=(1.-smoothstep(0.,.09,abs(fract(ang)-.5)))*smoothstep(.55,.66,e)*(1.-smoothstep(.9,.97,e));
   float lake=smoothstep(.64,.72,isNoise(q*4.+3.))*smoothstep(.52,.6,e)*(1.-smoothstep(.8,.86,e));
-  c=mix(c,vec3(.07,.3,.5),max(stream*.75,lake*.92));
+  c=mix(c,vec3(.015,.34,.53),max(stream*.75,lake*.92));
   // Crevasses open across the flow where the ice steepens near the margin.
   float crev=(1.-smoothstep(0.,.18,abs(fract(e*26.+.5*isNoise(q*5.))-.5)*2.))*smoothstep(.78,.86,e)*step(.5,isNoise(q*6.+1.));
   c=mix(c,vec3(.12,.27,.36),crev*.8);
   // Rock debris and dirt along the margin.
-  c=mix(c,vec3(.44,.41,.37),smoothstep(.9,.99,e)*(.6+.4*n));
+  c=mix(c,vec3(.27,.29,.27),smoothstep(.9,.99,e)*(.6+.4*n));
   diffuseColor.rgb*=c;
   float iceHeight=(1.-bareIce)*.18*sas+.5*isNoise(q*7.)+.25*isNoise(q*19.)-crev*.9-lake*.4;`,
         )
@@ -147,7 +160,7 @@ vec3 isBump(vec3 pos,vec3 nrm,vec2 dh,float face){
       color="#ffffff"
       envMapIntensity={0.22}
       onBeforeCompile={compile}
-      customProgramCacheKey={() => "isostasy-ice-sheet-v9"}
+      customProgramCacheKey={() => "isostasy-ice-sheet-v10"}
       {...props}
     />
   );
@@ -200,12 +213,21 @@ export default function Isostasy() {
       (x, z) => {
         const h = iceAt(x, z, ice);
         // Gentle surface undulations where ice flows over bedrock bumps.
-        const swell = 0.016 * (fbm(x * 1.9 + 5, z * 1.9) - 0.5) * Math.min(1, h / 300);
+        const e = marginDistance(x, z);
+        // Incise short transverse fractures only on the flanks. Keep
+        // the model centre and the readout section at the front unchanged.
+        const flank =
+          THREE.MathUtils.smoothstep(e, 0.57, 0.86) *
+          THREE.MathUtils.smoothstep(D / 2 - Math.abs(z), 0, 0.12);
+        const fracture = Math.pow(Math.max(0, Math.sin(e * 94 + fbm(x * 5, z * 5) * 5)), 4);
+        const swell =
+          Math.min(h * exaggeration * SCALE * 0.16, 0.055) *
+          (0.24 * (fbm(x * 1.9 + 5, z * 1.9) - 0.5) - flank * fracture);
         return h > 0 ? ground(x, z) + h * exaggeration * SCALE + swell : ground(x, z) - 0.002;
       },
       W,
       D,
-      180,
+      224,
       base + 0.01,
     );
     return g;
@@ -243,6 +265,24 @@ export default function Isostasy() {
         : [],
     [ice],
   );
+  // Shallow proglacial ponds with asymmetric moraine-bound shorelines.
+  const ponds = useMemo(
+    () =>
+      lakes.map(([x, z]) => {
+        const shore = new THREE.Shape();
+        for (let j = 0; j < 64; j++) {
+          const a = (j * Math.PI) / 32,
+            r = 0.17 + 0.045 * Math.sin(3 * a + x) + 0.023 * Math.cos(5 * a + z);
+          const u = r * 0.68 * Math.cos(a),
+            v = r * 1.66 * Math.sin(a);
+          if (j === 0) shore.moveTo(u, v);
+          else shore.lineTo(u, v);
+        }
+        shore.closePath();
+        return shore;
+      }),
+    [lakes],
+  );
   const mohoLine = useMemo(
     () =>
       Array.from({ length: 121 }, (_, i): [number, number, number] => {
@@ -271,7 +311,7 @@ export default function Isostasy() {
             attach="material-1"
             glsl={ROCK_GLSL}
             uniforms={rockUniforms}
-            cacheKey="isostasy-rock-v4"
+            cacheKey="isostasy-rock-v5"
           />
         </mesh>
         {iceBody && (
@@ -281,14 +321,14 @@ export default function Isostasy() {
               attach="material-1"
               glsl={ICE_GLSL}
               uniforms={iceUniforms}
-              cacheKey="isostasy-ice-v3"
+              cacheKey="isostasy-ice-v4"
               roughness={0.3}
             />
           </mesh>
         )}
         {lakes.map(([x, z], i) => (
           <mesh key={i} position={[x, ground(x, z) + 0.01, z]} rotation={[-Math.PI / 2, 0, 0]}>
-            <circleGeometry args={[0.22, 32]} />
+            <shapeGeometry args={[ponds[i]]} />
             <FlowWaterMaterial color="#2f6f86" opacity={0.9} flow={[0.2, 0.1]} speed={0.3} />
           </mesh>
         ))}

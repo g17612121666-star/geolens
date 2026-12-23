@@ -37,9 +37,43 @@ const ss = (x: number, a: number, b: number) => THREE.MathUtils.smoothstep(x, a,
 /** Regional landscape under the f-plane: a coast to the south-west, hills to the north-east.
  * Relief is hugely exaggerated beside the 150 km grid and plays no part in the wind model. */
 function landHeight(x: number, z: number) {
-  const coast = ss(x - z * 0.6, -2.6, -1.9),
-    hills = 0.09 * ss(x + -z * 0.5, 0.6, 3.2) * fbm(x * 1.4 + 2, z * 1.4);
-  return -0.05 * (1 - coast) + coast * (0.02 + 0.012 * (fbm(x * 3, z * 3) - 0.5) + hills);
+  // Keep relief below the force plate. Narrow tidal inlets follow the
+  // shoreline, while the headlands retain a continuous strip of beach.
+  const shore = x - 0.6 * z + 0.23 * Math.sin(3.5 * z) + 0.3 * (fbm(x * 3, z * 3) - 0.5);
+  const coast = ss(shore, -2.55, -1.99);
+  const spur = fbm(x * 1.4 + 2, z * 1.4);
+  const ridge = 1 - Math.abs(2 * fbm(x * 2 + 3, z * 3 + spur) - 1);
+  const hills = 0.32 * ss(x - z * 0.5, 0.65, 3.6) * spur * (0.5 + 0.5 * ridge);
+  return -0.082 * (1 - coast) + coast * (0.026 + 0.015 * (fbm(x * 3, z * 3) - 0.5) + hills);
+}
+// The field boundaries are viewed from high above. One instanced canopy
+// per shrub avoids duplicating thousands of individual leaf triangles.
+function Hedgerow({ points }: { points: [number, number, number][] }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const bush = new THREE.Object3D();
+    const tint = new THREE.Color();
+    points.forEach(([x, y, z], i) => {
+      const size = 0.65 + 0.35 * Math.sin(i * 3.4) ** 2;
+      bush.position.set(x, y, z);
+      bush.rotation.y = Math.atan(0.22 * Math.cos(1.1 * x));
+      bush.scale.set(0.047, 0.041 * size, 0.023 * size);
+      bush.updateMatrix();
+      mesh.setMatrixAt(i, bush.matrix);
+      mesh.setColorAt(i, tint.set("#335331").multiplyScalar(size));
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    mesh.computeBoundingSphere();
+  }, [points]);
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, points.length]} castShadow receiveShadow>
+      <icosahedronGeometry args={[1, 1]} />
+      <meshStandardMaterial roughness={0.96} />
+    </instancedMesh>
+  );
 }
 function Landscape() {
   const geometry = useMemo(() => {
@@ -52,11 +86,15 @@ function Landscape() {
       const x = p.getX(i),
         y = p.getY(i),
         z = p.getZ(i);
-      if (y < 0) col.set("#6d7a74").lerp(tone.set("#cdb88c"), ss(y, -0.05, -0.005));
+      if (y < 0.013)
+        col
+          .set("#23566a")
+          .lerp(tone.set("#4bb9b2"), ss(y, -0.075, -0.023))
+          .lerp(tone.set("#e8ce99"), ss(y, -0.025, 0.003));
       // A calm backdrop: fields muted toward meadow, so the forces and wind stand out.
-      else col.copy(farmland(x * 1.4, z * 1.4, 0.36)).lerp(tone.set("#879a62"), 0.55);
-      if (fbm(x * 1.6 + 7, z * 1.6) > 0.66) col.lerp(tone.set("#5b7646"), 0.6);
-      if (y > 0.07) col.lerp(tone.set("#7d7461"), ss(y, 0.07, 0.11));
+      else col.copy(farmland(x, z, 0.45)).lerp(tone.set("#8a9752"), 0.1);
+      if (fbm(x * 1.6 + 7, z * 1.6) > 0.66) col.lerp(tone.set("#254d36"), 0.83);
+      if (y > 0.07) col.lerp(tone.set("#847c68"), ss(y, 0.12, 0.23));
       c.set([col.r, col.g, col.b], i * 3);
     }
     g.setAttribute("color", new THREE.BufferAttribute(c, 3));
@@ -69,7 +107,19 @@ function Landscape() {
       const x = -2.9 + 5.8 * ((i * 0.618034) % 1),
         z = -2.7 + 5.4 * ((i * 0.7548777) % 1),
         y = landHeight(x, z);
-      if (y > 0.01 && fbm(x * 1.6 + 7, z * 1.6) > 0.68) out.push([x, y - 0.003, z]);
+      if (y > 0.01 && fbm(x * 1.6 + 7, z * 1.6) > 0.65) out.push([x, y - 0.003, z]);
+    }
+    return out;
+  }, []);
+  const hedges = useMemo(() => {
+    const out: [number, number, number][] = [];
+    for (let row = -7; row <= 7; row += 2) {
+      for (let i = 0; i < 91; i++) {
+        const x = -2.88 + i * 0.064;
+        const z = row * 0.36 - 0.2 * Math.sin(x * 1.1);
+        const y = landHeight(x, z);
+        if (y > 0.02 && y < 0.075 && fbm(x * 1.9, z + 3) > 0.57) out.push([x, y + 0.008, z]);
+      }
     }
     return out;
   }, []);
@@ -89,9 +139,10 @@ function Landscape() {
       </mesh>
       <mesh position={[0, -0.004, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[5.998, 5.598]} />
-        <FlowWaterMaterial color="#1f5f7a" opacity={0.88} speed={0.2} />
+        <FlowWaterMaterial color="#136781" opacity={0.65} speed={0.2} />
       </mesh>
-      <PlantStand kind="broadleaf" positions={trees} scale={0.06} seed={11} />
+      <PlantStand kind="broadleaf" positions={trees} scale={0.084} seed={11} />
+      <Hedgerow points={hedges} />
       <Buildings items={towns} ground={landHeight} />
     </group>
   );
@@ -349,10 +400,13 @@ export default function Wind() {
         {w.steady
           ? tr("Steady force balance.")
           : tr("{hours} h after release from rest.", { hours: (t * 24).toFixed(1) })}{" "}
-        <span className="text-sandstone">{tr("Gold: pressure gradient")}</span> ·{" "}
-        <span className="text-glacier">{tr("Blue: Coriolis")}</span> ·{" "}
-        <span className="text-magma">{tr("Coral: friction")}</span> · {tr("White: wind velocity.")}{" "}
-        <br />
+        <span className="text-sandstone">{tr("Gold: pressure gradient")}</span>
+        {"\u2003"}
+        <span className="text-glacier">{tr("Blue: Coriolis")}</span>
+        {"\u2003"}
+        <span className="text-magma">{tr("Coral: friction")}</span>
+        {"\u2003"}
+        {tr("White: wind velocity.")} <br />
         {w.steady ? "" : tr("The pale curve traces the wind since release.") + " "}
         {tr("Eastward {u}, northward {v} m/s.", { u: w.u.toFixed(2), v: w.v.toFixed(2) })}{" "}
         {w.steady ? tr("The pale streaks drift with the wind.") + " " : ""}

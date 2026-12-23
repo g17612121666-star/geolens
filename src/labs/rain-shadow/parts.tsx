@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useLabControls } from "@/lib/store/lab-controls";
 import { usePreferences } from "@/lib/preferences";
 import { CloudVolume, RainStreaks } from "../atmosphere-layers/weather-volumes";
-import { airTemperature, ridge, temperatureColor, toScene } from "./terrain";
+import { cloudEdge, airTemperature, ridge, temperatureColor, toScene } from "./terrain";
 import { liveUniforms } from "@/lib/shader-uniforms";
 
 const STREAK_VERTEX = /* glsl */ `
@@ -132,17 +132,9 @@ export function AirStreaks({
  * from cloud base to above the crest, ending just past the crest where the air starts to sink
  * and warm. Rain falls from it onto the windward slope.
  */
-export function OrographicCloud({
-  crest,
-  lcl,
-  f,
-}: {
-  crest: number;
-  lcl: number;
-  f: number;
-}) {
+export function OrographicCloud({ crest, lcl, f }: { crest: number; lcl: number; f: number }) {
   // Where the ground along the parcel's path rises to cloud base.
-  const start = -Math.sqrt(-1.05 * Math.log(Math.min(0.999, lcl / crest))),
+  const start = cloudEdge(crest, lcl),
     end = 0.2,
     n = THREE.MathUtils.clamp(Math.round((end - start) / 0.24) + 1, 2, 7),
     base = toScene(lcl, f),
