@@ -15,7 +15,7 @@
   font-size: 16px;
 }
 .gl-live h3 {
-  font-family: var(--font-display, "Geist", system-ui, sans-serif);
+  font-family: var(--font-display, "Fraunces", serif);
   font-weight: 600;
   line-height: 1.25;
   margin: 0 0 12px;
