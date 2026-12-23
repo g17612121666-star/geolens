@@ -7,7 +7,7 @@ import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { ScienceStudio, ScienceReadout } from "./science-kit";
 import { Tag } from "./kit";
-import { localSky } from "@/lib/sky-lab";
+import { localSky, shadowMetres } from "@/lib/sky-lab";
 import { daylight } from "@/lib/solar";
 import { TerrainMaterial, PlantStand } from "./natural-world";
 import { skyPosition } from "../solar-altitude/sky";
@@ -27,10 +27,9 @@ export function SolarAltitudeScene() {
   );
   const noon = points[72],
     length = daylight(lat, declination);
-  const shadowLength =
-      selected[1] > 0.005
-        ? Math.min(1.72, (0.22 * Math.hypot(selected[0], selected[2])) / selected[1])
-        : 0,
+  const height = params.rodHeight ?? 1,
+    pin = height * 0.22,
+    shadowLength = Math.min(1.72, 0.22 * (shadowMetres(altitude, height) ?? 0)),
     azimuth = Math.atan2(selected[2], selected[0]),
     noonAltitude = 90 - Math.abs(lat - (declination * 180) / Math.PI),
     minutes = Math.round(hour * 60) % 1440,
@@ -52,7 +51,7 @@ export function SolarAltitudeScene() {
       >
         <SunLight position={selected} />
         <SolarGround />
-        <Sundial />
+        <Sundial pin={pin} />
         <SkyDome sun={selected} />
         <Line points={points.filter((p) => p[1] > -0.02)} color="#f2c777" lineWidth={2.4} />
         {/* Keep the two night arcs separate so no chord cuts across the horizon. */}
@@ -73,7 +72,7 @@ export function SolarAltitudeScene() {
         {altitude > 0 && (
           <>
             <Line
-              points={[selected, [0, 0.232, 0]]}
+              points={[selected, [0, 0.012 + pin, 0]]}
               color="#ffc86a"
               dashed
               dashSize={0.045}
@@ -299,7 +298,7 @@ function SolarGround() {
 
 /** A stone pedestal with a plain dial plate and a vertical pin gnomon. A flat dial with a
  * vertical pin needs unevenly spaced hour lines, so none are drawn. */
-function Sundial() {
+function Sundial({ pin }: { pin: number }) {
   return (
     <group>
       <mesh position={[0, 0.006, 0]} receiveShadow>
@@ -333,12 +332,12 @@ function Sundial() {
         </bufferGeometry>
         <lineBasicMaterial color="#ffe0a6" />
       </lineSegments>
-      <mesh position={[0, 0.232, 0]}>
+      <mesh position={[0, 0.012 + pin, 0]}>
         <sphereGeometry args={[0.019, 20, 12]} />
         <meshBasicMaterial color="#ffdf90" />
       </mesh>
-      <mesh position={[0, 0.12, 0]} castShadow>
-        <cylinderGeometry args={[0.012, 0.018, 0.22, 24]} />
+      <mesh position={[0, 0.012 + pin / 2, 0]} castShadow>
+        <cylinderGeometry args={[0.012, 0.018, pin, 24]} />
         <meshStandardMaterial color="#b08d4a" metalness={0.6} roughness={0.35} />
       </mesh>
     </group>

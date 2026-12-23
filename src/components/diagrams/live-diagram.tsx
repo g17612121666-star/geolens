@@ -1,3 +1,4 @@
+import { SkyObservations } from "./sky-observations";
 import { skyPanels, skyPairs } from "./sky-guides";
 import { Palette, Coast, Loop, Range, Glacier, OceanPlate, WindMap } from "./landscapes";
 import { useRef, useState, useMemo, type ReactNode } from "react";
@@ -665,6 +666,7 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
         </div>
       )}
       <p>{live.reason}</p>
+      {skyPairs[slug] && <SkyObservations {...{ slug, params, t, L, apply, pin }} />}
       <a href={source[1]} target="_blank" rel="noopener noreferrer">
         {L("Diagram reference", "Referencia", "示意图参考")} <span>{source[0]} ↗</span>
       </a>
