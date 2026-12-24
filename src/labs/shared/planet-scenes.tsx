@@ -7,7 +7,7 @@ import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { ScienceStudio, ScienceReadout } from "./science-kit";
 import { Tag } from "./kit";
-import { localSky, shadowMetres } from "@/lib/sky-lab";
+import { localSky, shadowMetres, dayArc, solsticeAngles } from "@/lib/sky-lab";
 import { daylight } from "@/lib/solar";
 import { TerrainMaterial, PlantStand } from "./natural-world";
 import { skyPosition } from "../solar-altitude/sky";
@@ -22,6 +22,7 @@ export function SolarAltitudeScene() {
   const lat = params.latitude ?? 40.7,
     hour = params.hour ?? 12,
     { date, declination, selected, altitude } = localSky(t, lat, hour);
+  const lit = dayArc(lat, declination);
   const points = Array.from({ length: 145 }, (_, i) =>
     skyPosition(lat, declination, (i / 144) * 24),
   );
@@ -53,7 +54,22 @@ export function SolarAltitudeScene() {
         <SolarGround />
         <Sundial pin={pin} />
         <SkyDome sun={selected} />
-        <Line points={points.filter((p) => p[1] > -0.02)} color="#f2c777" lineWidth={2.4} />
+        {params.seasonPaths === 1 &&
+          solsticeAngles.map((d, i) => {
+            const path = dayArc(lat, d);
+            return path.length > 1 ? (
+              <Line
+                key={i}
+                points={path}
+                color={i ? "#8fb9ff" : "#62e3bd"}
+                lineWidth={1.8}
+                dashed
+                dashSize={0.08}
+                gapSize={0.035}
+              />
+            ) : null;
+          })}
+        {lit.length > 1 && <Line points={lit} color="#f2c777" lineWidth={2.4} />}
         {/* Keep the two night arcs separate so no chord cuts across the horizon. */}
         {[points.slice(0, 73), points.slice(72)].map((half, i) => {
           const arc = half.filter((p) => p[1] <= 0);
@@ -122,13 +138,15 @@ export function SolarAltitudeScene() {
             lineWidth={5}
           />
         )}
-        <Line
-          points={[[0, 0, 0], selected]}
-          color="#f7dfa5"
-          dashed
-          dashSize={0.08}
-          gapSize={0.04}
-        />
+        {altitude >= 0 && (
+          <Line
+            points={[[0, 0, 0], selected]}
+            color="#f7dfa5"
+            dashed
+            dashSize={0.08}
+            gapSize={0.04}
+          />
+        )}
         <Tag pos={[0, 0, 2.1]} text={tr("North")} occlude={false} priority={1} />
         <Tag pos={[0, 0, -2.1]} text={tr("South")} occlude={false} priority={1} />
         <Tag pos={[-2.1, 0, 0]} text={tr("East")} occlude={false} priority={1} />

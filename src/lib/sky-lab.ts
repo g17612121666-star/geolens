@@ -1,4 +1,4 @@
-import { solarEphemeris } from "./solar.ts";
+import { daylight, solarEphemeris } from "./solar.ts";
 import { skyPosition } from "../labs/solar-altitude/sky.ts";
 export const degree = Math.PI / 180;
 export function newYorkHour(t: number) {
@@ -11,7 +11,7 @@ export function localSky(t: number, lat: number, hour: number) {
   const date = new Date(Date.UTC(2026, 0, 1) + t * 365 * 86400000);
   const declination = solarEphemeris(date).declination;
   const selected = skyPosition(lat, declination, hour);
-  const altitude = Math.asin(selected[1] / 1.8) / degree;
+  const altitude = Math.asin(Math.min(1, Math.max(-1, selected[1] / 1.8))) / degree;
   return { date, declination, selected, altitude };
 }
 export const clock = (h: number) => {
@@ -41,4 +41,24 @@ export function plotFrame(
   if (slug === "sun-earth")
     return { t, params: { ...params, latitude: Math.round(360 * x) / 2 - 90 } };
   return { t: x, params };
+}
+
+// Sample each daylight interval separately. At high latitudes the Sun may
+// stay on one side of the horizon for the entire local day.
+export function dayArc(lat: number, d: number) {
+  const { hours } = daylight(lat, d);
+  if (hours === 0) return [];
+  return Array.from({ length: 145 }, (_, i) => skyPosition(lat, d, 12 + hours * (i / 144 - 0.5)));
+}
+export const seasonDates = ["2026-03-20", "2026-06-21", "2026-09-23", "2026-12-21"];
+export function yearFraction(date: string) {
+  const start = Date.UTC(2026, 0, 1);
+  return Math.max(0, Math.min(1, (Date.parse(date) - start) / (365 * 86400000)));
+}
+export const solsticeAngles = [seasonDates[1], seasonDates[3]].map(
+  (date) => solarEphemeris(new Date(date)).declination,
+);
+export function bearing([west, up, north]: number[]) {
+  if (Math.hypot(west, north) < 1e-8 || up < -1e-8) return null;
+  return (Math.atan2(-west, north) / degree + 360) % 360;
 }
