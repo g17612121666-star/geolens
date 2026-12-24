@@ -27,7 +27,7 @@ type Props = Frame & {
   slug: string;
   L: Tr;
   apply: (frame: Frame) => void;
-  pin: (frame: Frame) => void;
+  compare: (frame: Frame) => void;
 };
 type Plot = {
   title: string;
@@ -134,11 +134,30 @@ function positionLabel(slug: string, { params: p, t }: Frame, L: Tr) {
     case "rotation":
       return L("New York", "Nueva York", "纽约") + " " + clock(newYorkHour(t));
     case "solar-altitude":
-      return clock(p.hour ?? 12) + "   " + (p.rodHeight ?? 1) + " m";
+      return (
+        localSky(t, p.latitude ?? 40.7, p.hour ?? 12)
+          .date.toISOString()
+          .slice(5, 10) +
+        "　" +
+        (p.latitude ?? 40.7) +
+        "°　" +
+        clock(p.hour ?? 12) +
+        "   " +
+        (p.rodHeight ?? 1) +
+        " m"
+      );
     case "seasons":
       return L("Year", "Año", "年进度") + " " + (100 * t).toFixed(1) + "%";
     case "moon-phases":
-      return L("Day", "Día", "天") + " " + (29.53059 * t).toFixed(1);
+      return (
+        L("Day", "Día", "天") +
+        " " +
+        (29.53059 * t).toFixed(1) +
+        "　" +
+        (p.southUp === 1
+          ? L("South up", "Sur arriba", "南朝上")
+          : L("North up", "Norte arriba", "北朝上"))
+      );
     default:
       return (p.latitude ?? 40.7) + "°";
   }
@@ -216,7 +235,7 @@ function Chart({ slug, params: p, t, L, apply }: Props) {
                 <svg viewBox="-13 -13 26 26" aria-hidden="true">
                   <circle r="11" fill="#283c50" stroke="#93adc2" />
                   <path
-                    transform={i > 4 ? "scale(-1 1)" : undefined}
+                    transform={i > 4 !== (p.southUp === 1) ? "scale(-1 1)" : undefined}
                     fill="#ffe2ad"
                     d={`M0 -11A11 11 0 0 1 0 11A${Math.abs(1 - 2 * f) * 11} 11 0 0 ${f > 0.5 ? 1 : 0} 0 -11`}
                   />
@@ -354,7 +373,7 @@ function Chart({ slug, params: p, t, L, apply }: Props) {
 // Mobile guide tabs remount. Keep a small notebook for this page session only.
 const notebooks = new Map<string, Frame[]>();
 export function SkyObservations(props: Props) {
-  const { slug, params, t, L, apply, pin } = props;
+  const { slug, params, t, L, apply, compare } = props;
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState(() => notebooks.get(slug) ?? []);
   function update(next: Frame[]) {
@@ -363,6 +382,21 @@ export function SkyObservations(props: Props) {
   }
   const title = useMemo(() => profile(slug, {}, 0, L).title, [slug, L]);
   const full = rows.length >= 6;
+  const [order, setOrder] = useState(0);
+  const records = useMemo(() => {
+    const list = rows.map((frame, i) => {
+      const plot = profile(slug, frame.params, frame.t, L);
+      return { frame, i, plot, values: plot.sample(plotPosition(slug, frame.t, frame.params)) };
+    });
+    if (order)
+      list.sort((a, b) => {
+        const x = a.values[0],
+          y = b.values[0];
+        if (x === null || y === null) return Number(x === null) - Number(y === null);
+        return order * (x - y);
+      });
+    return list;
+  }, [rows, slug, L, order]);
   return (
     <details className="sky-notes" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>{title}</summary>
@@ -384,15 +418,29 @@ export function SkyObservations(props: Props) {
           {rows.length > 0 && (
             <p>
               {L(
-                "Choose a reading to return to it. Pin one to compare it with the model.",
-                "Elige una lectura para volver a ella. Fíjala para compararla con el modelo.",
-                "点选读数恢复当时的模型。固定读数后可与当前模型对照。",
+                "Choose a reading to return to it. Compare it with the current model.",
+                "Elige una lectura para volver a ella. Compárala con el modelo actual.",
+                "点选读数恢复当时的模型。也可以直接跟当前模型对照。",
               )}
             </p>
           )}
-          {rows.map((frame, i) => {
-            const plot = profile(slug, frame.params, frame.t, L);
-            const values = plot.sample(plotPosition(slug, frame.t, frame.params));
+          {rows.length > 1 && (
+            <label className="sky-order">
+              {L("Order by", "Ordenar por", "排序")}
+              <select value={order} onChange={(e) => setOrder(Number(e.target.value))}>
+                <option value={0}>{L("When saved", "Orden de registro", "记录顺序")}</option>
+                {[1, -1].map((n) => (
+                  <option key={n} value={n}>
+                    {records[0].plot.names[0]}{" "}
+                    {n === 1
+                      ? L("low to high", "ascendente", "从低到高")
+                      : L("high to low", "descendente", "从高到低")}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {records.map(({ frame, i, plot, values }) => {
             return (
               <div className="sky-row" key={i}>
                 <button type="button" onClick={() => apply(frame)}>
@@ -403,8 +451,8 @@ export function SkyObservations(props: Props) {
                       .join("　")}
                   </small>
                 </button>
-                <button type="button" onClick={() => pin(frame)}>
-                  {L("Pin", "Fijar", "固定")}
+                <button type="button" onClick={() => compare(frame)}>
+                  {L("Compare", "Comparar", "对照")}
                 </button>
                 <button
                   type="button"

@@ -304,7 +304,8 @@ export const ES: Record<string, string> = {
   Sunlight: "Luz del Sol",
   "Not to scale: the real Sun is about 109 times Earth's diameter and about 390 times farther away than the Moon. Its light reaches Earth and Moon as parallel rays from this side.":
     "No está a escala: el Sol real mide unas 109 veces el diámetro de la Tierra y está unas 390 veces más lejos que la Luna. Su luz llega a la Tierra y a la Luna como rayos paralelos desde este lado.",
-  "As seen from Earth (Northern Hemisphere):": "Vista desde la Tierra (hemisferio norte):",
+  "North up": "Norte arriba",
+  "South up": "Sur arriba",
   "Day {day} of the model month. From Earth, {lit}% of the disk looks bright ({phase}).":
     "Día {day} del mes lunar. Desde la Tierra vemos un {lit}% del disco iluminado ({phase}).",
   "Earth's shadow now falls on the Moon: {eclipse}.":

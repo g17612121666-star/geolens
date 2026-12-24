@@ -1,5 +1,5 @@
 import type { Tr } from "./live-diagram";
-import { clock, degree } from "../../lib/sky-lab";
+import { clock, degree, solsticeAngles } from "../../lib/sky-lab";
 import { skyPosition } from "../../labs/solar-altitude/sky";
 import { useId } from "react";
 const gold = "#ffd287",
@@ -168,7 +168,7 @@ function Disc({ f, first }: { f: number; first: boolean }) {
     </g>
   );
 }
-export function Month({ t, f, L }: { t: number; f: number; L: Tr }) {
+export function Month({ t, f, L, south }: { south: boolean; t: number; f: number; L: Tr }) {
   const x = 88 + 61 * Math.cos(t * 2 * Math.PI),
     y = 101 - 61 * Math.sin(t * 2 * Math.PI);
   return (
@@ -205,9 +205,28 @@ export function Month({ t, f, L }: { t: number; f: number; L: Tr }) {
         <circle r="12" fill="#243242" stroke={mint} strokeWidth="2" />
         <path d="M0 -11a11 11 0 0 1 0 22Z" fill="#fff0cb" />
       </g>
-      <Disc f={f} first={t < 0.5} />
+      <g transform={south ? "rotate(180 263 100)" : undefined}>
+        <Disc f={f} first={t < 0.5} />
+      </g>
+      <path
+        d={`M119 101 A31 31 0 0 ${t > 0.5 ? 1 : 0} ${88 + ((x - 88) * 31) / 61} ${101 + ((y - 101) * 31) / 61}`}
+        stroke={gold}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      {tag(
+        88,
+        138,
+        Math.round((Math.acos(Math.max(-1, Math.min(1, 1 - 2 * f))) * 180) / Math.PI) + "°",
+        gold,
+      )}
       {tag(88, 193, L("Sunlight from right", "Luz desde la derecha", "日光从右侧照来"), gold)}
-      {tag(263, 193, L("Northern Hemisphere", "Hemisferio norte", "北半球视角"), mint)}
+      {tag(
+        263,
+        193,
+        south ? L("South up", "Sur arriba", "南朝上") : L("North up", "Norte arriba", "北朝上"),
+        mint,
+      )}
     </Stage>
   );
 }
@@ -279,21 +298,34 @@ export function Year({ ny, sy, d, L }: { ny: number; sy: number; d: number; L: T
     </Stage>
   );
 }
-export function Sky({ lat, d, h, L }: { lat: number; d: number; h: number; L: Tr }) {
+export function Sky({
+  lat,
+  d,
+  h,
+  L,
+  overlay,
+}: {
+  overlay: boolean;
+  lat: number;
+  d: number;
+  h: number;
+  L: Tr;
+}) {
   const id = useId();
-  const y = (hour: number) =>
-    143 - (110 * Math.asin(skyPosition(lat, d, hour, 1)[1])) / (Math.PI / 2);
-  const path = ticks(145)
-    .map((i) => [12 + (i * 336) / 144, y(i / 6)].join(","))
-    .join(" ");
+  const y = (hour: number, angle = d) =>
+    143 - (110 * Math.asin(skyPosition(lat, angle, hour, 1)[1])) / (Math.PI / 2);
+  const path = (angle: number) =>
+    ticks(145)
+      .map((i) => [12 + (i * 336) / 144, y(i / 6, angle)].join(","))
+      .join(" ");
   const x = 12 + h * 14;
   return (
     <Stage>
       <defs>
         <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#245280" />
-          <stop offset=".7" stopColor="#5aa8bb" />
-          <stop offset="1" stopColor="#f6be82" />
+          <stop stopColor={y(h) > 143 ? "#071427" : "#245280"} />
+          <stop offset=".7" stopColor={y(h) > 143 ? "#19314b" : "#5aa8bb"} />
+          <stop offset="1" stopColor={y(h) > 143 ? "#725e75" : "#f6be82"} />
         </linearGradient>
         <clipPath id={id + "h"}>
           <rect width="360" height="143" />
@@ -324,12 +356,24 @@ export function Sky({ lat, d, h, L }: { lat: number; d: number; h: number; L: Tr
         </g>
       ))}
       <polyline
-        points={path}
+        points={path(d)}
         stroke={gold}
         strokeWidth="2.5"
         fill="none"
         clipPath={`url(#${id}h)`}
       />
+      {overlay &&
+        solsticeAngles.map((angle, i) => (
+          <polyline
+            key={i}
+            points={path(angle)}
+            stroke={i ? "#96bfff" : "#62efba"}
+            strokeWidth="2"
+            strokeDasharray="5 4"
+            fill="none"
+            clipPath={`url(#${id}h)`}
+          />
+        ))}
       <path d={`M${x} 12V176`} stroke="white" strokeDasharray="3 4" opacity=".7" />
       <path d="M0 143H360" stroke={gold} />
       {y(h) <= 143 ? (

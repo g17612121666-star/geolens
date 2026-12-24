@@ -477,3 +477,66 @@
     animation: gl-sky-enter 180ms ease-out;
   }
 }
+.gl-live .station-sites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+  margin: 8px 0;
+}
+.gl-live .station-sites button {
+  padding: 5px 3px;
+  font-size: 13px;
+}
+.gl-live .solar-station label {
+  margin: 5px 0;
+  font-variant-numeric: tabular-nums;
+}
+.gl-live .solar-station input[type="date"] {
+  background: var(--gl-tint);
+  color: inherit;
+  min-width: 145px;
+  border-radius: 5px;
+  padding: 0 8px;
+  max-width: 170px;
+  margin-left: auto;
+}
+.gl-live .station-overlay {
+  width: 100%;
+  margin: 4px 0 10px;
+}
+.gl-live .station-instruments {
+  display: grid;
+  grid-template-columns: minmax(78px, 32%) 1fr;
+  gap: 12px;
+}
+.gl-live .station-instruments svg {
+  margin: 0 auto;
+  max-width: 125px;
+}
+.station-instruments dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.station-instruments dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gl-live .sky-order {
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.sky-order select {
+  background: var(--gl-surface);
+  color: inherit;
+  max-width: 100%;
+  border: 1px solid var(--gl-line);
+  padding: 6px;
+  border-radius: 6px;
+}
+.moon-views p {
+  padding-top: 8px;
+}

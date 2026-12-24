@@ -1,3 +1,4 @@
+import { SolarStation } from "./solar-station";
 import { SkyObservations } from "./sky-observations";
 import { skyPanels, skyPairs } from "./sky-guides";
 import { Palette, Coast, Loop, Range, Glacier, OceanPlate, WindMap } from "./landscapes";
@@ -565,11 +566,12 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
     else saved.delete(slug);
     setFixed(frame);
   }
-  function compare() {
+  function compare(record?: Frame) {
     const s = useLabControls.getState();
     original.current = { live: now(), fixed };
     s.pause();
-    if (!fixed) pin(counterpart(slug, now()));
+    if (record) pin(record);
+    else if (!fixed) pin(counterpart(slug, now()));
     setExpanded(true);
     dialog.current?.showModal();
   }
@@ -645,7 +647,12 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
       {buttons}
       {slider}
       <div className="gl-actions">
-        <button type="button" className="gl-primary" disabled={unavailable} onClick={compare}>
+        <button
+          type="button"
+          className="gl-primary"
+          disabled={unavailable}
+          onClick={() => compare()}
+        >
           {L("Compare", "Comparar", "并排对照")}
         </button>
         <button
@@ -666,7 +673,36 @@ function Experiment({ slug, lang }: { slug: string; lang: string }) {
         </div>
       )}
       <p>{live.reason}</p>
-      {skyPairs[slug] && <SkyObservations {...{ slug, params, t, L, apply, pin }} />}
+      {slug === "moon-phases" && (
+        <details className="sky-notes moon-views">
+          <summary>
+            {L("Change the viewing angle", "Cambia la orientación", "转换月面朝向")}
+          </summary>
+          <div>
+            {[L("North up", "Norte arriba", "北朝上"), L("South up", "Sur arriba", "南朝上")].map(
+              (name, i) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={(params.southUp ?? 0) === i}
+                  onClick={() => apply({ t, params: { ...params, southUp: i } })}
+                >
+                  {name}
+                </button>
+              ),
+            )}
+          </div>
+          <p>
+            {L(
+              "The gold arc marks the angle between the Sun and Moon as seen from Earth. Turn the view halfway around. Which side looks bright now?",
+              "El arco dorado indica el ángulo entre el Sol y la Luna vistos desde la Tierra. Gira la vista media vuelta. ¿Qué lado se ve iluminado ahora?",
+              "金色弧线标出从地球看太阳和月球的夹角。把视图转半圈，亮面换到哪一边了？",
+            )}
+          </p>
+        </details>
+      )}
+      {slug === "solar-altitude" && <SolarStation {...{ params, t, L, apply }} />}
+      {skyPairs[slug] && <SkyObservations {...{ slug, params, t, L, apply, compare }} />}
       <a href={source[1]} target="_blank" rel="noopener noreferrer">
         {L("Diagram reference", "Referencia", "示意图参考")} <span>{source[0]} ↗</span>
       </a>

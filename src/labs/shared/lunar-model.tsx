@@ -714,9 +714,11 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
       >
         {disc ? (
           <>
-            <directionalLight position={discSun} intensity={3} />
-            <ambientLight intensity={0.015} />
-            <LunarSurface radius={1.2} angle={Math.PI / 2} photometry />
+            <group rotation={[0, 0, params.southUp === 1 ? Math.PI : 0]}>
+              <directionalLight position={discSun} intensity={3} />
+              <ambientLight intensity={0.015} />
+              <LunarSurface radius={1.2} angle={Math.PI / 2} photometry />
+            </group>
           </>
         ) : focus ? (
           solar ? (
@@ -830,9 +832,9 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
       <ScienceReadout>
         {slug === "moon-phases" && !disc && (
           <div className="mb-2 flex items-center justify-center gap-3">
-            <PhaseIcon fraction={fraction} waxing={t < 0.5} />
+            <PhaseIcon fraction={fraction} waxing={params.southUp === 1 ? t >= 0.5 : t < 0.5} />
             <span>
-              {tr("As seen from Earth (Northern Hemisphere):")}{" "}
+              {params.southUp === 1 ? tr("South up") : tr("North up")}{" "}
               <strong>{phaseName.toLowerCase()}</strong>
             </span>
           </div>

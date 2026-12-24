@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   degree,
+  dayArc,
+  bearing,
+  solsticeAngles,
+  yearFraction,
+  seasonDates,
   plotFrame,
   plotPosition,
   shadowMetres,
@@ -49,4 +54,34 @@ test("Scrubbing a plot preserves all other parameters and snaps to model increme
   assert.equal(plotFrame("solar-altitude", 0.4, p, 0.501).params.hour, 12);
   assert.equal(plotFrame("sun-earth", 0.4, p, 1.5).params.latitude, 90);
   assert.equal(p.hour, 8);
+});
+
+test("Season presets preserve the date and the noon altitude at 30°N", () => {
+  for (const [i, date] of seasonDates.entries()) {
+    const { date: actual, altitude } = localSky(yearFraction(date), 30, 12);
+    assert.equal(actual.toISOString().slice(0, 10), date);
+    assert.ok(Math.abs(altitude - [59.76, 83.44, 60, 36.56][i]) < 0.05);
+  }
+});
+test("Only real daylight is drawn in Tromsø, the polar regions and near sunrise", () => {
+  const [jun, dec] = solsticeAngles;
+  for (const lat of [69.6, 90]) {
+    assert.equal(dayArc(lat, dec).length, 0);
+    assert.equal(dayArc(-lat, jun).length, 0);
+    for (const path of [dayArc(lat, jun), dayArc(-lat, dec)]) {
+      assert.equal(path.length, 145);
+      assert.ok(path.every((p) => p[1] > 0));
+      assert.ok(Math.abs(path[0][0] - path.at(-1)[0]) < 1e-8);
+    }
+  }
+  const path = dayArc(40.7, jun);
+  assert.ok(Math.abs(path[0][1]) < 1e-9 && Math.abs(path.at(-1)[1]) < 1e-9);
+  assert.ok(path[72][1] > 1.5);
+});
+test("Bearing runs clockwise from north and is undefined at zenith and at night", () => {
+  assert.equal(bearing([-1, 0, 0]), 90);
+  assert.equal(bearing([0, 1, -1]), 180);
+  assert.equal(bearing([1, 1, 0]), 270);
+  assert.equal(bearing([0, 1, 0]), null);
+  assert.equal(bearing([1, -1, 0]), null);
 });

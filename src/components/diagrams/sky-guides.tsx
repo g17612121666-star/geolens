@@ -109,9 +109,16 @@ export const skyPanels: Record<string, (p: LabParams, t: number, L: Tr) => Panel
         "¿Cuánta Luna vemos iluminada?",
         "能看见多少亮面？",
       ),
-      art: <Month f={f} t={t} L={L} />,
+      art: <Month south={p.southUp === 1} f={f} t={t} L={L} />,
       reading: (100 * f).toFixed(1) + "% " + L("lit", "iluminado", "亮面"),
-      condition: L("Day", "Día", "天") + " " + (t * 29.53059).toFixed(1),
+      condition:
+        L("Day", "Día", "天") +
+        " " +
+        (t * 29.53059).toFixed(1) +
+        "　" +
+        (p.southUp === 1
+          ? L("South up", "Sur arriba", "南朝上")
+          : L("North up", "Norte arriba", "北朝上")),
       metric: [L("Lit fraction", "Parte iluminada", "亮面比例"), 100 * f, "%", 1],
       reason: L(
         "Compare the two quarter moons. The same amount looks bright, but the light falls on opposite sides of the disk. This view leaves out eclipse shadows.",
@@ -130,26 +137,44 @@ export const skyPanels: Record<string, (p: LabParams, t: number, L: Tr) => Panel
   "solar-altitude"(p, t, L) {
     const lat = p.latitude ?? 40.7,
       h = p.hour ?? 12,
-      { altitude, declination } = localSky(t, lat, h);
+      { altitude, declination, date } = localSky(t, lat, h);
     return {
       title: L("When is the shadow shortest?", "¿Cuándo es más corta la sombra?", "影子何时最短？"),
-      art: <Sky lat={lat} d={declination} h={h} L={L} />,
+      art: <Sky overlay={p.seasonPaths === 1} lat={lat} d={declination} h={h} L={L} />,
       reading: clock(h) + " " + altitude.toFixed(1) + "°",
       condition:
-        daylight(lat, declination).hours.toFixed(1) + " h " + L("of daylight", "de luz", "白昼"),
+        date.toISOString().slice(5, 10) +
+        "　" +
+        lat +
+        "°　" +
+        daylight(lat, declination).hours.toFixed(1) +
+        " h " +
+        L("of daylight", "de luz", "白昼"),
       metric: [L("Sun altitude", "Altura solar", "太阳高度"), altitude, "°", 1],
       reason:
-        altitude > 0
+        daylight(lat, declination).polar === "night"
           ? L(
-              "The curve shows the Sun’s height above the horizon. As the Sun climbs, watch the shadow pull back toward the pin.",
-              "La curva muestra la altura del Sol. Al subir el Sol, fíjate en cómo se acorta la sombra de la varilla.",
-              "曲线表示太阳高度。太阳升高时，观察影子怎样向杆底收缩。",
+              "Even at noon the Sun stays below the horizon. Try the opposite solstice.",
+              "Ni al mediodía sale el Sol. Prueba el solsticio opuesto.",
+              "即使正午太阳也在地平线以下。换到另一个至日看看。",
             )
-          : L(
-              "The Sun is below the horizon. Try noon on the same date.",
-              "El Sol está bajo el horizonte. Prueba el mediodía de la misma fecha.",
-              "太阳还在地平线以下。看看当天正午的情形。",
-            ),
+          : daylight(lat, declination).polar === "day"
+            ? L(
+                "Try midnight. The Sun is still above the horizon.",
+                "Prueba la medianoche. El Sol sigue sobre el horizonte.",
+                "调到午夜，太阳仍然在地平线以上。",
+              )
+            : altitude > 0
+              ? L(
+                  "The curve shows the Sun’s height above the horizon. As the Sun climbs, watch the shadow pull back toward the pin.",
+                  "La curva muestra la altura del Sol. Al subir el Sol, fíjate en cómo se acorta la sombra de la varilla.",
+                  "曲线表示太阳高度。太阳升高时，观察影子怎样向杆底收缩。",
+                )
+              : L(
+                  "The Sun is below the horizon. Try noon on the same date.",
+                  "El Sol está bajo el horizonte. Prueba el mediodía de la misma fecha.",
+                  "太阳还在地平线以下。看看当天正午的情形。",
+                ),
       choices: [8, 12, 16].map((hour) => [clock(hour), { hour }]),
       range: [L("Hour", "Hora", "时刻"), h, 0, 24, 0.25, "hour"],
       source: ["NOAA", refs[4]],
