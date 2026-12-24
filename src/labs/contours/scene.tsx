@@ -1,3 +1,4 @@
+import { nearestFraction, pointOn, sampleProfile, type Point, type Transect } from "./profile";
 import { useEffect, useMemo, useState } from "react";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -62,9 +63,42 @@ export default function Contours() {
       { summit, top, low } = highest(h);
     return { h, lo: low, hi: top, unitM: frame.metersPerUnit, summit };
   }, [real, meters]);
-  const [spot, setSpot] = useState<[number, number]>([0, 0]);
-  // Start the measuring point on a flank, clear of the summit labels.
-  useEffect(() => setSpot(real ? [-1.5, 0.9] : [0, 0]), [real]);
+  const [line, setLine] = useState<Transect>([
+    [-3, 0],
+    [3, 0],
+  ]);
+  const [fraction, setFraction] = useState(0.5);
+  const [tool, setTool] = useState<"across" | "start" | "end" | "follow">("across");
+  const [first, setFirst] = useState<Point | null>(null);
+  const spot = useMemo(() => pointOn(line, fraction), [line, fraction]);
+  const profile = useMemo(() => field && sampleProfile(line, field.h, field.unitM), [line, field]);
+  function across([x, z]: Point) {
+    setLine([
+      [-3, z],
+      [3, z],
+    ]);
+    setFraction((x + 3) / 6);
+    setFirst(null);
+    setTool("across");
+  }
+  useEffect(() => across(real ? [-1.5, 0.9] : [0, 0]), [real]);
+  function measure(point: Point) {
+    if (tool === "across") return across(point);
+    if (tool === "start") {
+      setFirst(point);
+      setTool("end");
+      return;
+    }
+    if (tool === "end" && first) {
+      if (Math.hypot(point[0] - first[0], point[1] - first[1]) < 0.05) return;
+      setLine([first, point]);
+      setFirst(null);
+      setFraction(0.5);
+      setTool("follow");
+      return;
+    }
+    setFraction(nearestFraction(line, point));
+  }
   const g = useMemo(() => {
     if (!field) return null;
     const surface = (x: number, z: number) => ((field.h(x, z) - field.lo) / field.unitM) * factor;
@@ -102,12 +136,7 @@ export default function Contours() {
         // Leave room for the clicked-height tag and the summit, and keep labels apart.
         .filter((l) => Math.hypot(l.at[0] - spot[0], l.at[1] - spot[1]) > 0.8)
         .filter((l) => Math.hypot(l.at[0] - field.summit[0], l.at[1] - field.summit[1]) > 0.45)
-        // …and for the A and B labels at the ends of the cross-section line.
-        .filter((l) =>
-          [-SECTION_END, SECTION_END].every(
-            (x) => Math.hypot(l.at[0] - x, l.at[1] - spot[1]) > 0.6,
-          ),
-        )
+        .filter((l) => line.every(([x, z]) => Math.hypot(l.at[0] - x, l.at[1] - z) > 0.55))
         .reduce<{ height: number; at: [number, number] }[]>(
           (kept, l) =>
             kept.every((k) => Math.hypot(k.at[0] - l.at[0], k.at[1] - l.at[1]) > 0.55)
@@ -116,22 +145,22 @@ export default function Contours() {
           [],
         )
     );
-  }, [field, lines, labelStep, spot, interval]);
-  if (!field || !g)
+  }, [field, lines, labelStep, spot, interval, line]);
+  if (!field || !g || !profile)
     return (
       <ScienceStudio slug="contours" scale={tr("Loading USGS elevation…")} camera={[4.8, 5.8, 7]}>
         <Tag pos={[0, 0.4, 0]} text={tr("Loading Sugarloaf Mountain…")} occlude={false} />
       </ScienceStudio>
     );
   const y = (h: number) => ((h - field.lo) / field.unitM) * factor;
+  const choosing = tool === "start" || tool === "end";
   const sampled = field.h(...spot);
-  const profile = Array.from({ length: 121 }, (_, i) => {
-    const x = -3 + (i / 120) * 6;
-    return [x, field.h(x, spot[1])] as [number, number];
-  });
-  // Cross-section: 220 px wide for 6 units, 48 px tall for the full relief.
-  const pxPerM = 48 / (field.hi - field.lo),
-    profileExaggeration = pxPerM / (220 / (6 * field.unitM));
+  const { samples, distance, rise, grade, high } = profile;
+  const pxPerM = 48 / (field.hi - field.lo);
+  const exaggeration = (pxPerM * distance) / 220;
+  const profileY = (h: number) => 56 - (h - field.lo) * pxPerM;
+  const actionClass =
+    "pointer-events-auto min-h-8 rounded-md border border-current/30 px-2 text-xs hover:text-glacier";
   const barUnits = real ? 1000 / field.unitM : 1;
   return (
     <>
@@ -164,7 +193,11 @@ export default function Contours() {
             receiveShadow
             onClick={(e) => {
               e.stopPropagation();
-              setSpot([e.point.x, e.point.z]);
+              if (e.delta < 6)
+                measure([
+                  Math.max(-3, Math.min(3, e.point.x)),
+                  Math.max(-2, Math.min(2, e.point.z)),
+                ]);
             }}
           >
             <TerrainMaterial
@@ -237,7 +270,7 @@ export default function Contours() {
               occlude={false}
             />
           )}
-          {mode && (
+          {mode && !choosing && (
             <Line
               points={[
                 [spot[0], 0.005, spot[1]],
@@ -250,31 +283,53 @@ export default function Contours() {
               gapSize={0.025}
             />
           )}
-          <Line
-            points={profile.map(([x, h]) => [x, y(h) + 0.02, spot[1]] as [number, number, number])}
-            color="#e8613a"
-            lineWidth={2.5}
-          />
-          {/* A and B sit just beyond the ends of the section line, clear of the contour labels. */}
-          <Tag pos={[-SECTION_END, 0.12, spot[1]]} text="A" occlude={false} priority={3} />
-          <Tag pos={[SECTION_END, 0.12, spot[1]]} text="B" occlude={false} priority={3} />
-          <mesh position={[spot[0], y(sampled) + 0.025, spot[1]]}>
-            <sphereGeometry args={[0.04, 20, 20]} />
-            <meshStandardMaterial color="#ff9974" />
-          </mesh>
-          <Tag
-            pos={[spot[0], y(sampled) + 0.22, spot[1]]}
-            text={`${sampled.toFixed(1)} m`}
-            priority={2}
-            note={
-              real
-                ? tr("Click any point on the surface to measure its elevation above sea level.")
-                : tr(
-                    "Click any point on the surface to measure its elevation above this model's datum.",
-                  )
-            }
-            occlude={false}
-          />
+          {!choosing && (
+            <Line
+              points={samples.map(({ x, z, h }) => [x, y(h) + 0.02, z] as [number, number, number])}
+              color="#e8613a"
+              lineWidth={2.5}
+            />
+          )}
+          {(first ? [first] : choosing ? [] : line).map(([x, z], i) => (
+            <group key={i}>
+              <mesh position={[x, y(field.h(x, z)) + 0.04, z]}>
+                <sphereGeometry args={[0.055, 16, 12]} />
+                <meshBasicMaterial color={i ? "#ffc77a" : "#62edd7"} />
+              </mesh>
+              <Tag
+                pos={[x, y(field.h(x, z)) + 0.23, z]}
+                text={i ? "B" : "A"}
+                occlude={false}
+                priority={3}
+              />
+            </group>
+          ))}
+          {!choosing && (
+            <>
+              {" "}
+              <mesh position={[spot[0], y(sampled) + 0.025, spot[1]]}>
+                <sphereGeometry args={[0.04, 20, 20]} />
+                <meshStandardMaterial color="#ff9974" />
+              </mesh>
+              <Tag
+                pos={[spot[0], y(sampled) + 0.22, spot[1]]}
+                text={`${sampled.toFixed(1)} m`}
+                priority={2}
+                note={
+                  tool === "follow"
+                    ? tr("Move along the profile")
+                    : real
+                      ? tr(
+                          "Click any point on the surface to measure its elevation above sea level.",
+                        )
+                      : tr(
+                          "Click any point on the surface to measure its elevation above this model's datum.",
+                        )
+                }
+                occlude={false}
+              />
+            </>
+          )}
           {mode && (
             <group position={[field.summit[0], y(field.hi), field.summit[1]]} scale={0.6}>
               <mesh position={[0, 0.09, 0]} castShadow>
@@ -304,46 +359,137 @@ export default function Contours() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
-        <svg
-          viewBox="0 0 240 64"
-          className="mx-auto mb-1 block h-16 w-full max-w-md"
-          role="img"
-          aria-label={tr("Cross-section from A to B through the clicked point")}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className={actionClass}
+            onClick={() => {
+              setFirst(null);
+              setTool("start");
+            }}
+          >
+            {tr("Pick A and B")}
+          </button>
+          {tool !== "across" && (
+            <button type="button" className={actionClass} onClick={() => across(spot)}>
+              {tr("Across the map")}
+            </button>
+          )}
+          {tool === "follow" && (
+            <button
+              type="button"
+              className={actionClass}
+              onClick={() => {
+                setLine([line[1], line[0]]);
+                setFraction(1 - fraction);
+              }}
+            >
+              {tr("Swap ends")}
+            </button>
+          )}
+          {tool === "start" ? (
+            tr("Select A on the terrain.")
+          ) : first ? (
+            tr("Select B away from A.")
+          ) : (
+            <span className="text-xs tabular-nums">
+              {tr("Distance {d} m", { d: distance.toFixed(0) })}{" "}
+              {tr("Rise {r} m", { r: rise.toFixed(1) })}{" "}
+              {tr("Grade {g}%", { g: grade?.toFixed(1) ?? "—" })}
+            </span>
+          )}
+        </div>
+        <div
+          style={{ visibility: choosing ? "hidden" : "visible" }}
+          className="relative mx-auto max-w-sm focus-within:outline focus-within:outline-glacier"
         >
-          <line x1="12" y1="56" x2="232" y2="56" stroke="currentColor" strokeOpacity="0.3" />
-          <polygon
-            points={`12,56 ${profile.map(([x, h]) => `${12 + ((x + 3) / 6) * 220},${56 - (h - field.lo) * pxPerM}`).join(" ")} 232,56`}
-            fill="#c9b07a"
-            fillOpacity="0.35"
-            stroke="#e8613a"
-            strokeWidth="1.5"
+          <svg viewBox="0 0 244 64" className="block h-auto w-full" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <line
+                key={i}
+                x1="12"
+                y1={8 + 24 * i}
+                x2="232"
+                y2={8 + 24 * i}
+                stroke="currentColor"
+                opacity=".22"
+                strokeDasharray="2 3"
+              />
+            ))}
+            <polygon
+              points={`12,56 ${samples.map(({ fraction, h }) => `${12 + fraction * 220},${profileY(h)}`).join(" ")} 232,56`}
+              fill="#c9b07a"
+              fillOpacity=".25"
+              stroke="#e8613a"
+              strokeWidth="1.3"
+            />
+            <line
+              x1={12 + fraction * 220}
+              x2={12 + fraction * 220}
+              y1="5"
+              y2="56"
+              stroke="currentColor"
+              strokeDasharray="2 2"
+            />
+            <circle
+              cx={12 + fraction * 220}
+              cy={profileY(sampled)}
+              r="3"
+              fill="#53dac6"
+              stroke="#163835"
+            />
+            <text x="1" y="59" fontSize="9" fill="currentColor">
+              A
+            </text>
+            <text x="235" y="59" fontSize="9" fill="currentColor">
+              B
+            </text>
+          </svg>
+          <input
+            type="range"
+            className="pointer-events-auto absolute inset-y-0 left-[5%] h-full w-[90%] cursor-ew-resize opacity-0"
+            min="0"
+            max="1"
+            step={1 / 160}
+            value={fraction}
+            onChange={(e) => setFraction(e.currentTarget.valueAsNumber)}
+            aria-label={tr("Move along the profile")}
+            aria-valuetext={tr("{d} m from A at {h} m elevation", {
+              d: (distance * fraction).toFixed(0),
+              h: sampled.toFixed(1),
+            })}
           />
-          <text x="2" y="60" fontSize="9" fill="currentColor">
-            A
-          </text>
-          <text x="232" y="9" fontSize="8" fill="currentColor" fillOpacity="0.7" textAnchor="end">
-            {tr("Height exaggerated ×{factor}", { factor: profileExaggeration.toFixed(1) })}
-          </text>
-          <text x="234" y="60" fontSize="9" fill="currentColor">
-            B
-          </text>
-        </svg>
+        </div>
+        <div
+          style={{ visibility: choosing ? "hidden" : "visible" }}
+          className="flex flex-wrap items-center justify-between gap-1 text-xs tabular-nums"
+        >
+          <span>
+            {tr("{d} m from A at {h} m elevation", {
+              d: (distance * fraction).toFixed(0),
+              h: sampled.toFixed(1),
+            })}
+          </span>
+          <button type="button" className={actionClass} onClick={() => setFraction(high.fraction)}>
+            {tr("Highest point")}
+          </button>
+        </div>
+        <br />
+        {tr(
+          "Drag along the profile to move the marker. Grade is the elevation change from A to B divided by horizontal distance.",
+        )}{" "}
+        {tr("Contour interval {interval} m. Vertical scale ×{factor}.", {
+          interval,
+          factor: exaggeration.toFixed(1),
+        })}{" "}
         {real
-          ? tr(
-              "Contour interval {interval} m · clicked point {height} m above sea level. This is real USGS elevation for Sugarloaf Mountain, Maryland. Click the mountain to check a height and draw the A–B cross-section; turn off “3D hill” for the contour map.",
-              { interval, height: sampled.toFixed(1) },
-            )
-          : tr(
-              "Contour interval {interval} m · clicked point {height} m. Click the hill to check a height and draw the A–B cross-section through that point. Turn off “3D hill” and look from above for its contour map; the elevations stay the same.",
-              { interval, height: sampled.toFixed(1) },
-            )}
+          ? tr("Elevations are in meters above sea level at Sugarloaf Mountain, Maryland.")
+          : tr("Elevations are measured from the base of the model.")}
       </ScienceReadout>
     </>
   );
 }
 
-/** Where the A and B tags sit, just beyond the ends of the 6-unit cross-section line. */
-const SECTION_END = 3.3;
 /** Feature labels, placed on the carved valley axis and the spur ridge in geometry.ts. */
 const VALLEY: [number, number] = [-0.2, 1.25];
 const SPUR: [number, number] = [1.4, -0.8];

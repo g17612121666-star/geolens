@@ -1395,13 +1395,26 @@ export const ES: Record<string, string> = {
   "Click any point on the surface to measure its elevation above this model's datum.":
     "Haz clic en cualquier punto de la superficie para medir su elevación sobre el nivel de referencia de este modelo.",
   "1 km": "1 km",
-  "Cross-section from A to B through the clicked point":
-    "Perfil de A a B que pasa por el punto elegido",
   "Height exaggerated ×{factor}": "Altura exagerada ×{factor}",
-  "Contour interval {interval} m · clicked point {height} m above sea level. This is real USGS elevation for Sugarloaf Mountain, Maryland. Click the mountain to check a height and draw the A–B cross-section; turn off “3D hill” for the contour map.":
-    "Equidistancia {interval} m · punto elegido {height} m sobre el nivel del mar. Son datos reales de elevación del USGS de la montaña Sugarloaf, Maryland. Haz clic en la montaña para comprobar una altura y trazar el perfil A–B; desactiva “Colina 3D” para ver el mapa topográfico.",
-  "Contour interval {interval} m · clicked point {height} m. Click the hill to check a height and draw the A–B cross-section through that point. Turn off “3D hill” and look from above for its contour map; the elevations stay the same.":
-    "Equidistancia {interval} m · punto elegido {height} m. Haz clic en la colina para comprobar una altura y trazar el perfil A–B que pasa por ese punto. Desactiva “Colina 3D” y mira desde arriba para ver su mapa topográfico; las elevaciones no cambian.",
+  "Pick A and B": "Elegir A y B",
+  "Across the map": "Perfil transversal",
+  "Swap ends": "Invertir extremos",
+  "Select A on the terrain.": "Elige A en el terreno.",
+  "Select B away from A.": "Elige B a cierta distancia de A.",
+  "Distance {d} m": "Distancia {d} m",
+  "Rise {r} m": "Desnivel {r} m",
+  "Grade {g}%": "Pendiente {g}%",
+  "Move along the profile": "Recorrer el perfil",
+  "{d} m from A at {h} m elevation": "A {d} m de A y {h} m de altitud",
+  "Highest point": "Punto más alto",
+  "Drag along the profile to move the marker. Grade is the elevation change from A to B divided by horizontal distance.":
+    "Arrastra el marcador sobre el perfil. La pendiente se calcula dividiendo el desnivel de A a B entre la distancia horizontal.",
+  "Contour interval {interval} m. Vertical scale ×{factor}.":
+    "Equidistancia {interval} m. Escala vertical ×{factor}.",
+  "Elevations are in meters above sea level at Sugarloaf Mountain, Maryland.":
+    "Las altitudes del monte Sugarloaf, en Maryland, se miden en metros sobre el nivel del mar.",
+  "Elevations are measured from the base of the model.":
+    "Las alturas se miden desde la base del modelo.",
 
   // Lab scenes: atmosphere layers, energy budget, thermal circulation, wind, three-cell model, fronts
   Troposphere: "Troposfera",
