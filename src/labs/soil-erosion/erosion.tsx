@@ -1,3 +1,5 @@
+import { StudyButton } from "../shared/study-button";
+import { plotWater } from "./water";
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useLabControls, useLabState } from "@/lib/store/lab-controls";
@@ -499,39 +501,108 @@ export default function SoilErosion() {
 /** Live numbers for both plots, following lab time continuously. */
 function SoilReadout({ covered, wind }: { covered: boolean; wind: boolean }) {
   const tr = useT();
-  const { t } = useLabState("t"),
+  const { t, setT } = useLabState("t", "setT"),
     a = soilExport(t * 60, false, wind),
     b = soilExport(t * 60, covered, wind);
   return (
     <ScienceReadout>
-      <p>{tr("Model minute {minute}", { minute: (t * 60).toFixed(1) })}</p>
-      <dl className="mt-1 grid w-fit grid-cols-[auto_auto_auto_auto_auto] gap-x-5 gap-y-0.5 text-left tabular-nums">
-        <dt />
-        <dd className="text-mist">{tr("Still in place")}</dd>
-        <dd className="text-mist">{tr("In transport")}</dd>
-        <dd className="text-mist">{tr("Carried off (exported)")}</dd>
-        <dd className="text-mist">{tr("Ground lowered (average)")}</dd>
-        {[
-          { name: tr("Bare plot (left)"), r: a },
-          { name: covered ? tr("Covered plot (right)") : tr("Bare plot (right)"), r: b },
-        ].map(({ name, r }) => (
-          <Fragment key={name}>
-            <dt className="text-mist">{name}</dt>
-            <dd>{r.remaining.toFixed(0)} kg</dd>
-            <dd>{r.moving.toFixed(0)} kg</dd>
-            <dd>{r.exported.toFixed(0)} kg</dd>
-            <dd>{r.meanLossMm.toFixed(2)} mm</dd>
-          </Fragment>
+      <div className="flex flex-wrap gap-2 items-center mb-2">
+        {tr("Model minute {minute}", { minute: (t * 60).toFixed(1) })}
+        {[10, 30, 60].map((m) => (
+          <StudyButton
+            key={m}
+            aria-pressed={Math.abs(t * 60 - m) < 0.001}
+            onClick={() => setT(m / 60)}
+          >
+            {m} min
+          </StudyButton>
         ))}
-      </dl>
+        {covered && a.exported > 0.01 && (
+          <span className="text-glacier">
+            {tr("Cover kept {kg} kg of soil from leaving the plot.", {
+              kg: (a.exported - b.exported).toFixed(1),
+            })}
+          </span>
+        )}
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {[a, b].map((plot, i) => {
+          const grass = i === 1 && covered;
+          const water = plotWater(t * 60, grass);
+          return (
+            <div key={i} className="text-xs tabular-nums">
+              <strong>
+                {i === 0
+                  ? tr("Bare plot (left)")
+                  : grass
+                    ? tr("Covered plot (right)")
+                    : tr("Bare plot (right)")}
+              </strong>
+              {!wind && (
+                <div className="flex items-center gap-2">
+                  <span className="w-36">{tr("Runoff {l} L", { l: water.runoff.toFixed(0) })}</span>
+                  <div className="flex-1 rounded-full bg-white/10 h-1.5">
+                    <div
+                      className="h-full rounded-full bg-[#67bde6]"
+                      style={{ width: (100 * water.runoff) / 3600 + "%" }}
+                    />
+                  </div>
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                <span className="w-36">
+                  {tr("Soil lost {kg} kg", { kg: plot.exported.toFixed(1) })}
+                </span>
+                <div className="flex-1 rounded-full bg-white/10 h-1.5">
+                  <div
+                    className="h-full rounded-full bg-[#dc9e61]"
+                    style={{
+                      width: (100 * plot.exported) / soilExport(60, false, wind).exported + "%",
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {!wind && (
+        <p className="text-xs text-mist mt-1">
+          {tr(
+            "Both plots get 30 mm of rain per hour. The model lets 12 mm soak into bare soil and 24 mm into grass each hour.",
+          )}
+        </p>
+      )}
+      <br />
+      <div className="overflow-x-auto">
+        <dl className="mt-1 grid w-fit grid-cols-[auto_auto_auto_auto_auto] gap-x-5 gap-y-0.5 text-left tabular-nums">
+          <dt />
+          <dd className="text-mist">{tr("Still in place")}</dd>
+          <dd className="text-mist">{tr("In transport")}</dd>
+          <dd className="text-mist">{tr("Carried off (exported)")}</dd>
+          <dd className="text-mist">{tr("Ground lowered (average)")}</dd>
+          {[
+            { name: tr("Bare plot (left)"), r: a },
+            { name: covered ? tr("Covered plot (right)") : tr("Bare plot (right)"), r: b },
+          ].map(({ name, r }) => (
+            <Fragment key={name}>
+              <dt className="text-mist">{name}</dt>
+              <dd>{r.remaining.toFixed(0)} kg</dd>
+              <dd>{r.moving.toFixed(0)} kg</dd>
+              <dd>{r.exported.toFixed(0)} kg</dd>
+              <dd>{r.meanLossMm.toFixed(2)} mm</dd>
+            </Fragment>
+          ))}
+        </dl>
+      </div>
       <p className="mt-2">
         {tr(
-          "Each plot starts with 6000 kg of loose surface soil; the three stores always add up to 6000 kg. Ground lowering counts all soil loosened so far, including soil still in transport.",
+          "Each plot starts with 6000 kg of loose soil. Lowering includes soil still moving downhill. The water budget and soil loss are separate estimates.",
         )}{" "}
         {wind
           ? tr("Dry wind-transport example.")
           : tr(
-              "Rain splash and runoff example; muddy water runs in rills down the bare plot and settles in its trough, and the rill depths are schematic, not calculated.",
+              "Muddy water runs down the rills into the trough. Rill depths are illustrative.",
             )}{" "}
         {tr("Model values for comparison only, not predictions for a real field.")}
       </p>

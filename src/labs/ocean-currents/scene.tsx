@@ -1,4 +1,6 @@
-import { useEffect, useMemo } from "react";
+import { StudyButton } from "../shared/study-button";
+import { type Sketch, type Point, canJoin, limit, parseSketch } from "./sketch";
+import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { Line } from "@react-three/drei";
 import { useLabState } from "@/lib/store/lab-controls";
@@ -145,7 +147,19 @@ function CurrentRibbon({ route }: { route: readonly Waypoint[] }) {
   );
 }
 
-function Gyre({ index }: { index: number }) {
+function Gyre({
+  index,
+  show,
+  lines,
+  start,
+  pick,
+}: {
+  index: number;
+  show: boolean;
+  lines: Sketch[];
+  start: Point | null;
+  pick?: (p: Point) => void;
+}) {
   const tr = useT();
   const g = SUBTROPICAL_GYRES[index];
   const { western, eastern, center } = useMemo(() => {
@@ -171,27 +185,52 @@ function Gyre({ index }: { index: number }) {
   return (
     <group quaternion={rotation}>
       <Globe />
-      <OtherGyres selected={index} />
-      <DrivingWinds index={index} />
-      <CurrentRibbon route={g.route} />
-      <Tag
-        pos={outside(western, center)}
-        text={tr(g.western)}
-        tone="magma"
-        note={tr(
-          "Western boundary current: narrow, fast and warm, carrying water poleward along the edge of the continent.",
-        )}
-        occlude={false}
-      />
-      <Tag
-        pos={outside(eastern, center)}
-        text={tr(g.eastern)}
-        tone="glacier"
-        note={tr(
-          "Eastern boundary current: broad, slow and cool, carrying water toward the equator.",
-        )}
-        occlude={false}
-      />
+      {pick && (
+        <mesh
+          onClick={(e) => {
+            e.stopPropagation();
+            if (e.delta > 5) return;
+            pick(e.object.worldToLocal(e.point.clone()).normalize().toArray());
+          }}
+        >
+          <sphereGeometry args={[1.66, 80, 56]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
+      {start && (
+        <mesh position={new THREE.Vector3(...start).multiplyScalar(1.7)}>
+          <sphereGeometry args={[0.045, 12, 12]} />
+          <meshBasicMaterial color="#ffec80" />
+        </mesh>
+      )}
+      {lines.map((line, i) => (
+        <SketchLine key={i} line={line} />
+      ))}
+      {show && (
+        <>
+          <OtherGyres selected={index} />
+          <DrivingWinds index={index} />
+          <CurrentRibbon route={g.route} />
+          <Tag
+            pos={outside(western, center)}
+            text={tr(g.western)}
+            tone="magma"
+            note={tr(
+              "Western boundary current: narrow, fast and warm, carrying water poleward along the edge of the continent.",
+            )}
+            occlude={false}
+          />
+          <Tag
+            pos={outside(eastern, center)}
+            text={tr(g.eastern)}
+            tone="glacier"
+            note={tr(
+              "Eastern boundary current: broad, slow and cool, carrying water toward the equator.",
+            )}
+            occlude={false}
+          />
+        </>
+      )}{" "}
     </group>
   );
 }
@@ -202,11 +241,47 @@ function outside(p: [number, number, number], center: THREE.Vector3) {
   return point.add(away).setLength(1.78).toArray() as [number, number, number];
 }
 export default function OceanCurrents() {
-  const tr = useT();
   const { params } = useLabState("params");
   useLabTick(1 / 50);
   const index = Math.round(params.basin ?? 0),
     g = SUBTROPICAL_GYRES[index];
+  return <Basin key={index} index={index} g={g} />;
+}
+function Basin({ index, g }: { index: number; g: Gyre }) {
+  const tr = useT();
+  const key = "geolens.gyre.v1." + g.name;
+  const [lines, setLines] = useState<Sketch[]>(() => {
+    try {
+      return parseSketch(localStorage.getItem(key));
+    } catch {
+      return [];
+    }
+  });
+  const [start, setStart] = useState<Point | null>(null);
+  const [name, setName] = useState("");
+  const [mode, setMode] = useState<"view" | "draw" | "check">("view");
+  const [failed, setFailed] = useState(false);
+  function update(next: Sketch[]) {
+    setLines(next);
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }
+  function pick(p: Point) {
+    if (lines.length >= limit) return;
+    if (!start) {
+      setStart(p);
+      return;
+    }
+    if (!canJoin(start, p)) return;
+    update([...lines, { start, end: p, name: name.trim() }]);
+    setStart(null);
+    setName("");
+  }
+  const drawing = mode === "draw";
   return (
     <>
       <ScienceStudio
@@ -217,7 +292,13 @@ export default function OceanCurrents() {
         )}
         trueScale={tr("Globe at one scale · band widths are symbols, not measured current widths")}
       >
-        <Gyre index={index} />
+        <Gyre
+          index={index}
+          show={!drawing}
+          pick={drawing ? pick : undefined}
+          start={start}
+          lines={mode === "view" ? [] : lines}
+        />
         <Tag
           pos={[0, 2.05, 0]}
           text={tr("{gyre} subtropical gyre", { gyre: tr(g.name) })}
@@ -228,25 +309,89 @@ export default function OceanCurrents() {
         />
       </ScienceStudio>
       <ScienceReadout>
-        {tr(
-          "{current}: warm western boundary current, narrow and fast, flowing poleward (orange).",
-          { current: tr(g.western) },
-        )}{" "}
-        {tr(
-          "{current}: cool eastern boundary current, broad and slow, flowing toward the equator (blue).",
-          { current: tr(g.eastern) },
-        )}{" "}
-        {g.center[0] > 0
-          ? tr(
-              "This northern gyre turns clockwise, as Earth’s rotation deflects moving water to the right.",
+        <div className="flex flex-wrap items-center gap-2 mb-1">
+          {!drawing && (
+            <StudyButton onClick={() => setMode("draw")}>{tr("Draw currents")}</StudyButton>
+          )}
+          {drawing && (
+            <>
+              <input
+                aria-label={tr("Current name")}
+                placeholder={tr("Current name")}
+                maxLength={32}
+                className="w-40 rounded-lg border border-white/20 bg-basalt px-2 py-1"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+              <StudyButton
+                disabled={!start && !lines.length}
+                onClick={() => (start ? setStart(null) : update(lines.slice(0, -1)))}
+              >
+                {tr("Undo")}
+              </StudyButton>
+              <StudyButton
+                disabled={!lines.length}
+                onClick={() => {
+                  setStart(null);
+                  setMode("check");
+                }}
+              >
+                {tr("Check route")}
+              </StudyButton>
+            </>
+          )}
+          {mode !== "view" && (
+            <StudyButton
+              onClick={() => {
+                setStart(null);
+                setMode("view");
+              }}
+            >
+              {tr("Close sketch")}
+            </StudyButton>
+          )}
+          {failed && <span>{tr("Only saved for this session.")}</span>}
+        </div>
+        {drawing ? (
+          lines.length >= limit ? (
+            tr("Undo an arrow to draw another.")
+          ) : start ? (
+            tr("Pick a second point along the flow. Drag to rotate the globe.")
+          ) : (
+            tr(
+              "Tap where the current starts. You can name each arrow. Each basin keeps its own sketch on this device.",
             )
-          : tr(
-              "This southern gyre turns counterclockwise, as Earth’s rotation deflects moving water to the left.",
+          )
+        ) : (
+          <>
+            {mode === "check" && (
+              <strong className="text-glacier">
+                {tr("Compare your yellow arrows with the moving currents.")}{" "}
+              </strong>
+            )}
+            {tr(
+              "{current}: warm western boundary current, narrow and fast, flowing poleward (orange).",
+              { current: tr(g.western) },
             )}{" "}
-        <br />
-        {tr(
-          "The same circulation squeezes into a narrow, fast current on the western side of each ocean basin (westward intensification, also a result of Earth's rotation) and spreads slowly across the rest. Viewed on a map, northern subtropical gyres turn clockwise and southern ones counterclockwise; the faint loops show the other four. Trade winds blowing toward the west on the equator side and westerlies on the poleward side drive each gyre. Currents shape coastal climates: the cool California Current helps keep San Francisco's summers cool and foggy, while the Gulf Stream carries warm water along the U.S. East Coast and on across the Atlantic.",
+            {tr(
+              "{current}: cool eastern boundary current, broad and slow, flowing toward the equator (blue).",
+              { current: tr(g.eastern) },
+            )}{" "}
+            {g.center[0] > 0
+              ? tr(
+                  "This northern gyre turns clockwise, as Earth’s rotation deflects moving water to the right.",
+                )
+              : tr(
+                  "This southern gyre turns counterclockwise, as Earth’s rotation deflects moving water to the left.",
+                )}{" "}
+          </>
         )}
+        <br />
+        {drawing
+          ? null
+          : tr(
+              "The same circulation squeezes into a narrow, fast current on the western side of each ocean basin (westward intensification, also a result of Earth's rotation) and spreads slowly across the rest. Viewed on a map, northern subtropical gyres turn clockwise and southern ones counterclockwise; the faint loops show the other four. Trade winds blowing toward the west on the equator side and westerlies on the poleward side drive each gyre. Currents shape coastal climates: the cool California Current helps keep San Francisco's summers cool and foggy, while the Gulf Stream carries warm water along the U.S. East Coast and on across the Atlantic.",
+            )}
       </ScienceReadout>
     </>
   );
@@ -339,6 +484,41 @@ function DrivingWinds({ index }: { index: number }) {
           occlude={false}
         />
       )}
+    </>
+  );
+}
+
+function SketchLine({ line }: { line: Sketch }) {
+  const points = useMemo(() => {
+    const a = new THREE.Vector3(...line.start),
+      b = new THREE.Vector3(...line.end);
+    const axis = new THREE.Vector3().crossVectors(a, b).normalize(),
+      angle = a.angleTo(b);
+    return Array.from({ length: 49 }, (_, i) =>
+      a
+        .clone()
+        .applyAxisAngle(axis, (angle * i) / 48)
+        .setLength(1.72)
+        .toArray(),
+    );
+  }, [line]);
+  const tip = new THREE.Vector3(...points[48]);
+  const tangent = tip
+    .clone()
+    .sub(new THREE.Vector3(...points[47]))
+    .normalize();
+  const size = Math.min(0.12, tip.distanceTo(new THREE.Vector3(...points[0])) * 0.4);
+  return (
+    <>
+      <Line points={points} color="#ffec80" lineWidth={3} />
+      <mesh
+        position={tip.addScaledVector(tangent, -size / 2)}
+        quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent)}
+      >
+        <coneGeometry args={[size * 0.44, size, 18]} />
+        <meshBasicMaterial color="#ffec80" />
+      </mesh>
+      {line.name && <Tag pos={points[20]} priority={3} text={line.name} />}
     </>
   );
 }

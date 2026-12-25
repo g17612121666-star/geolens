@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -26,6 +27,13 @@ const EVENTS = [
     name: msg("Cambrian explosion"),
     note: msg(
       "Most major animal groups appear in the fossil record within a few tens of millions of years after about 539 Ma.",
+    ),
+  },
+  {
+    age: 251.902,
+    name: msg("End-Permian extinction"),
+    note: msg(
+      "Many marine groups disappeared at the end of the Permian. How long was it until the next extinction marked here?",
     ),
   },
   {
@@ -111,9 +119,15 @@ export default function GeologicTime() {
   const { params, setParam } = useLabState("params", "setParam"),
     span = TIME_WINDOWS[Math.round(params.window ?? 0)],
     progress = params.position ?? 0.55,
-    age = span * (1 - progress),
+    age = Number((span * (1 - progress)).toFixed(8)),
     selected = timeHelix(progress),
     unit = timeUnit(age);
+  const active = EVENTS.find((e) => e.age === age);
+  function visit(years: number) {
+    const index = years <= TIME_WINDOWS[2] ? 2 : years <= TIME_WINDOWS[1] ? 1 : 0;
+    setParam("window", index);
+    setParam("position", 1 - years / TIME_WINDOWS[index]);
+  }
   return (
     <>
       <ScienceStudio
@@ -160,7 +174,7 @@ export default function GeologicTime() {
           return (
             <InspectHotspot
               key={e.name}
-              name={`${tr(e.name)} · ${e.age < 1 ? e.age * 1000 + " ka" : e.age + " Ma"}`}
+              name={`${tr(e.name)} ${e.age < 1 ? e.age * 1000 + " ka" : e.age + " Ma"}`}
               note={tr(e.note)}
             >
               <mesh position={p} onClick={() => setParam("position", f)}>
@@ -252,6 +266,14 @@ export default function GeologicTime() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="flex flex-wrap gap-1 mb-2">
+          {EVENTS.map((e) => (
+            <StudyButton key={e.name} aria-pressed={active === e} onClick={() => visit(e.age)}>
+              {tr(e.name)}
+            </StudyButton>
+          ))}
+        </div>
+        {active && <p className="mb-1 text-glacier">{tr(active.note)}</p>}
         <div className="mb-1 flex flex-wrap justify-center gap-x-4 gap-y-1">
           {GEOLOGIC_UNITS.filter((u) => u.young < span).map((u) => (
             <span key={u.name} style={{ borderBottom: `2px solid ${u.color}` }}>

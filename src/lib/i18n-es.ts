@@ -3,6 +3,52 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Before capture": "Antes de la captura",
+  "After capture": "Después de la captura",
+  "Return to selected stage": "Volver a la etapa elegida",
+  "Compare both valleys": "Comparar ambos valles",
+  "Follow the white dots from the same headwaters. Which outlet loses that water when the divide breaks?":
+    "Sigue los puntos blancos desde la misma cabecera. ¿Qué salida pierde esa agua al romperse la divisoria?",
+  "The air is still. Which way will the pressure force push it?":
+    "El aire está quieto. ¿Hacia dónde lo empujará la fuerza de presión?",
+  "Pressure alone pushes the air across the isobars. Now add rotation.":
+    "La presión impulsa el aire a través de las isobaras. Añade la rotación.",
+  "Compare the wind arrow with the pressure force. Switch hemispheres to reverse the deflection.":
+    "Compara el viento con la fuerza de presión. Cambia de hemisferio para invertir la desviación.",
+  "Drag slows the wind. It now crosses the isobars toward lower pressure.":
+    "El rozamiento frena el viento. Ahora cruza las isobaras hacia la baja presión.",
+  "At rest": "En reposo",
+  "Pressure only": "Solo presión",
+  "Add rotation": "Añadir rotación",
+  "Balance aloft": "Equilibrio en altura",
+  "Surface drag": "Rozamiento superficial",
+  "End-Permian extinction": "Extinción del final del Pérmico",
+  "Many marine groups disappeared at the end of the Permian. How long was it until the next extinction marked here?":
+    "Muchos grupos marinos desaparecieron al final del Pérmico. ¿Cuánto tiempo pasó hasta la siguiente extinción marcada aquí?",
+  "Cover kept {kg} kg of soil from leaving the plot.":
+    "La cubierta evitó la salida de {kg} kg de suelo.",
+  "Runoff {l} L": "Escorrentía {l} L",
+  "Soil lost {kg} kg": "Suelo perdido {kg} kg",
+  "Both plots get 30 mm of rain per hour. The model lets 12 mm soak into bare soil and 24 mm into grass each hour.":
+    "Ambas parcelas reciben 30 mm de lluvia por hora. Se infiltran 12 mm por hora en suelo desnudo y 24 mm en suelo con hierba.",
+  "Each plot starts with 6000 kg of loose soil. Lowering includes soil still moving downhill. The water budget and soil loss are separate estimates.":
+    "Cada parcela empieza con 6000 kg de suelo suelto. El descenso incluye el suelo que aún se mueve. El balance de agua y la pérdida de suelo se estiman por separado.",
+  "Muddy water runs down the rills into the trough. Rill depths are illustrative.":
+    "El agua turbia baja por los surcos hasta la canaleta. La profundidad de los surcos es ilustrativa.",
+  "Draw currents": "Dibujar corrientes",
+  "Current name": "Nombre de la corriente",
+  Undo: "Deshacer",
+  "Check route": "Comparar recorrido",
+  "Close sketch": "Cerrar dibujo",
+  "Only saved for this session.": "Solo se guarda en esta sesión.",
+  "Undo an arrow to draw another.": "Deshaz una flecha para dibujar otra.",
+  "Pick a second point along the flow. Drag to rotate the globe.":
+    "Elige otro punto en el sentido del flujo. Arrastra para girar el globo.",
+  "Tap where the current starts. You can name each arrow. Each basin keeps its own sketch on this device.":
+    "Toca el inicio de la corriente. Puedes nombrar cada flecha. Cada cuenca guarda su dibujo en este dispositivo.",
+  "Compare your yellow arrows with the moving currents.":
+    "Compara tus flechas amarillas con las corrientes en movimiento.",
+
   // Site navigation
   Labs: "Laboratorios",
   "All labs": "Todos los laboratorios",
