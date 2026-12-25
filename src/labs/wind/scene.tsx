@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { useLabState } from "@/lib/store/lab-controls";
 import { pressureWind } from "@/lib/energy-wind-science";
@@ -186,7 +187,7 @@ function AirTracers({
 }
 export default function Wind() {
   const tr = useT();
-  const { params, t } = useLabState("params", "t");
+  const { params, t, setParam, setT } = useLabState("params", "t", "setParam", "setT");
   useLabTick(1 / 45);
   const coriolis = (params.coriolis ?? 1) > 0.5,
     friction = params.friction > 0.5,
@@ -371,6 +372,40 @@ export default function Wind() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="flex flex-wrap gap-2 mb-2">
+          {WIND_STEPS.map(([label, c, f, moving, hours]) => (
+            <StudyButton
+              key={label}
+              aria-pressed={
+                c === Number(coriolis) &&
+                f === Number(friction) &&
+                moving === Number(transient) &&
+                Math.abs(t - hours / 24) < 0.0001
+              }
+              onClick={() => {
+                setT(hours / 24);
+                setParam("coriolis", c);
+                setParam("friction", f);
+                setParam("transient", moving);
+              }}
+            >
+              {tr(label)}
+            </StudyButton>
+          ))}
+        </div>
+        <p className="mb-1 text-glacier">
+          {!coriolis && !friction
+            ? t === 0
+              ? tr("The air is still. Which way will the pressure force push it?")
+              : tr("Pressure alone pushes the air across the isobars. Now add rotation.")
+            : coriolis && !friction && transient
+              ? tr(
+                  "Compare the wind arrow with the pressure force. Switch hemispheres to reverse the deflection.",
+                )
+              : coriolis && friction && !transient
+                ? tr("Drag slows the wind. It now crosses the isobars toward lower pressure.")
+                : null}
+        </p>
         {south
           ? tr("Southern hemisphere: wind {speed} m/s", { speed: w.speed.toFixed(1) })
           : tr("Northern hemisphere: wind {speed} m/s", { speed: w.speed.toFixed(1) })}{" "}
@@ -468,3 +503,11 @@ function PressureField() {
     </mesh>
   );
 }
+
+const WIND_STEPS = [
+  [msg("At rest"), 0, 0, 1, 0],
+  [msg("Pressure only"), 0, 0, 1, 2],
+  [msg("Add rotation"), 1, 0, 1, 2],
+  [msg("Balance aloft"), 1, 0, 0, 2],
+  [msg("Surface drag"), 1, 1, 0, 2],
+] as const;
