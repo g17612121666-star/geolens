@@ -46,16 +46,18 @@ export default function RiverCapture() {
         )}
       >
         {paired ? (
-          [0, 2].map((state, i) => (
-            <group key={state} position={[i ? 1.65 : -1.65, 0, 0]} scale={0.49}>
-              <Catchment stage={state} t={t} trueScale={trueScale} paired />
-              <Tag
-                pos={[0, 2.7, 0]}
-                text={state === 0 ? tr("Before capture") : tr("After capture")}
-                occlude={false}
-              />
-            </group>
-          ))
+          <group rotation={[0.48, 0.435, 0, "YXZ"]} position={[0, -0.34, 0]}>
+            {[0, 2].map((state, i) => (
+              <group key={state} position={[i ? 1.65 : -1.65, 0, 0]} scale={0.49}>
+                <Catchment stage={state} t={t} trueScale={trueScale} paired />
+                <Tag
+                  pos={[0, trueScale ? 1.5 : 2.8, -2.55]}
+                  text={state === 0 ? tr("Before capture") : tr("After capture")}
+                  occlude={false}
+                />
+              </group>
+            ))}
+          </group>
         ) : (
           <Catchment stage={stage} t={t} trueScale={trueScale} paired={false} />
         )}
@@ -198,7 +200,11 @@ function Catchment({
           resolution={200}
           base={-0.12}
           cliff={0.55}
-          section={{ rock: "sandstone", soil: 0.05, regolith: 0.1, beds: 5 }}
+          section={{
+            soil: 0,
+            regolith: 0,
+            custom: "return mix(vec3(.29,.27,.21),vec3(.40,.38,.30),g);",
+          }}
         />
         <WaterRibbon path={incoming} width={0.075} color="#4a8daa" />
         <WaterRibbon

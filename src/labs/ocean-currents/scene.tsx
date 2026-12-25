@@ -502,11 +502,23 @@ function SketchLine({ line }: { line: Sketch }) {
         .toArray(),
     );
   }, [line]);
+  const tip = new THREE.Vector3(...points[48]);
+  const tangent = tip
+    .clone()
+    .sub(new THREE.Vector3(...points[47]))
+    .normalize();
+  const size = Math.min(0.12, tip.distanceTo(new THREE.Vector3(...points[0])) * 0.4);
   return (
     <>
       <Line points={points} color="#ffec80" lineWidth={3} />
-      <Arrow from={points[42]} to={points[48]} color="#ffec80" width={3} />
-      {line.name && <Tag pos={points[24]} text={line.name} />}
+      <mesh
+        position={tip.addScaledVector(tangent, -size / 2)}
+        quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent)}
+      >
+        <coneGeometry args={[size * 0.44, size, 18]} />
+        <meshBasicMaterial color="#ffec80" />
+      </mesh>
+      {line.name && <Tag pos={points[20]} priority={3} text={line.name} />}
     </>
   );
 }
