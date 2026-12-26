@@ -1,6 +1,7 @@
+import { useStudyChoice } from "../shared/use-study-choice";
 import { StudyButton } from "../shared/study-button";
 import { drift, shelter, fenceX } from "./shelter";
-import { useState, useLayoutEffect, useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import RealGreatSandDunes from "./real-great-sand-dunes";
 import { Line } from "@react-three/drei";
@@ -58,7 +59,7 @@ function ModelAeolian() {
   const tr = useT();
   const { params, trueScale } = useLabState("params", "trueScale");
   useLabTick(1 / 40);
-  const [choice, setChoice] = useState(0);
+  const [choice, setChoice] = useStudyChoice("shelter", 3, 0);
   const mode = Math.round(params.feature ?? 0),
     treatment = mode === 0 ? choice : 0,
     v = trueScale ? 1 : 2,

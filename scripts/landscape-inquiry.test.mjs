@@ -49,3 +49,14 @@ test("sand bypasses fence ends, with a local drift and a broader planted shelter
   assert.ok(drift(1, x, 0) > drift(1, x, 1.6));
   assert.ok(shelter(2, x + 1, 0) > shelter(1, x + 1, 0));
 });
+
+import { controlShown, timeLabel } from "../src/lib/labs/trials.ts";
+test("map exercises hide unrelated controls and restore them on exit", () => {
+  const globe = { slug: "three-cell", controls: { time: "year" } };
+  const climate = { slug: "climate-types", controls: { time: "none" } };
+  assert.equal(timeLabel(globe, { transect: 0 }, 0), null);
+  assert.equal(timeLabel(globe, { transect: -1 }, 0), "Year");
+  assert.equal(controlShown(globe, { transect: 1 }, {}), false);
+  assert.equal(controlShown(climate, { climateRound: 0 }, {}), false);
+  assert.equal(controlShown(climate, {}, {}), true);
+});

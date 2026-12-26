@@ -1,3 +1,4 @@
+import { useStudyChoice } from "../shared/use-study-choice";
 import { StudyButton } from "../shared/study-button";
 import { useState, useMemo, useEffect } from "react";
 import * as THREE from "three";
@@ -281,7 +282,7 @@ export default function FoldsFaults() {
   const tr = useT();
   const { params, explode, t } = useLabState("params", "explode", "t");
   useLabTick(1 / 40);
-  const [stage, setStage] = useState(-1),
+  const [stage, setStage] = useStudyChoice("erosionStep", 3),
     [flank, setFlank] = useState(false);
   const setT = useLabControls((s) => s.setT);
   const kind = params.structure ?? 0,

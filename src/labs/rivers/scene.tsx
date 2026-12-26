@@ -1,6 +1,7 @@
+import { useStudyChoice } from "../shared/use-study-choice";
 import { BendModel, BendStudy } from "./bend-study";
 import { StudyButton } from "../shared/study-button";
-import { useState, useMemo, useEffect } from "react";
+import { useMemo, useEffect } from "react";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { useIsCompact } from "@/hooks/use-media";
@@ -77,8 +78,8 @@ function Bridge({ f }: { f: number }) {
 }
 export default function Rivers() {
   const tr = useT();
-  const [stage, setStage] = useState(-1),
-    [site, setSite] = useState(0);
+  const [stage, setStage] = useStudyChoice("bendStep", 3),
+    [site, setSite] = useStudyChoice("bankSite", 3, 0);
   const compact = useIsCompact();
   const { params, trueScale, t } = useLabState("params", "trueScale", "t");
   useLabTick(1 / 12);

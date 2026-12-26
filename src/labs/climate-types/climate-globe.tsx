@@ -1,5 +1,6 @@
+import { useStudyChoice } from "../shared/use-study-choice";
 import { StudyButton } from "../shared/study-button";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import * as THREE from "three";
 import { useTexture } from "@react-three/drei";
 import { EarthMesh, Graticule } from "@/components/globe/earth";
@@ -165,9 +166,9 @@ export default function ClimateTypes() {
   const tr = useT();
   const params = useLabControls((s) => s.params),
     setParam = useLabControls((s) => s.setParam);
-  const [round, setRound] = useState(-1),
-    [cause, setCause] = useState(-1),
-    [answer, setAnswer] = useState(-1);
+  const [round, setRound] = useStudyChoice("climateRound", 5),
+    [cause, setCause] = useStudyChoice("cause", 5),
+    [answer, setAnswer] = useStudyChoice("answer", 5);
   function start(n: number) {
     setRound(n);
     setCause(-1);
@@ -266,7 +267,7 @@ export default function ClimateTypes() {
             ) : (
               <>
                 <div
-                  className="grid grid-cols-5 gap-1"
+                  className="grid grid-cols-3 gap-1 sm:grid-cols-5"
                   role="group"
                   aria-label={tr("Highlight a climate family")}
                 >
@@ -302,7 +303,7 @@ export default function ClimateTypes() {
             )}
             {revealed && sample.atlas && (
               <a
-                className="mt-2 inline-block text-glacier underline underline-offset-4"
+                className="mt-2 block text-glacier underline underline-offset-4"
                 href={`/atlas?place=${sample.atlas}`}
               >
                 {tr("Explore {place} in Atlas", { place: tr(sample.name) })}

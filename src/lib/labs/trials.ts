@@ -15,6 +15,8 @@ type Params = Record<string, number>;
 
 /** Whether a control applies in the current view (some apply to one experiment only). */
 export function controlShown(lab: LabMeta, params: Params, control: { showWhen?: ShowWhen }) {
+  if (lab.slug === "climate-types" && params.climateRound >= 0) return false;
+  if (lab.slug === "three-cell" && params.transect >= 0) return false;
   const when = control.showWhen;
   if (!when) return true;
   const ref = lab.controls.extra?.find((e) => e.key === when.key);

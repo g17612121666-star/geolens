@@ -1,7 +1,8 @@
+import { useStudyChoice } from "../shared/use-study-choice";
 import { InstancedMesh, Object3D, Quaternion, Vector3 } from "three";
 import { Route, Transect } from "./transect";
 import { StudyButton } from "../shared/study-button";
-import { useState, useRef, useLayoutEffect } from "react";
+import { useRef, useLayoutEffect } from "react";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { EarthMesh, Graticule } from "@/components/globe/earth";
 import { latLonToXYZ } from "@/lib/geo";
@@ -149,7 +150,7 @@ export default function ThreeCell() {
   const tr = useT();
   const { params, t, trueScale } = useLabState("params", "t", "trueScale");
   useLabTick(1 / 55);
-  const [index, choose] = useState(-1);
+  const [index, choose] = useStudyChoice("transect", 4);
   const three = (params.three ?? 1) > 0.5,
     itcz = 10 * Math.sin((t - 0.218) * Math.PI * 2),
     radius = 1.5,
