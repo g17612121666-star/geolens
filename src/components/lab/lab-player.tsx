@@ -16,7 +16,6 @@ import { ClassroomShare } from "@/components/classroom-share";
 import { absUrl } from "@/lib/seo";
 import { recordLabVisit } from "@/lib/recent-labs";
 import { MODEL_DESCRIPTION_ID, MODEL_LABEL_ID, ORBIT_KEYS } from "@/labs/shared/model-access";
-import { diagramLabs } from "./diagram-labs";
 import { TextSpacingScope, LangScope, useT, type Lang } from "@/lib/i18n";
 import { usePreferences } from "@/lib/preferences";
 import { hasSpanish, inSpanish, useSpanishLab } from "@/lib/labs/spanish";
@@ -78,7 +77,7 @@ export function LabPlayer({
   }, [lang]);
   return (
     <LangScope value={lang}>
-      <TextSpacingScope value={diagramLabs.has(lab.slug)}>
+      <TextSpacingScope value>
         <LabContext.Provider value={lab}>
           <LabPlayerView
             lab={lab}
@@ -502,9 +501,7 @@ function LabPlayerView({
               <GuidedGate lab={lab} />
             </div>
           ) : null}
-          {mobileModelVisible && diagramLabs.has(lab.slug) && (
-            <PanelSplitter horizontal lang={lang} />
-          )}
+          {mobileModelVisible && <PanelSplitter horizontal lang={lang} />}
           <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-basalt/95 px-3 py-1.5 backdrop-blur-md">
             <div
               role="tablist"
@@ -578,7 +575,7 @@ function LabPlayerView({
                 >
                   {t(shareStatus)}
                 </button>
-                {diagramLabs.has(lab.slug) ? "\u2003" : " · "}
+                {"\u2003"}
                 <button
                   type="button"
                   className="text-glacier underline"
@@ -648,13 +645,11 @@ function LabPlayerView({
               onOpenKeys={() => setKeysOpen((v) => !v)}
             />
           </div>
-          {panelOpen && diagramLabs.has(lab.slug) && (
-            <PanelSplitter lang={lang} embedded={embedded} />
-          )}
+          {panelOpen && <PanelSplitter lang={lang} embedded={embedded} />}
           {panelOpen && (
             <div
               style={{ scrollbarWidth: "thin" }}
-              className={`${diagramLabs.has(lab.slug) ? "lab-study-guide" : ""} pointer-events-auto absolute bottom-4 right-6 z-10 flex w-[var(--guide-width,22rem)] flex-col gap-4 overflow-x-hidden overflow-y-auto pr-1 ${embedded ? "top-4" : "top-20"}`}
+              className={`lab-study-guide pointer-events-auto absolute bottom-4 right-6 z-10 flex w-[var(--guide-width,22rem)] flex-col gap-4 overflow-x-hidden overflow-y-auto pr-1 ${embedded ? "top-4" : "top-20"}`}
             >
               <GuidedPanel lab={lab} />
               <LiveData slug={lab.slug} />
