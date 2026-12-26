@@ -3,6 +3,22 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Station A": "Estación A",
+  "Station B": "Estación B",
+  "Before arrival": "Antes de la llegada",
+  "Between fronts": "Entre los frentes",
+  "Occluded front arrives": "Paso del frente ocluido",
+  "After passage": "Tras el paso",
+  "Cool air at the station. Will warm air reach the ground?":
+    "Aire fresco en la estación. ¿Llegará el aire cálido al suelo?",
+  "Warm air now reaches the station. The cold front is still approaching.":
+    "El aire cálido llega a la estación. El frente frío aún se acerca.",
+  "Cold air has replaced the warm air at A.": "El aire frío ha sustituido al cálido en A.",
+  "At B the warm air passes overhead. Only cool and cold air reach the ground.":
+    "En B el aire cálido pasa por encima. Solo llegan al suelo el aire fresco y el frío.",
+  "The strip tracks surface air from the start to the end of the run.":
+    "La franja muestra el aire en superficie desde el inicio hasta el final.",
+
   "Before capture": "Antes de la captura",
   "After capture": "Después de la captura",
   "Return to selected stage": "Volver a la etapa elegida",
@@ -1442,6 +1458,16 @@ export const ES: Record<string, string> = {
     "Haz clic en cualquier punto de la superficie para medir su elevación sobre el nivel de referencia de este modelo.",
   "1 km": "1 km",
   "Height exaggerated ×{factor}": "Altura exagerada ×{factor}",
+  "Level {h} m": "Nivel {h} m",
+  "Underwater {p}%": "Sumergido {p}%",
+  "Area {a} ha": "Área {a} ha",
+  "Volume {v} m³": "Volumen {v} m³",
+  "Match marker": "Igualar al marcador",
+  "Depth at marker {d} m": "Profundidad en el marcador {d} m",
+  "Marker {d} m above water": "Marcador a {d} m sobre el agua",
+  "All low areas fill, even isolated hollows.":
+    "Se llenan todas las zonas bajas, incluso las depresiones aisladas.",
+  "Water level": "Nivel del agua",
   "Pick A and B": "Elegir A y B",
   "Across the map": "Perfil transversal",
   "Swap ends": "Invertir extremos",
