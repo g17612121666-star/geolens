@@ -1,3 +1,5 @@
+import { useStudyChoice } from "../shared/use-study-choice";
+import { StudyButton } from "../shared/study-button";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { useTexture } from "@react-three/drei";
@@ -15,7 +17,7 @@ const FAMILIES = [
     title: msg("Tropical climate"),
     color: "#449d80",
     description: msg(
-      "Warm throughout the year; rainfall separates rainforest, monsoon and savanna climates.",
+      "Every month is warm. The length of the dry season helps distinguish rainforest, monsoon and savanna climates.",
     ),
   },
   {
@@ -24,7 +26,7 @@ const FAMILIES = [
     title: msg("Dry climate"),
     color: "#d5ac6a",
     description: msg(
-      "Rainfall is below a dryness threshold that rises with temperature; dry climates can be hot or cold.",
+      "Rainfall falls below a threshold that rises with temperature. Deserts can be cold too.",
     ),
   },
   {
@@ -33,7 +35,7 @@ const FAMILIES = [
     title: msg("Temperate climate"),
     color: "#93ba74",
     description: msg(
-      "Mild winters and warm or hot summers; subclasses describe summer warmth and when rain falls.",
+      "Winters are mild. The subgroups depend on summer warmth and when rain falls.",
     ),
   },
   {
@@ -49,7 +51,7 @@ const FAMILIES = [
     title: msg("Polar climate"),
     color: "#dddce3",
     description: msg(
-      "Even the warmest month averages below 10 °C; tundra and ice-cap climates belong to this family.",
+      "Even the warmest month averages below 10 °C. This family includes tundra and ice caps.",
     ),
   },
 ];
@@ -130,14 +132,54 @@ function Classification({ family }: { family: number }) {
   );
 }
 
+const drivers = [
+  msg("Rising equatorial air"),
+  msg("Sinking subtropical air"),
+  msg("Moist Atlantic air"),
+  msg("Continental interior"),
+  msg("Low summer sun angle"),
+];
+const evidence = [
+  msg(
+    "Warm seas supply moisture. Rising air cools and brings frequent rain. Every month stays warm.",
+  ),
+  msg("Descending air warms and clouds struggle to form. Very little rain falls even in winter."),
+  msg(
+    "Atlantic moisture reaches the city throughout the year. Summers are hot and winters stay fairly mild.",
+  ),
+  msg(
+    "Far inland, the ocean barely moderates the seasons. Winters fall well below freezing and summers are warm.",
+  ),
+  msg(
+    "Even with long summer days, the sun stays relatively low. The warmest month averages under 10 °C.",
+  ),
+];
+const clues = [
+  msg("Look at the warm ocean on both sides of the equator."),
+  msg("Look for the dry belt near 30° N."),
+  msg("Which ocean lies just east of this city?"),
+  msg("Compare the distance to either ocean."),
+  msg("How high does the sun climb at this latitude?"),
+];
+const order = [1, 3, 0, 4, 2];
 export default function ClimateTypes() {
   const tr = useT();
   const params = useLabControls((s) => s.params),
     setParam = useLabControls((s) => s.setParam);
-  const family = Math.min(4, Math.max(0, Math.round(params.biome ?? 0))),
+  const [round, setRound] = useStudyChoice("climateRound", 5),
+    [cause, setCause] = useStudyChoice("cause", 5),
+    [answer, setAnswer] = useStudyChoice("answer", 5);
+  function start(n: number) {
+    setRound(n);
+    setCause(-1);
+    setAnswer(-1);
+  }
+  const quiz = round >= 0;
+  const family = quiz ? order[round] : Math.min(4, Math.max(0, Math.round(params.biome ?? 0))),
     sample = EXAMPLES[family],
     selected = FAMILIES[family],
     d = Math.PI / 180;
+  const revealed = !quiz || answer === family;
   const point = latLonToXYZ(sample.lat, sample.lon, 1.23);
   // The tag sits a few degrees north so it does not hide the city marker or its color.
   const tagPoint = latLonToXYZ(sample.lat + 7, sample.lon, 1.23);
@@ -146,12 +188,16 @@ export default function ClimateTypes() {
       <ScienceStudio
         slug="climate-types"
         camera={[0, 0.15, 5]}
-        scale={tr("Globe to scale · colors show 1991–2020 climate averages")}
+        scale={
+          revealed
+            ? tr("Colors show climate averages for 1991–2020")
+            : tr("Locate the city on the globe")
+        }
         trueScale={tr("The globe uses the same geographic scale in both views")}
       >
         <group rotation={[sample.lat * d, Math.PI - sample.lon * d, 0]}>
           <EarthMesh radius={1.2} lighting="viewer" />
-          <Classification family={family} />
+          {revealed && <Classification family={family} />}
           <Graticule radius={1.222} />
           {/* Dark rim keeps the white marker visible on the near-white polar class. */}
           <mesh position={point}>
@@ -164,48 +210,106 @@ export default function ClimateTypes() {
           </mesh>
           <Tag
             pos={tagPoint}
-            text={`${tr(sample.name)} (${sample.code})`}
-            note={tr(
-              "{place} is a reference point for {climate}. The code describes long-term temperature and rainfall at this location; nearby highlands and coasts may differ.",
-              { place: tr(sample.name), climate: tr(selected.title).toLowerCase() },
-            )}
+            text={!revealed ? tr(sample.name) : `${tr(sample.name)} (${sample.code})`}
+            note={
+              !revealed
+                ? tr(clues[family])
+                : tr(
+                    "{place} is a reference point for {climate}. The code describes long-term temperature and rainfall at this location; nearby highlands and coasts may differ.",
+                    { place: tr(sample.name), climate: tr(selected.title).toLowerCase() },
+                  )
+            }
             occlude={false}
           />
         </group>
       </ScienceStudio>
       <ScienceReadout>
-        <div
-          className="grid grid-cols-5 gap-1"
-          role="group"
-          aria-label={tr("Highlight a climate family")}
-        >
-          {FAMILIES.map((item, index) => (
-            <button
-              key={item.code}
-              type="button"
-              aria-pressed={family === index}
-              onClick={() => setParam("biome", index)}
-              className={`min-h-11 rounded-lg border px-1 py-2 text-center ${family === index ? "border-glacier bg-glacier/15 text-chalk" : "border-white/15 text-mist hover:text-chalk"}`}
-            >
-              <span
-                className="mx-auto mb-1 block size-2 rounded-full"
-                style={{ backgroundColor: item.color }}
-              />
-              <span className="font-semibold">{item.code}</span>
-              <span className="mt-1 hidden text-xs sm:block">{tr(item.name)}</span>
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          <StudyButton aria-pressed={quiz} onClick={() => start(quiz ? -1 : 0)}>
+            {quiz ? tr("Return to map") : tr("Identify a climate")}
+          </StudyButton>
+          {quiz && (
+            <>
+              <strong>
+                {tr(sample.name)} {sample.lat.toFixed(1)}° N
+              </strong>
+              {revealed && (
+                <StudyButton onClick={() => start((round + 1) % order.length)}>
+                  {tr("Next city")}
+                </StudyButton>
+              )}
+            </>
+          )}
         </div>
-        <p className="mt-3">
-          <strong>{tr(selected.title)}.</strong> {tr(selected.description)}
-        </p>
-        {sample.atlas && (
-          <a
-            className="mt-2 inline-block text-glacier underline underline-offset-4"
-            href={`/atlas?place=${sample.atlas}`}
-          >
-            {tr("Explore {place} in Atlas", { place: tr(sample.name) })}
-          </a>
+        {quiz && cause !== family ? (
+          <>
+            {tr("What helps explain the climate here?")}
+            <div className="flex flex-wrap gap-1 my-2">
+              {[4, 2, 0, 3, 1].map((i) => (
+                <StudyButton key={i} aria-pressed={i === cause} onClick={() => setCause(i)}>
+                  {tr(drivers[i])}
+                </StudyButton>
+              ))}
+            </div>
+            {cause >= 0 && tr(clues[family])}
+          </>
+        ) : (
+          <>
+            {quiz && (
+              <p className="mb-2">
+                {tr(evidence[family])} {!revealed && tr("Which climate family fits?")}
+              </p>
+            )}
+            {revealed && quiz ? (
+              <strong>
+                {sample.code} {tr(selected.title)}
+              </strong>
+            ) : (
+              <>
+                <div
+                  className="grid grid-cols-3 gap-1 sm:grid-cols-5"
+                  role="group"
+                  aria-label={tr("Highlight a climate family")}
+                >
+                  {FAMILIES.map((item, index) => (
+                    <button
+                      key={item.code}
+                      type="button"
+                      aria-pressed={(quiz ? answer : family) === index}
+                      onClick={() => (quiz ? setAnswer(index) : setParam("biome", index))}
+                      className={`min-h-11 rounded-lg border px-1 py-2 text-center ${(quiz ? answer : family) === index ? "border-glacier bg-glacier/15 text-chalk" : "border-white/15 text-mist hover:text-chalk"}`}
+                    >
+                      <span
+                        className="mx-auto mb-1 block size-2 rounded-full"
+                        style={{ backgroundColor: item.color }}
+                      />
+                      <span className="font-semibold">{item.code}</span>
+                      <span className="mt-1 block text-xs break-words">{tr(item.name)}</span>
+                    </button>
+                  ))}
+                </div>
+                {quiz && answer >= 0 && !revealed && (
+                  <p>
+                    {tr("Try again. Compare the seasons and rainfall with this description.")}{" "}
+                    {tr(FAMILIES[answer].description)}
+                  </p>
+                )}
+              </>
+            )}
+            {!quiz && (
+              <p className="mt-3">
+                <strong>{tr(selected.title)}.</strong> {tr(selected.description)}
+              </p>
+            )}
+            {revealed && sample.atlas && (
+              <a
+                className="mt-2 block text-glacier underline underline-offset-4"
+                href={`/atlas?place=${sample.atlas}`}
+              >
+                {tr("Explore {place} in Atlas", { place: tr(sample.name) })}
+              </a>
+            )}
+          </>
         )}
       </ScienceReadout>
     </>
