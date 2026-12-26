@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { passage } from "./station";
+import { StudyButton } from "../shared/study-button";
 import { useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -55,7 +58,11 @@ function airVolume(
 }
 export default function Fronts() {
   const tr = useT();
-  const { t, trueScale } = useLabState("t", "trueScale");
+  const { t, trueScale, setT } = useLabState("t", "trueScale", "setT");
+  const [station, setStation] = useState<number | null>(null);
+  const visit = passage(station ?? 120);
+  const arrival = visit.hasWarmSector ? visit.warm : visit.cold;
+
   useLabTick(1 / 45);
   const f = trueScale ? 1 : 20,
     s = useMemo(() => frontSection(t), [t]);
@@ -85,6 +92,25 @@ export default function Fronts() {
         camera={[0.2, 1.8, 8]}
       >
         <FrontGround />
+        {station !== null && (
+          <group position={[station / 100, 0, 1]}>
+            <mesh position={[0, 0.18, 0]}>
+              <cylinderGeometry args={[0.012, 0.012, 0.36, 8]} />
+              <meshBasicMaterial color="#ffd282" />
+            </mesh>
+            <mesh position={[0, 0.36, 0]}>
+              <sphereGeometry args={[0.048, 14, 10]} />
+              <meshBasicMaterial color="#ffd282" />
+            </mesh>
+            <Tag
+              pos={[0, 0.55, 0]}
+              text={station === 120 ? tr("Station A") : tr("Station B")}
+              priority={4}
+              occlude={false}
+            />
+          </group>
+        )}
+
         <FrontSurface height={s.cold} from={-300} to={s.coldFront} factor={f} color="#4f8fd0" />
         {!s.occluded && (
           <FrontSurface height={s.cool} from={s.warmFront} to={300} factor={f} color="#d0614f" />
@@ -192,6 +218,68 @@ export default function Fronts() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="flex flex-wrap mb-1 gap-2 items-center">
+          {[120, 210].map((x) => (
+            <StudyButton
+              key={x}
+              aria-pressed={station === x}
+              onClick={() => setStation(station === x ? null : x)}
+            >
+              {x === 120 ? tr("Station A") : tr("Station B")}
+            </StudyButton>
+          ))}
+          {station !== null && (
+            <>
+              <StudyButton onClick={() => setT(arrival - 0.06)}>{tr("Before arrival")}</StudyButton>
+              <StudyButton
+                onClick={() =>
+                  setT(visit.hasWarmSector ? (visit.warm + visit.cold) / 2 : visit.cold)
+                }
+              >
+                {visit.hasWarmSector ? tr("Between fronts") : tr("Occluded front arrives")}
+              </StudyButton>
+              <StudyButton onClick={() => setT(visit.cold + 0.06)}>
+                {tr("After passage")}
+              </StudyButton>
+            </>
+          )}
+        </div>
+        {station !== null && (
+          <div className="mb-1 text-xs">
+            <div
+              className="relative my-2 h-2 rounded-full"
+              style={{
+                background:
+                  "linear-gradient(to right,#84bacf " +
+                  arrival * 100 +
+                  "%,#ec9973 " +
+                  arrival * 100 +
+                  "%,#ec9973 " +
+                  visit.cold * 100 +
+                  "%,#467cbe " +
+                  visit.cold * 100 +
+                  "%)",
+              }}
+            >
+              <span
+                className="absolute -top-1 h-4 w-0.5 bg-chalk"
+                style={{ left: t * 100 + "%" }}
+              />
+            </div>
+            <span className="text-glacier">
+              {t < arrival
+                ? tr("Cool air at the station. Will warm air reach the ground?")
+                : t < visit.cold
+                  ? tr("Warm air now reaches the station. The cold front is still approaching.")
+                  : visit.hasWarmSector
+                    ? tr("Cold air has replaced the warm air at A.")
+                    : tr(
+                        "At B the warm air passes overhead. Only cool and cold air reach the ground.",
+                      )}
+            </span>{" "}
+            {tr("The strip tracks surface air from the start to the end of the run.")}
+          </div>
+        )}
         {tr("Section spans 600 km.")}{" "}
         {s.occluded
           ? tr(

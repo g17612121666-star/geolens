@@ -1,3 +1,4 @@
+import { elevationGrid, waterFootprint, waterSides } from "./water";
 import { nearestFraction, pointOn, sampleProfile, type Point, type Transect } from "./profile";
 import { useEffect, useMemo, useState } from "react";
 import { Line } from "@react-three/drei";
@@ -63,6 +64,15 @@ export default function Contours() {
       { summit, top, low } = highest(h);
     return { h, lo: low, hi: top, unitM: frame.metersPerUnit, summit };
   }, [real, meters]);
+  const [waterOn, setWaterOn] = useState(false);
+  const [levelFraction, setLevelFraction] = useState(0.35);
+  const level = field ? field.lo + (field.hi - field.lo) * levelFraction : 0;
+  const grid = useMemo(() => (field && waterOn ? elevationGrid(field.h) : null), [field, waterOn]);
+  const water = useMemo(
+    () => (grid && field ? waterFootprint(grid, level, field.unitM) : null),
+    [grid, level, field],
+  );
+  const sides = useMemo(() => (grid && mode ? waterSides(grid, level) : null), [grid, level, mode]);
   const [line, setLine] = useState<Transect>([
     [-3, 0],
     [3, 0],
@@ -211,6 +221,42 @@ export default function Contours() {
             />
             <SectionMaterial attach="material-1" glsl={SIDES} surface cacheKey="contour-sides" />
           </mesh>
+          {water && water.positions.length > 0 && (
+            <group position={[0, y(level) + 0.007, 0]}>
+              {sides && sides.length > 0 && (
+                <mesh scale={[1, factor / field.unitM, 1]} renderOrder={1}>
+                  <bufferGeometry>
+                    <bufferAttribute attach="attributes-position" args={[sides, 3]} />
+                  </bufferGeometry>
+                  <meshBasicMaterial
+                    color="#27769c"
+                    transparent
+                    opacity={0.65}
+                    depthWrite={false}
+                    side={THREE.DoubleSide}
+                  />
+                </mesh>
+              )}
+              <mesh renderOrder={2}>
+                <bufferGeometry>
+                  <bufferAttribute attach="attributes-position" args={[water.positions, 3]} />
+                </bufferGeometry>
+                <meshBasicMaterial
+                  color="#199ee6"
+                  transparent
+                  opacity={0.58}
+                  depthWrite={false}
+                  side={THREE.DoubleSide}
+                />
+              </mesh>
+              <lineSegments position={[0, 0.007, 0]} renderOrder={3}>
+                <bufferGeometry>
+                  <bufferAttribute attach="attributes-position" args={[water.shore, 3]} />
+                </bufferGeometry>
+                <lineBasicMaterial color="#9ff5ff" transparent depthWrite={false} />
+              </lineSegments>
+            </group>
+          )}
           {lines.map((l) => (
             <Line
               key={l.height}
@@ -370,6 +416,14 @@ export default function Contours() {
           >
             {tr("Pick A and B")}
           </button>
+          <button
+            type="button"
+            aria-pressed={waterOn}
+            className={actionClass + " aria-pressed:text-glacier"}
+            onClick={() => setWaterOn(!waterOn)}
+          >
+            {tr("Water level")}
+          </button>
           {tool !== "across" && (
             <button type="button" className={actionClass} onClick={() => across(spot)}>
               {tr("Across the map")}
@@ -399,6 +453,42 @@ export default function Contours() {
             </span>
           )}
         </div>
+        {water && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs tabular-nums">
+            <label className="flex items-center gap-2">
+              {tr("Level {h} m", { h: level.toFixed(1) })}
+              <input
+                className="pointer-events-auto w-36 accent-glacier"
+                aria-label={tr("Water level")}
+                type="range"
+                min={0}
+                max={1000}
+                value={Math.round(levelFraction * 1000)}
+                onChange={(e) => setLevelFraction(e.target.valueAsNumber / 1000)}
+              />
+            </label>
+            <span>
+              {tr("Underwater {p}%", {
+                p: ((water.area / (24 * field.unitM ** 2)) * 100).toFixed(1),
+              })}
+            </span>
+            <span>{tr("Area {a} ha", { a: (water.area / 10000).toFixed(2) })}</span>
+            <span>{tr("Volume {v} m³", { v: Math.round(water.volume).toLocaleString() })}</span>
+            {!choosing && (
+              <button
+                type="button"
+                className={actionClass}
+                onClick={() =>
+                  setLevelFraction(
+                    Math.max(0, Math.min(1, (sampled - field.lo) / (field.hi - field.lo))),
+                  )
+                }
+              >
+                {tr("Match marker")}
+              </button>
+            )}
+          </div>
+        )}
         <div
           style={{ visibility: choosing ? "hidden" : "visible" }}
           className="relative mx-auto max-w-sm focus-within:outline focus-within:outline-glacier"
@@ -416,10 +506,20 @@ export default function Contours() {
                 strokeDasharray="2 3"
               />
             ))}
+            {water && (
+              <rect
+                x="12"
+                y={profileY(level)}
+                width="220"
+                height={56 - profileY(level)}
+                fill="#199ee6"
+                opacity=".55"
+              />
+            )}
             <polygon
               points={`12,56 ${samples.map(({ fraction, h }) => `${12 + fraction * 220},${profileY(h)}`).join(" ")} 232,56`}
               fill="#c9b07a"
-              fillOpacity=".25"
+              fillOpacity={water ? "1" : ".25"}
               stroke="#e8613a"
               strokeWidth="1.3"
             />
@@ -474,6 +574,14 @@ export default function Contours() {
             {tr("Highest point")}
           </button>
         </div>
+        {water && !choosing && (
+          <div className="text-xs text-glacier">
+            {level > sampled
+              ? tr("Depth at marker {d} m", { d: (level - sampled).toFixed(1) })
+              : tr("Marker {d} m above water", { d: (sampled - level).toFixed(1) })}{" "}
+            {tr("All low areas fill, even isolated hollows.")}
+          </div>
+        )}
         <br />
         {tr(
           "Drag along the profile to move the marker. Grade is the elevation change from A to B divided by horizontal distance.",
