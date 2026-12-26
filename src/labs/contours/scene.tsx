@@ -168,7 +168,8 @@ export default function Contours() {
   const { samples, distance, rise, grade, high } = profile;
   const pxPerM = 48 / (field.hi - field.lo);
   const exaggeration = (pxPerM * distance) / 220;
-  const profileY = (h: number) => 56 - (h - field.lo) * pxPerM;
+  // Keep SVG coordinates identical across server and browser math libraries.
+  const profileY = (h: number) => Number((56 - (h - field.lo) * pxPerM).toFixed(4));
   const actionClass =
     "pointer-events-auto min-h-8 rounded-md border border-current/30 px-2 text-xs hover:text-glacier";
   const barUnits = real ? 1000 / field.unitM : 1;
