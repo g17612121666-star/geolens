@@ -3,6 +3,67 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Geolens added highlights, framing and motion. Each adapted figure keeps its original license.":
+    "Geolens añadió resaltados, encuadres y movimiento. Cada figura adaptada conserva su licencia original.",
+  "Illustrations and licenses": "Imágenes y licencias",
+  "Show in 3D": "Ver en 3D",
+  "Full view": "Vista completa",
+  "Play diagram": "Reproducir diagrama",
+  "Sand grains moving from right to left": "Granos de arena que avanzan de derecha a izquierda",
+  "Inspect stage {n}": "Examinar etapa {n}",
+  "Stages of a cutoff": "Etapas del corte",
+  "Inspect {place}": "Examinar {place}",
+  "The same beds after erosion": "Las mismas capas después de la erosión",
+  Expand: "Ampliar",
+  "Return to the map after the exercise to compare all five cities.":
+    "Vuelve al mapa después del ejercicio para comparar las cinco ciudades.",
+  "Zoom in on Greenland. Look for the narrow tundra fringe between the ice sheet and the sea.":
+    "Amplía Groenlandia. Busca la estrecha franja de tundra entre el hielo y el mar.",
+  "Look inland from the Great Lakes. Compare this belt of cold winters with northern Eurasia.":
+    "Mira hacia el interior desde los Grandes Lagos. Compara esta zona de inviernos fríos con el norte de Eurasia.",
+  "Compare the east coasts of North America and Asia at this latitude.":
+    "Compara las costas orientales de Norteamérica y Asia a esta latitud.",
+  "Follow the desert belt from Egypt across North Africa. How far does it reach into Asia?":
+    "Sigue el cinturón desértico desde Egipto por el norte de África. ¿Hasta dónde llega en Asia?",
+  "Trace the equatorial belt west from Singapore. Where else do you find tropical rainforest?":
+    "Sigue el cinturón ecuatorial al oeste de Singapur. ¿Dónde más hay selva tropical?",
+  "Find five climates on the map": "Busca cinco climas en el mapa",
+  "Cold air sinks near the pole. At the surface it spreads south toward the polar front.":
+    "El aire frío desciende cerca del polo. En superficie se desplaza al sur hacia el frente polar.",
+  "Find the westerlies between 30° and 60° N. Weather systems help drive this middle cell.":
+    "Busca los vientos del oeste entre 30° y 60° N. Los sistemas meteorológicos impulsan esta célula intermedia.",
+  "Warm air rises near the equator. Aloft it moves north, then sinks near 30° N.":
+    "El aire cálido asciende cerca del ecuador. En altura viaja al norte y desciende cerca de los 30° N.",
+  "Follow the northern wind belts": "Sigue los vientos del hemisferio norte",
+  "A landing grain can knock others loose. Switch to plant cover and watch where the hops shorten.":
+    "Al caer, un grano puede soltar otros. Activa la vegetación y observa dónde se acortan los saltos.",
+  Impact: "Impacto",
+  "A grain makes a short hop. Compare its path with the lower hops in the shelter of the fence in 3D.":
+    "El grano da un salto corto. Compáralo con los saltos más bajos al abrigo de la barrera en 3D.",
+  Hop: "Salto",
+  "The photograph shows dunes in the Namib. In the close-up below, read the wind from right to left as a grain lifts off.":
+    "La foto muestra dunas del Namib. En el esquema inferior el viento sopla de derecha a izquierda y levanta un grano.",
+  Lift: "Despegue",
+  "How does sand travel?": "¿Cómo se desplaza la arena?",
+  "Now trace the trough on the right. The beds dip inward. Compare their shape with the ridge above.":
+    "Sigue la cubeta a la derecha. Las capas se inclinan hacia dentro. Compara su forma con la cresta superior.",
+  Trough: "Cubeta",
+  "The top of the arch is gone. Two resistant ridges frame a valley, but the beds still bend upward.":
+    "La cima del arco ha desaparecido. Dos crestas resistentes enmarcan un valle, pero las capas siguen arqueadas.",
+  "Trace the first arch. The beds dip away from its center. Watch the top of the arch as erosion cuts down.":
+    "Sigue el primer arco. Las capas se inclinan hacia fuera. Observa la cima mientras avanza la erosión.",
+  Arch: "Arco",
+  "Can an arch become a valley?": "¿Puede un arco convertirse en valle?",
+  "Follow the isolated arc in the foreground. It records an earlier course of the river.":
+    "Sigue el arco aislado en primer plano. Marca un antiguo recorrido del río.",
+  "Old channel": "Cauce antiguo",
+  "Only a narrow strip of land separates the channels here. A flood could open a shorter route.":
+    "Solo una franja estrecha separa los cauces. Una crecida podría abrir una ruta más corta.",
+  Neck: "Cuello",
+  "Find the pale sand on the inside of the Nowitna bend. Across the water, the outer bank retreats.":
+    "Busca la arena clara en el interior de la curva del Nowitna. Al otro lado, la orilla exterior retrocede.",
+  Bend: "Curva",
+  "Where will the river break through?": "¿Por dónde se abrirá paso el río?",
   "Try again. Compare the seasons and rainfall with this description.":
     "Inténtalo de nuevo. Compara las estaciones y la lluvia con esta descripción.",
   "Which climate family fits?": "¿A qué grupo climático pertenece?",

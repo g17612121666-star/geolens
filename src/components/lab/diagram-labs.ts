@@ -1,4 +1,12 @@
+export const fieldLabs = new Set([
+  "rivers",
+  "folds-faults",
+  "three-cell",
+  "climate-types",
+  "aeolian",
+]);
 export const diagramLabs = new Set([
+  ...fieldLabs,
   "seasons",
   "rotation",
   "moon-phases",
