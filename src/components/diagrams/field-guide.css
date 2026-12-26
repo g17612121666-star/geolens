@@ -1,0 +1,98 @@
+.field-guide {
+  container-type: inline-size;
+}
+.field-guide dialog {
+  width: min(92vw, 56rem);
+  max-height: 90dvh;
+  overflow: auto;
+}
+.field-guide button {
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 6px 9px;
+  border: 1px solid #91aba94f;
+  border-radius: 14px;
+  color: var(--color-chalk);
+  cursor: pointer;
+}
+.field-guide button:hover,
+.field-guide button[aria-pressed="true"] {
+  background: #63ecce19;
+  color: var(--color-glacier);
+  border-color: var(--color-glacier);
+}
+.field-guide button:focus-visible {
+  outline: 2px solid #eeb559;
+  outline-offset: 2px;
+}
+.field-guide a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.plate-mat {
+  background: #dbe6e4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.plate-mat img {
+  filter: brightness(0.93) saturate(0.91);
+}
+.plate-detail {
+  transition:
+    transform 0.6s ease,
+    transform-origin 0.6s ease;
+}
+.field-guide .plate-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.field-guide .plate-target::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 2px solid white;
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px #12323b;
+  background: #124053;
+}
+.field-guide .plate-target[aria-pressed="true"]::before {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffe18b;
+  background: transparent;
+  box-shadow:
+    0 0 0 1.5px #193131,
+    inset 0 0 0 1px #193131;
+}
+.field-guide .plate-frame {
+  width: 30%;
+  padding: 2px;
+  border-radius: 6px;
+  opacity: 0.55;
+  border: 1px solid transparent;
+}
+.field-guide .plate-frame[aria-pressed="true"] {
+  opacity: 1;
+  background: #ffffff65;
+  border-color: #137865;
+}
+.field-guide dialog .plate-mat {
+  margin: auto;
+  max-width: min(100%, 68vh);
+}
+.field-guide dialog .plate-mat:has(img[src$="folds.png"]) {
+  max-width: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate-detail {
+    transition: none;
+  }
+}

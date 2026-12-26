@@ -20,8 +20,9 @@ import { useSpanishCaseIndex } from "@/lib/cases-es";
 import { LABS, useLabSummary } from "@/lib/labs/catalog";
 import { labThumbSrc } from "@/lib/lab-thumbs";
 
-import { diagramLabs } from "./diagram-labs";
+import { fieldLabs, diagramLabs } from "./diagram-labs";
 
+const FieldGuide = lazy(() => import("../diagrams/field-guide"));
 const LiveDiagram = lazy(() => import("../diagrams/live-diagram"));
 
 const WHY_LABELS = ["Why it happens", "Try a comparison", "Reading the result"] as const;
@@ -78,7 +79,11 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
           <div className="space-y-4">
             {diagramLabs.has(lab.slug) && (
               <Suspense fallback={null}>
-                <LiveDiagram key={lab.slug} slug={lab.slug} lang={lang} />
+                {fieldLabs.has(lab.slug) ? (
+                  <FieldGuide key={lab.slug} slug={lab.slug} />
+                ) : (
+                  <LiveDiagram key={lab.slug} slug={lab.slug} lang={lang} />
+                )}
               </Suspense>
             )}
             {lab.why.map((w, i) => (

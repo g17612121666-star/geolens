@@ -188,6 +188,8 @@ export default function ThreeCell() {
               />
               {[-1, 1].flatMap((hemisphere) =>
                 bands.map((band, k) => {
+                  const selected = three && hemisphere === 1 && params.focusCell === k;
+                  const color = selected ? "#ffcc63" : band.color;
                   const inner = k === 0 ? itcz : band.a * hemisphere,
                     outer = band.b * hemisphere,
                     lon = -80;
@@ -199,16 +201,16 @@ export default function ThreeCell() {
                     <group key={`${hemisphere}-${band.name}`}>
                       <Line
                         points={Array.from({ length: 129 }, (_, i) => point(i / 128))}
-                        color={band.color}
-                        lineWidth={2}
+                        color={color}
+                        lineWidth={selected ? 4 : 2}
                       />
                       {[0, 0.25, 0.5, 0.75].map((u) => (
-                        <FlowCone key={u} at={point(u)} next={point(u + 0.01)} color={band.color} />
+                        <FlowCone key={u} at={point(u)} next={point(u + 0.01)} color={color} />
                       ))}
                       {[0, 0.33, 0.66].map((n) => (
                         <mesh key={n} position={point((t * 10 + n) % 1)}>
                           <sphereGeometry args={[0.025, 12, 8]} />
-                          <meshBasicMaterial color={band.color} />
+                          <meshBasicMaterial color={color} />
                         </mesh>
                       ))}
                     </group>
