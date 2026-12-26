@@ -1,3 +1,4 @@
+import { Buildings } from "../solar-altitude/buildings";
 import { useMemo } from "react";
 import { Line as PlainLine } from "@react-three/drei";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -159,6 +160,7 @@ export function SolarAltitudeScene() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <Buildings altitude={altitude} />
         {tr(
           "On {date} at latitude {lat}°, daylight lasts {hours} h. At {clock} local solar time, the Sun’s altitude is {altitude}°.",
           {

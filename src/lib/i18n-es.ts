@@ -3,6 +3,19 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Building shadows": "Sombras de edificios",
+  "Height {h} m": "Altura {h} m",
+  "Building height": "Altura del edificio",
+  "Gap {g} m": "Separación {g} m",
+  "Building gap": "Distancia entre edificios",
+  "No direct sunlight.": "Sin luz solar directa.",
+  "Shade reaches {s} m up the second wall.":
+    "La sombra alcanza {s} m de altura en la segunda fachada.",
+  "Sunlight reaches the foot of the second wall.": "El sol llega al pie de la segunda fachada.",
+  "Shadow on open ground {d} m": "Sombra en terreno abierto de {d} m",
+  "This slice follows the shadow as the Sun moves. Both buildings stand on level ground.":
+    "Este corte sigue la sombra a medida que se mueve el Sol. Ambos edificios están en terreno llano.",
+
   "Station A": "Estación A",
   "Station B": "Estación B",
   "Before arrival": "Antes de la llegada",
