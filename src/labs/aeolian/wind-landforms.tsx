@@ -1,4 +1,6 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { StudyButton } from "../shared/study-button";
+import { drift, shelter, fenceX } from "./shelter";
+import { useState, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import RealGreatSandDunes from "./real-great-sand-dunes";
 import { Line } from "@react-three/drei";
@@ -12,7 +14,7 @@ import {
   yardangHeight,
 } from "@/lib/aeolian-science";
 import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
-import { GeomorphicTerrain, DebrisField } from "../shared/geomorphic-terrain";
+import { GrassPatch, GeomorphicTerrain, DebrisField } from "../shared/geomorphic-terrain";
 import { Tag } from "../shared/kit";
 import { landscapeNoise as noise, landscapeRandom as random } from "../shared/landscape-noise";
 import { useT } from "@/lib/i18n";
@@ -56,7 +58,9 @@ function ModelAeolian() {
   const tr = useT();
   const { params, trueScale } = useLabState("params", "trueScale");
   useLabTick(1 / 40);
+  const [choice, setChoice] = useState(0);
   const mode = Math.round(params.feature ?? 0),
+    treatment = mode === 0 ? choice : 0,
     v = trueScale ? 1 : 2,
     shift = mode === 0 ? (params.migration ?? 0.4) - 0.4 : 0,
     // Above the dune and yardang crests so the landforms do not hide the arrow.
@@ -77,11 +81,12 @@ function ModelAeolian() {
       return (
         FLOOR +
         dune.h +
+        drift(treatment, x, z) +
         (dune.part === "stoss" ? ripple(x - shift, z, dune.u) : 0) +
         0.006 * (noise(x * 1.5, z * 1.5) - 0.5)
       );
     },
-    [mode, shift],
+    [mode, shift, treatment],
   );
   const color = useMemo(
     () => (x: number, y: number, z: number) => {
@@ -176,7 +181,36 @@ function ModelAeolian() {
           )}
           {/* The brink: where the windward slope ends and the slip face begins. */}
           {mode === 0 && <Line points={crest} color="#f4dfb6" lineWidth={1.4} />}
-          <Saltation height={height} />
+          <Saltation treatment={treatment} height={height} />
+          {treatment === 1 &&
+            Array.from({ length: 14 }, (_, i) => {
+              const z = -1.3 + i * 0.2;
+              return (
+                <group key={i} position={[fenceX, height(fenceX, z) - 0.03, z]}>
+                  <mesh castShadow>
+                    <boxGeometry args={[0.024, 0.52, 0.025]} />
+                    <meshStandardMaterial color="#624635" />
+                  </mesh>
+                  {[0.065, 0.11, 0.155, 0.2, 0.245].map((h) => (
+                    <mesh key={h} castShadow position={[0.018, h, 0]}>
+                      <boxGeometry args={[0.016, 0.024, 0.2]} />
+                      <meshStandardMaterial color="#ae7343" />
+                    </mesh>
+                  ))}
+                </group>
+              );
+            })}
+          {treatment === 2 && (
+            <GrassPatch
+              height={0.13}
+              color="#828844"
+              positions={Array.from({ length: 320 }, (_, i) => {
+                const x = fenceX - 0.2 + random(22 + i) * 1.46,
+                  z = -1.4 + random(512 + i) * 2.8;
+                return [x, height(x, z), z];
+              })}
+            />
+          )}
           {/* Low over the upwind edge so it reads as the wind over the sand, not a floating mark. */}
           <Arrow
             from={[-2.9, windY, -1.55]}
@@ -249,16 +283,37 @@ function ModelAeolian() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
-        {mode === 0
-          ? tr(
-              "Barchan: deposited sand, a gentler windward slope and a steeper lee slip face below a sharp brink. Dune position moves the dune downwind without a set speed. Between the dunes lies a gravel floor: barchans form where sand is scarce.",
-            )
-          : tr(
-              "Yardang: soft, bedded rock carved into streamlined ridges, aligned broadly with the erosive wind, with sand drifting along the corridors between them.",
-            )}{" "}
+        {mode === 0 ? (
+          <>
+            <div className="flex flex-wrap gap-1 mb-2">
+              {[tr("Open sand"), tr("Tall sand fence"), tr("Plant cover")].map((a, i) => (
+                <StudyButton key={a} aria-pressed={choice === i} onClick={() => setChoice(i)}>
+                  {a}
+                </StudyButton>
+              ))}
+            </div>
+            {
+              [
+                tr(
+                  "Press Play and watch how high the grains bounce. Which treatment would shelter a wider strip?",
+                ),
+                tr(
+                  "Look just behind the slats. Shorter hops leave a drift by the fence. Compare the grains that slip past its ends.",
+                ),
+                tr(
+                  "Stems slow the wind across the whole patch. Roots help hold the sand, provided the plants can survive here.",
+                ),
+              ][choice]
+            }
+          </>
+        ) : (
+          tr(
+            "Yardang: soft, bedded rock carved into streamlined ridges, aligned broadly with the erosive wind, with sand drifting along the corridors between them.",
+          )
+        )}{" "}
         <br />
         {tr(
-          "Play shows enlarged grains hopping downwind; the dune shape is not simulated from sand transport. Many deserts have rock or gravel surfaces; a dune needs a supply of sand.",
+          "Hop heights and the sand drift are illustrative. Dune position stays under your control.",
         )}
       </ScienceReadout>
     </>
@@ -270,7 +325,13 @@ const GRAINS = 72;
  * Saltating grains, hugely enlarged: each hops downwind in a steep rise and a long, low descent,
  * following the ground. Moved every frame without re-rendering the landscape.
  */
-function Saltation({ height }: { height: (x: number, z: number) => number }) {
+function Saltation({
+  height,
+  treatment,
+}: {
+  treatment: number;
+  height: (x: number, z: number) => number;
+}) {
   const mesh = useRef<THREE.InstancedMesh>(null),
     geometry = useMemo(() => new THREE.SphereGeometry(0.016, 8, 6), []),
     dummy = useMemo(() => new THREE.Object3D(), []);
@@ -285,7 +346,9 @@ function Saltation({ height }: { height: (x: number, z: number) => number }) {
         f = (u * 19 + random(i + 11)) % 1,
         g = f ** 0.6,
         hop = 0.045 * (1 + random(i + 3)) * 4 * g * (1 - g);
-      dummy.position.set(x, height(x, z) + 0.014 + hop, z);
+      const shield = shelter(treatment, x, z);
+      dummy.scale.setScalar(1 - 0.55 * shield);
+      dummy.position.set(x, height(x, z) + 0.014 + hop * (1 - 0.92 * shield), z);
       dummy.updateMatrix();
       m.setMatrixAt(i, dummy.matrix);
     }

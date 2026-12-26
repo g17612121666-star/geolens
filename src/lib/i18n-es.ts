@@ -3,6 +3,139 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Try again. Compare the seasons and rainfall with this description.":
+    "Inténtalo de nuevo. Compara las estaciones y la lluvia con esta descripción.",
+  "Which climate family fits?": "¿A qué grupo climático pertenece?",
+  "What helps explain the climate here?": "¿Qué ayuda a explicar el clima local?",
+  "Next city": "Siguiente ciudad",
+  "Identify a climate": "Identifica un clima",
+  "Return to map": "Volver al mapa",
+  "Locate the city on the globe": "Localiza la ciudad en el globo",
+  "Colors show climate averages for 1991–2020":
+    "Los colores muestran promedios climáticos de 1991 a 2020",
+  "How high does the sun climb at this latitude?": "¿A qué altura llega el sol en esta latitud?",
+  "Compare the distance to either ocean.": "Compara la distancia a ambos océanos.",
+  "Which ocean lies just east of this city?": "¿Qué océano queda al este de esta ciudad?",
+  "Look for the dry belt near 30° N.": "Busca el cinturón seco cerca de los 30° N.",
+  "Look at the warm ocean on both sides of the equator.":
+    "Observa el océano cálido a ambos lados del ecuador.",
+  "Even with long summer days, the sun stays relatively low. The warmest month averages under 10 °C.":
+    "Incluso en los largos días de verano, el sol sigue relativamente bajo. La media del mes más cálido no llega a 10 °C.",
+  "Far inland, the ocean barely moderates the seasons. Winters fall well below freezing and summers are warm.":
+    "Lejos de la costa, el océano apenas modera las estaciones. Los inviernos son muy fríos y los veranos cálidos.",
+  "Atlantic moisture reaches the city throughout the year. Summers are hot and winters stay fairly mild.":
+    "La humedad del Atlántico llega todo el año. Los veranos son calurosos y los inviernos bastante suaves.",
+  "Descending air warms and clouds struggle to form. Very little rain falls even in winter.":
+    "El aire descendente se calienta y dificulta la formación de nubes. Llueve muy poco incluso en invierno.",
+  "Warm seas supply moisture. Rising air cools and brings frequent rain. Every month stays warm.":
+    "El mar cálido aporta humedad. El aire asciende, se enfría y produce lluvias frecuentes. Todos los meses son cálidos.",
+  "Low summer sun angle": "Sol bajo en verano",
+  "Continental interior": "Interior continental",
+  "Moist Atlantic air": "Aire húmedo del Atlántico",
+  "Sinking subtropical air": "Aire descendente subtropical",
+  "Rising equatorial air": "Aire ascendente ecuatorial",
+  "Even the warmest month averages below 10 °C. This family includes tundra and ice caps.":
+    "Hasta el mes más cálido tiene una media inferior a 10 °C. Este grupo incluye tundra y casquetes de hielo.",
+  "Winters are mild. The subgroups depend on summer warmth and when rain falls.":
+    "Los inviernos son suaves. Los subgrupos dependen del calor estival y de cuándo llueve.",
+  "Rainfall falls below a threshold that rises with temperature. Deserts can be cold too.":
+    "La precipitación queda por debajo de un umbral que aumenta con la temperatura. También hay desiertos fríos.",
+  "Every month is warm. The length of the dry season helps distinguish rainforest, monsoon and savanna climates.":
+    "Todos los meses son cálidos. La duración de la estación seca distingue selva, monzón y sabana.",
+  "The dashed gold line measures cover. A real route also needs surveys of fractures, groundwater and rock strength.":
+    "La línea dorada mide la cobertura. Una ruta real también exige estudiar fracturas, agua subterránea y resistencia de la roca.",
+  "Rock above the tunnel crown measures {m} m. Compare both routes at the same elevation.":
+    "Hay {m} m de roca sobre la bóveda. Compara las dos rutas a la misma cota.",
+  "Core bed {core}. Flank bed {flank}.": "Capa central {core}. Capa lateral {flank}.",
+  "The crest wore down faster. A valley now follows the arch.":
+    "La cresta se desgastó más rápido. Ahora un valle sigue el arco.",
+  "The flanks wore down faster. The trough now forms a ridge.":
+    "Los flancos se desgastaron más rápido. La cubeta ahora forma una cresta.",
+  "The ground is flat. Follow the beds below it to find the fold.":
+    "El terreno es llano. Sigue las capas inferiores para localizar el pliegue.",
+  "The same young bed covers the entire fold. Which beds will appear as erosion levels the ground?":
+    "La misma capa joven cubre todo el pliegue. ¿Qué capas aflorarán cuando la erosión nivele el terreno?",
+  "Move Process forward to bend the beds.": "Avanza el proceso para plegar las capas.",
+  "Flank tunnel": "Túnel en el flanco",
+  "Core tunnel": "Túnel en el núcleo",
+  "Inverted relief": "Relieve invertido",
+  "Level surface": "Superficie plana",
+  "Before erosion": "Antes de la erosión",
+  "Explore relief inversion": "Explora la inversión del relieve",
+  "Close study": "Cerrar estudio",
+  "Oldest bed, conglomerate": "Capa más antigua, conglomerado",
+  "Syncline with younger beds at the core": "Sinclinal con capas jóvenes en el núcleo",
+  "Anticline with older beds at the core": "Anticlinal con capas antiguas en el núcleo",
+  "Hop heights and the sand drift are illustrative. Dune position stays under your control.":
+    "La altura de los saltos y la acumulación son ilustrativas. Tú controlas la posición de la duna.",
+  "Stems slow the wind across the whole patch. Roots help hold the sand, provided the plants can survive here.":
+    "Los tallos frenan el viento en toda la franja. Las raíces sujetan la arena si las plantas logran sobrevivir aquí.",
+  "Look just behind the slats. Shorter hops leave a drift by the fence. Compare the grains that slip past its ends.":
+    "Mira detrás de los listones. Los saltos más cortos dejan arena junto a la barrera. Compara los granos que pasan por los extremos.",
+  "Press Play and watch how high the grains bounce. Which treatment would shelter a wider strip?":
+    "Pulsa Reproducir y observa la altura de los saltos. ¿Qué medida protegería una franja más ancha?",
+  "Plant cover": "Cubierta vegetal",
+  "Tall sand fence": "Barrera alta",
+  "Open sand": "Arena libre",
+  "More rain falls here than in the rain shadow, but trees struggle through dry spells.":
+    "Llueve más que a sotavento, pero a los árboles les cuesta superar las sequías.",
+  "Find the shortest bar. Which plants tolerate the driest summers?":
+    "Busca la barra más baja. ¿Qué plantas toleran los veranos más secos?",
+  "Look again at the rainfall. There is enough moisture here for trees.":
+    "Vuelve a mirar la lluvia. Hay suficiente humedad para árboles.",
+  "Compare the four rainfall bars from west to east. These are illustrative values.":
+    "Compara las cuatro barras de lluvia de oeste a este. Son valores ilustrativos.",
+  Prairie: "Pradera",
+  "Dry scrub": "Matorral seco",
+  Forest: "Bosque",
+  "Which cover fits best?": "¿Qué vegetación encaja mejor?",
+  "January {jan} °C, July {jul} °C": "Enero {jan} °C, julio {jul} °C",
+  "Model rainfall per year": "Lluvia anual del modelo",
+  "All four stops lie on the same parallel.": "Las cuatro paradas están en el mismo paralelo.",
+  "Moisture from the Atlantic and the Gulf of Mexico helps forests return despite the cold winter.":
+    "La humedad del Atlántico y del golfo de México favorece el bosque pese al invierno frío.",
+  "Eastern lowlands": "Tierras bajas del este",
+  "Far from the Pacific, winter gets colder. Summer rain supports prairie grasses.":
+    "Lejos del Pacífico el invierno es más frío. Las lluvias de verano sostienen los pastos.",
+  "Great Plains": "Grandes Llanuras",
+  "Air loses moisture on the western slope. As it descends here, it warms and dries.":
+    "El aire pierde humedad en la ladera occidental. Al descender aquí se calienta y se seca.",
+  "East of the Cascades": "Al este de las Cascadas",
+  "Westerly winds bring moist Pacific air ashore. The ocean also softens winter cold.":
+    "Los vientos del oeste traen aire húmedo del Pacífico. El océano también suaviza el frío invernal.",
+  "Pacific coast": "Costa del Pacífico",
+  "The route follows 45° N. Each bar represents a model landscape, with land use left out.":
+    "La ruta sigue los 45° N. Cada barra representa un paisaje idealizado sin usos humanos.",
+  "Return to wind belts": "Volver a los cinturones de viento",
+  "Cross North America at 45° N": "Cruza Norteamérica a 45° N",
+  "Back to river profile": "Volver al perfil del río",
+  "Explore an oxbow lake": "Explora un lago en herradura",
+  "Schematic floodplain": "Llanura de inundación esquemática",
+  "The terrace puts homes above the fields and farther from the eroding bank.":
+    "La terraza sitúa las casas por encima de los cultivos y lejos de la orilla que se erosiona.",
+  "Sand collects on the inside bend. The flat fields are easy to work but can flood.":
+    "La arena se acumula en la curva interior. Las parcelas llanas son fáciles de cultivar pero se pueden inundar.",
+  "The outer bank often has deeper water, but erosion eats into the bank beside the docks.":
+    "La orilla exterior suele ser más profunda, pero la erosión desgasta el terreno junto al muelle.",
+  "The village stays on the terrace, but the trip to the docks now ends at a lake.":
+    "El pueblo sigue en la terraza, pero el camino al muelle ahora termina en un lago.",
+  "The fields still sit on low ground. A flood can reconnect the lake to the river.":
+    "Los cultivos siguen en terreno bajo. Una crecida puede reconectar el lago con el río.",
+  "The docks now face an oxbow lake. Boats can no longer reach the main channel.":
+    "El muelle queda en un lago en herradura. Los barcos ya no llegan al cauce principal.",
+  "Press Play to trace the current. Where would a boat find deeper water?":
+    "Pulsa Reproducir y sigue la corriente. ¿Dónde habría más profundidad para un barco?",
+  "A flood could cut through the narrow strip of land. Which site would lose river access?":
+    "Una crecida podría atravesar el cuello. ¿Qué lugar perdería el acceso al río?",
+  "Sediment seals both ends of the old bend. The current takes a shortcut.":
+    "Los sedimentos cierran ambos extremos del meandro. La corriente toma un atajo.",
+  Cutoff: "Corte del meandro",
+  "Narrow neck": "Cuello estrecho",
+  "Wide bend": "Curva amplia",
+  "Watch the pale beads to follow the current.": "Sigue las cuentas claras para ver la corriente.",
+  Village: "Pueblo",
+  Farm: "Cultivo",
+  Harbor: "Puerto",
   "Building shadows": "Sombras de edificios",
   "Height {h} m": "Altura {h} m",
   "Building height": "Altura del edificio",

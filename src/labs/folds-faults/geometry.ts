@@ -66,3 +66,13 @@ export function faultBed(index: number, right: boolean, strike = false) {
   g.translate(0, 0, -1.1);
   return g;
 }
+
+// Three successive erosion envelopes for a fixed upright fold. In the last
+// example a weak crest or weaker flanks wear down faster than adjacent rock.
+export function relief(x: number, a: number, sign: number, stage: number) {
+  if (stage < 0) return foldSurface(x, a, sign);
+  if (stage === 0) return sequenceTop(x, a, sign);
+  const flat = 0.65 / shortening(a) - a;
+  const core = Math.exp(-((x / shortening(a)) ** 2) / 1.9);
+  return stage === 1 ? flat : flat - 0.23 * a * (sign > 0 ? core : 1 - core);
+}

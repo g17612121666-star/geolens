@@ -1,4 +1,6 @@
-import { useMemo, useEffect } from "react";
+import { BendModel, BendStudy } from "./bend-study";
+import { StudyButton } from "../shared/study-button";
+import { useState, useMemo, useEffect } from "react";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { useIsCompact } from "@/hooks/use-media";
@@ -75,6 +77,8 @@ function Bridge({ f }: { f: number }) {
 }
 export default function Rivers() {
   const tr = useT();
+  const [stage, setStage] = useState(-1),
+    [site, setSite] = useState(0);
   const compact = useIsCompact();
   const { params, trueScale, t } = useLabState("params", "trueScale", "t");
   useLabTick(1 / 12);
@@ -121,98 +125,126 @@ export default function Rivers() {
       <ScienceStudio
         horizon
         slug="rivers"
-        scale={tr("Long-profile relief ×12 · channel breadth enlarged")}
-        trueScale={tr("Long-profile relief ×1 · channel breadth and vegetation still enlarged")}
+        scale={
+          stage >= 0
+            ? tr("Schematic floodplain")
+            : tr("Long-profile relief ×12 · channel breadth enlarged")
+        }
+        trueScale={
+          stage >= 0
+            ? tr("Schematic floodplain")
+            : tr("Long-profile relief ×1 · channel breadth and vegetation still enlarged")
+        }
         camera={[4.7, 5.8, 6.7]}
       >
-        <group position={[0, -0.6, 0]}>
-          <mesh geometry={terrain} receiveShadow castShadow>
-            <TerrainMaterial
-              attach="material-0"
-              kind="grass"
-              color="#ffffff"
-              vertexColors
-              roughness={0.94}
+        {stage >= 0 ? (
+          <BendModel stage={stage} site={site} q={q} t={t} />
+        ) : (
+          <group position={[0, -0.6, 0]}>
+            <mesh geometry={terrain} receiveShadow castShadow>
+              <TerrainMaterial
+                attach="material-0"
+                kind="grass"
+                color="#ffffff"
+                vertexColors
+                roughness={0.94}
+              />
+              <SectionMaterial attach="material-1" glsl={SIDES} surface cacheKey="rivers-sides" />
+            </mesh>
+            <mesh geometry={water} receiveShadow renderOrder={2}>
+              <RiverWaterMaterial />
+            </mesh>
+            <PlantStand
+              kind="conifer"
+              seed={4}
+              positions={vegetation.conifers.map((t) => t.p)}
+              scales={vegetation.conifers.map((t) => t.size)}
             />
-            <SectionMaterial attach="material-1" glsl={SIDES} surface cacheKey="rivers-sides" />
-          </mesh>
-          <mesh geometry={water} receiveShadow renderOrder={2}>
-            <RiverWaterMaterial />
-          </mesh>
-          <PlantStand
-            kind="conifer"
-            seed={4}
-            positions={vegetation.conifers.map((t) => t.p)}
-            scales={vegetation.conifers.map((t) => t.size)}
-          />
-          <PlantStand
-            kind="broadleaf"
-            seed={17}
-            positions={vegetation.broadleaf.map((t) => t.p)}
-            scales={vegetation.broadleaf.map((t) => t.size)}
-          />
-          <PlantStand kind="broadleaf" scale={0.065} seed={36} positions={vegetation.shrubs} />
-          <GrassPatch positions={vegetation.grass} height={0.045} color="#7a8b4f" />
-          <DebrisField points={gravel} size={0.013} />
-          <Buildings items={village} ground={(x, z) => riverLand(x, z) * f} />
-          <Bridge f={f} />
-          {Array.from({ length: 18 }, (_, i) => {
-            const x = -3 + ((t + i / 18) % 1) * 6,
-              [left, right] = riverBanks(x, q),
-              z = left + (right - left) * (0.25 + 0.5 * ((i * 0.618) % 1));
-            const heading = Math.atan2(riverZ(x + 0.003) - riverZ(x - 0.003), 0.006);
-            return (
-              <mesh
-                key={i}
-                renderOrder={3}
-                position={[x, riverStage(x, q) * f + 0.003, z]}
-                rotation={[0, -heading, 0]}
-                scale={[0.027, 0.0015, 0.004]}
-              >
-                <sphereGeometry args={[1, 8, 6]} />
-                <meshBasicMaterial color="#d4e1cd" transparent opacity={0.32} depthWrite={false} />
-              </mesh>
-            );
-          })}
-          <Tag
-            pos={[-2.5, riverBed(-2.5) * f + 0.35, riverZ(-2.5)]}
-            text={compact ? "1" : tr("Upper course · steeper")}
-            title={tr("1 · Upper course")}
-            occlude={false}
-            note={tr(
-              "A steep long profile often favors incision; channel shape, sediment and discharge also matter.",
-            )}
-          />
-          <Tag
-            pos={[0.5, riverBed(0.5) * f + 0.35, riverZ(0.5)]}
-            text={compact ? "2" : tr("Meanders")}
-            title={tr("2 · Meanders")}
-            occlude={false}
-            note={tr(
-              "Outside bends tend to erode; slower flow along inside bends favors deposition.",
-            )}
-          />
-          <Tag
-            pos={[2.7, riverBed(2.7) * f + 0.4, riverZ(2.7)]}
-            text={compact ? "3" : tr("Lower course · gentler")}
-            title={tr("3 · Lower course")}
-            occlude={false}
-            note={tr(
-              "Low gradient and a wider channel. Increased discharge raises water level and flow capacity; it does not automatically cause deposition.",
-            )}
-          />
-        </group>
+            <PlantStand
+              kind="broadleaf"
+              seed={17}
+              positions={vegetation.broadleaf.map((t) => t.p)}
+              scales={vegetation.broadleaf.map((t) => t.size)}
+            />
+            <PlantStand kind="broadleaf" scale={0.065} seed={36} positions={vegetation.shrubs} />
+            <GrassPatch positions={vegetation.grass} height={0.045} color="#7a8b4f" />
+            <DebrisField points={gravel} size={0.013} />
+            <Buildings items={village} ground={(x, z) => riverLand(x, z) * f} />
+            <Bridge f={f} />
+            {Array.from({ length: 18 }, (_, i) => {
+              const x = -3 + ((t + i / 18) % 1) * 6,
+                [left, right] = riverBanks(x, q),
+                z = left + (right - left) * (0.25 + 0.5 * ((i * 0.618) % 1));
+              const heading = Math.atan2(riverZ(x + 0.003) - riverZ(x - 0.003), 0.006);
+              return (
+                <mesh
+                  key={i}
+                  renderOrder={3}
+                  position={[x, riverStage(x, q) * f + 0.003, z]}
+                  rotation={[0, -heading, 0]}
+                  scale={[0.027, 0.0015, 0.004]}
+                >
+                  <sphereGeometry args={[1, 8, 6]} />
+                  <meshBasicMaterial
+                    color="#d4e1cd"
+                    transparent
+                    opacity={0.32}
+                    depthWrite={false}
+                  />
+                </mesh>
+              );
+            })}
+            <Tag
+              pos={[-2.5, riverBed(-2.5) * f + 0.35, riverZ(-2.5)]}
+              text={compact ? "1" : tr("Upper course · steeper")}
+              title={tr("1 · Upper course")}
+              occlude={false}
+              note={tr(
+                "A steep long profile often favors incision; channel shape, sediment and discharge also matter.",
+              )}
+            />
+            <Tag
+              pos={[0.5, riverBed(0.5) * f + 0.35, riverZ(0.5)]}
+              text={compact ? "2" : tr("Meanders")}
+              title={tr("2 · Meanders")}
+              occlude={false}
+              note={tr(
+                "Outside bends tend to erode; slower flow along inside bends favors deposition.",
+              )}
+            />
+            <Tag
+              pos={[2.7, riverBed(2.7) * f + 0.4, riverZ(2.7)]}
+              text={compact ? "3" : tr("Lower course · gentler")}
+              title={tr("3 · Lower course")}
+              occlude={false}
+              note={tr(
+                "Low gradient and a wider channel. Increased discharge raises water level and flow capacity; it does not automatically cause deposition.",
+              )}
+            />
+          </group>
+        )}
       </ScienceStudio>
       <ScienceReadout>
-        {compact && (
-          <div className="mb-2 text-chalk">
-            {tr("1 · Steeper upper course")} <br />
-            {tr("2 · Meanders · 3 · Gentler lower course")}
-          </div>
-        )}
-        {tr(
-          "Relative discharge {q}× at the source. Tributaries add water downstream, so the channel is wider and deeper there and the water is deeper. Increasing discharge raises the water level; at the highest setting the lower river nearly fills its channel. Play to follow the downstream flow.",
-          { q: q.toFixed(2) },
+        <div className="mb-2">
+          <StudyButton aria-pressed={stage >= 0} onClick={() => setStage(stage < 0 ? 0 : -1)}>
+            {stage < 0 ? tr("Explore an oxbow lake") : tr("Back to river profile")}
+          </StudyButton>
+        </div>
+        {stage >= 0 ? (
+          <BendStudy stage={stage} setStage={setStage} site={site} setSite={setSite} />
+        ) : (
+          <>
+            {compact && (
+              <div className="mb-2 text-chalk">
+                {tr("1 · Steeper upper course")} <br />
+                {tr("2 · Meanders · 3 · Gentler lower course")}
+              </div>
+            )}
+            {tr(
+              "Relative discharge {q}× at the source. Tributaries add water downstream, so the channel is wider and deeper there and the water is deeper. Increasing discharge raises the water level; at the highest setting the lower river nearly fills its channel. Play to follow the downstream flow.",
+              { q: q.toFixed(2) },
+            )}
+          </>
         )}
       </ScienceReadout>
     </>

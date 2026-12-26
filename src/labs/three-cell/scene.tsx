@@ -1,5 +1,7 @@
 import { InstancedMesh, Object3D, Quaternion, Vector3 } from "three";
-import { useRef, useLayoutEffect } from "react";
+import { Route, Transect } from "./transect";
+import { StudyButton } from "../shared/study-button";
+import { useState, useRef, useLayoutEffect } from "react";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { EarthMesh, Graticule } from "@/components/globe/earth";
 import { latLonToXYZ } from "@/lib/geo";
@@ -147,6 +149,7 @@ export default function ThreeCell() {
   const tr = useT();
   const { params, t, trueScale } = useLabState("params", "t", "trueScale");
   useLabTick(1 / 55);
+  const [index, choose] = useState(-1);
   const three = (params.three ?? 1) > 0.5,
     itcz = 10 * Math.sin((t - 0.218) * Math.PI * 2),
     radius = 1.5,
@@ -167,142 +170,168 @@ export default function ThreeCell() {
         scale={tr("Cell depth enlarged · average circulation, not individual weather systems")}
         trueScale={tr("Cell depth 12 km, Earth radius 6371 km · wind arrows enlarged")}
       >
-        <group rotation={[0, Math.PI, 0]}>
+        <group rotation={index >= 0 ? [0.59, Math.PI + 1.73, 0] : [0, Math.PI, 0]}>
           <EarthMesh radius={radius} lighting="viewer" />
           <Graticule radius={radius * 1.003} />
-          {!trueScale && <CondensationBelt latitude={itcz} radius={radius} />}
-          <Line
-            points={Array.from({ length: 181 }, (_, i) =>
-              latLonToXYZ(itcz, -180 + i * 2, radius * 1.009),
-            )}
-            color="#dfab77"
-            lineWidth={3}
-          />
-          {[-1, 1].flatMap((hemisphere) =>
-            bands.map((band, k) => {
-              const inner = k === 0 ? itcz : band.a * hemisphere,
-                outer = band.b * hemisphere,
-                lon = -80;
-              const point = (u: number) => {
-                const c = circulationCell(inner, outer, u, band.direct);
-                return latLonToXYZ(c.latitude, lon, radius * 1.004 + height * c.heightFraction);
-              };
-              return (
-                <group key={`${hemisphere}-${band.name}`}>
-                  <Line
-                    points={Array.from({ length: 129 }, (_, i) => point(i / 128))}
-                    color={band.color}
-                    lineWidth={2}
+          {index >= 0 ? (
+            <Route index={index} />
+          ) : (
+            <>
+              {!trueScale && <CondensationBelt latitude={itcz} radius={radius} />}
+              <Line
+                points={Array.from({ length: 181 }, (_, i) =>
+                  latLonToXYZ(itcz, -180 + i * 2, radius * 1.009),
+                )}
+                color="#dfab77"
+                lineWidth={3}
+              />
+              {[-1, 1].flatMap((hemisphere) =>
+                bands.map((band, k) => {
+                  const inner = k === 0 ? itcz : band.a * hemisphere,
+                    outer = band.b * hemisphere,
+                    lon = -80;
+                  const point = (u: number) => {
+                    const c = circulationCell(inner, outer, u, band.direct);
+                    return latLonToXYZ(c.latitude, lon, radius * 1.004 + height * c.heightFraction);
+                  };
+                  return (
+                    <group key={`${hemisphere}-${band.name}`}>
+                      <Line
+                        points={Array.from({ length: 129 }, (_, i) => point(i / 128))}
+                        color={band.color}
+                        lineWidth={2}
+                      />
+                      {[0, 0.25, 0.5, 0.75].map((u) => (
+                        <FlowCone key={u} at={point(u)} next={point(u + 0.01)} color={band.color} />
+                      ))}
+                      {[0, 0.33, 0.66].map((n) => (
+                        <mesh key={n} position={point((t * 10 + n) % 1)}>
+                          <sphereGeometry args={[0.025, 12, 8]} />
+                          <meshBasicMaterial color={band.color} />
+                        </mesh>
+                      ))}
+                    </group>
+                  );
+                }),
+              )}
+              {three &&
+                [5, 45].flatMap((lon0) =>
+                  [-75, -45, -15, 15, 45, 75].map((lat) => {
+                    const eastward = Math.abs(lat) > 30 && Math.abs(lat) < 60,
+                      poleward = eastward ? Math.sign(lat) : -Math.sign(lat),
+                      from = latLonToXYZ(lat, lon0, radius * 1.03),
+                      to = latLonToXYZ(
+                        lat + poleward * 7,
+                        lon0 + (eastward ? 18 : -18),
+                        radius * 1.03,
+                      );
+                    return (
+                      <WindArrow
+                        key={`${lon0}-${lat}`}
+                        from={from}
+                        to={to}
+                        color={eastward ? "#94c6c5" : "#dbb986"}
+                      />
+                    );
+                  }),
+                )}
+              {three &&
+                WIND_BELTS.map((w) => (
+                  <Tag
+                    key={w.text}
+                    pos={latLonToXYZ(w.lat, w.lon, radius * 1.07)}
+                    text={tr(w.text)}
+                    short={tr(w.short)}
+                    tone={w.tone}
+                    note={tr(w.note)}
+                    priority={1}
                   />
-                  {[0, 0.25, 0.5, 0.75].map((u) => (
-                    <FlowCone key={u} at={point(u)} next={point(u + 0.01)} color={band.color} />
-                  ))}
-                  {[0, 0.33, 0.66].map((n) => (
-                    <mesh key={n} position={point((t * 10 + n) % 1)}>
-                      <sphereGeometry args={[0.025, 12, 8]} />
-                      <meshBasicMaterial color={band.color} />
-                    </mesh>
-                  ))}
-                </group>
-              );
-            }),
-          )}
-          {three &&
-            [5, 45].flatMap((lon0) =>
-              [-75, -45, -15, 15, 45, 75].map((lat) => {
-                const eastward = Math.abs(lat) > 30 && Math.abs(lat) < 60,
-                  poleward = eastward ? Math.sign(lat) : -Math.sign(lat),
-                  from = latLonToXYZ(lat, lon0, radius * 1.03),
-                  to = latLonToXYZ(lat + poleward * 7, lon0 + (eastward ? 18 : -18), radius * 1.03);
+                ))}
+              {three &&
+                PRESSURE_BELTS.map((p) => (
+                  <Tag
+                    key={p.text}
+                    pos={latLonToXYZ(p.lat, p.lon, radius * 1.03)}
+                    text={tr(p.text)}
+                    title={tr(p.title)}
+                    short={tr(p.short)}
+                    tone={p.tone}
+                    note={tr(p.note)}
+                    priority={1}
+                  />
+                ))}
+              {bands.map((b, i) => {
+                const inner = i === 0 ? itcz : b.a,
+                  mid = (inner + b.b) / 2;
                 return (
-                  <WindArrow
-                    key={`${lon0}-${lat}`}
-                    from={from}
-                    to={to}
-                    color={eastward ? "#94c6c5" : "#dbb986"}
+                  <Tag
+                    key={b.name}
+                    pos={latLonToXYZ(mid, -80, radius * 1.004 + height * 0.5)}
+                    text={tr(b.name)}
+                    priority={2}
+                    note={
+                      b.name === "Ferrel"
+                        ? tr(
+                            "The Ferrel cell is an average, ‘indirect’ circulation kept going mainly by heat and momentum carried by midlatitude weather systems. Real air follows those systems, not a neat permanent loop.",
+                          )
+                        : tr(
+                            "{cell}: air rises at the lower-latitude end, flows poleward aloft, sinks farther poleward and returns toward the equator near the surface. Real boundaries vary.",
+                            { cell: tr(b.name) },
+                          )
+                    }
+                    occlude={false}
                   />
                 );
-              }),
-            )}
-          {three &&
-            WIND_BELTS.map((w) => (
-              <Tag
-                key={w.text}
-                pos={latLonToXYZ(w.lat, w.lon, radius * 1.07)}
-                text={tr(w.text)}
-                short={tr(w.short)}
-                tone={w.tone}
-                note={tr(w.note)}
-                priority={1}
-              />
-            ))}
-          {three &&
-            PRESSURE_BELTS.map((p) => (
-              <Tag
-                key={p.text}
-                pos={latLonToXYZ(p.lat, p.lon, radius * 1.03)}
-                text={tr(p.text)}
-                title={tr(p.title)}
-                short={tr(p.short)}
-                tone={p.tone}
-                note={tr(p.note)}
-                priority={1}
-              />
-            ))}
-          {bands.map((b, i) => {
-            const inner = i === 0 ? itcz : b.a,
-              mid = (inner + b.b) / 2;
-            return (
-              <Tag
-                key={b.name}
-                pos={latLonToXYZ(mid, -80, radius * 1.004 + height * 0.5)}
-                text={tr(b.name)}
-                priority={2}
-                note={
-                  b.name === "Ferrel"
-                    ? tr(
-                        "The Ferrel cell is an average, ‘indirect’ circulation kept going mainly by heat and momentum carried by midlatitude weather systems. Real air follows those systems, not a neat permanent loop.",
-                      )
-                    : tr(
-                        "{cell}: air rises at the lower-latitude end, flows poleward aloft, sinks farther poleward and returns toward the equator near the surface. Real boundaries vary.",
-                        { cell: tr(b.name) },
-                      )
-                }
-                occlude={false}
-              />
-            );
-          })}
+              })}
+            </>
+          )}{" "}
         </group>
-        <Tag
-          pos={[2.1, Math.sin((itcz * Math.PI) / 180) * radius + 0.1, 0]}
-          text={tr("ITCZ {lat}°{hemisphere}", {
-            lat: Math.abs(itcz).toFixed(1),
-            hemisphere: itcz < 0 ? tr("S") : tr("N"),
-          })}
-          priority={2}
-          note={tr(
-            "The model moves the ITCZ 10° either side of the equator each year. The real ITCZ varies with longitude, land, ocean and season; it does not simply follow the overhead Sun.",
-          )}
-          occlude={false}
-        />
+        {index < 0 && (
+          <Tag
+            pos={[2.1, Math.sin((itcz * Math.PI) / 180) * radius + 0.1, 0]}
+            text={tr("ITCZ {lat}°{hemisphere}", {
+              lat: Math.abs(itcz).toFixed(1),
+              hemisphere: itcz < 0 ? tr("S") : tr("N"),
+            })}
+            priority={2}
+            note={tr(
+              "The model moves the ITCZ 10° either side of the equator each year. The real ITCZ varies with longitude, land, ocean and season; it does not simply follow the overhead Sun.",
+            )}
+            occlude={false}
+          />
+        )}
       </ScienceStudio>
       <ScienceReadout>
-        {three
-          ? tr(
-              "Hadley and Polar cells are driven by rising warm air and sinking cold air; the Ferrel cell is sustained by heat and momentum transferred by weather systems.",
-            )
-          : tr(
-              "Without rotation, this model shows one large circulation cell in each hemisphere, with rising tropical air and sinking polar air.",
-            )}{" "}
-        <br />
-        {three
-          ? tr(
-              "Gold: trade winds and polar easterlies · blue: midlatitude westerlies. Sinking air near 30° builds the subtropical highs, where many deserts lie, from the Sonoran to the Sahara; rising air at the ITCZ and near 60° brings frequent rain.",
-            ) + " "
-          : ""}
-        {tr(
-          "The enlarged cloud belt marks the model ITCZ; it is not observed cloud. It is hidden at Physical scale.",
+        <StudyButton aria-pressed={index >= 0} onClick={() => choose(index < 0 ? 0 : -1)}>
+          {index < 0 ? tr("Cross North America at 45° N") : tr("Return to wind belts")}
+        </StudyButton>{" "}
+        {index >= 0 ? (
+          <Transect index={index} choose={choose} />
+        ) : (
+          <>
+            {three
+              ? tr(
+                  "Hadley and Polar cells are driven by rising warm air and sinking cold air; the Ferrel cell is sustained by heat and momentum transferred by weather systems.",
+                )
+              : tr(
+                  "Without rotation, this model shows one large circulation cell in each hemisphere, with rising tropical air and sinking polar air.",
+                )}{" "}
+          </>
         )}
+        <br />
+        {index >= 0
+          ? tr(
+              "The route follows 45° N. Each bar represents a model landscape, with land use left out.",
+            )
+          : three
+            ? tr(
+                "Gold: trade winds and polar easterlies · blue: midlatitude westerlies. Sinking air near 30° builds the subtropical highs, where many deserts lie, from the Sonoran to the Sahara; rising air at the ITCZ and near 60° brings frequent rain.",
+              ) + " "
+            : ""}
+        {index < 0 &&
+          tr(
+            "The enlarged cloud belt marks the model ITCZ; it is not observed cloud. It is hidden at Physical scale.",
+          )}
       </ScienceReadout>
     </>
   );

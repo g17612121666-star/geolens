@@ -1,7 +1,8 @@
-import { useMemo, useEffect } from "react";
+import { StudyButton } from "../shared/study-button";
+import { useState, useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { Line } from "@react-three/drei";
-import { useLabState } from "@/lib/store/lab-controls";
+import { useLabControls, useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import {
   BED,
@@ -9,7 +10,7 @@ import {
   faultSlip,
   foldBase,
   foldLevel,
-  foldSurface,
+  relief,
   shortening as foldShortening,
 } from "./geometry";
 import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
@@ -130,6 +131,7 @@ vec3 sectionColour(vec3 p,vec3 w){
 
 /** The folded block in two halves split at the axial plane, so Explode opens the fold's core. */
 function FoldBlock({
+  surface,
   amplitude,
   sign,
   separation,
@@ -137,11 +139,11 @@ function FoldBlock({
   amplitude: number;
   sign: number;
   separation: number;
+  surface: (x: number) => number;
 }) {
   const halves = useMemo(() => {
     const s = foldShortening(amplitude),
-      width = 2.6 * s,
-      surface = (x: number) => foldSurface(x, amplitude, sign);
+      width = 2.6 * s;
     return [-1, 1].map((side) => {
       const g = terrainBlockGeometry(
         (x) => surface(x + (side * width) / 2),
@@ -153,7 +155,7 @@ function FoldBlock({
       g.translate((side * width) / 2, 0, 0);
       return withSurfaceY(g, (x) => surface(x));
     });
-  }, [amplitude, sign]);
+  }, [amplitude, surface]);
   useEffect(() => () => halves.forEach((g) => g.dispose()), [halves]);
   const uniforms = useSectionUniforms({
     uAmp: amplitude,
@@ -279,6 +281,9 @@ export default function FoldsFaults() {
   const tr = useT();
   const { params, explode, t } = useLabState("params", "explode", "t");
   useLabTick(1 / 40);
+  const [stage, setStage] = useState(-1),
+    [flank, setFlank] = useState(false);
+  const setT = useLabControls((s) => s.setT);
   const kind = params.structure ?? 0,
     amount = t,
     fold = kind < 2,
@@ -297,8 +302,8 @@ export default function FoldsFaults() {
   const sign = syncline ? -1 : 1;
   // The eroded land surface; Explode splits the block at the axial plane.
   const foldTop = useMemo(
-    () => (x: number) => foldSurface(x, foldAmount, sign),
-    [foldAmount, sign],
+    () => (x: number) => relief(x, foldAmount, sign, stage),
+    [foldAmount, sign, stage],
   );
   const flat = useMemo(() => () => 0.65, []);
   const [slipX, slipY, slipZ] = slip;
@@ -326,6 +331,15 @@ export default function FoldsFaults() {
   const coreBed = fold
     ? Math.min(4, Math.max(0, Math.floor(foldLevel(0, foldTop(0) - 0.05, foldAmount, sign) / BED)))
     : 0;
+  const flankX = 2 * shortening;
+  const flankBed = Math.max(
+    0,
+    Math.min(4, Math.floor(foldLevel(flankX, foldTop(flankX) - 0.05, foldAmount, sign) / BED)),
+  );
+  const routeX = flank ? flankX : 0.1 * shortening;
+  const crown = -0.56,
+    cover = foldTop(routeX) - crown;
+  const compare = fold && stage >= 0;
   const faultX = (y: number) => (kind === 4 ? 0 : (0.65 - y) / Math.tan(Math.PI / 3));
   return (
     <>
@@ -337,7 +351,32 @@ export default function FoldsFaults() {
         )}
         trueScale={tr("1 scene unit = 1 km · any exploded gaps are for inspection only")}
       >
-        {fold && <FoldBlock amplitude={foldAmount} sign={sign} separation={separation} />}
+        {fold && (
+          <FoldBlock surface={foldTop} amplitude={foldAmount} sign={sign} separation={separation} />
+        )}
+        {compare && (
+          <group position={[routeX + separation, 0, 1.14]}>
+            <Line
+              points={[
+                [0, crown, 0],
+                [0, foldTop(routeX), 0],
+              ]}
+              color="#ffe3a0"
+              lineWidth={2}
+              dashed
+              dashSize={0.04}
+              gapSize={0.02}
+            />
+            <mesh position={[0, crown - 0.06, 0]}>
+              <circleGeometry args={[0.06, 32]} />
+              <meshBasicMaterial color="#14232e" />
+            </mesh>
+            <mesh position={[0, crown - 0.06, 0.002]}>
+              <ringGeometry args={[0.06, 0.076, 32]} />
+              <meshBasicMaterial color="#ffe3a0" />
+            </mesh>
+          </group>
+        )}
         {beds.map((g, i) => {
           const right = i >= 5,
             index = i % 5,
@@ -420,13 +459,17 @@ export default function FoldsFaults() {
             )}
             <Tag
               pos={[0, foldTop(0) + 1.15, 0]}
-              text={kind === 0 ? tr("Anticline · older core") : tr("Syncline · younger core")}
+              text={
+                kind === 0
+                  ? tr("Anticline with older beds at the core")
+                  : tr("Syncline with younger beds at the core")
+              }
               note={tr(
                 "These beds are the right way up, so the oldest (conglomerate) is at the bottom. The age of the beds in the core decides anticline or syncline; an overturned fold cannot be named from its shape alone. The dashed line marks the axial plane.",
               )}
               occlude={false}
             />
-            {foldAmount > 0.3 && (
+            {!compare && foldAmount > 0.3 && (
               <Tag
                 pos={[0, foldTop(0) + 0.12, -0.55]}
                 text={tr("{rock} at the surface", { rock: tr(LITHOLOGY[coreBed]) })}
@@ -486,7 +529,7 @@ export default function FoldsFaults() {
         )}
         <Tag
           pos={oldestTag}
-          text={tr("Oldest · conglomerate")}
+          text={tr("Oldest bed, conglomerate")}
           note={tr(
             "Beds from oldest to youngest: {beds}. Beneath them lies older granite basement, which rises into the core of a tall anticline. Soil and grass cap the land surface. Patterns are illustrative textures, not mapped rock units.",
             { beds: LITHOLOGY.map((bed) => tr(bed)).join(", ") },
@@ -495,31 +538,94 @@ export default function FoldsFaults() {
         />
       </ScienceStudio>
       <ScienceReadout>
-        {
-          [
-            tr("Upright anticline"),
-            tr("Upright syncline"),
-            tr("Normal fault · extension"),
-            tr("Reverse fault · shortening"),
-            tr("Strike-slip fault"),
-          ][kind]
-        }
-        .{" "}
-        {fold
-          ? tr(
-              "Fold amplitude {amp} m; shortening {pct}%, with bed volume preserved. Erosion keeps pace with folding, so the land surface cuts across the beds.",
-              { amp: (foldAmount * 1000).toFixed(0), pct: (foldAmount * 25).toFixed(0) },
-            )
-          : kind === 4
-            ? tr("Relative slip {slip} m.", { slip: (amount * 0.7 * 1000).toFixed(0) })
-            : tr("Relative slip {slip} m; vertical throw {throw} m.", {
-                slip: (amount * 0.7 * 1000).toFixed(0),
-                throw: Math.abs(slip[1] * 1000).toFixed(0),
-              })}{" "}
-        <br />
-        {tr(
-          "Press Play or drag Process to deform the section. Explode splits a fold at its axial plane, or pulls fault blocks apart, for inspection; the gap is not a real canyon. The model shows structure, not stress or earthquake timing.",
+        {fold && (
+          <div className="flex flex-wrap gap-1 mb-2">
+            <StudyButton
+              aria-pressed={compare}
+              onClick={() => {
+                if (!compare) setT(0.9);
+                setStage(compare ? -1 : 0);
+              }}
+            >
+              {compare ? tr("Close study") : tr("Explore relief inversion")}
+            </StudyButton>
+            {compare && (
+              <>
+                {[tr("Before erosion"), tr("Level surface"), tr("Inverted relief")].map(
+                  (label, i) => (
+                    <StudyButton key={label} aria-pressed={stage === i} onClick={() => setStage(i)}>
+                      {label}
+                    </StudyButton>
+                  ),
+                )}
+                <StudyButton aria-pressed={!flank} onClick={() => setFlank(false)}>
+                  {tr("Core tunnel")}
+                </StudyButton>
+                <StudyButton aria-pressed={flank} onClick={() => setFlank(true)}>
+                  {tr("Flank tunnel")}
+                </StudyButton>
+              </>
+            )}
+          </div>
         )}
+        {compare && (
+          <div>
+            {foldAmount === 0
+              ? tr("Move Process forward to bend the beds.")
+              : stage === 0
+                ? tr(
+                    "The same young bed covers the entire fold. Which beds will appear as erosion levels the ground?",
+                  )
+                : stage === 1
+                  ? tr("The ground is flat. Follow the beds below it to find the fold.")
+                  : syncline
+                    ? tr("The flanks wore down faster. The trough now forms a ridge.")
+                    : tr("The crest wore down faster. A valley now follows the arch.")}{" "}
+            {tr("Core bed {core}. Flank bed {flank}.", {
+              core: tr(LITHOLOGY_SHORT[coreBed]),
+              flank: tr(LITHOLOGY_SHORT[flankBed]),
+            })}
+            <p className="text-glacier">
+              {tr(
+                "Rock above the tunnel crown measures {m} m. Compare both routes at the same elevation.",
+                { m: Math.round(cover * 1000) },
+              )}
+            </p>
+          </div>
+        )}
+        {!compare && (
+          <>
+            {
+              [
+                tr("Upright anticline"),
+                tr("Upright syncline"),
+                tr("Normal fault · extension"),
+                tr("Reverse fault · shortening"),
+                tr("Strike-slip fault"),
+              ][kind]
+            }
+            .{" "}
+            {fold
+              ? tr(
+                  "Fold amplitude {amp} m; shortening {pct}%, with bed volume preserved. Erosion keeps pace with folding, so the land surface cuts across the beds.",
+                  { amp: (foldAmount * 1000).toFixed(0), pct: (foldAmount * 25).toFixed(0) },
+                )
+              : kind === 4
+                ? tr("Relative slip {slip} m.", { slip: (amount * 0.7 * 1000).toFixed(0) })
+                : tr("Relative slip {slip} m; vertical throw {throw} m.", {
+                    slip: (amount * 0.7 * 1000).toFixed(0),
+                    throw: Math.abs(slip[1] * 1000).toFixed(0),
+                  })}{" "}
+          </>
+        )}
+        <br />
+        {compare
+          ? tr(
+              "The dashed gold line measures cover. A real route also needs surveys of fractures, groundwater and rock strength.",
+            )
+          : tr(
+              "Press Play or drag Process to deform the section. Explode splits a fold at its axial plane, or pulls fault blocks apart, for inspection; the gap is not a real canyon. The model shows structure, not stress or earthquake timing.",
+            )}
       </ScienceReadout>
     </>
   );
