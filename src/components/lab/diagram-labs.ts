@@ -1,4 +1,6 @@
 export const fieldLabs = new Set([
+  "water-cycle",
+  "groundwater",
   "rivers",
   "folds-faults",
   "three-cell",

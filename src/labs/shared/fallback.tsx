@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n";
 import { LabThumb } from "@/components/lab-thumb";
 
 export function GenericFallback({
@@ -9,21 +10,24 @@ export function GenericFallback({
   title: string;
   caption?: string;
 }) {
+  const t = useT();
   return (
-    <div className="flex size-full flex-col items-center justify-center bg-void p-8">
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/10">
-        <div className="aspect-[4/3] bg-trench">
-          <LabThumb slug={slug} />
-        </div>
+    <div className="flex size-full flex-col items-center justify-center gap-1 bg-void px-3 py-1">
+      <div className="min-h-0 w-full max-w-lg flex-1">
+        <LabThumb slug={slug} className="object-contain" />
       </div>
-      <p className="mt-4 font-mono text-sm text-mist">
+      <p className="text-center font-mono text-xs text-mist">
         <span className="inline-flex flex-wrap justify-center gap-x-3">
-          <strong>{title}</strong>
-          <span>2D view</span>
-          <span>WebGL unavailable</span>
+          <strong className="sr-only sm:not-sr-only">{title}</strong>
+          <span>{t("2D view")}</span>
+          <span>{t("WebGL unavailable")}</span>
         </span>
       </p>
-      {caption && <p className="mt-2 max-w-md text-center text-sm text-chalk/80">{caption}</p>}
+      {caption && (
+        <p className="max-h-16 max-w-md overflow-y-auto text-center text-sm text-chalk/80">
+          {caption}
+        </p>
+      )}
     </div>
   );
 }

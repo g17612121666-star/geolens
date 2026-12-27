@@ -96,3 +96,17 @@
     transition: none;
   }
 }
+
+.field-guide[data-plate="water-cycle"] dialog .plate-mat {
+  max-width: none;
+}
+.field-guide[data-plate="water-cycle"] .plate-detail {
+  transition:
+    transform 0.45s ease,
+    transform-origin 0.45s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-guide[data-plate="water-cycle"] .plate-detail {
+    transition: none;
+  }
+}

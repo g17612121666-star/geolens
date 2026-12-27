@@ -578,9 +578,11 @@ export default function WaterCycle() {
               "Water abstracted for homes, farms and industry. It has moved to another store; it has not left the cycle.",
             )}
           />
-          {paths.map((p, i) => (
-            <Transfer key={p.name} path={p} index={i} selected={i === focus} />
-          ))}
+          {paths.map((p, i) =>
+            params.singlePath > 0.5 && i !== focus ? null : (
+              <Transfer key={p.name} path={p} index={i} selected={i === focus} />
+            ),
+          )}
           {basin && (
             <Line
               points={divide}

@@ -1,9 +1,11 @@
 # Field guide artwork
 
-These eight teaching images retain the terms below. The interactive presentation adds framing, highlighting, motion paths and explanations. Each adapted illustration is offered under its source license. The image files are local copies of the originals or their published previews.
+These teaching images retain the terms below. The interactive presentation adds framing, highlighting, motion paths and explanations. Each adapted illustration is offered under its source license. The image files are local copies of the originals or their published previews.
 
 | Local file | Creator and source | License |
 | --- | --- | --- |
+| cycle.png | USGS, [The Water Cycle](https://www.usgs.gov/media/images/water-cycle), reduced to 2400 pixels wide. Interactive paths are a teaching overlay. | Public domain |
+| wells.png | USGS, [Aquifers and wells](https://www.usgs.gov/media/images/aquifers-and-wells), converted from the original single-frame GIF. | Public domain |
 | nowitna.jpg | Oliver Kurmis, [Nowitna river](https://commons.wikimedia.org/wiki/File:Nowitna_river.jpg), as reproduced in [Physical Geology, Fig. 13.22](https://opentextbc.ca/geology/chapter/13-4-stream-types/) | [CC BY-SA 2.0 Germany](https://creativecommons.org/licenses/by-sa/2.0/de/) |
 | meander.png | Maksim and Gregors, [Meander Oxbow development](https://commons.wikimedia.org/wiki/File:Meander_Oxbow_development.svg). Three stages shown separately. | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
 | folds.png and eroded.png | Steven Earle, [Physical Geology, Figs. 12.5 and 12.8](https://opentextbc.ca/geology/chapter/12-2-folding/), BCcampus | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

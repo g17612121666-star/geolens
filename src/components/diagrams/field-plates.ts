@@ -21,6 +21,145 @@ const commons = "https://commons.wikimedia.org/wiki/File:";
 const cc = "https://creativecommons.org/licenses/";
 
 export const plates: Record<string, Plate> = {
+  groundwater: {
+    title: msg("How high will the water rise?"),
+    file: "wells.png",
+    width: 500,
+    height: 303,
+    credits: [
+      [
+        "USGS",
+        "https://www.usgs.gov/media/images/aquifers-and-wells",
+        "Public domain",
+        "https://www.usgs.gov/media/images/aquifers-and-wells",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Shallow well"),
+        note: msg(
+          "Start at the hand pump on the right. The well reaches the water table. How far below the ground is the water in the model?",
+        ),
+        x: 77,
+        y: 81,
+        trace: "M387 263 L387 239",
+        params: { head: 31, pump: 0, confined: 0 },
+      },
+      {
+        name: msg("Artesian well"),
+        note: msg(
+          "Follow the pipe on the left through the clay. Pressure pushes water up the pipe. It stops below the rim.",
+        ),
+        x: 32,
+        y: 66,
+        trace: "M160 256 L160 179",
+        params: { head: 31, pump: 0, confined: 1 },
+      },
+      {
+        name: msg("Flowing well"),
+        note: msg(
+          "The middle well opens below the dashed line, so water spills out. Raise the pressure in the model. Does the water reach the top of its taller pipe?",
+        ),
+        x: 51,
+        y: 55,
+        trace: "M254 283 L254 187 Q254 145 232 160",
+        params: { head: 37, pump: 0, confined: 1 },
+      },
+    ],
+  },
+  "water-cycle": {
+    title: msg("Where does the rain go?"),
+    file: "cycle.png",
+    width: 800,
+    height: 547,
+    credits: [
+      [
+        "USGS",
+        "https://www.usgs.gov/media/images/water-cycle",
+        "Public domain",
+        "https://www.usgs.gov/media/images/water-cycle",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Ocean"),
+        note: msg(
+          "Start offshore. Sunlight warms the sea and some water evaporates. The salt stays behind.",
+        ),
+        x: 4,
+        y: 46,
+        trace: "M34 277 L34 239",
+        params: { singlePath: 1, transfer: 0 },
+      },
+      {
+        name: msg("Wind"),
+        note: msg("Wind carries moist air inland. Follow the arrow from the sea to the hills."),
+        x: 11,
+        y: 22,
+        trace: "M62 117 Q86 138 123 114",
+        params: { singlePath: 1, transfer: 1 },
+      },
+      {
+        name: msg("Rain"),
+        note: msg(
+          "Some of that moisture falls as rain. Find the stream below the cloud. How could water reach it?",
+        ),
+        x: 21,
+        y: 26,
+        trace: "M165 121 L165 161",
+        params: { singlePath: 1, transfer: 2 },
+      },
+      {
+        name: msg("Runoff"),
+        note: msg("Water running downhill joins a stream. Trace its bends to the coast."),
+        x: 36,
+        y: 42,
+        trace: "M330 223 Q305 225 300 232 Q314 236 291 239 Q281 245 289 252 Q250 274 216 281",
+        params: { singlePath: 1, transfer: 3 },
+      },
+      {
+        name: msg("Soil"),
+        note: msg(
+          "On the right, some rain seeps into the hillside. Look for the blue layer under the soil.",
+        ),
+        x: 88,
+        y: 36,
+        trace: "M706 188 L706 205",
+        params: { singlePath: 1, transfer: 4 },
+      },
+      {
+        name: msg("Underground"),
+        note: msg(
+          "Water moves through tiny openings in the rock. Here it reaches the coast underground. Where does it come out in the model?",
+        ),
+        x: 32,
+        y: 73,
+        trace: "M352 389 Q241 393 141 403",
+        params: { singlePath: 1, transfer: 5 },
+      },
+      {
+        name: msg("Plants"),
+        note: msg(
+          "Roots take up water. Leaves release some of it as vapor, returning moisture to the air.",
+        ),
+        x: 44,
+        y: 29,
+        trace: "M351 169 L351 141",
+        params: { singlePath: 1, transfer: 6 },
+      },
+      {
+        name: msg("Snowmelt"),
+        note: msg(
+          "Snow can hold water for months. Follow the meltwater from the mountains to the reservoir.",
+        ),
+        x: 71,
+        y: 29,
+        trace: "M540 141 Q540 163 574 165 L599 170",
+        params: { singlePath: 1, transfer: 7 },
+      },
+    ],
+  },
+
   rivers: {
     title: msg("Where will the river break through?"),
     file: "nowitna.jpg",

@@ -45,16 +45,28 @@ export default function FieldGuide({ slug }: { slug: string }) {
   const tr = useT(),
     plate = plates[slug],
     stops = plate.stops;
-  const [index, select] = useState(0),
+  const modelStop = useLabControls(({ params }) => {
+    if (slug === "water-cycle")
+      return stops.findIndex((s) => s.params.transfer === params.transfer);
+    if (slug === "groundwater") return params.confined > 0.5 ? (params.head === 37 ? 2 : 1) : 0;
+    return -1;
+  });
+  const [lastStop, remember] = useState(modelStop);
+  const [index, select] = useState(Math.max(0, modelStop)),
     [playing, play] = useState(false),
-    [zoom, focus] = useState(false);
+    [zoom, focus] = useState(slug === "water-cycle");
   const dialog = useRef<HTMLDialogElement>(null);
   const reduced = usePrefersReducedMotion();
   const step = stops[index],
     fold = slug === "folds-faults",
     river = slug === "rivers",
     dune = slug === "aeolian",
-    map = slug === "climate-types";
+    map = slug === "climate-types",
+    cycle = slug === "water-cycle";
+  const scale = cycle ? 3.4 : map ? 2.8 : 1.65;
+  // Center the selected feature without panning outside the printed sheet.
+  const origin = (n: number) =>
+    cycle ? Math.max(0, Math.min(100, (scale * n - 50) / (scale - 1))) : n;
   const quiz = useLabControls((s) => map && s.params.climateRound >= 0);
   const active = playing && !reduced && !quiz;
   useEffect(() => {
@@ -65,6 +77,13 @@ export default function FieldGuide({ slug }: { slug: string }) {
     }, 4800);
     return () => clearTimeout(id);
   }, [index, playing, quiz, stops.length]);
+  if (lastStop !== modelStop) {
+    remember(modelStop);
+    if (modelStop >= 0) {
+      select(modelStop);
+      play(false);
+    }
+  }
   function pick(i: number) {
     select(i);
     play(false);
@@ -99,8 +118,8 @@ export default function FieldGuide({ slug }: { slug: string }) {
             <div
               className="relative plate-detail"
               style={{
-                transformOrigin: step.x + "% " + step.y + "%",
-                transform: zoom ? "scale(" + (map ? 2.8 : 1.65) + ")" : "scale(1)",
+                transformOrigin: origin(step.x) + "% " + origin(step.y) + "%",
+                transform: zoom ? "scale(" + scale + ")" : "scale(1)",
               }}
             >
               <img
@@ -140,7 +159,7 @@ export default function FieldGuide({ slug }: { slug: string }) {
                       style={{
                         left: stop.x + "%",
                         top: stop.y + "%",
-                        scale: zoom ? (map ? "0.42" : "0.7") : "1",
+                        scale: zoom ? String(1 / scale) : "1",
                         transformOrigin: "0 0",
                       }}
                       onClick={() => pick(i)}
@@ -237,7 +256,7 @@ export default function FieldGuide({ slug }: { slug: string }) {
     );
   }
   return (
-    <section className="field-guide" aria-label={tr(plate.title)}>
+    <section className="field-guide" data-plate={slug} aria-label={tr(plate.title)}>
       {content(false)}
       <dialog
         ref={dialog}

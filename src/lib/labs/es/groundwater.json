@@ -1,24 +1,24 @@
 {
   "title": "Agua subterránea",
-  "hook": "El agua subterránea llena los poros y las fracturas conectados bajo el nivel freático.",
-  "objective": "Localiza el agua en los poros conectados y explica cómo el bombeo cambia el nivel freático y el flujo hacia un pozo.",
+  "hook": "Un vecino empieza a bombear agua. ¿Por qué puede bajar también el nivel de tu pozo?",
+  "objective": "Observa el agua del pozo al bombear. ¿Hasta dónde llega el cambio en el terreno?",
   "modelDescription": "Un bloque de terreno está cortado para mostrar suelo y arena sobre roca llena de agua, con el nivel freático marcando el límite superior de la capa saturada. Un pozo extrae agua, y el nivel freático baja formando un cono a su alrededor. Al activar el acuífero confinado se añade una capa de arcilla y una línea dorada, la superficie potenciométrica, que muestra hasta dónde subiría el agua en un pozo.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Antes de bombear, encuentra los poros saturados y el nivel freático. Sube Bombeo y compara la carga en el pozo con Carga en el límite."
+      "body": "Con la bomba apagada, busca el nivel azul dentro del tubo. Ahora extrae 400 m³ al día. ¿Dónde baja más el nivel?"
     },
     {
       "title": "Experimentar",
-      "body": "Activa Acuífero confinado. Explica por qué la superficie potenciométrica dorada está por encima de la capa de arcilla, y por qué muestra el nivel al que subiría el agua en un pozo y no un lago."
+      "body": "Mantén el mismo caudal y activa Acuífero confinado. La arena bajo la arcilla sigue llena de agua. ¿Por qué baja el nivel en el tubo?"
     },
     {
       "title": "Explicar",
-      "body": "¿Cómo cambia el gradiente hidráulico alrededor de un pozo cuando baja el nivel del agua en él?"
+      "body": "¿Dónde se notaría más el efecto, en un pozo cercano o al otro lado del valle? Fíjate en la pendiente de la superficie."
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Responde y comprueba tu predicción en el pozo."
     }
   ],
   "questions": [
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "El agua subterránea llena los poros y las fracturas conectados bajo el nivel freático. El bombeo baja la carga hidráulica cerca de un pozo y crea un gradiente que atrae el agua hacia él.",
-    "En un acuífero confinado, la arena sigue totalmente saturada bajo el acuitardo de arcilla, así que el bombeo no vacía los poros. En cambio, baja la presión del agua, y la superficie potenciométrica (el nivel al que subiría el agua en un pozo) desciende formando un cono alrededor del pozo.",
-    "El cálculo de flujo estable mantiene fija la carga exterior; no determina la recarga, el agotamiento a largo plazo ni una extracción sostenible."
+    "El agua llena pequeños huecos entre los granos de arena. Al bombear, el nivel baja más en el pozo. El agua de los alrededores fluye hacia él.",
+    "Bajo la arcilla, la arena puede seguir saturada aunque baje la presión. La superficie dorada indica hasta dónde subiría el agua en un tubo en cada punto. Se llama superficie potenciométrica.",
+    "La línea discontinua marca el nivel inicial. La distancia desde esa línea hasta el agua del pozo es el descenso. Aquí la carga en el límite es fija, así que el modelo no indica cuánto durará la reserva."
   ],
   "misconceptions": [
     {
