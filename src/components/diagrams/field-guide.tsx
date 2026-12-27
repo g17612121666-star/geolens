@@ -1,3 +1,4 @@
+import { TexturePoint, TextureSliders } from "./texture-point";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { useLabControls } from "@/lib/store/lab-controls";
@@ -158,7 +159,9 @@ export default function FieldGuide({
                   <Tracer path={step.trace} active={active} />
                 </svg>
               )}
+              {slug === "soil-texture" && <TexturePoint />}
               {!dune &&
+                slug !== "soil-texture" &&
                 stops.map((stop, i) =>
                   (fold || zoom || step.frame) && i !== index ? null : (
                     <button
@@ -245,6 +248,7 @@ export default function FieldGuide({
             {tr("Show in 3D")}
           </button>
         </div>
+        {slug === "soil-texture" && <TextureSliders />}
         <details className="mt-3 text-xs leading-5 text-mist">
           <summary className="cursor-pointer">{tr("Illustrations and licenses")}</summary>
           {plate.credits.map(([author, url, license, terms]) => (

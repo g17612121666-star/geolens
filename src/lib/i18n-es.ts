@@ -3,6 +3,53 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Current sample": "Muestra actual",
+  "Which parts of this neighborhood shed rain fastest?":
+    "¿Qué zonas del barrio evacuan antes la lluvia?",
+  Woodland: "Bosque",
+  "Start among the trees on the left. Leaves intercept rain and roots leave paths into the soil. Check when the river peaks in a mostly wooded basin.":
+    "Empieza entre los árboles de la izquierda. Las hojas retienen lluvia y las raíces dejan vías de entrada al suelo. Mira cuándo llega el caudal máximo en una cuenca poco urbanizada.",
+  "New streets": "Calles nuevas",
+  "Find the new roofs and streets in the foreground. Keep the rain unchanged and increase the built area. What happens to the time between the rain peak and the river peak?":
+    "Busca los tejados y las calles del primer plano. Mantén la misma lluvia y amplía la zona urbana. ¿Cómo cambia el tiempo entre el máximo de lluvia y el de caudal?",
+  "Parking lots": "Estacionamientos",
+  "Look across the highway at the parking lots. Compare a heavily paved basin with the first run. Which has the higher peak flow?":
+    "Mira los estacionamientos al otro lado de la autopista. Compara una cuenca muy pavimentada con la del primer ensayo. ¿En cuál es mayor el caudal máximo?",
+  "Why does the river keep flowing after a storm?":
+    "¿Por qué sigue fluyendo el río tras la tormenta?",
+  "Winter spikes": "Picos de invierno",
+  "The California gauge recorded several sharp winter peaks. Compare those with the broader spring rises. The model uses an invented year to separate rain from snowmelt.":
+    "La estación de California registró varios picos breves en invierno. Compáralos con los ascensos más prolongados de primavera. El modelo usa un año ficticio para separar lluvia y deshielo.",
+  "Spring melt": "Deshielo primaveral",
+  "After the spikes, look for weeks of sustained flow. In 3D, follow the snow-fed river through spring. Where was that water during winter?":
+    "Tras los picos, busca varias semanas de caudal sostenido. En 3D sigue el río de deshielo en primavera. ¿Dónde estaba esa agua en invierno?",
+  "Keep the same model date and add a reservoir. Compare the blue curve with its dashed counterpart. Which peak comes later? The gauge trace stays fixed.":
+    "Mantén la fecha del modelo y añade un embalse. Compara la curva azul con la discontinua. ¿Qué máximo llega después? La gráfica de la estación permanece fija.",
+  "Where did the stream disappear?": "¿Dónde desapareció el arroyo?",
+  "Open joints": "Grietas abiertas",
+  "Look for the thin openings at the surface. Rainwater enters the limestone here. Find a similar gap between the blocks in 3D.":
+    "Busca las aberturas finas de la superficie. Por ellas entra el agua en la caliza. Localiza una grieta parecida entre los bloques en 3D.",
+  "Open the cutaway. Above the water table the stream can flow along a cave floor with air overhead. Follow the water down the steps.":
+    "Abre el corte. Por encima del nivel freático el arroyo recorre el suelo de una cueva con aire encima. Sigue el agua por los escalones.",
+  "Follow the passage to the valley floor. The water returns to daylight there. Widen the joints in 3D to see where the route starts.":
+    "Sigue la galería hasta el fondo del valle. Allí el agua vuelve a la superficie. Ensancha las grietas en 3D para ver dónde empieza el recorrido.",
+  "Why is one bank steeper than the other?": "¿Por qué es más empinada una orilla?",
+  "Outer bank": "Orilla exterior",
+  "Find B on the bend. The fastest flow lies near the outer bank. Turn the model to look at the steep bank across from the sand bar.":
+    "Busca la B en la curva. La corriente más rápida pasa junto a la orilla exterior. Gira el modelo para ver el talud frente al banco de arena.",
+  "On the lower section, the left bank slopes gently into slower water. Compare the settling of a finer grain in the separate tube.":
+    "En el corte inferior, la orilla izquierda desciende suavemente hacia aguas más lentas. Compara la caída de un grano más fino en el tubo aparte.",
+  "Beyond the bank": "Fuera del cauce",
+  "The sketch stops at the channel edge. In 3D, let water spill over it. Where does sand settle when the current spreads out across the floodplain?":
+    "El dibujo termina en el borde del cauce. En 3D deja que el agua se desborde. ¿Dónde se deposita la arena al extenderse el agua por la llanura?",
+  "Where do the three grain sizes meet?": "¿Dónde coinciden los tres tamaños de grano?",
+  "Start with 40% sand and 20% clay. Silt makes up the remaining 40%. Trace the horizontal clay line until it meets the slanting sand line.":
+    "Empieza con 40 % de arena y 20 % de arcilla. El 40 % restante es limo. Sigue la línea horizontal de arcilla hasta la línea inclinada de arena.",
+  "Keep only 10% clay and increase the sand to 65%. Watch the point move toward the lower left. How much silt remains?":
+    "Deja solo 10 % de arcilla y sube la arena al 65 %. Observa cómo el punto se desplaza hacia abajo a la izquierda. ¿Cuánto limo queda?",
+  "With 60% clay and 20% sand the point sits high in the triangle. Compare the shape of the clay particles with the sand grains in 3D.":
+    "Con 60 % de arcilla y 20 % de arena el punto queda arriba. Compara la forma de las partículas de arcilla con los granos de arena en 3D.",
+
   "West {c} °C": "Oeste {c} °C",
   "East {c} °C": "Este {c} °C",
   "Indonesia and Australia": "Indonesia y Australia",

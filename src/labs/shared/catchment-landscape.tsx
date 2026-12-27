@@ -3,26 +3,13 @@ import { Line } from "@react-three/drei";
 import { terrainBlockGeometry } from "./science-geometry";
 import { TerrainMaterial, PlantStand } from "./natural-world";
 import { WaterRibbon, GrassPatch, DebrisField } from "./geomorphic-terrain";
-import { SectionMaterial } from "./section-material";
-
-/** Catchment cut faces: weathered regolith over gently dipping sandstone and mudstone beds. */
-const BEDROCK_GLSL = `
-vec3 sectionColour(vec3 p,vec3 w){
-  float g=grain(w.xy+w.zy),bed=fract(w.y*7.+w.x*.12);
-  vec3 sand=mix(vec3(.80,.68,.50),vec3(.70,.58,.42),g);
-  vec3 mud=mix(vec3(.56,.50,.46),vec3(.46,.42,.40),g);
-  vec3 c=bed<.62?sand:mud;
-  c*=mix(.75,1.,smoothstep(0.,.03,min(bed,abs(bed-.62))));
-  return mix(c,vec3(.50,.38,.27),smoothstep(-.05,.12,w.y)*.7);
-}
-vec3 sectionGlow(vec3 p,vec3 w){return vec3(0.);}`;
 import * as THREE from "three";
 import { TimeMarkers } from "./time-markers";
 import { Buildings } from "./hazard-parts";
 import { farmland, settlement } from "./hazard-utils";
 import { CloudVolume, RainStreaks } from "../atmosphere-layers/weather-volumes";
 import { landscapeRandom as random, landscapeNoise as noise } from "./landscape-noise";
-import { catchmentHeight, streamDistance } from "./catchment-height";
+import { catchmentHeight, catchmentRelief, streamDistance } from "./catchment-height";
 const trees = Array.from({ length: 130 }, (_, i) => {
   const x = -1.85 + random(i + 3) * 3.7,
     z = -1.48 + random(i + 611) * 2.96;
@@ -42,7 +29,7 @@ export function CatchmentLandscape({
   // Nothing here reads lab time while rendering: the flow markers and the rain move every drawn
   // frame, so the landscape re-renders only when its own settings change.
   const geometry = useMemo(() => {
-    const g = terrainBlockGeometry(catchmentHeight, 4, 3.2, 160, -0.3),
+    const g = terrainBlockGeometry(catchmentRelief, 5.12, 4.32, 200, -0.09),
       p = g.attributes.position,
       c = new Float32Array(p.count * 3),
       col = new THREE.Color(),
@@ -63,6 +50,12 @@ export function CatchmentLandscape({
       // Impervious surfaces spread across the lower catchment as urban cover rises.
       if (urban > 0 && y < 0.42 && z > 0.25 && x < 1.4 && noise(x * 5, z * 5) < urban * 1.2)
         col.lerp(tone.set("#7b7d7c"), 0.75);
+      // Weathered rock on the outer slopes. Keep urban land inside the divide.
+      const outside = Math.max(Math.abs(z) - 1.6, Math.abs(x) - 2);
+      if (outside > 0) {
+        const hillside = tone.set("#556445").multiplyScalar(0.65 + 0.65 * n);
+        col.lerp(hillside, THREE.MathUtils.smoothstep(outside, 0, 0.14));
+      }
       c.set([col.r, col.g, col.b], i * 3);
     }
     g.setAttribute("color", new THREE.BufferAttribute(c, 3));
@@ -85,15 +78,15 @@ export function CatchmentLandscape({
     Array.from({ length: 65 }, (_, i): [number, number, number] => {
       const x = start + ((end - start) * i) / 64,
         z = z0 * (1 - i / 64);
-      return [x, catchmentHeight(x, z) + 0.025, z];
+      return [x, catchmentRelief(x, z) + 0.025, z];
     });
   return (
     <group>
       <mesh geometry={geometry} receiveShadow castShadow>
         <TerrainMaterial attach="material-0" kind="grass" color="#d4d4d4" vertexColors />
-        <SectionMaterial attach="material-1" glsl={BEDROCK_GLSL} cacheKey="catchment-bedrock-v1" />
+        <meshStandardMaterial attach="material-1" color="#414439" roughness={1} />
       </mesh>
-      <WaterRibbon path={line(-1.8, 2, 0)} width={0.045 + flow * 0.11} color="#4c97a4" />
+      <WaterRibbon path={line(-1.8, 2.56, 0)} width={0.045 + flow * 0.11} color="#4c97a4" />
       <DebrisField
         points={Array.from({ length: 60 }, (_, i) => {
           const x = -1.75 + ((i % 30) / 29) * 3.7,

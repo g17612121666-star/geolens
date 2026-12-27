@@ -5691,7 +5691,7 @@
     {
       "slug": "hydrograph",
       "title": "Storm hydrograph",
-      "hook": "A storm hydrograph shows how river discharge changes after rainfall.",
+      "hook": "Rain has stopped falling. Why is the river still rising?",
       "objective": "Read the main features of a storm hydrograph and explain how urban surfaces can change the timing and size of peak discharge.",
       "realm": "water",
       "ages": [
@@ -5720,12 +5720,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Play the storm and compare rainfall with the rising and falling limbs of river discharge. Locate the rainfall and discharge peaks."
+          "body": "Start with very little pavement. Find the highest rain bar and the peak of the blue curve. Count the hours between them."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Increase Urban cover and compare peak discharge and lag time. Return to a less urban catchment and explain how infiltration and storage change the response."
+          "body": "Keep the storm the same and pave more of the basin. Compare the height and timing of the second peak with your first reading."
         },
         {
           "id": "explain",
@@ -5916,7 +5916,7 @@
     {
       "slug": "river-hydrology",
       "title": "River regime",
-      "hook": "A river regime describes the seasonal pattern of discharge.",
+      "hook": "A river can rise in spring on a day without rain. Look upstream for the water it stored over winter.",
       "objective": "Compare annual patterns of river discharge and explain how rainfall, snowmelt and dams can change their timing.",
       "realm": "water",
       "ages": [
@@ -5937,12 +5937,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Read the gold (rain-fed) and blue (snow-fed) discharge curves. Drag the Year slider through winter and find where water is stored as snow."
+          "body": "Move from January into summer. Compare the two curves and note when each river reaches its highest flow."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Follow the spring melt and compare its flow peak with the rain-fed river's winter peak (the readout gives both dates). Turn on Dam on snow-fed river and compare the new peak with the dashed curve without the dam."
+          "body": "Add a dam to the snow-fed river. The dashed line keeps the original flow in view. When does the reservoir release some of the water it held back?"
         },
         {
           "id": "explain",
@@ -7488,7 +7488,7 @@
     {
       "slug": "river-deposition",
       "title": "River deposition",
-      "hook": "Sediment is deposited when transport conditions no longer keep it moving.",
+      "hook": "A sand bar grows on one side of a bend while the opposite bank crumbles. Follow the fastest water to see why.",
       "objective": "Explain where rivers deposit sediment and compare the formation of point bars, natural levees and deltas.",
       "realm": "landforms",
       "ages": [
@@ -7513,12 +7513,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the point bar on the inside of the bend and the river cliff (cut bank) on the outside."
+          "body": "Find the shallow bank on the inside of the bend. Look across the channel. Where is the water deepest?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Environment to Overbank floodplain and toggle Overbank water, then switch to Delta mouth. Change Grain diameter, press Play and open How to read these results to compare settling speeds."
+          "body": "Flood the low ground beside the channel. Then compare two grain sizes in the settling tube. Which one reaches the bottom first?"
         },
         {
           "id": "explain",
@@ -8454,7 +8454,7 @@
     {
       "slug": "karst",
       "title": "Karst",
-      "hook": "Water containing dissolved carbon dioxide can dissolve calcite along joints and bedding planes.",
+      "hook": "A stream vanishes into a crack in the limestone. Where will you see it again?",
       "objective": "Explain how water dissolves limestone along joints to form surface grooves, sinkholes and underground passages.",
       "realm": "landforms",
       "ages": [
@@ -8474,12 +8474,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the clints, grykes and the doline (a surface hollow)."
+          "body": "Leave the cutaway closed. Find where water enters the rock and where the spring emerges. Predict the route between them."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Drag Joint opening and watch the grykes widen. With Cutaway on, follow the dashed water route from the doline down through the rock to the spring, and find the stalactites and stalagmites."
+          "body": "Open the rock and follow the water underground. Widen the joints for a closer look at the openings on the surface."
         },
         {
           "id": "explain",
@@ -9588,7 +9588,7 @@
     {
       "slug": "soil-texture",
       "title": "Soil texture triangle",
-      "hook": "Soil texture describes the proportions of sand, silt and clay.",
+      "hook": "Two soils contain the same amount of sand. Can one feel much stickier than the other?",
       "objective": "Use the proportions of sand, silt and clay to classify a soil, then explain how its texture affects water movement.",
       "realm": "soils",
       "ages": [
@@ -9604,12 +9604,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Read the sand, silt and clay axes (sand along the base, clay up the left edge, silt down the right edge) and locate the selected mixture in the texture triangle. Check that its fractions add to 100%."
+          "body": "Set sand to 40% and clay to 20%. Work out the missing share of silt. Where do the three proportions meet on the triangle?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Change Sand % and Clay % and follow the point between texture classes; silt makes up the rest. Explain how the particle sizes differ, then distinguish texture from soil structure."
+          "body": "Keep sand at 40% and raise clay to 45%. Watch the point move. Which texture boundary did you cross?"
         },
         {
           "id": "explain",

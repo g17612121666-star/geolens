@@ -1,4 +1,9 @@
 export const fieldLabs = new Set([
+  "hydrograph",
+  "river-hydrology",
+  "karst",
+  "river-deposition",
+  "soil-texture",
   "enso",
   "fronts",
   "energy-budget",
