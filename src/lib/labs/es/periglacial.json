@@ -1,7 +1,7 @@
 {
   "title": "Relieve periglaciar",
   "hook": "El terreno se descongela cada verano, pero debajo queda hielo. ¿Hasta dónde llega el deshielo?",
-  "objective": "Explica cómo el congelamiento y el deshielo repetidos producen cuñas de hielo y suelos estructurados en los paisajes fríos.",
+  "objective": "Sigue una grieta de invierno durante varias estaciones. ¿Cómo puede convertirse en una cuña de hielo?",
   "modelDescription": "Una sección de terreno congelado muestra el permafrost bajo una delgada capa activa que se descongela cada verano, con una línea discontinua que marca la profundidad del deshielo. Una cuña de hielo se adelgaza hacia abajo desde una grieta en la superficie y crece a medida que el agrietamiento y la recongelación se repiten cada año. Otra vista muestra el patrón de polígonos que forman las cuñas de hielo en la superficie de la tundra.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "El permafrost es terreno que se mantiene a 0 °C o menos durante al menos dos años seguidos. El deshielo estacional afecta a su capa activa, mientras que el agrietamiento térmico y la recongelación repetidos pueden formar cuñas de hielo.",
+    "En la superficie, unas líneas estrechas se unen para formar polígonos. Abre el corte para ver qué hay debajo. El hielo penetra en el suelo que sigue congelado durante el verano.",
     "Cada invierno, el frío intenso hace que el terreno congelado se contraiga y se agriete, normalmente por la misma línea. En primavera, el agua de deshielo se cuela en la grieta y se congela en el permafrost como una delgada vena vertical de hielo. Repetidas durante cientos de años, las venas forman una cuña que es más ancha arriba, y las grietas se unen en una red de polígonos con zanjas sobre las cuñas.",
     "El ciclo anual y el ancho acumulado de la cuña son comparaciones aparte; el control del ancho no indica un ritmo de crecimiento."
   ],

@@ -1,7 +1,7 @@
 {
   "title": "Marejada ciclónica",
   "hook": "El mismo viento hacia tierra puede elevar más el mar en una costa que en otra. Busca una pista bajo el agua.",
-  "objective": "Explica cómo los vientos fuertes y la baja presión atmosférica pueden elevar el nivel del agua en la costa, sobre todo sobre una plataforma poco profunda.",
+  "objective": "Prueba por separado el viento y la baja presión. ¿Qué cambio eleva más el agua costera sobre una plataforma poco profunda?",
   "modelDescription": "Una larga sección de mar cruza una plataforma poco profunda hasta una costa con un pueblo, con una línea discontinua para el nivel normal del mar. El viento hacia tierra y la caída de la presión del aire acumulan el agua contra la costa, y una plataforma menos profunda la eleva más. La escala real muestra lo pequeña que es la subida al lado del ancho de la plataforma.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Los vientos hacia tierra empujan el agua hacia la costa, y la presión atmosférica más baja también eleva la superficie del agua. Las plataformas poco profundas pueden producir una sobreelevación mayor con el mismo empuje.",
+    "Empieza con el mar en reposo. La línea de referencia se mantiene fija al subir el agua. La distancia entre ambos niveles mide la marejada. Tanto el viento como la caída de presión contribuyen a esa subida.",
     "El viento arrastra el agua superficial hacia la costa. En la costa el agua no puede escapar, así que se acumula hasta que la pendiente de la superficie del mar empuja hacia atrás con la misma fuerza con que el viento empuja hacia adelante. La pendiente necesaria es mayor en aguas poco profundas, así que una plataforma poco profunda produce una subida mayor. La caída de presión añade alrededor de 1 cm de subida por cada hectopascal.",
     "Este experimento de plataforma estable excluye las mareas, las olas y la inundación, que hacen falta para evaluar una inundación costera real."
   ],

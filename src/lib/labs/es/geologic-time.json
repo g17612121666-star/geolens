@@ -1,7 +1,7 @@
 {
   "title": "El tiempo geológico",
   "hook": "Una vida humana se perdería en la última vuelta de esta espiral. ¿Cuánto hay que ampliar la escala para encontrar nuestra especie?",
-  "objective": "Lee fechas en millones de años y compara las duraciones desiguales de los grandes intervalos de la historia de la Tierra.",
+  "objective": "Busca dos sucesos en la espiral. ¿Cuántos millones de años los separan?",
   "modelDescription": "La historia de la Tierra se dibuja como una cinta en espiral alrededor de una columna central, coloreada en franjas para los eones y las eras, desde hace unos 4,540 millones de años en un extremo hasta el presente en el otro. Un marcador se mueve por la cinta, y la vista puede acercarse a los últimos 539 millones de años o a los últimos 2.58 millones de años.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La historia de la Tierra abarca unos 4,540 millones de años. Colocar los eventos en una línea de tiempo proporcional muestra lo reciente que es la historia humana y por qué un intervalo corto cerca del presente puede ocultar eventos mucho más antiguos.",
+    "Los nombres de la escala geológica abarcan períodos de duración muy distinta. Lee las edades de ambos extremos antes de comparar dos períodos. En una fecha, Ma indica millones de años atrás.",
     "La misma distancia a lo largo de la espiral siempre representa el mismo tiempo, así que el largo Precámbrico ocupa la mayor parte de la ventana completa. Elegir una ventana más corta estira el tiempo reciente a lo largo de la espiral y deja ver eventos que se amontonan cerca del presente; no cambia cuánto duró ningún intervalo.",
     "La línea de tiempo es una escala para comparar edades; las fechas de los eventos tienen incertidumbres distintas y no deben leerse todas como igual de precisas."
   ],

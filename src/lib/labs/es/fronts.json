@@ -1,7 +1,7 @@
 {
   "title": "Los frentes como cuñas",
   "hook": "Un frente cálido pasa por un pueblo. Más adelante, el aire cálido ya no toca el suelo. ¿Qué lo alcanzó?",
-  "objective": "Compara los frentes cálidos, fríos y ocluidos, y explica cómo el movimiento de masas de aire contrastadas produce nubes y lluvia.",
+  "objective": "Compara dos estaciones mientras un frente frío alcanza a uno cálido. ¿Cuál se queda sin el período cálido?",
   "modelDescription": "Un corte de la atmósfera sobre el suelo muestra una cuña de aire frío que se mete bajo el aire cálido en un frente frío empinado, y aire cálido que sube por encima del aire más fresco en un frente cálido más suave, con nubes donde sube el aire cálido. Al avanzar el proceso, el frente frío alcanza al cálido y separa el aire cálido del suelo. Las alturas están exageradas para que se vean las pendientes.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Un frente meteorológico separa masas de aire con distinta temperatura y densidad. Una masa de aire más fría puede meterse bajo el aire más cálido, mientras que un frente cálido sube de forma más gradual sobre el aire frío que tiene delante.",
+    "El aire frío, más denso, se introduce bajo el cálido. Al subir, el aire se enfría y puede formar nubes si contiene suficiente humedad. Cuando se juntan los frentes, el aire cálido que quedaba entre ellos se separa del suelo.",
     "El frente frío avanza más rápido que el cálido, así que el sector cálido se estrecha. Cuando el aire frío alcanza al aire fresco que va delante, el aire cálido es empujado hacia arriba y deja de tocar el suelo: es una oclusión. El frente ocluido en un mapa marca donde las dos masas de aire más frías se encuentran en la superficie.",
     "Las pendientes y las velocidades de los frentes están fijadas para mostrar la geometría; las nubes no predicen la lluvia."
   ],

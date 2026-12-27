@@ -1,7 +1,7 @@
 {
   "title": "Régimen fluvial",
   "hook": "En primavera el río puede crecer un día sin lluvia. Busca aguas arriba el agua que se acumuló durante el invierno.",
-  "objective": "Compara los patrones anuales del caudal de los ríos y explica cómo la lluvia, el deshielo y las presas pueden cambiar su calendario.",
+  "objective": "Busca el mes de mayor caudal en cada río. ¿Cómo desplazan el máximo la nieve y los embalses?",
   "modelDescription": "Dos cuencas pequeñas están una al lado de la otra: una alimentada por la lluvia y otra en montañas nevadas, donde la precipitación del invierno se almacena como nieve. Sus caudales a lo largo del año se grafican con una curva dorada para el río pluvial y una curva azul para el río nival. Se puede añadir una presa al río nival para comparar su caudal con la curva natural. El paisaje es ilustrativo, con el relieve agrandado diez veces, salvo que cambies a la escala real.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Un régimen fluvial describe el patrón estacional del caudal. La lluvia puede llegar rápido al río, mientras que la nieve almacena el agua hasta que se derrite; un embalse puede suavizar y retrasar el caudal resultante.",
+    "La lluvia puede llegar al río en horas. La nieve retiene el agua en las laderas hasta que vuelve el calor. Una presa puede retrasar de nuevo el recorrido al guardar agua en un embalse.",
     "En la cuenca nival, la precipitación del invierno cae bajo 0 °C y forma un manto de nieve, así que el caudal sigue muy bajo aunque esté llegando agua. Cuando las temperaturas superan el punto de congelación, la nieve almacenada se derrite en pocas semanas y produce un pico marcado a finales de la primavera. El río pluvial, en cambio, alcanza su pico en invierno, cuando la lluvia es mayor y la evaporación menor. Un embalse almacena parte del pico del deshielo y lo libera en los meses siguientes, así que el pico es más bajo, más tardío y más largo.",
     "Las dos cuencas repiten el mismo año inventado, y la presa muestra cómo funciona el almacenamiento, no una regla de operación real."
   ],

@@ -1,7 +1,7 @@
 {
   "title": "Perfil del suelo",
   "hook": "Al cavar bajo las raíces cambia el color del suelo. ¿Ves la misma secuencia en los tres perfiles?",
-  "objective": "Identifica los horizontes de un perfil del suelo y compara cómo influyen en su desarrollo el agua, la materia orgánica y el material parental.",
+  "objective": "Lee las capas de arriba abajo. ¿Dónde han dejado huella las raíces, el agua y la roca de abajo?",
   "modelDescription": "Una cara vertical de suelo, como la pared de un pozo, muestra los horizontes desde la hojarasca de arriba, pasando por la capa superior oscura y el subsuelo, hasta la roca fragmentada de la base, con raíces que bajan desde la superficie y una escala de profundidad al lado. La cara puede cambiar entre un suelo pardo templado, un suelo oscuro de pradera y un suelo tropical muy meteorizado.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Un perfil del suelo deja ver horizontes formados por los aportes orgánicos, la meteorización y el movimiento de materiales. Sus colores y texturas pueden dar pistas, pero no todos los suelos tienen todos los horizontes.",
+    "Las raíces y las hojas en descomposición aportan materia orgánica cerca de la superficie. El agua arrastra sustancias disueltas y partículas finas hacia abajo. Con el tiempo, las capas que pierden material pueden tener un aspecto muy distinto de las que lo reciben.",
     "Bajo el pastizal, raíces densas crecen y mueren a gran profundidad en el suelo, y los organismos del suelo mezclan sus restos con los granos minerales, así que un Mollisol forma un horizonte A grueso y oscuro. En un Oxisol, una meteorización química larga e intensa en condiciones cálidas y húmedas ha descompuesto la mayoría de los minerales y lavado los nutrientes, y deja un subsuelo rojo y grueso, rico en óxidos de hierro y aluminio, con límites graduales.",
     "Los perfiles elegidos son ejemplos; identificar un orden de suelos también requiere propiedades diagnósticas más allá de que coincida el color."
   ],

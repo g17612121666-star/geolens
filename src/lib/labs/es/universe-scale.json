@@ -1,7 +1,7 @@
 {
   "title": "La escala del universo",
   "hook": "Una señal de luz llega a la Luna en poco más de un segundo. ¿Cuánto tardaría en llegar a la estrella más cercana después del Sol?",
-  "objective": "Compara distancias dentro y fuera del sistema solar, usando el tiempo que tarda la luz en recorrerlas para entender mejor su escala.",
+  "objective": "Mide el viaje de una señal luminosa a la Luna. Luego compáralo con el viaje a otra estrella.",
   "modelDescription": "La Tierra y la Luna están en los dos extremos de una línea recta marcada con una escala de distancias, y un pulso de luz viaja por ella desde la Tierra hacia la Luna. La vista puede saltar a la distancia del Sol a la Tierra y a la estrella más cercana después del Sol. Las distancias están comprimidas para enseñar, salvo que cambies a la escala real.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Las distancias dentro del sistema solar suelen medirse en unidades astronómicas; las distancias entre estrellas se miden mejor en años luz. Cambiar de escala ayuda a separar el tamaño de un objeto de su distancia.",
+    "La luz de la Luna tarda poco más de un segundo en llegarnos. La de la estrella más cercana después del Sol tarda años. Medir ambos viajes con el mismo reloj ayuda a apreciar la diferencia.",
     "La luz recorre la distancia media entre la Tierra y la Luna en unos 1.28 segundos y 1 UA en unos 499 segundos (8.3 minutos), pero tarda unos 4.24 años en llegar a Próxima Centauri. Como la luz viaja a una velocidad fija en el vacío, cada tiempo de viaje es una medida directa de la distancia.",
     "Cada comparación usa su propia escala lineal, así que el mismo espacio en la pantalla representa 384,400 km en una vista y unos 40 billones de km en otra. En la escala didáctica los cuerpos están ampliados para que se vean; en la escala real se reducen a puntos, lo que muestra que los espacios entre los cuerpos son mucho mayores que los propios cuerpos."
   ],

@@ -1,7 +1,7 @@
 {
   "title": "Curvas de nivel ↔ relieve 3D",
   "hook": "Dos senderos suben el mismo desnivel. ¿Por cuál ganas más altura con cada paso?",
-  "objective": "Relaciona la separación y la forma de las curvas de nivel con la altura y la pendiente de un paisaje, y luego distingue un valle de un espolón.",
+  "objective": "Elige en el mapa la subida más suave. Después comprueba si las curvas dibujan un valle o un espolón.",
   "modelDescription": "Una colina modelo verde se eleva sobre una base plana, con curvas de nivel marrones dibujadas a su alrededor a alturas iguales y rotuladas en metros. Unas etiquetas marcan un valle y un espolón, y una línea roja de A a B marca un perfil que aparece como un perfil de alturas en el panel de resultados. La colina se puede aplanar en su mapa topográfico, y la montaña Sugarloaf real, en Maryland, puede sustituir a la colina modelo. La altura está exagerada 2.5 veces, salvo que compares a la escala real.",
   "steps": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "why": [
-    "Una curva de nivel une lugares que están a la misma altura. Las curvas muy juntas indican una pendiente empinada, mientras que una separación mayor indica una pendiente más suave; sus patrones revelan valles, crestas y cumbres.",
+    "Cada curva une puntos de la misma altura. Entre dos curvas consecutivas con el mismo intervalo subes lo mismo por cualquier ruta. Si están muy juntas, salvas ese desnivel en menos distancia.",
     "Donde una curva de nivel cruza un valle, tiene que subir por el fondo del valle hasta encontrar terreno de la misma altura, así que su V apunta cuesta arriba. Alrededor de un espolón sobresale el terreno alto, así que la V o la U de la curva apunta cuesta abajo.",
     "El mismo relieve construido aparece en las dos vistas, así que cambiar la equidistancia cambia el detalle del mapa, no la colina."
   ],

@@ -1,7 +1,7 @@
 {
   "title": "Corrientes oceánicas",
   "hook": "El agua que sale de Florida puede llevar calor hacia Europa. Sigue su ruta por el Atlántico Norte.",
-  "objective": "Sigue las principales corrientes superficiales y explica cómo los vientos y el transporte de calor del océano influyen en el clima regional.",
+  "objective": "Sigue las corrientes superficiales cálidas y frías. ¿Cómo pueden afectar al aire de cada costa?",
   "modelDescription": "Un globo terrestre muestra las corrientes superficiales de una cuenca oceánica como flechas que recorren un giro subtropical, con una corriente rápida y estrecha en el borde occidental y una amplia y lenta en el borde oriental. El giro del Atlántico Norte rota en sentido horario, y la vista puede pasar a los giros del Atlántico Sur, del Pacífico Norte y Sur y del océano Índico.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Los vientos de superficie y la rotación de la Tierra ayudan a organizar los giros oceánicos subtropicales. Las corrientes cálidas de borde occidental suelen llevar agua hacia el polo, mientras que las corrientes más frías de borde oriental la llevan hacia el ecuador.",
+    "El viento arrastra el agua superficial. La rotación terrestre desvía la corriente y los continentes la guían a lo largo de sus costas. El agua tropical puede calentar el aire incluso lejos del ecuador.",
     "La rotación de la Tierra desvía el agua en movimiento hacia la derecha en el hemisferio norte y hacia la izquierda en el hemisferio sur. Junto con los alisios y los vientos del oeste, esto hace que los giros del norte roten en sentido horario y los del sur en sentido antihorario, y comprime el flujo de retorno de cada giro, hacia el polo, en una corriente de borde occidental estrecha y rápida.",
     "El globo muestra las rutas generales y la dirección de las corrientes. El ancho de las bandas y la velocidad de los chevrones muestran dónde una corriente es rápida o lenta, con una misma escala para los cinco giros; ninguno es un ancho ni una velocidad medidos, y los chevrones se mueven mucho más rápido que el agua."
   ],

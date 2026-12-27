@@ -1,7 +1,7 @@
 {
   "title": "ENOS y la celda de Walker",
   "hook": "La mayoría de los años se forman nubes de lluvia sobre Indonesia. Durante El Niño, muchas aparecen más al este. Sigue el agua cálida para entender por qué.",
-  "objective": "Compara las condiciones normales del Pacífico con El Niño y La Niña, y explica cómo los cambios en los vientos y en la temperatura del océano afectan la lluvia.",
+  "objective": "Compara el Pacífico oriental durante El Niño y La Niña. ¿Cómo influyen los alisios en el agua que llega a la superficie?",
   "modelDescription": "Una sección transversal del océano Pacífico tropical muestra agua superficial cálida en el oeste, agua más fría en el este y la termoclina, que separa la capa cálida del agua más fría de abajo. Un circuito de aire, la celda de Walker, sube sobre el oeste cálido y baja en el este, con los alisios soplando hacia el oeste en superficie. Al pasar hacia El Niño o La Niña se desplazan el agua cálida y la termoclina. La profundidad está muy exagerada.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "En el Pacífico tropical interactúan los vientos alisios, el agua superficial cálida y la termoclina. El Niño y La Niña describen desviaciones del patrón habitual acoplado entre el océano y la atmósfera.",
+    "Los alisios suelen empujar el agua cálida hacia el oeste. En el este, el agua fría queda cerca de la superficie. Cuando los vientos se debilitan, el agua cálida se extiende hacia el este y la capa fría queda más profunda.",
     "Normalmente, los alisios del este empujan el agua superficial cálida hacia el oeste y la acumulan sobre una termoclina profunda cerca de Indonesia, mientras que frente a Perú aflora agua fría. Durante El Niño, los alisios se debilitan, el agua cálida se extiende hacia el este, la termoclina se aplana y el aire que asciende y la lluvia siguen al agua cálida hacia el Pacífico central. Durante La Niña, unos alisios más fuertes acentúan el contraste habitual entre oeste y este.",
     "Los estados elegidos ilustran estas relaciones; sus efectos en el tiempo varían de un evento a otro y de un lugar a otro."
   ],

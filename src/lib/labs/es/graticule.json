@@ -1,7 +1,7 @@
 {
   "title": "Red geográfica y coordenadas",
   "hook": "Nueva York y Madrid están casi a la misma distancia al norte del ecuador. ¿Cómo las distinguirías por sus coordenadas?",
-  "objective": "Usa la latitud y la longitud para ubicar un punto en la Tierra, y relaciona la longitud con las diferencias de hora solar local.",
+  "objective": "Usa dos coordenadas para localizar un lugar. Luego avanza hacia el este y comprueba qué ocurre con la hora solar local.",
   "modelDescription": "Un globo terrestre está cubierto por una red de líneas de latitud y longitud, con el ecuador y el meridiano de origen marcados. Un marcador muestra el lugar elegido: al cambiar la latitud se desliza al norte o al sur por su meridiano, y al cambiar la longitud el globo gira para llevarlo al este o al oeste. Unos arcos trazados desde el ecuador y desde el meridiano de origen muestran los dos ángulos.",
   "steps": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "why": [
-    "La latitud mide un ángulo al norte o al sur del ecuador, mientras que la longitud mide un ángulo al este o al oeste del meridiano de origen. Los paralelos y los meridianos forman la red de coordenadas llamada red geográfica.",
+    "La latitud indica cuánto avanzar al norte o al sur. La longitud fija la posición de este a oeste. Como la Tierra gira hacia el este, los lugares más orientales suelen llegar antes al mediodía solar.",
     "La latitud se mide a lo largo de un meridiano, desde el ecuador hacia un polo, así que solo puede llegar a 90°. La longitud se mide a lo largo del ecuador, al este o al oeste del meridiano de origen, hasta 180°. Como la Tierra gira 360° en unas 24 horas, cada 15° de longitud hacia el este adelantan la hora solar local alrededor de una hora respecto a Greenwich.",
     "Son coordenadas angulares sobre una esfera. Todos los meridianos se juntan en los polos, así que el terreno que abarca 1° de longitud disminuye con la latitud: unos 111 km en el ecuador, 84 km a 40.7° N (Nueva York) y 56 km a 60°, hasta llegar a cero en los polos. Un grado de latitud se mantiene cerca de los 111 km en todas partes."
   ],

@@ -1,7 +1,7 @@
 {
   "title": "Costas",
   "hook": "Un pilar de roca se alza en el mar. Busca la parte que antes lo unía al acantilado.",
-  "objective": "Explica cómo la erosión costera forma cuevas, arcos y farallones, y cómo la deriva litoral y los espigones cambian el movimiento del sedimento de la playa.",
+  "objective": "Sigue una grieta hasta que forme una cueva y luego un arco. En la playa, observa qué ocurre cuando un espigón interrumpe el paso de la arena.",
   "modelDescription": "Un promontorio de creta con bandas de pedernal se levanta sobre una plataforma de abrasión plana, con olas que rompen contra sus acantilados. El promontorio puede mostrar una cueva marina, un arco, un farallón o un tocón. Otras vistas muestran arena que se mueve a lo largo de una playa, retenida por un espigón, y una flecha que crece a través de una bahía.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Las olas erosionan la roca, transportan sedimento y lo depositan a lo largo de la costa. Las formas que resultan dependen de la estructura de la roca, la dirección de las olas, el aporte de sedimento y el balance del material que entra y sale de un tramo de costa.",
+    "El oleaje ensancha las grietas de un promontorio. Cuando una cueva lo atraviesa, el techo forma un arco. Si el techo cae, el pilar exterior queda aislado como farallón.",
     "Las olas atacan las diaclasas de un promontorio y agrandan una cueva hasta que lo atraviesa y forma un arco; luego el techo se derrumba y deja un farallón, que se desgasta hasta quedar como un tocón. Donde las olas llegan en ángulo, el flujo de ascenso lleva el sedimento en diagonal playa arriba y la resaca lo devuelve recto hacia abajo, así que el material deriva a lo largo de la costa. Un espigón retiene esta deriva del lado de donde viene, y donde la costa gira hacia tierra adentro, la deriva sigue y forma una flecha.",
     "La escena muestra algunos procesos costeros elegidos; la respuesta de una costa real también depende de su balance de sedimentos más amplio."
   ],

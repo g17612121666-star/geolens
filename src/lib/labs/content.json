@@ -581,7 +581,7 @@
       "slug": "earth-interior",
       "title": "Earth’s interior",
       "hook": "A distant earthquake sends waves through Earth. Some reach the far side. What stops the others?",
-      "objective": "Identify Earth’s main layers and explain how seismic waves provide evidence for a liquid outer core.",
+      "objective": "Follow a seismic wave from the crust through the mantle. What tells us the outer core is liquid?",
       "realm": "interior",
       "ages": [
         "NGSS MS",
@@ -681,7 +681,7 @@
         }
       ],
       "why": [
-        "Seismic waves reveal an Earth with layers that differ in composition and physical state. The mantle is mainly solid rock, the outer core is liquid, and the inner core is solid.",
+        "The deeper a wave travels, the more it reveals about material we cannot reach. Even the mantle, which flows slowly over millions of years, behaves like a solid when a seismic wave passes through it.",
         "P waves are compressional and pass through both solids and liquids. S waves are shear waves, and a liquid cannot resist shearing, so S waves recorded on the far side of Earth cannot have crossed the outer core. This S-wave shadow is the main evidence that the outer core is liquid.",
         "The cutaway shows a reference structure. Its wave paths show which layers carry each wave; they do not calculate earthquake travel times."
       ],
@@ -1034,7 +1034,7 @@
       "slug": "contours",
       "title": "Contours ↔ 3D terrain",
       "hook": "Two paths gain the same height. Which one makes you climb faster with each step?",
-      "objective": "Relate contour spacing and shape to the height and slope of a landscape, then distinguish a valley from a spur.",
+      "objective": "Use the map to choose the gentler climb. Then check whether the bends in the lines mark a valley or a spur.",
       "realm": "skills",
       "ages": [
         "NGSS MS",
@@ -1129,7 +1129,7 @@
         }
       ],
       "why": [
-        "A contour joins places at the same elevation. Closely spaced contours indicate a steep slope, while wider spacing indicates a gentler slope; their patterns reveal valleys, ridges and summits.",
+        "Each line joins points at the same height. Between neighboring contours you climb the same amount wherever you cross. If the lines crowd together, you have less ground in which to make that climb.",
         "Where a contour crosses a valley, it has to travel uphill along the valley floor before it finds ground of the same height, so its V points uphill. Around a spur the higher ground sticks out, so the contour's V or U points downhill.",
         "The same constructed terrain appears in both views, so changing the contour interval changes the map’s detail, not the hill."
       ],
@@ -1705,7 +1705,7 @@
       "slug": "solar-system",
       "title": "Solar system",
       "hook": "Jupiter dwarfs Earth, but the gap between them dwarfs both. How can you show sizes and distances on one screen?",
-      "objective": "Compare the sizes and orbital periods of planets, and explain why planets farther from the Sun take longer to orbit.",
+      "objective": "Compare planet sizes, then time a trip around the Sun. Why does a year on Neptune last so long?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -1800,7 +1800,7 @@
         }
       ],
       "why": [
-        "Planets differ enormously in size, orbital distance and period. Kepler’s laws connect distance with orbital period and explain why a planet moves faster near the Sun than farther away.",
+        "Neptune has much farther to travel than Earth. It also moves more slowly along its orbit because the Sun’s pull is weaker at that distance. Both effects lengthen its year.",
         "Kepler’s third law (T² ∝ a³) means period grows faster than distance: Mars, at about 1.5 au, takes about 1.9 years, while Neptune, at about 30 au, takes about 165 years. Farther planets travel a longer path and also move more slowly.",
         "The orbital experiment uses fixed reference elements and chosen starting positions, so it does not show the planets’ locations today."
       ],
@@ -2201,7 +2201,7 @@
       "slug": "universe-scale",
       "title": "Universe scale",
       "hook": "A light signal can reach the Moon in just over a second. How long would it take to reach the nearest star beyond the Sun?",
-      "objective": "Compare distances within and beyond the Solar System, using light-travel time to make their scale easier to understand.",
+      "objective": "Time a light signal to the Moon, then compare that journey with a trip to another star.",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -2291,7 +2291,7 @@
         }
       ],
       "why": [
-        "Distances within the Solar System are commonly measured in astronomical units; distances between stars are more conveniently measured in light-years. Changing scale helps separate an object’s size from its distance away.",
+        "Moonlight reaches us a little over a second after it leaves the Moon. Light from even the nearest star beyond the Sun takes years. Measuring both trips with the same clock makes the gap easier to grasp.",
         "Light crosses the mean Earth–Moon distance in about 1.28 seconds and 1 AU in about 499 seconds (8.3 minutes), but takes about 4.24 years to reach Proxima Centauri. Because light travels at a fixed speed in a vacuum, each travel time is a direct measure of distance.",
         "Each comparison uses its own straight-line (linear) scale, so the same screen gap stands for 384,400 km in one view and about 40 trillion km in another. In teaching scale the bodies are enlarged so they can be seen; in physical scale they shrink to dots, showing that the gaps between bodies are far larger than the bodies themselves."
       ],
@@ -2413,7 +2413,7 @@
       "slug": "geologic-time",
       "title": "Geologic time",
       "hook": "An entire human lifetime would disappear into the last turn of this coil. How far must you zoom in to find our species?",
-      "objective": "Read dates in millions of years and compare the unequal durations of major intervals in Earth’s history.",
+      "objective": "Find two events on the spiral. How many millions of years separate them?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -2507,7 +2507,7 @@
         }
       ],
       "why": [
-        "Earth’s history spans about 4.54 billion years. Placing events on a proportional timeline shows how recent human history is and why a short interval near the present can hide much older events.",
+        "The names on a geological timeline mark intervals of very different lengths. Read the ages at both ends of an interval before comparing it with another. Ma means millions of years ago when it labels a date.",
         "Equal distance along the coil always stands for equal time, so the long Precambrian fills most of the full window. Choosing a shorter window stretches recent time along the coil and reveals events that are crowded together near the present; it does not change how long any interval lasted.",
         "The timeline is a scale for comparing ages; event dates have different uncertainties and should not all be read as equally precise."
       ],
@@ -2637,7 +2637,7 @@
       "slug": "eclipses",
       "title": "Eclipses",
       "hook": "The Moon can hide the whole Sun or leave a bright ring. Does it have to move sideways to change the view?",
-      "objective": "Explain how the Sun, Earth and Moon must align for an eclipse, and identify the regions of total and partial shadow.",
+      "objective": "Move the Moon through the shadow. Which positions give a partial eclipse, and which give a total one?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -2728,7 +2728,7 @@
         }
       ],
       "why": [
-        "An eclipse requires the Sun, Earth and Moon to align closely enough for one body to enter another’s shadow. The Moon’s orbital tilt usually carries it above or below the necessary alignment.",
+        "Most months the Moon passes a little above or below the line between Earth and the Sun. An eclipse becomes possible near a crossing of the two orbital planes. How much of the light is blocked depends on the precise alignment.",
         "Distance matters for solar eclipses. Near its closest point the Moon looks slightly larger than the Sun, so its umbra reaches Earth and the eclipse can be total. Near its farthest point the Moon looks slightly smaller than the Sun, the umbra ends before reaching Earth, and a ring of Sun stays visible: an annular eclipse.",
         "The shadow experiment isolates alignment and angular size; it is not a calendar of future eclipses."
       ],
@@ -2866,7 +2866,7 @@
       "slug": "tides",
       "title": "Tides",
       "hook": "The Sun and Moon are on opposite sides of Earth at full moon. Why is the tidal range still large?",
-      "objective": "Explain how the relative positions of the Moon and Sun produce the difference between spring and neap tides.",
+      "objective": "Compare the tidal range at full Moon and first quarter. Where is the Sun in each view?",
       "realm": "planet",
       "ages": [
         "NGSS MS",
@@ -2960,7 +2960,7 @@
         }
       ],
       "why": [
-        "The Moon’s gravitational attraction varies across Earth, creating a tide-generating effect with two broad bulges. The Sun also contributes: aligned effects produce spring tides, while roughly perpendicular effects produce neap tides.",
+        "The Moon pulls more strongly on the near side of Earth than on the far side. Relative to Earth’s center, that difference stretches the ocean along the Earth–Moon line. The Sun also stretches the ocean, sometimes in a different direction.",
         "At new and full Moon the Sun and Moon lie on one line, so their tidal lobes point the same way and add: the range is large (spring tides). At the quarters they are at right angles, so the Sun's lobes fill the Moon's lows: the range is smaller (neap tides), but never zero, because the Moon's effect is about twice the Sun's.",
         "These are equilibrium tides; coastlines, ocean depth and basin resonance strongly affect actual tidal heights and timing."
       ],
@@ -3251,7 +3251,7 @@
       "slug": "continental-drift",
       "title": "Continental drift",
       "hook": "Fossils of a freshwater reptile turn up in both Brazil and Namibia. Was the Atlantic always in the way?",
-      "objective": "Compare reconstructed continental positions through time and use fossil and coastline evidence to discuss the former arrangement of Pangaea.",
+      "objective": "Bring the southern continents together. Do the fossil locations line up as well as the continental margins?",
       "realm": "interior",
       "ages": [
         "NGSS MS",
@@ -3351,7 +3351,7 @@
         }
       ],
       "why": [
-        "Continents move with tectonic plates. Matching geological evidence across oceans helped establish continental drift, and plate reconstructions combine evidence to estimate earlier continental positions.",
+        "A matching coastline is a useful clue, but shorelines change. Finding the same land plants in rocks of similar age on different continents gives us another way to test how those continents once fitted together.",
         "Plates move only a few centimeters a year, but over tens of millions of years that adds up to thousands of kilometers: India crossed the Tethys Ocean and collided with Eurasia, and the Atlantic opened as the Americas separated from Europe and Africa.",
         "Modern coastlines are moved by a reconstruction model; ancient coastlines also depended on sea level, erosion and sedimentation."
       ],
@@ -3875,7 +3875,7 @@
       "slug": "atmosphere-layers",
       "title": "Atmosphere as a thin film",
       "hook": "A rising balloon cools at first. Higher up, its thermometer starts climbing again. Where does the trend turn?",
-      "objective": "Identify the main atmospheric layers and explain how changes in temperature with height help distinguish them.",
+      "objective": "Trace the temperature curve from the ground upward. Where does the next atmospheric layer begin?",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -3969,7 +3969,7 @@
         }
       ],
       "why": [
-        "Atmospheric layers are distinguished mainly by how temperature changes with altitude. Most weather occurs in the troposphere, while absorption of ultraviolet radiation helps warm the stratosphere above it.",
+        "Air usually gets colder as you climb through the troposphere. Higher up, ozone absorbs ultraviolet radiation and warms the stratosphere. That turn in the temperature curve helps locate the boundary between them.",
         "The troposphere is warmed mainly from the ground below, so its temperature usually falls with height, by about 6.5 °C per kilometer on average. Each layer boundary is where that trend reverses: temperature stops falling at the tropopause, rises through the stratosphere, falls again in the mesosphere and rises in the thermosphere.",
         "Layer boundaries vary with place and season; the atmosphere is drawn thicker so its vertical structure can be inspected."
       ],
@@ -4073,7 +4073,7 @@
       "slug": "energy-budget",
       "title": "Earth’s energy budget",
       "hook": "Clouds can send sunlight back to space. How much energy is left to warm Earth?",
-      "objective": "Trace energy entering and leaving Earth, and explain how reflection and atmospheric absorption affect the surface temperature.",
+      "objective": "Change how much sunlight Earth reflects. Then hold that value steady and see how the atmosphere changes the surface temperature.",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -4178,7 +4178,7 @@
         }
       ],
       "why": [
-        "Earth reflects some incoming sunlight and absorbs the rest. Its temperature adjusts as outgoing thermal radiation balances absorbed energy; greenhouse gases change the exchange of thermal radiation.",
+        "A bright surface sends more sunlight back to space. Less energy remains to warm the ground. The ground in turn emits infrared radiation, some of which the atmosphere absorbs and emits back toward the surface.",
         "With Greenhouse return on, the surface receives sunlight plus infrared emitted back down by the layer, so it must emit more, and be warmer, than without the layer. Only part of the surface infrared escapes directly, yet once balance is reached the infrared leaving to space still equals the sunlight absorbed.",
         "This simple model includes only radiation; it leaves out convection, evaporation and weather."
       ],
@@ -4894,7 +4894,7 @@
       "slug": "fronts",
       "title": "Fronts as wedges",
       "hook": "A warm front passes one town. Farther along its path, the warm air never touches the ground. What caught up with it?",
-      "objective": "Compare warm, cold and occluded fronts, and explain how the movement of contrasting air masses produces cloud and rain.",
+      "objective": "Follow two weather stations as a cold front catches a warm one. Which station loses its spell of warm air?",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -4985,7 +4985,7 @@
         }
       ],
       "why": [
-        "A weather front separates air masses with different temperature and density. A colder air mass can undercut warmer air, while a warm front rises more gradually over cold air ahead.",
+        "Dense cold air wedges beneath warmer air. The rising air cools, and clouds can form if it contains enough moisture. When the cold front catches the warm front, the warm air between them lifts off the ground.",
         "The cold front moves faster than the warm front, so the warm sector narrows. When the cold air catches the cool air ahead, the warm air is squeezed upward and no longer touches the ground: this is an occlusion. The occluded front on a chart marks where the two colder air masses meet at the surface.",
         "The front slopes and speeds are set to show the geometry; the clouds do not predict rainfall."
       ],
@@ -5072,7 +5072,7 @@
       "slug": "cyclone-anticyclone",
       "title": "Cyclone and anticyclone",
       "hook": "Surface winds spiral into a low. Where does the air go when it reaches the center?",
-      "objective": "Compare pressure and airflow around a cyclone and an anticyclone, then relate each pattern to the weather it can bring.",
+      "objective": "Compare the winds around high and low pressure. Where is cloud more likely to form?",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -5163,7 +5163,7 @@
         }
       ],
       "why": [
-        "Around a low-pressure system, air tends to converge near the surface; around a high it tends to diverge. Rotation and friction determine the circulation direction and cross-isobar flow.",
+        "Near the ground, air spirals toward a low and rises. As it cools, water vapor can condense. Around a high, sinking air warms and spreads outward near the ground, often leaving clearer skies.",
         "Air cannot pile up or empty out at the surface. Where surface air converges on a low it must rise, cooling and often forming cloud; where it diverges from a high, air sinks from above to replace it and warms, which tends to clear the skies. Rotation is a separate property: the spin direction depends on the hemisphere, but convergence and divergence do not.",
         "These idealized pressure systems show circulation patterns; cloud and rainfall depend on moisture and stability as well as pressure."
       ],
@@ -5468,7 +5468,7 @@
       "slug": "drainage-basin",
       "title": "Drainage basin",
       "hook": "Two drops fall a few steps apart on a ridge. Will they reach the same river?",
-      "objective": "Trace water through a drainage basin and explain how the watershed connects the tributaries to a shared outlet.",
+      "objective": "Trace two tributaries to their outlet. Where would rain have to fall to reach a different river?",
       "realm": "water",
       "ages": [
         "NGSS MS",
@@ -5567,7 +5567,7 @@
         }
       ],
       "why": [
-        "A drainage basin collects water that flows toward a common outlet. The watershed separates it from neighboring basins; tributaries connect hillslope inputs to the main river.",
+        "A ridge can send rain falling just a few steps apart toward different valleys. Follow the high ground around all the streams that feed one outlet and you have traced the drainage divide.",
         "Rain falling anywhere inside the divide runs downslope into the nearest channel. Tributaries collect water from their own side slopes and deliver it to the main river at a confluence, so discharge increases downstream until all of it leaves at the outlet.",
         "The terrain is an invented teaching catchment, and the moving traces show routes, not measured travel times."
       ],
@@ -5692,7 +5692,7 @@
       "slug": "hydrograph",
       "title": "Storm hydrograph",
       "hook": "Rain has stopped falling. Why is the river still rising?",
-      "objective": "Read the main features of a storm hydrograph and explain how urban surfaces can change the timing and size of peak discharge.",
+      "objective": "Time the delay between peak rain and peak flow. What happens when more of the basin is paved?",
       "realm": "water",
       "ages": [
         "NGSS MS",
@@ -5796,7 +5796,7 @@
         }
       ],
       "why": [
-        "A storm hydrograph shows how river discharge changes after rainfall. Infiltration, storage and routing delay the response. A greater runoff fraction raises the peak, and faster routing through drains and channels brings it earlier.",
+        "Water takes time to reach the river. Some soaks into soil or collects in hollows. On pavement more of it runs straight toward drains, so a larger share can reach the channel at once.",
         "Paved surfaces let less rain soak into the soil, so more of it becomes surface runoff, and drains carry it straight to the river. More water arrives in less time, so the peak is higher and the lag time shorter. Soil, vegetation and groundwater store water and release it slowly, which flattens the peak and lengthens the falling limb.",
         "The model uses an invented catchment and a set storm, so it compares processes; it is not a forecast for a real river."
       ],
@@ -5917,7 +5917,7 @@
       "slug": "river-hydrology",
       "title": "River regime",
       "hook": "A river can rise in spring on a day without rain. Look upstream for the water it stored over winter.",
-      "objective": "Compare annual patterns of river discharge and explain how rainfall, snowmelt and dams can change their timing.",
+      "objective": "Find the month of highest flow in each river. How do snow and reservoirs shift the peak?",
       "realm": "water",
       "ages": [
         "NGSS MS",
@@ -6013,7 +6013,7 @@
         }
       ],
       "why": [
-        "A river regime describes the seasonal pattern of discharge. Rain may reach the river quickly, while snow stores water until melting; a reservoir can smooth and delay the resulting flow.",
+        "Rain can reach a river within hours. Snow stores water on the slopes until warmer weather releases it. A dam can delay that journey again by holding water in a reservoir.",
         "In the snow-fed catchment, winter precipitation falls below 0 °C and builds a snowpack, so discharge stays very low even though water is arriving. When temperatures rise above freezing the stored snow melts in a few weeks, giving a sharp late-spring peak. The rain-fed river instead peaks in winter, when rainfall is highest and evaporation lowest. A reservoir stores part of the melt peak and releases it over the following months, so the peak is lower, later and longer.",
         "Both catchments repeat the same invented year, and the dam shows storage behavior, not a real operating rule."
       ],
@@ -6112,7 +6112,7 @@
       "slug": "ocean-currents",
       "title": "Ocean currents",
       "hook": "Water leaving Florida can carry heat toward Europe. Follow its route around the North Atlantic.",
-      "objective": "Follow the major surface currents and explain how winds and ocean heat transport contribute to regional climate.",
+      "objective": "Follow warm and cold surface currents across an ocean. How might they affect the air along each coast?",
       "realm": "water",
       "ages": [
         "NGSS MS",
@@ -6205,7 +6205,7 @@
         }
       ],
       "why": [
-        "Surface winds and Earth’s rotation help organize subtropical ocean gyres. Warm western boundary currents generally carry water poleward, while cooler eastern boundary currents carry it toward the equator.",
+        "Winds drag the ocean surface along. Earth’s rotation bends that flow and continents turn it along their coasts. Water arriving from the tropics can warm the air above it far from the equator.",
         "Earth’s rotation deflects moving water to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. Together with the trade winds and westerlies, this turns northern gyres clockwise and southern gyres counterclockwise, and squeezes each gyre’s poleward return flow into a narrow, fast western boundary current.",
         "The globe shows the broad routes and directions of currents. Band width and chevron speed show where a current is fast or slow, on one scale for all five gyres; neither is a measured width or speed, and the chevrons move far faster than the water."
       ],
@@ -6324,7 +6324,7 @@
       "slug": "thermohaline",
       "title": "Thermohaline conveyor",
       "hook": "Cooling seawater makes it denser. Adding fresh water has the opposite effect. Which change wins near melting ice?",
-      "objective": "Explain how cooling and changes in salinity affect seawater density, then relate sinking and rising water to ocean overturning.",
+      "objective": "Cool the surface water, then change its salinity. When does it become dense enough to sink?",
       "realm": "water",
       "ages": [
         "HS Earth Sci",
@@ -6417,7 +6417,7 @@
         }
       ],
       "why": [
-        "Seawater density depends on temperature and salinity. Cooling and salinity changes can contribute to deep-water formation, connecting surface waters with slower circulation through the ocean interior.",
+        "Cold, salty seawater is usually denser than warm, fresher water. If the surface becomes denser than the water beneath it, it sinks and carries heat and dissolved gases into the deep ocean.",
         "Cooling a parcel from 10 °C to 4 °C makes it about 1.2 kg/m³ denser than the surrounding water, so it sinks. Freshening works the other way: lowering salinity from 35 to 32 g/kg makes it about 2.3 kg/m³ less dense, which outweighs that cooling, so a cold but fresh parcel stays near the surface. This is why meltwater, rain and river inflow at high latitudes can weaken deep-water formation.",
         "The real circulation is driven by several mechanisms, including winds and mixing; it is not a single conveyor driven only by temperature and salinity."
       ],
@@ -6564,7 +6564,7 @@
       "slug": "carbon-cycle",
       "title": "Carbon cycle",
       "hook": "A leaf can take carbon from the air today. How soon could the same carbon get back there?",
-      "objective": "Trace carbon between fast and slow stores, and explain how burning fossil fuels transfers carbon into the atmosphere.",
+      "objective": "Track carbon from fuel into the air. Which stores change quickly, and which hold carbon much longer?",
       "realm": "water",
       "ages": [
         "NGSS MS",
@@ -6668,7 +6668,7 @@
         }
       ],
       "why": [
-        "Carbon moves among the atmosphere, organisms, soils, ocean and rocks. Photosynthesis, respiration and other transfers connect stores that operate on very different timescales.",
+        "A leaf can take carbon from the air and return it within a year. Carbon buried in fossil fuels may stay underground for millions of years. Burning the fuel moves that carbon back to the air in moments.",
         "A store stays level when its inputs equal its outputs: at the start, photosynthesis takes 60 Pg C a year from the air and respiration and decay return 60. Burning fossil fuel adds an extra input to the air from a slow store that is not refilled on human timescales, so carbon builds up in the air and spreads into plants and the ocean while the total stays the same.",
         "The budget tracks only a few stores and transfers with invented amounts, so it does not describe the whole global carbon cycle."
       ],
@@ -6819,7 +6819,7 @@
       "slug": "enso",
       "title": "ENSO and the Walker cell",
       "hook": "Rain clouds gather over Indonesia most years. During El Niño, many form farther east. Follow the warm water to see why.",
-      "objective": "Compare normal Pacific conditions with El Niño and La Niña, and explain how changes in winds and ocean temperature affect rainfall.",
+      "objective": "Compare the eastern Pacific during El Niño and La Niña. How do the trade winds change the water that reaches the surface?",
       "realm": "water",
       "ages": [
         "HS Earth Sci",
@@ -6913,7 +6913,7 @@
         }
       ],
       "why": [
-        "Across the tropical Pacific, trade winds, warm surface water and the thermocline interact. El Niño and La Niña describe departures from the usual coupled ocean–atmosphere pattern.",
+        "The trade winds usually push warm surface water west. That leaves colder water close to the surface in the east. When the winds weaken, warm water spreads east and the cold layer there lies deeper.",
         "Normally the easterly trade winds push warm surface water west, piling it up over a deep thermocline near Indonesia while cold water upwells off Peru. In El Niño the trades weaken, warm water spreads east, the thermocline flattens and the rising air and rain follow the warm water toward the central Pacific. In La Niña stronger trades exaggerate the usual west–east contrast.",
         "The selected states illustrate these relationships; their effects on weather vary between events and places."
       ],
@@ -7009,7 +7009,7 @@
       "slug": "landform-types",
       "title": "Landform types",
       "hook": "A high plateau can be almost flat. How can a lower hill have more local relief?",
-      "objective": "Compare the elevation and shape of mountains, hills, plateaus, plains and basins using a shared scale.",
+      "objective": "Compare the five landscapes at the same scale. Which ones rise high above sea level but have little local relief?",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -7101,7 +7101,7 @@
         }
       ],
       "why": [
-        "Elevation, relief, slope and shape describe different properties of terrain. A plateau can stand high above sea level while remaining relatively flat, and a basin is defined by its lower position relative to nearby land.",
+        "Elevation tells you how high one point stands above sea level. Relief tells you how far the land rises or falls between two points. A plateau can sit high above the sea and still be nearly level across its top.",
         "Elevation is height above sea level; local relief is the difference between the highest and lowest ground nearby. A plateau and a mountain can both be high, but the plateau has a broad, gently sloping top bounded by steep edges, while the mountain rises to a peak on steep slopes all round. A plain and a plateau can both be flat; the plateau stands well above the land around it. A basin is defined by being lower than its surroundings, not by its absolute height.",
         "The five terrain samples use a shared scale for comparison; shape alone does not establish the process or rock type that formed a landscape."
       ],
@@ -7247,7 +7247,7 @@
       "slug": "river-erosion",
       "title": "River erosion",
       "hook": "A river flows downstream, yet the lip of a waterfall can travel upstream. How does the rock give way?",
-      "objective": "Explain how river erosion forms waterfalls, gorges and potholes, and distinguish the retreat of a waterfall from the direction of flow.",
+      "objective": "Move the waterfall upstream. What happens to the pool at its foot and the gorge it leaves behind?",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -7347,7 +7347,7 @@
         }
       ],
       "why": [
-        "Flowing water can detach and transport material from a river’s bed and banks. Hydraulic action and abrasion contribute to erosion, while differences in rock resistance can influence the resulting forms.",
+        "Water and stones scour a pool below the falls. Where softer rock wears away under a resistant ledge, the ledge can collapse. The next drop begins a little farther upstream.",
         "Water and stones in the plunge pool wear back the weaker rock beneath the resistant cap. The unsupported cap overhangs and collapses, so the lip moves upstream even though the water keeps flowing downstream, and a gorge is left behind.",
         "The stages show how the landforms change; they are not timed by a measured erosion rate."
       ],
@@ -7489,7 +7489,7 @@
       "slug": "river-deposition",
       "title": "River deposition",
       "hook": "A sand bar grows on one side of a bend while the opposite bank crumbles. Follow the fastest water to see why.",
-      "objective": "Explain where rivers deposit sediment and compare the formation of point bars, natural levees and deltas.",
+      "objective": "Look for sediment on a bend, beside a flooded channel and at the river mouth. What slows the water in each place?",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -7589,7 +7589,7 @@
         }
       ],
       "why": [
-        "Sediment is deposited when transport conditions no longer keep it moving. Inner bends, floodplains and river mouths create different settings for sorting and storing sediment.",
+        "A grain stays in motion only while the flow can carry it along. As the current slows, coarse grains often settle first. Fine mud can travel much farther before it settles.",
         "On a bend, the fastest, deepest flow swings toward the outer bank and undercuts it, while a spiraling (helicoidal) current sweeps bed sediment toward the slower, shallower inner bank, where it builds a point bar. When floodwater spills out of the channel, or a river enters the sea, the flow spreads and slows, so coarser grains settle first: near the banks they build levees, and at the mouth they build a delta.",
         "The separate settling experiment describes small quartz spheres in still water; river turbulence and flocculation can change their behavior."
       ],
@@ -7735,7 +7735,7 @@
       "slug": "river-capture",
       "title": "River capture",
       "hook": "A river changes course and a broad valley loses most of its water. Can you find the bend where the change happened?",
-      "objective": "Explain how headward erosion can divert a river’s headwaters and identify evidence left in the old channel.",
+      "objective": "Follow a stream before and after its headwaters change course. What evidence remains in the old valley?",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -7828,7 +7828,7 @@
         }
       ],
       "why": [
-        "Headward erosion can extend one river into a neighboring basin and divert its headwaters. The new route may leave an elbow of capture and a former valley carrying a much smaller stream.",
+        "As a channel cuts back toward its source, it can cross a drainage divide and intercept a neighboring stream. Water then takes a new route, leaving part of the old valley with very little flow.",
         "The captor has a steeper course to a lower outlet, so it erodes headward faster than its neighbor. Once its valley head breaks through the divide, the neighboring headwaters take the lower, steeper route. Beyond the elbow the old valley is left with a dry wind gap and a much smaller misfit stream.",
         "The chosen stages show one capture mechanism; their spacing does not represent an erosion rate or dated sequence."
       ],
@@ -7936,7 +7936,7 @@
       "slug": "coasts",
       "title": "Coasts",
       "hook": "A rocky pillar stands offshore. Look for the missing piece that once connected it to the cliff.",
-      "objective": "Explain how coastal erosion forms caves, arches and stacks, and how longshore drift and groynes change the movement of beach sediment.",
+      "objective": "Follow a crack as it opens into a cave and then an arch. On the beach, see what happens when a groyne interrupts moving sand.",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -8035,7 +8035,7 @@
         }
       ],
       "why": [
-        "Waves erode rock, transport sediment and deposit it along the coast. The resulting landforms depend on rock structure, wave direction, sediment supply and the balance of material entering and leaving a coastal section.",
+        "Waves widen weaknesses in a headland. Once a cave opens all the way through, its roof forms an arch. If the roof falls, the outer pillar stands alone as a stack.",
         "Waves attack joints in a headland, enlarging a cave until it breaks through as an arch; the roof later collapses to leave a stack, which is worn down to a stump. Where waves arrive at an angle, swash carries sediment diagonally up the beach and backwash returns it straight down, so material drifts along the coast. A groyne traps this drift on its up-drift side, and where the coast turns inland the drift carries on to build a spit.",
         "The scene demonstrates selected coastal processes; a real shoreline’s response also depends on its wider sediment budget."
       ],
@@ -8205,7 +8205,7 @@
       "slug": "glaciers",
       "title": "Glacial landforms",
       "hook": "The glacier front has moved uphill. A stone on the ice is still moving downhill. How can both be true?",
-      "objective": "Explain how moving ice shapes a valley, and distinguish the direction of ice flow from the advance or retreat of its margin.",
+      "objective": "Track a piece of ice and the end of the glacier separately. Can they move in opposite directions as the ice carves the valley?",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -8300,7 +8300,7 @@
         }
       ],
       "why": [
-        "Glacier ice flows downslope under gravity, even when its margin is retreating. Erosion by ice and carried debris can deepen valleys and shape cirques, arêtes and horns.",
+        "Gravity pulls ice down the valley. At the front, melting can remove ice faster than the glacier delivers it. The front then retreats uphill even though the ice passing through it still flows downhill.",
         "Above the equilibrium line, snow that survives each summer is compacted into ice; below it, more ice melts each year than falls as snow. Ice deforms and slides downslope under its own weight, carrying ice from the accumulation zone toward the snout. When melting at the snout removes ice faster than flow delivers it, the snout retreats up-valley even though the ice itself keeps moving down-valley.",
         "Changing ice extent compares margin positions; it does not reverse ice flow or calculate the glacier’s mass balance."
       ],
@@ -8455,7 +8455,7 @@
       "slug": "karst",
       "title": "Karst",
       "hook": "A stream vanishes into a crack in the limestone. Where will you see it again?",
-      "objective": "Explain how water dissolves limestone along joints to form surface grooves, sinkholes and underground passages.",
+      "objective": "Trace rain from a groove in the limestone to a cave below. How does the opening grow?",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -8550,7 +8550,7 @@
         }
       ],
       "why": [
-        "Water containing dissolved carbon dioxide can dissolve calcite along joints and bedding planes. Connected openings can develop into underground drainage routes, while calcite may later precipitate where carbon dioxide escapes.",
+        "Rainwater picks up carbon dioxide as it passes through soil. The weak acid it forms dissolves calcite in limestone. As a crack widens, more water can pass through and enlarge it further.",
         "Water sinks through the doline and enlarged joints, then follows a passage dissolved along a bedding plane until it emerges at a spring. Where drips enter the cave air, carbon dioxide escapes and calcite is deposited as stalactites and stalagmites.",
         "The cutaway illustrates connected passages and the reaction; it does not calculate cave growth rates or water quality."
       ],
@@ -9103,7 +9103,7 @@
       "slug": "rock-cycle",
       "title": "Rock cycle",
       "hook": "A sandstone can turn into quartzite without ever becoming magma. What changes inside the rock?",
-      "objective": "Trace several possible routes through the rock cycle and explain how melting, cooling, pressure and weathering transform rock.",
+      "objective": "Find two routes from igneous rock to another kind of rock. Does either route need the rock to melt?",
       "realm": "soils",
       "ages": [
         "NGSS MS",
@@ -9195,7 +9195,7 @@
         }
       ],
       "why": [
-        "Rocks can change through melting, crystallization, weathering, deposition, burial and metamorphism. These processes form a network of possible routes rather than a compulsory journey through every rock type.",
+        "Buried rock can change under heat and pressure while it stays solid. Bring it to the surface instead, and weathering can break it into grains. The next rock depends on where those grains go and what happens to them.",
         "Each route needs its own conditions. Weathering and deposition happen at the surface; burial compacts and cements sediment; deeper and hotter rock recrystallizes while still solid (metamorphism); only when it is hot enough for part of the rock to melt does a route lead to magma, which must cool to become igneous rock again.",
         "The pathways connect processes at different depths and timescales; the animation does not assign one duration to the whole cycle."
       ],
@@ -9372,7 +9372,7 @@
       "slug": "soil-profile",
       "title": "Soil profile",
       "hook": "Dig below the roots and the soil changes color. Can you find the same sequence in all three pits?",
-      "objective": "Identify the horizons in a soil profile and compare how water, organic matter and parent material influence their development.",
+      "objective": "Read the layers from top to bottom. Where have roots, water and the rock underneath left their marks?",
       "realm": "soils",
       "ages": [
         "NGSS MS",
@@ -9465,7 +9465,7 @@
         }
       ],
       "why": [
-        "A soil profile exposes horizons formed by organic inputs, weathering and material movement. Their colors and textures can provide clues, but not every soil contains every horizon.",
+        "Roots and decaying leaves add organic matter near the surface. Water carries dissolved material and fine particles downward. Over time, the places that lose material can look quite different from the layers that receive it.",
         "Under grassland, dense roots grow and die deep in the soil and soil organisms mix their remains with mineral grains, so a Mollisol builds a thick, dark A horizon. In an Oxisol, long and intense chemical weathering in warm, wet conditions has broken down most minerals and leached nutrients, leaving a thick red subsoil rich in iron and aluminum oxides with gradual boundaries.",
         "The selected profiles are examples; identifying a soil order also requires diagnostic properties beyond a color match."
       ],
@@ -9589,7 +9589,7 @@
       "slug": "soil-texture",
       "title": "Soil texture triangle",
       "hook": "Two soils contain the same amount of sand. Can one feel much stickier than the other?",
-      "objective": "Use the proportions of sand, silt and clay to classify a soil, then explain how its texture affects water movement.",
+      "objective": "Plot a mixture on the triangle. If you replace sand with clay, how might water move through the soil?",
       "realm": "soils",
       "ages": [
         "NGSS MS",
@@ -9680,7 +9680,7 @@
         }
       ],
       "why": [
-        "Soil texture describes the proportions of sand, silt and clay. These fractions sum to 100%, and their mixture influences properties such as water retention and drainage.",
+        "Sand, silt and clay describe particle sizes. Water can drain quickly through large pores between sand grains. The tiny pores common in clay-rich soil tend to hold water more tightly.",
         "Sand grains are far larger than clay plates, so sandy soils have large pores that drain quickly and hold little water, while clay-rich soils have tiny pores that hold water tightly and drain slowly. Because the fractions must total 100%, raising one fraction always lowers another and moves the point toward that fraction's corner.",
         "Texture is one influence on soil behavior; structure, organic matter and compaction also affect water movement."
       ],
@@ -9781,7 +9781,7 @@
       "slug": "weathering",
       "title": "Weathering",
       "hook": "Water fits neatly into a crack. Once it freezes, it needs more room.",
-      "objective": "Compare how freezing water, weakly acidic water and growing roots break down rock in place.",
+      "objective": "Compare ice, growing roots and acidic water in the same crack. Which processes change the minerals themselves?",
       "realm": "soils",
       "ages": [
         "NGSS MS",
@@ -9874,7 +9874,7 @@
         }
       ],
       "why": [
-        "Weathering changes rock in place. Freezing water, chemical dissolution and biological activity can weaken it through different mechanisms, often acting together before erosion transports the material.",
+        "Ice and roots can force the sides of a crack apart. Weak acids can dissolve minerals along its walls. All three processes can change a rock before any of the debris moves away.",
         "Freezing water and growing roots push joint walls apart, breaking rock physically without changing its minerals. Carbonic acid instead reacts with calcite, so the solid shrinks while the same mass of calcium carbonate is carried away in solution as dissolved ions.",
         "The water and calcite masses shown are conserved, but the volume of water grows by about 9% as it freezes. The animations do not calculate how fast weathering happens."
       ],
@@ -9990,7 +9990,7 @@
       "slug": "soil-erosion",
       "title": "Soil erosion",
       "hook": "A raindrop can lift a grain of soil. What carries it beyond the edge of the plot?",
-      "objective": "Compare soil loss under different vegetation cover and explain how runoff carries sediment away from a slope.",
+      "objective": "Compare the sediment leaving bare and planted ground. What changes when wind takes over from rain?",
       "realm": "soils",
       "ages": [
         "NGSS MS",
@@ -10086,7 +10086,7 @@
         }
       ],
       "why": [
-        "Raindrops and flowing water can detach and carry soil. Ground cover reduces exposure and can slow transport, while deposited sediment remains within the catchment until it moves again.",
+        "A raindrop can knock grains loose before water begins to run downhill. Leaves soften the impact. Stems and litter also slow the flow, giving some of those grains time to settle.",
         "Detachment and export are separate steps. Raindrop impact, runoff or wind first loosens soil; that sediment then spends time in transport, moving downslope or settling for a while, before some of it crosses the plot edge. Export therefore lags behind detachment, and the in-transport store holds the difference.",
         "The selected sediment budget is a classroom comparison; local erosion rates require evidence about rainfall, soil and land management."
       ],
@@ -10405,7 +10405,7 @@
       "slug": "volcanoes",
       "title": "Volcanoes",
       "hook": "Some lava spreads far from a vent. Other lava piles up close to it. How does that change the shape of a volcano?",
-      "objective": "Explain how magma viscosity influences volcanic form and eruption style, using shield and composite volcanoes as examples.",
+      "objective": "Compare the slopes of a shield volcano and a composite cone. What changes when the lava flows less easily?",
       "realm": "hazards",
       "ages": [
         "NGSS MS",
@@ -10509,7 +10509,7 @@
         }
       ],
       "why": [
-        "Magma composition, gas content and the conditions of ascent influence eruption style. Comparing volcano shapes links these processes to lava flows, ash layers and how a volcano is built up over time.",
+        "Runny lava can spread far from the vent before it cools, building broad, gentle slopes. Stickier magma traps gas more readily. Lava and fragments from repeated eruptions can build a much steeper cone.",
         "Magma collects in a chamber in the crust and rises through a conduit or crack because it is less dense than the rock around it. As it nears the surface the pressure falls and dissolved gas forms bubbles. In runny basalt the bubbles escape easily, so lava flows or fountains; in sticky, silica-rich magma they are trapped until the magma shatters into ash. A large gas supply can make even basalt erupt explosively.",
         "The eruptions shown illustrate a few processes; a volcano’s shape alone cannot predict its next eruption."
       ],
@@ -10850,7 +10850,7 @@
       "slug": "tropical-cyclone",
       "title": "Tropical cyclone",
       "hook": "A town in the eye of a hurricane can see clear sky even as the strongest winds blow nearby.",
-      "objective": "Identify the eye, eyewall and rainbands of a tropical cyclone and explain how warm ocean water supports its circulation.",
+      "objective": "Find the eye, eyewall and rainbands. Follow the air from the warm sea to the tallest clouds.",
       "realm": "hazards",
       "ages": [
         "NGSS MS",
@@ -10955,7 +10955,7 @@
         }
       ],
       "why": [
-        "A tropical cyclone draws moist air inward near the surface, with strong ascent in the eyewall and outflow aloft. Its eye has weaker winds and often descending air, distinct from a tornado funnel.",
+        "Water evaporates from the warm sea into the air flowing toward the storm. As the air rises, vapor condenses and releases heat. The strongest rising motion often surrounds the calmer eye.",
         "Air turns faster as it moves toward the center, so the wind is strongest at the eyewall and falls away outside it. To keep fast-moving air on a tight circular path, pressure must drop steeply toward the center: a stronger maximum wind needs a deeper low, which is why the model's center pressure falls as Intensity rises.",
         "The ideal vortex links wind and pressure through stated assumptions; it does not calculate storm development, rainfall or a track."
       ],
@@ -11078,7 +11078,7 @@
       "slug": "graticule",
       "title": "Graticule and coordinates",
       "hook": "New York and Madrid lie almost the same distance north of the equator. How would you tell them apart using coordinates?",
-      "objective": "Use latitude and longitude to locate a point on Earth, and relate longitude to differences in local solar time.",
+      "objective": "Use two coordinates to find a place. Then move east and check what happens to local solar time.",
       "realm": "skills",
       "ages": [
         "NGSS MS",
@@ -11172,7 +11172,7 @@
         }
       ],
       "why": [
-        "Latitude measures an angle north or south of the equator, while longitude measures an angle east or west of the prime meridian. Parallels and meridians form the coordinate grid called the graticule.",
+        "Latitude tells you how far north or south to look. Longitude fixes the east–west position. Earth rotates eastward, so places farther east generally reach solar noon earlier.",
         "Latitude is measured along a meridian, from the equator toward a pole, so it can only reach 90°. Longitude is measured along the equator, east or west from the prime meridian, up to 180°. Because Earth turns 360° in about 24 hours, every 15° of longitude east puts local solar time about one hour ahead of Greenwich.",
         "These are angular coordinates on a sphere. Every meridian meets at the poles, so the ground covered by 1° of longitude shrinks with latitude: about 111 km at the equator, 84 km at 40.7° N (New York) and 56 km at 60°, falling to zero at the poles. A degree of latitude stays close to 111 km everywhere."
       ],
@@ -11289,7 +11289,7 @@
       "slug": "map-projections",
       "title": "Map projections",
       "hook": "Greenland looks nearly as large as Africa on some maps. What happens when you wrap the map back around a globe?",
-      "objective": "Compare how map projections represent a curved Earth on a flat surface, identifying the distortions each introduces.",
+      "objective": "Flatten the globe two ways. Which map would you use to compare areas, and which would you use to compare local angles?",
       "realm": "skills",
       "ages": [
         "NGSS MS",
@@ -11383,7 +11383,7 @@
         }
       ],
       "why": [
-        "A map projection transfers positions from a curved surface to a plane. Every projection distorts some combination of area, shape, distance and direction, so the right choice depends on the map’s purpose.",
+        "Try pressing a piece of orange peel flat. It must stretch, wrinkle or tear. A map projection faces a similar problem. Keeping areas in proportion changes some shapes, while preserving local angles changes the scale from place to place.",
         "On a cylindrical map every parallel is drawn as long as the equator, so at 60° N or S the map is stretched east–west to twice its true length. Mercator stretches north–south by the same amount to keep local shapes and angles, so areas there appear four times too large. The equal-area map squashes north–south by half instead, which keeps areas true but flattens shapes.",
         "Judge each projection when it is fully flat; intermediate shapes are a visual transition rather than a separate projection."
       ],
@@ -11507,7 +11507,7 @@
       "slug": "grid-references",
       "title": "Grid references",
       "hook": "A grid reference works like directions from a corner. How far east do you go before you turn north?",
-      "objective": "Read and plot a six-figure grid reference on a US National Grid (UTM) map, locating the easting before the northing.",
+      "objective": "Give a partner a six-digit reference. Can they find the same square by going east first and then north?",
       "realm": "skills",
       "ages": [
         "NGSS MS",
@@ -11601,7 +11601,7 @@
         }
       ],
       "why": [
-        "A grid reference locates a square using eastings followed by northings. More digits identify a smaller square, while the zone and letter code identify the 100 km square it lies in.",
+        "Within the named 100 km square, the first three digits locate the western edge of a 100 m square. The next three locate its southern edge. Together they identify a small area rather than one exact point.",
         "The easting measures how far east of the square’s western edge you are, and the northing how far north of its southern edge, so you go along before you go up. Each extra pair of figures divides the square by ten: within a 100 km square, two figures give a 10 km square, four give 1 km and six give 100 m. The same numbers repeat in every 100 km square, so letters are needed to say which one: the UTM zone and square letters in the US National Grid (such as 18T WL), or a single letter pair in the British National Grid (such as SH).",
         "The map is fictional, and a more precise reference does not by itself make a measurement more accurate."
       ],
@@ -11738,7 +11738,7 @@
       "slug": "mass-movement",
       "title": "Mass movement",
       "hook": "A hillside can stand for years and slip after heavy rain. What changes between the grains of soil?",
-      "objective": "Identify the main parts of a rotational slump and explain how rainfall can reduce the stability of a slope.",
+      "objective": "Track the top and toe of a slump. How does extra water in the pores make the slope less stable?",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -11839,7 +11839,7 @@
         }
       ],
       "why": [
-        "Gravity drives a slope downhill while friction and cohesion resist movement. Rising pore-water pressure can reduce effective stress and resistance, making a chosen slip surface less stable.",
+        "Water pressure in the pores reduces the force pressing grains together. That leaves less friction to resist sliding. If the ground gives way along a curved surface, a block can tilt as it moves downhill.",
         "Water in the pores pushes soil grains apart, so less of the soil's weight presses the grains together along the slip surface. Friction depends on that effective stress, so resistance falls while the driving weight stays almost the same; when resistance drops below the driving force, the factor of safety falls below 1.",
         "The factor of safety applies to the starting slope and its chosen slip surface; the rotation that follows is illustrative, not a calculated runout."
       ],
@@ -12787,7 +12787,7 @@
       "slug": "soil-catena",
       "title": "Soil catena",
       "hook": "The soils at the top and foot of this slope formed on the same rock. Why do they look different?",
-      "objective": "Compare soil profiles from the crest to the foot of a slope and explain how water and sediment movement connect them.",
+      "objective": "Compare soils formed from the same material at the top and bottom of a slope. Where do water and fine particles collect?",
       "realm": "soils",
       "ages": [
         "APES",
@@ -12879,7 +12879,7 @@
         }
       ],
       "why": [
-        "Soils along a slope are linked by movement of water and sediment. Upper slopes may lose material while lower slopes receive it, creating differences even where parent material is similar.",
+        "Water drains away from the crest and can collect at the foot of the slope. It also carries fine sediment downhill. Differences in drainage and deposition can produce very different soils over the same parent material.",
         "On the steeper backslope, soil creep, rainsplash and surface wash move soil downslope faster than weathering can replace it, so the soil stays thin. At the toe this colluvium builds up, and water draining from upslope keeps the subsoil saturated for long periods, so it becomes gray and mottled (gleyed).",
         "The selected thickness pattern is one example; climate, drainage and land use can produce a different catena."
       ],
@@ -12975,7 +12975,7 @@
       "slug": "periglacial",
       "title": "Periglacial landforms",
       "hook": "The ground thaws each summer, yet ice survives just below it. How deep does the thaw reach?",
-      "objective": "Explain how repeated freezing and thawing produce ice wedges and patterned ground in cold landscapes.",
+      "objective": "Follow a winter crack through several seasons. How can a narrow crack grow into an ice wedge?",
       "realm": "landforms",
       "ages": [
         "HS Earth Sci",
@@ -13067,7 +13067,7 @@
         }
       ],
       "why": [
-        "Permafrost is ground that remains at or below 0 °C for at least two consecutive years. Seasonal thaw affects its active layer, while repeated thermal cracking and refreezing can build ice wedges.",
+        "At the surface, narrow lines join up into polygons. Open the cutaway to see what lies under those lines. The ice reaches down into ground that stays frozen through the summer.",
         "Each winter, intense cold makes frozen ground contract and crack, usually along the same line. In spring, meltwater trickles into the crack and freezes in the permafrost as a thin vertical vein of ice. Repeated over hundreds of years, the veins build a wedge that is widest at the top, and the cracks join up into a network of polygons with troughs above the wedges.",
         "The annual cycle and accumulated wedge width are separate comparisons; the width slider does not specify a growth rate."
       ],
@@ -13195,7 +13195,7 @@
       "slug": "storm-surge",
       "title": "Storm surge",
       "hook": "The same onshore wind can raise the sea farther on one coast than another. Look beneath the water for a clue.",
-      "objective": "Explain how strong winds and low atmospheric pressure can raise coastal water levels, especially over a shallow shelf.",
+      "objective": "Try wind and low pressure separately. Which change raises coastal water more over a shallow shelf?",
       "realm": "hazards",
       "ages": [
         "NGSS MS",
@@ -13296,7 +13296,7 @@
         }
       ],
       "why": [
-        "Onshore winds push water toward the coast, while lower atmospheric pressure also raises the water surface. Shallow shelves can produce a larger setup for the same forcing.",
+        "Start with the sea at rest. The reference line stays put as the water rises, so the gap between them measures the surge. Wind and falling air pressure both contribute to that gap.",
         "Wind drags the surface water toward the coast. At the coast the water cannot escape, so it piles up until the sloping sea surface pushes back as hard as the wind pushes forward. The slope needed is larger in shallow water, so a shallow shelf builds a bigger rise. Falling pressure adds about 1 cm of rise for every hectopascal.",
         "This steady shelf experiment excludes tides, waves and inundation, which are needed to assess a real coastal flood."
       ],

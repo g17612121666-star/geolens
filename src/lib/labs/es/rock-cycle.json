@@ -1,7 +1,7 @@
 {
   "title": "El ciclo de las rocas",
   "hook": "La arenisca puede convertirse en cuarcita sin pasar por el magma. ¿Qué cambia dentro de la roca?",
-  "objective": "Sigue varias rutas posibles por el ciclo de las rocas y explica cómo la fusión, el enfriamiento, la presión y la meteorización transforman las rocas.",
+  "objective": "Busca dos rutas desde una roca ígnea hasta otro tipo de roca. ¿En alguna tiene que fundirse la roca?",
   "modelDescription": "Muestras de roca ígnea, sedimentaria y metamórfica, de sedimento suelto y de magma presentan las formas que adopta el material rocoso. Una vista del paisaje las sitúa donde se forman: el sedimento en el fondo del mar, la roca metamórfica en lo profundo de las montañas y el magma bajo un volcán. Al elegir una ruta, como la fusión o el metamorfismo, se ve dónde ocurre ese cambio.",
   "steps": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "why": [
-    "Las rocas pueden cambiar por fusión, cristalización, meteorización, depósito, enterramiento y metamorfismo. Estos procesos forman una red de rutas posibles, no un recorrido obligatorio por todos los tipos de roca.",
+    "Bajo tierra, el calor y la presión pueden transformar una roca sin fundirla. En la superficie, la meteorización puede romperla en granos. La roca que se forme dependerá de adónde vayan y qué les ocurra.",
     "Cada ruta necesita sus propias condiciones. La meteorización y el depósito ocurren en la superficie; el enterramiento compacta y cementa el sedimento; la roca más profunda y caliente se recristaliza sin dejar de ser sólida (metamorfismo); solo cuando hace el calor suficiente para que se funda parte de la roca, una ruta lleva al magma, que debe enfriarse para volver a ser roca ígnea.",
     "Las rutas conectan procesos a distintas profundidades y escalas de tiempo; la animación no asigna una sola duración a todo el ciclo."
   ],

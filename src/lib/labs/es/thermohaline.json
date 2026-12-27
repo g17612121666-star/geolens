@@ -1,7 +1,7 @@
 {
   "title": "Cinta transportadora termohalina",
   "hook": "Al enfriarse, el agua de mar se vuelve más densa. El agua dulce tiene el efecto contrario. ¿Qué cambio pesa más cerca del deshielo?",
-  "objective": "Explica cómo el enfriamiento y los cambios de salinidad afectan la densidad del agua de mar, y relaciona el hundimiento y el ascenso del agua con la circulación de vuelco del océano.",
+  "objective": "Enfría el agua superficial y cambia su salinidad. ¿Cuándo alcanza la densidad necesaria para hundirse?",
   "modelDescription": "Una sección transversal de una cuenca oceánica va desde una costa tropical cálida hasta una costa polar helada. Un circuito de marcadores sigue el agua cálida que avanza por la superficie hacia el polo, se hunde cerca del hielo, vuelve por el fondo y sube de nuevo. La profundidad está muy exagerada. Una segunda vista compara la densidad de una parcela de agua con la del agua que la rodea.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La densidad del agua de mar depende de la temperatura y la salinidad. El enfriamiento y los cambios de salinidad pueden contribuir a la formación de agua profunda, que conecta las aguas superficiales con una circulación más lenta por el interior del océano.",
+    "El agua marina fría y salada suele ser más densa que el agua cálida y menos salada. Si el agua superficial supera en densidad a la de abajo, se hunde y lleva calor y gases disueltos al océano profundo.",
     "Enfriar una parcela de 10 °C a 4 °C la hace unos 1.2 kg/m³ más densa que el agua que la rodea, así que se hunde. El aporte de agua dulce actúa al revés: bajar la salinidad de 35 a 32 g/kg la hace unos 2.3 kg/m³ menos densa, lo que supera el efecto del enfriamiento, así que una parcela fría pero dulce se queda cerca de la superficie. Por eso el agua de deshielo, la lluvia y los ríos que llegan en latitudes altas pueden debilitar la formación de agua profunda.",
     "La circulación real tiene varios motores, entre ellos los vientos y la mezcla; no es una sola cinta transportadora impulsada solo por la temperatura y la salinidad."
   ],

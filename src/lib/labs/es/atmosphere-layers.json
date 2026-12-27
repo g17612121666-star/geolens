@@ -1,7 +1,7 @@
 {
   "title": "La atmósfera, una capa delgada",
   "hook": "Al principio, el termómetro de un globo que asciende marca temperaturas cada vez más bajas. ¿Dónde vuelve a subir la temperatura?",
-  "objective": "Identifica las principales capas de la atmósfera y explica cómo los cambios de temperatura con la altura ayudan a distinguirlas.",
+  "objective": "Sigue la curva de temperatura desde el suelo. ¿Dónde empieza la siguiente capa atmosférica?",
   "modelDescription": "Un globo terrestre está envuelto en capas delgadas de colores que representan las capas de la atmósfera, numeradas del 1 al 4 desde la troposfera hasta la termosfera. Las capas se pueden separar, y la escala real muestra lo delgadas que son comparadas con el radio de la Tierra. La vista del perfil de temperatura representa la temperatura del aire frente a la altura.",
   "steps": [
     {
@@ -64,7 +64,7 @@
     }
   ],
   "why": [
-    "Las capas de la atmósfera se distinguen sobre todo por cómo cambia la temperatura con la altitud. Casi todo el tiempo atmosférico ocurre en la troposfera, mientras que la absorción de la radiación ultravioleta ayuda a calentar la estratosfera, que está encima.",
+    "En la troposfera, la temperatura suele bajar con la altura. Más arriba, el ozono absorbe radiación ultravioleta y calienta la estratosfera. Ese cambio en la curva ayuda a localizar el límite entre las dos capas.",
     "La troposfera se calienta sobre todo desde el suelo, así que su temperatura suele bajar con la altura, unos 6.5 °C por kilómetro en promedio. Cada límite entre capas es donde se invierte esa tendencia: la temperatura deja de bajar en la tropopausa, sube en la estratosfera, vuelve a bajar en la mesosfera y sube en la termosfera.",
     "Los límites de las capas varían con el lugar y la estación; la atmósfera está dibujada más gruesa para poder examinar su estructura vertical."
   ],

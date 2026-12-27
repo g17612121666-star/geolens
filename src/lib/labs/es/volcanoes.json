@@ -1,7 +1,7 @@
 {
   "title": "Los volcanes",
   "hook": "Algunas lavas se extienden lejos de la boca y otras se acumulan cerca. ¿Cómo cambia la forma del volcán?",
-  "objective": "Explica cómo la viscosidad del magma influye en la forma del volcán y en el tipo de erupción, con los volcanes en escudo y los compuestos como ejemplos.",
+  "objective": "Compara las laderas de un volcán en escudo y un cono compuesto. ¿Qué cambia cuando la lava fluye con más dificultad?",
   "modelDescription": "Un volcán aparece con las laderas recortadas para dejar ver la cámara magmática y el conducto que sube hasta la boca. La viscosidad cambia la forma del volcán, de un escudo amplio a un cono compuesto empinado, y el empuje del gas cambia la erupción, de lava que fluye a una columna explosiva de ceniza. También se pueden mostrar fisuras eruptivas y los volcanes reales Mauna Loa y monte Santa Helena. Las erupciones se dibujan para mostrar los procesos, no a escala.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La composición del magma, su contenido de gas y las condiciones de su ascenso influyen en el tipo de erupción. Comparar las formas de los volcanes relaciona estos procesos con las coladas de lava, las capas de ceniza y la manera en que un volcán crece con el tiempo.",
+    "La lava fluida puede alejarse mucho antes de enfriarse y formar laderas suaves y extensas. El magma viscoso retiene los gases con más facilidad. La lava y los fragmentos de erupciones sucesivas pueden levantar un cono más empinado.",
     "El magma se acumula en una cámara dentro de la corteza y sube por un conducto o una grieta porque es menos denso que la roca que lo rodea. Al acercarse a la superficie, la presión baja y el gas disuelto forma burbujas. En el basalto fluido las burbujas escapan con facilidad, así que la lava fluye o forma fuentes; en el magma viscoso y rico en sílice quedan atrapadas hasta que el magma se rompe en ceniza. Un gran aporte de gas puede hacer que incluso el basalto tenga una erupción explosiva.",
     "Las erupciones que se muestran ilustran algunos procesos; la forma de un volcán por sí sola no permite predecir su próxima erupción."
   ],

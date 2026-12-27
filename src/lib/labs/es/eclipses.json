@@ -1,7 +1,7 @@
 {
   "title": "Los eclipses",
   "hook": "La Luna puede ocultar todo el Sol o dejar un anillo brillante. ¿Tiene que desplazarse hacia un lado para cambiar la vista?",
-  "objective": "Explica cómo deben alinearse el Sol, la Tierra y la Luna para que haya un eclipse, e identifica las regiones de sombra total y parcial.",
+  "objective": "Mueve la Luna por la sombra. ¿En qué posiciones se produce un eclipse parcial y en cuáles uno total?",
   "modelDescription": "La Luna gira alrededor de la Tierra, y la sombra de la Tierra se dibuja detrás de ella como un cono central oscuro, la umbra, dentro de otro más claro, la penumbra. Un primer plano sigue a la Luna a través de la sombra de la Tierra en un eclipse lunar, o la sombra de la Luna hacia la Tierra en un eclipse solar. Girar la dirección de los nodos muestra por qué la mayoría de las lunas llenas y nuevas no entran en la sombra.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Un eclipse requiere que el Sol, la Tierra y la Luna se alineen lo suficiente para que un cuerpo entre en la sombra de otro. La inclinación de la órbita de la Luna suele llevarla por encima o por debajo de la alineación necesaria.",
+    "La mayoría de los meses, la Luna pasa un poco por encima o por debajo de la línea entre la Tierra y el Sol. Cerca del cruce de los planos orbitales puede haber un eclipse. La alineación determina cuánta luz queda bloqueada.",
     "La distancia importa en los eclipses solares. Cerca de su punto más cercano, la Luna se ve un poco más grande que el Sol, así que su umbra llega a la Tierra y el eclipse puede ser total. Cerca de su punto más lejano, la Luna se ve un poco más pequeña que el Sol, la umbra termina antes de llegar a la Tierra y queda visible un anillo de Sol: un eclipse anular.",
     "El experimento de la sombra aísla la alineación y el tamaño aparente; no es un calendario de eclipses futuros."
   ],

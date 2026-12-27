@@ -1,7 +1,7 @@
 {
   "title": "Ciclón tropical",
   "hook": "En el ojo de un huracán puede verse el cielo despejado mientras a poca distancia soplan los vientos más fuertes.",
-  "objective": "Identifica el ojo, la pared del ojo y las bandas de lluvia de un ciclón tropical, y explica cómo el agua cálida del océano mantiene su circulación.",
+  "objective": "Localiza el ojo, su pared y las bandas de lluvia. Sigue el aire desde el mar cálido hasta las nubes más altas.",
   "modelDescription": "Se muestra un ciclón tropical cortado por la mitad: el ojo despejado en el centro, el alto anillo de nubes de la pared del ojo y las bandas de lluvia en espiral. Las flechas muestran el aire cálido y húmedo que entra cerca del mar, sube por la pared del ojo, sale por la parte alta y desciende en el ojo. Al cambiar la intensidad cambian los vientos y la presión del centro. Las nubes se dibujan cinco veces más altas de lo real, salvo que cambies a la escala real.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Un ciclón tropical atrae aire húmedo hacia adentro cerca de la superficie, con un ascenso intenso en la pared del ojo y una salida de aire en altura. Su ojo tiene vientos más débiles y, a menudo, aire que desciende; no es lo mismo que el embudo de un tornado.",
+    "El agua del mar cálido se evapora y pasa al aire que entra en la tormenta. Al ascender el aire, el vapor se condensa y libera calor. El ascenso más intenso suele rodear la zona más tranquila del ojo.",
     "El aire gira más rápido a medida que se acerca al centro, así que el viento es más fuerte en la pared del ojo y disminuye fuera de ella. Para mantener el aire que se mueve rápido en una trayectoria circular cerrada, la presión debe bajar mucho hacia el centro: un viento máximo más fuerte necesita una baja más profunda, y por eso la presión central del modelo baja al subir Intensidad.",
     "El vórtice ideal relaciona el viento y la presión mediante supuestos explícitos; no calcula el desarrollo de la tormenta, la lluvia ni la trayectoria."
   ],
