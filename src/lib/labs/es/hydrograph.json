@@ -1,16 +1,16 @@
 {
   "title": "Hidrograma de tormenta",
-  "hook": "Un hidrograma de tormenta muestra cómo cambia el caudal de un río después de la lluvia.",
+  "hook": "Ha dejado de llover. ¿Por qué sigue subiendo el río?",
   "objective": "Lee las partes principales de un hidrograma de tormenta y explica cómo las superficies urbanas pueden cambiar el momento y el tamaño del caudal máximo.",
   "modelDescription": "Un valle boscoso muestra el agua que drena hacia el río durante una tormenta. La lluvia de la tormenta y el caudal del río se grafican juntos a lo largo del tiempo, así que puedes seguir la rama ascendente y la descendente y el desfase entre los dos picos. Al añadir cobertura urbana, parte del terreno se cambia por superficies duras que mandan el agua al río más rápido.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Reproduce la tormenta y compara la lluvia con la rama ascendente y la descendente del caudal del río. Ubica los picos de lluvia y de caudal."
+      "body": "Empieza con poco pavimento. Busca la barra de lluvia más alta y el máximo de la curva azul. Cuenta las horas entre ambos."
     },
     {
       "title": "Experimentar",
-      "body": "Aumenta Cobertura urbana y compara el caudal máximo y el tiempo de desfase. Vuelve a una cuenca menos urbana y explica cómo la infiltración y el almacenamiento cambian la respuesta."
+      "body": "Mantén la misma tormenta y aumenta la superficie pavimentada. Compara la altura y la hora del nuevo máximo con tu primera lectura."
     },
     {
       "title": "Explicar",

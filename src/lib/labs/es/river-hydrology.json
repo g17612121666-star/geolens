@@ -1,16 +1,16 @@
 {
   "title": "Régimen fluvial",
-  "hook": "Un régimen fluvial describe el patrón estacional del caudal.",
+  "hook": "En primavera el río puede crecer un día sin lluvia. Busca aguas arriba el agua que se acumuló durante el invierno.",
   "objective": "Compara los patrones anuales del caudal de los ríos y explica cómo la lluvia, el deshielo y las presas pueden cambiar su calendario.",
   "modelDescription": "Dos cuencas pequeñas están una al lado de la otra: una alimentada por la lluvia y otra en montañas nevadas, donde la precipitación del invierno se almacena como nieve. Sus caudales a lo largo del año se grafican con una curva dorada para el río pluvial y una curva azul para el río nival. Se puede añadir una presa al río nival para comparar su caudal con la curva natural. El paisaje es ilustrativo, con el relieve agrandado diez veces, salvo que cambies a la escala real.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Lee las curvas de caudal dorada (pluvial) y azul (nival). Arrastra el control Año por el invierno y encuentra dónde se almacena el agua como nieve."
+      "body": "Avanza desde enero hasta el verano. Compara las dos curvas y anota cuándo alcanza cada río su caudal máximo."
     },
     {
       "title": "Experimentar",
-      "body": "Sigue el deshielo de primavera y compara su pico de caudal con el pico de invierno del río pluvial (los resultados dan las dos fechas). Activa Presa en el río nival y compara el nuevo pico con la curva discontinua sin la presa."
+      "body": "Añade una presa al río de deshielo. La línea discontinua conserva el caudal original. ¿Cuándo libera el embalse parte del agua retenida?"
     },
     {
       "title": "Explicar",

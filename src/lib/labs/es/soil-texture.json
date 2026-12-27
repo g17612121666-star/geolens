@@ -1,16 +1,16 @@
 {
   "title": "Triángulo de texturas del suelo",
-  "hook": "La textura del suelo describe las proporciones de arena, limo y arcilla.",
+  "hook": "Dos suelos contienen la misma cantidad de arena. ¿Puede ser uno mucho más pegajoso que el otro?",
   "objective": "Usa las proporciones de arena, limo y arcilla para clasificar un suelo, y explica cómo su textura afecta el movimiento del agua.",
   "modelDescription": "Un triángulo divide los suelos en clases de textura según sus porcentajes de arena, limo y arcilla, con un punto que marca la mezcla elegida. Un frasco muestra el suelo asentado en capas, y tres platos comparan el tamaño de las partículas de arena, limo y arcilla.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Lee los ejes de arena, limo y arcilla (la arena en la base, la arcilla subiendo por el borde izquierdo y el limo bajando por el borde derecho) y ubica la mezcla elegida en el triángulo de texturas. Comprueba que sus fracciones suman 100%."
+      "body": "Fija la arena en 40 % y la arcilla en 20 %. Calcula el porcentaje de limo. ¿Dónde se cruzan las tres proporciones en el triángulo?"
     },
     {
       "title": "Experimentar",
-      "body": "Cambia Arena % y Arcilla % y sigue el punto entre las clases de textura; el limo completa el resto. Explica en qué se diferencian los tamaños de las partículas y luego distingue la textura de la estructura del suelo."
+      "body": "Mantén la arena en 40 % y sube la arcilla al 45 %. Observa cómo se mueve el punto. ¿Qué límite de textura cruzaste?"
     },
     {
       "title": "Explicar",

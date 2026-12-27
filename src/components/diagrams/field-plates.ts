@@ -25,6 +25,240 @@ const commons = "https://commons.wikimedia.org/wiki/File:";
 const cc = "https://creativecommons.org/licenses/";
 
 export const plates: Record<string, Plate> = {
+  hydrograph: {
+    title: msg("Which parts of this neighborhood shed rain fastest?"),
+    file: "impervious.jpg",
+    width: 1100,
+    height: 712,
+    credits: [
+      [
+        "USGS Water Science School",
+        "https://www.usgs.gov/media/images/impervious-areas-affect-rainfall-runoff-flooding-and-water-quality",
+        "Public domain",
+        "https://www.usgs.gov/media/images/impervious-areas-affect-rainfall-runoff-flooding-and-water-quality",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Woodland"),
+        note: msg(
+          "Start among the trees on the left. Leaves intercept rain and roots leave paths into the soil. Check when the river peaks in a mostly wooded basin.",
+        ),
+        x: 11,
+        y: 65,
+        trace: "M99.0 455.7 Q143.0 413.0 198.0 391.6",
+        params: { urban: 0.05, rain: 1 },
+      },
+      {
+        name: msg("New streets"),
+        note: msg(
+          "Find the new roofs and streets in the foreground. Keep the rain unchanged and increase the built area. What happens to the time between the rain peak and the river peak?",
+        ),
+        x: 55,
+        y: 81,
+        trace: "M550.0 640.8 L605.0 534.0 L473.0 469.9",
+        params: { urban: 0.45, rain: 1 },
+      },
+      {
+        name: msg("Parking lots"),
+        note: msg(
+          "Look across the highway at the parking lots. Compare a heavily paved basin with the first run. Which has the higher peak flow?",
+        ),
+        x: 34,
+        y: 22,
+        trace: "M539.0 128.2 L407.0 149.5 L319.0 213.6",
+        params: { urban: 0.9, rain: 1 },
+      },
+    ],
+  },
+  "river-hydrology": {
+    title: msg("Why does the river keep flowing after a storm?"),
+    file: "melt.png",
+    width: 1574,
+    height: 1002,
+    credits: [
+      [
+        "USGS, North Fork American River",
+        "https://www.usgs.gov/media/images/snowmelt-can-contribute-a-lot-water-a-river-spring",
+        "Public domain",
+        "https://www.usgs.gov/media/images/snowmelt-can-contribute-a-lot-water-a-river-spring",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Winter spikes"),
+        note: msg(
+          "The California gauge recorded several sharp winter peaks. Compare those with the broader spring rises. The model uses an invented year to separate rain from snowmelt.",
+        ),
+        x: 31,
+        y: 46,
+        trace: "M456.5 901.8 L503.7 400.8 L519.4 871.7",
+        params: { dam: 0 },
+        time: 0.06,
+      },
+      {
+        name: msg("Spring melt"),
+        note: msg(
+          "After the spikes, look for weeks of sustained flow. In 3D, follow the snow-fed river through spring. Where was that water during winter?",
+        ),
+        x: 39,
+        y: 80,
+        trace: "M550.9 841.7 L598.1 791.6 L629.6 871.7 L676.8 811.6 L708.3 901.8",
+        params: { dam: 0 },
+        time: 0.38,
+      },
+      {
+        name: msg("Reservoir"),
+        note: msg(
+          "Keep the same model date and add a reservoir. Compare the blue curve with its dashed counterpart. Which peak comes later? The gauge trace stays fixed.",
+        ),
+        x: 55,
+        y: 32,
+        trace: "M787.0 871.7 L865.7 320.6 L881.4 841.7",
+        params: { dam: 1 },
+        time: 0.38,
+      },
+    ],
+  },
+  karst: {
+    title: msg("Where did the stream disappear?"),
+    file: "g14-2_4.png",
+    width: 1080,
+    height: 518,
+    credits: [
+      [
+        "Steven Earle, Physical Geology Fig. 14.9",
+        "https://opentextbc.ca/geology/chapter/14-2-groundwater-flow/",
+        "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Open joints"),
+        note: msg(
+          "Look for the thin openings at the surface. Rainwater enters the limestone here. Find a similar gap between the blocks in 3D.",
+        ),
+        x: 6,
+        y: 14,
+        trace: "M43.2 41.4 L75.6 124.3 L140.4 191.7",
+        params: { cutaway: 0, joint: 0.06 },
+      },
+      {
+        name: msg("Cave passage"),
+        note: msg(
+          "Open the cutaway. Above the water table the stream can flow along a cave floor with air overhead. Follow the water down the steps.",
+        ),
+        x: 25,
+        y: 65,
+        trace: "M140.4 191.7 L162.0 284.9 L280.8 341.9 L324.0 378.1",
+        params: { cutaway: 1, joint: 0.06 },
+      },
+      {
+        name: msg("Spring"),
+        note: msg(
+          "Follow the passage to the valley floor. The water returns to daylight there. Widen the joints in 3D to see where the route starts.",
+        ),
+        x: 51,
+        y: 78,
+        trace: "M324.0 378.1 L486.0 404.0 L572.4 404.0",
+        params: { cutaway: 1, joint: 0.12 },
+      },
+    ],
+  },
+  "river-deposition": {
+    title: msg("Why is one bank steeper than the other?"),
+    file: "g13-3_0.png",
+    width: 1177,
+    height: 432,
+    credits: [
+      [
+        "Steven Earle, Physical Geology Fig. 13.14",
+        "https://opentextbc.ca/geology/chapter/13-3-stream-erosion-and-deposition/",
+        "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Outer bank"),
+        note: msg(
+          "Find B on the bend. The fastest flow lies near the outer bank. Turn the model to look at the steep bank across from the sand bar.",
+        ),
+        x: 29,
+        y: 31,
+        trace: "M188.3 30.2 Q435.5 121.0 247.2 259.2",
+        params: { feature: 0, grain: 40, flood: 0 },
+      },
+      {
+        name: msg("Point bar"),
+        note: msg(
+          "On the lower section, the left bank slopes gently into slower water. Compare the settling of a finer grain in the separate tube.",
+        ),
+        x: 55,
+        y: 75,
+        trace: "M459.0 254.9 Q553.2 276.5 623.8 341.3 L800.4 388.8",
+        params: { feature: 0, grain: 15, flood: 0 },
+      },
+      {
+        name: msg("Beyond the bank"),
+        note: msg(
+          "The sketch stops at the channel edge. In 3D, let water spill over it. Where does sand settle when the current spreads out across the floodplain?",
+        ),
+        x: 87,
+        y: 60,
+        trace: "M941.6 384.5 Q1024.0 367.2 1024.0 263.5 L1153.5 263.5",
+        params: { feature: 1, grain: 40, flood: 1 },
+      },
+    ],
+  },
+  "soil-texture": {
+    title: msg("Where do the three grain sizes meet?"),
+    file: "texture.png",
+    width: 916,
+    height: 878,
+    credits: [
+      [
+        "USDA, Soil texture triangle in Physical Geology Fig. 5.14",
+        "https://opentextbc.ca/geology/chapter/5-4-weathering-and-the-formation-of-soil/",
+        "Public domain",
+        "https://opentextbc.ca/geology/chapter/5-4-weathering-and-the-formation-of-soil/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Loam"),
+        note: msg(
+          "Start with 40% sand and 20% clay. Silt makes up the remaining 40%. Trace the horizontal clay line until it meets the slanting sand line.",
+        ),
+        x: 47.93,
+        y: 70.16,
+        trace: "M92 616 H439 L526 766",
+        params: { sand: 40, clay: 20 },
+      },
+      {
+        name: msg("Sandy loam"),
+        note: msg(
+          "Keep only 10% clay and increase the sand to 65%. Watch the point move toward the lower left. How much silt remains?",
+        ),
+        x: 28.93,
+        y: 78.7,
+        trace: "M48 691 H265 L309 766",
+        params: { sand: 65, clay: 10 },
+      },
+      {
+        name: msg("Clay"),
+        note: msg(
+          "With 60% clay and 20% sand the point sits high in the triangle. Compare the shape of the clay particles with the sand grains in 3D.",
+        ),
+        x: 47.93,
+        y: 36,
+        trace: "M265 316 H439 L699 766",
+        params: { sand: 20, clay: 60 },
+      },
+    ],
+  },
+
   enso: {
     title: msg("Which side of the Pacific gets the rain?"),
     file: "enso27.png",

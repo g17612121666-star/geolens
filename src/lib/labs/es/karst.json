@@ -1,16 +1,16 @@
 {
   "title": "Karst",
-  "hook": "El agua con dióxido de carbono disuelto puede disolver la calcita a lo largo de las diaclasas y los planos de estratificación.",
+  "hook": "Un arroyo desaparece en una grieta de la caliza. ¿Dónde volverás a verlo?",
   "objective": "Explica cómo el agua disuelve la caliza a lo largo de las diaclasas y forma surcos en la superficie, dolinas y galerías subterráneas.",
   "modelDescription": "Un bloque de caliza clara está cortado por diaclasas verticales, con la superficie dividida en bloques separados por grietas profundas (un lapiaz) y una depresión en la superficie, una dolina. Con el corte activado, una galería de cueva dentro de la roca muestra estalactitas que cuelgan del techo y estalagmitas que suben desde el suelo, y una línea discontinua sigue el agua desde la dolina hasta un manantial. El relieve está exagerado 1.3 veces.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra los bloques, las grietas del lapiaz y la dolina (una depresión en la superficie)."
+      "body": "Deja cerrado el corte. Localiza la entrada del agua y el manantial. Imagina qué camino conecta ambos puntos."
     },
     {
       "title": "Experimentar",
-      "body": "Arrastra Apertura de las diaclasas y observa cómo se ensanchan las grietas. Con Corte activado, sigue la ruta discontinua del agua desde la dolina, a través de la roca, hasta el manantial, y encuentra las estalactitas y las estalagmitas."
+      "body": "Abre el corte y sigue el agua bajo tierra. Ensancha las grietas para ver mejor las aberturas de la superficie."
     },
     {
       "title": "Explicar",

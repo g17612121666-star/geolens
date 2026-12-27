@@ -1,16 +1,16 @@
 {
   "title": "Depósito fluvial",
-  "hook": "El sedimento se deposita cuando las condiciones de transporte ya no lo mantienen en movimiento.",
+  "hook": "En una curva crece un banco de arena mientras se desmorona la orilla opuesta. Sigue la corriente más rápida para ver por qué.",
   "objective": "Explica dónde depositan sedimento los ríos y compara cómo se forman las barras de meandro, los diques naturales y los deltas.",
   "modelDescription": "Un río forma una curva a través de una llanura de inundación boscosa, y los lados del bloque muestran el sedimento de debajo. La arena forma una barra de meandro en el lado interior de la curva, mientras que el agua más rápida del lado exterior excava una orilla empinada, la orilla de erosión. Otras vistas muestran un río que se desborda sobre su llanura de inundación y una desembocadura que forma un delta.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra la barra de meandro en el lado interior de la curva y la orilla de erosión (orilla cóncava) en el exterior."
+      "body": "Localiza la orilla poco profunda en el interior de la curva. Mira hacia el otro lado. ¿Dónde es más profundo el cauce?"
     },
     {
       "title": "Experimentar",
-      "body": "Pon Ambiente en Llanura de inundación desbordada y activa o desactiva Agua desbordada; luego cambia a Desembocadura en delta. Cambia Diámetro del grano, pulsa Reproducir y abre Cómo leer estos resultados para comparar las velocidades de sedimentación."
+      "body": "Inunda la zona baja junto al cauce. Después compara dos tamaños de grano en el tubo. ¿Cuál llega primero al fondo?"
     },
     {
       "title": "Explicar",
