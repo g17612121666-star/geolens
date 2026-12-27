@@ -2,7 +2,7 @@
   "title": "Los volcanes",
   "hook": "Algunas lavas se extienden lejos de la boca y otras se acumulan cerca. ¿Cómo cambia la forma del volcán?",
   "objective": "Compara las laderas de un volcán en escudo y un cono compuesto. ¿Qué cambia cuando la lava fluye con más dificultad?",
-  "modelDescription": "Un volcán aparece con las laderas recortadas para dejar ver la cámara magmática y el conducto que sube hasta la boca. La viscosidad cambia la forma del volcán, de un escudo amplio a un cono compuesto empinado, y el empuje del gas cambia la erupción, de lava que fluye a una columna explosiva de ceniza. También se pueden mostrar fisuras eruptivas y los volcanes reales Mauna Loa y monte Santa Helena. Las erupciones se dibujan para mostrar los procesos, no a escala.",
+  "modelDescription": "Un corte del volcán deja ver el conducto que une la cámara magmática con la boca. Un magma más viscoso forma un cono más empinado. Los gases pueden elevar la ceniza muy por encima de la boca. Otras vistas muestran fisuras, el Mauna Loa y el monte Santa Helena. Las alturas de las erupciones son ilustrativas.",
   "steps": [
     {
       "title": "Observar",

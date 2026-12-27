@@ -2,7 +2,7 @@
   "title": "Régimen fluvial",
   "hook": "En primavera el río puede crecer un día sin lluvia. Busca aguas arriba el agua que se acumuló durante el invierno.",
   "objective": "Busca el mes de mayor caudal en cada río. ¿Cómo desplazan el máximo la nieve y los embalses?",
-  "modelDescription": "Dos cuencas pequeñas están una al lado de la otra: una alimentada por la lluvia y otra en montañas nevadas, donde la precipitación del invierno se almacena como nieve. Sus caudales a lo largo del año se grafican con una curva dorada para el río pluvial y una curva azul para el río nival. Se puede añadir una presa al río nival para comparar su caudal con la curva natural. El paisaje es ilustrativo, con el relieve agrandado diez veces, salvo que cambies a la escala real.",
+  "modelDescription": "Dos valles aparecen lado a lado. La lluvia alimenta un río y el deshielo de las montañas alimenta el otro. La curva dorada sigue el caudal del río de régimen pluvial a lo largo del año. La azul sigue el de régimen nival. Añade una presa para comparar el caudal regulado con el natural. El modelo multiplica las alturas por diez salvo a escala real.",
   "steps": [
     {
       "title": "Observar",

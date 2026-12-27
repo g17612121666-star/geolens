@@ -2,7 +2,7 @@
   "title": "Depósito fluvial",
   "hook": "En una curva crece un banco de arena mientras se desmorona la orilla opuesta. Sigue la corriente más rápida para ver por qué.",
   "objective": "Busca sedimento en una curva, junto al cauce desbordado y en la desembocadura. ¿Qué frena el agua en cada lugar?",
-  "modelDescription": "Un río forma una curva a través de una llanura de inundación boscosa, y los lados del bloque muestran el sedimento de debajo. La arena forma una barra de meandro en el lado interior de la curva, mientras que el agua más rápida del lado exterior excava una orilla empinada, la orilla de erosión. Otras vistas muestran un río que se desborda sobre su llanura de inundación y una desembocadura que forma un delta.",
+  "modelDescription": "El río describe una curva en una llanura de inundación arbolada. La arena se acumula en la orilla interior. En la orilla opuesta, la corriente más rápida excava un talud empinado. Los cortes laterales muestran sedimentos enterrados. También puedes ver cómo se inunda la llanura o crece un delta en la desembocadura.",
   "steps": [
     {
       "title": "Observar",

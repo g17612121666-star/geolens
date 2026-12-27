@@ -2,7 +2,7 @@
   "title": "Captura fluvial",
   "hook": "Un río cambia de curso y un valle ancho pierde casi toda su agua. ¿Encuentras el recodo donde cambió de rumbo?",
   "objective": "Sigue un arroyo antes y después del desvío de su cabecera. ¿Qué indicios quedan en el valle antiguo?",
-  "modelDescription": "Un bloque de paisaje muestra dos valles fluviales separados por terreno alto. En etapas posteriores, uno de los ríos erosiona hacia atrás, hacia la divisoria, la atraviesa y captura la cabecera del otro río, que entonces fluye por una ruta nueva hacia otra salida.",
+  "modelDescription": "Una cresta separa dos valles fluviales. La cabecera de un río avanza por erosión hasta abrir una brecha en la cresta. El agua de la parte alta del otro valle se desvía por ese cauce y llega a una salida distinta.",
   "steps": [
     {
       "title": "Observar",

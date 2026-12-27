@@ -2,7 +2,7 @@
   "title": "Relieve glaciar",
   "hook": "El frente del glaciar ha retrocedido cuesta arriba. Una piedra sobre el hielo sigue bajando. ¿Cómo se explica?",
   "objective": "Sigue por separado un fragmento de hielo y el frente del glaciar. ¿Pueden avanzar en direcciones opuestas mientras el hielo excava el valle?",
-  "modelDescription": "Un glaciar de valle fluye por un valle en U desde los campos de nieve de su cabecera, pasando por la línea de equilibrio, hasta su frente, con marcadores naranjas que se mueven valle abajo dentro del hielo. Al bajar la extensión del hielo, el frente retrocede valle arriba mientras los marcadores siguen bajando. Otras vistas muestran circos, aristas y un pico piramidal, y el valle de Yosemite real, en California. El relieve se agranda 1.5 veces, salvo que cambies a la escala real.",
+  "modelDescription": "Las marcas naranjas siguen al hielo desde los campos de nieve por un valle en U. Cruzan la línea de equilibrio rumbo al frente del glaciar. Al acortarse el glaciar, el frente retrocede cuesta arriba mientras las marcas siguen bajando. Otras vistas muestran circos, aristas, un pico piramidal y el valle de Yosemite. La altura se amplía 1,5 veces salvo a escala real.",
   "steps": [
     {
       "title": "Observar",

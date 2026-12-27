@@ -2,7 +2,7 @@
   "title": "Erosión fluvial",
   "hook": "El río fluye aguas abajo, pero el borde de una cascada puede retroceder río arriba. ¿Cómo cede la roca?",
   "objective": "Haz retroceder la cascada. ¿Qué ocurre con la poza al pie del salto y con la garganta que deja atrás?",
-  "modelDescription": "Un río pasa sobre una capa de roca resistente y cae como cascada en una poza, excavando río abajo una garganta de paredes empinadas. Los lados del bloque muestran las capas de roca que atraviesa la garganta. Otras vistas muestran marmitas en el lecho de un río, un valle en V y el Gran Cañón real, en Arizona. El relieve se agranda 1.5 veces, salvo que cambies a la escala real.",
+  "modelDescription": "El agua cae desde un saliente de roca resistente hasta una poza profunda. Aguas abajo, las paredes escarpadas muestran las capas que atravesó el río. Otras vistas muestran marmitas en el lecho, un valle en V y el Gran Cañón de Arizona. La altura se amplía 1,5 veces salvo a escala real.",
   "steps": [
     {
       "title": "Observar",

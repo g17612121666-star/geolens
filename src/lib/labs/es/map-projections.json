@@ -2,7 +2,7 @@
   "title": "Proyecciones cartográficas",
   "hook": "En algunos mapas Groenlandia parece casi tan grande como África. ¿Qué pasa al volver a formar el globo?",
   "objective": "Aplana el globo de dos maneras. ¿Qué mapa usarías para comparar superficies y cuál para comparar ángulos locales?",
-  "modelDescription": "Un globo terrestre con círculos dorados iguales en el ecuador y a 60 grados norte y sur puede abrirse y aplanarse hasta formar un mapa. Al aplanarse, los círculos se estiran o se encogen para mostrar cómo cada proyección (Mercator, cilíndrica equivalente o Winkel de compromiso) distorsiona el área y la forma.",
+  "modelDescription": "Círculos dorados del mismo tamaño se sitúan en el ecuador y a 60 grados norte y sur. El globo se abre hasta formar un mapa plano. Observa cómo cambian el área y la forma de cada círculo al pasar de Mercator a la proyección cilíndrica equivalente o a la de Winkel.",
   "steps": [
     {
       "title": "Observar",

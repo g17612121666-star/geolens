@@ -2,7 +2,7 @@
   "title": "Red geográfica y coordenadas",
   "hook": "Nueva York y Madrid están casi a la misma distancia al norte del ecuador. ¿Cómo las distinguirías por sus coordenadas?",
   "objective": "Usa dos coordenadas para localizar un lugar. Luego avanza hacia el este y comprueba qué ocurre con la hora solar local.",
-  "modelDescription": "Un globo terrestre está cubierto por una red de líneas de latitud y longitud, con el ecuador y el meridiano de origen marcados. Un marcador muestra el lugar elegido: al cambiar la latitud se desliza al norte o al sur por su meridiano, y al cambiar la longitud el globo gira para llevarlo al este o al oeste. Unos arcos trazados desde el ecuador y desde el meridiano de origen muestran los dos ángulos.",
+  "modelDescription": "Una cuadrícula cubre el globo. Dos arcos miden ángulos desde el ecuador y el meridiano de Greenwich hasta el punto marcado. Al cambiar la latitud, la marca se mueve al norte o al sur por un meridiano. Al cambiar la longitud, el globo gira y lleva la marca al este o al oeste.",
   "steps": [
     {
       "title": "Observar",

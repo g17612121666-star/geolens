@@ -2,7 +2,7 @@
   "title": "Los frentes como cuñas",
   "hook": "Un frente cálido pasa por un pueblo. Más adelante, el aire cálido ya no toca el suelo. ¿Qué lo alcanzó?",
   "objective": "Compara dos estaciones mientras un frente frío alcanza a uno cálido. ¿Cuál se queda sin el período cálido?",
-  "modelDescription": "Un corte de la atmósfera sobre el suelo muestra una cuña de aire frío que se mete bajo el aire cálido en un frente frío empinado, y aire cálido que sube por encima del aire más fresco en un frente cálido más suave, con nubes donde sube el aire cálido. Al avanzar el proceso, el frente frío alcanza al cálido y separa el aire cálido del suelo. Las alturas están exageradas para que se vean las pendientes.",
+  "modelDescription": "Una cuña de aire frío se mete bajo el aire cálido en un frente empinado. Más adelante, el aire cálido sube por una pendiente más suave sobre aire fresco. Al ascender, forma nubes. Cuando el frente frío alcanza al cálido, levanta el aire cálido del suelo. El corte amplía la altura para que se distingan ambas pendientes.",
   "steps": [
     {
       "title": "Observar",

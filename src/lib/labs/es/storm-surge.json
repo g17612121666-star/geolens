@@ -2,7 +2,7 @@
   "title": "Marejada ciclónica",
   "hook": "El mismo viento hacia tierra puede elevar más el mar en una costa que en otra. Busca una pista bajo el agua.",
   "objective": "Prueba por separado el viento y la baja presión. ¿Qué cambio eleva más el agua costera sobre una plataforma poco profunda?",
-  "modelDescription": "Una larga sección de mar cruza una plataforma poco profunda hasta una costa con un pueblo, con una línea discontinua para el nivel normal del mar. El viento hacia tierra y la caída de la presión del aire acumulan el agua contra la costa, y una plataforma menos profunda la eleva más. La escala real muestra lo pequeña que es la subida al lado del ancho de la plataforma.",
+  "modelDescription": "Una línea discontinua marca el nivel habitual del mar frente a un pueblo costero. El viento hacia tierra y la caída de la presión atmosférica elevan el agua junto a la costa. Cuanto menos profunda es la plataforma, mayor es la subida. A escala real, esa altura parece diminuta junto al ancho de la plataforma.",
   "steps": [
     {
       "title": "Observar",

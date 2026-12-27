@@ -2,7 +2,7 @@
   "title": "Referencias de cuadrícula",
   "hook": "Una referencia de cuadrícula te guía desde una esquina. ¿Cuánto avanzas al este antes de girar al norte?",
   "objective": "Da a otra persona una referencia de seis cifras. ¿Puede encontrar el mismo cuadrado avanzando primero al este y después al norte?",
-  "modelDescription": "Una hoja de mapa está dividida en una cuadrícula, con las coordenadas este a lo largo de la parte inferior y las coordenadas norte subiendo por el lado, una escala gráfica, curvas de nivel y un río. Un alfiler marca la esquina suroeste del cuadrado de 100 metros elegido, y unas líneas van desde él hasta los bordes del mapa para leer su coordenada este y su coordenada norte. Se puede cambiar la Cuadrícula Nacional de EE. UU. por la Cuadrícula Nacional Británica para comparar.",
+  "modelDescription": "Un río y varias curvas de nivel cruzan la cuadrícula. Una marca señala la esquina suroeste de un cuadrado de 100 metros de lado. Sigue la guía hacia abajo para leer la coordenada este y luego hacia un lado para leer la coordenada norte. Puedes cambiar entre las cuadrículas nacionales de Estados Unidos y Gran Bretaña.",
   "steps": [
     {
       "title": "Observar",

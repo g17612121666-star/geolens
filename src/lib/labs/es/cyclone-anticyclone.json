@@ -2,7 +2,7 @@
   "title": "Ciclón y anticiclón",
   "hook": "El viento en superficie gira hacia el centro de una baja presión. ¿Adónde va el aire al llegar allí?",
   "objective": "Compara los vientos alrededor de altas y bajas presiones. ¿Dónde es más probable que se formen nubes?",
-  "modelDescription": "Un mapa del tiempo sobre tierra y mar muestra un sistema de baja presión: isobaras curvas alrededor del centro, un frente frío, un frente cálido y una banda de nubes en forma de coma. Las flechas muestran el aire de superficie que entra en espiral hacia la baja y asciende en el centro. Al cambiar a un anticiclón, el aire desciende y sale en espiral, y el sentido del giro se invierte en el hemisferio sur.",
+  "modelDescription": "Las isobaras rodean una zona de baja presión en el mapa. Cerca de los frentes frío y cálido, una franja de nubes se curva como una coma. Las flechas giran hacia dentro en superficie y ascienden en el centro. Con alta presión, el aire desciende y se abre hacia fuera. Al cambiar de hemisferio se invierte el giro.",
   "steps": [
     {
       "title": "Observar",

@@ -2,7 +2,7 @@
   "title": "El interior de la Tierra",
   "hook": "Un terremoto lejano envía ondas a través de la Tierra. Algunas llegan al otro lado. ¿Qué detiene a las demás?",
   "objective": "Sigue una onda sísmica desde la corteza a través del manto. ¿Qué indica que el núcleo externo es líquido?",
-  "modelDescription": "A un globo terrestre se le ha quitado una cuña para mostrar sus capas, una dentro de otra: una corteza delgada, el manto sólido y grueso, el núcleo externo líquido y el núcleo interno sólido en el centro. Las capas se pueden separar. Con las ondas P y S activadas, los frentes de onda se extienden desde un foco a través del interior, así que puedes comparar cómo cruza cada tipo el manto sólido y el núcleo externo líquido.",
+  "modelDescription": "Un corte de la Tierra deja ver cuatro capas. Bajo la fina corteza está el manto sólido. Más adentro, el núcleo externo líquido rodea un centro sólido. Puedes separar las capas o seguir las dos ondas desde su origen. Las ondas P atraviesan el núcleo externo. Las S se detienen en el límite.",
   "steps": [
     {
       "title": "Observar",

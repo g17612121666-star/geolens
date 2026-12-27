@@ -2,7 +2,7 @@
   "title": "El balance de energía de la Tierra",
   "hook": "Las nubes pueden devolver luz solar al espacio. ¿Cuánta energía queda para calentar la Tierra?",
   "objective": "Cambia la cantidad de luz que refleja la Tierra. Mantén ese valor y observa cómo afecta la atmósfera a la temperatura del suelo.",
-  "modelDescription": "Un pequeño paisaje costero bajo un cielo con una capa de nubes muestra los flujos de energía como flechas: la luz solar que llega del Sol, la parte que reflejan al espacio las nubes y la superficie, y el calor infrarrojo que sube del suelo. En el aire flotan moléculas de gases de efecto invernadero. Con Retorno de efecto invernadero activado, la atmósfera devuelve hacia la superficie parte del calor que sale.",
+  "modelDescription": "La luz del Sol llega a una costa nubosa. Algunas flechas vuelven al espacio desde las nubes o el suelo. Otras llevan energía infrarroja desde la superficie hacia arriba. En el aire flotan moléculas de gases de efecto invernadero. Activa el retorno para ver la radiación infrarroja que la atmósfera emite hacia el suelo.",
   "steps": [
     {
       "title": "Observar",

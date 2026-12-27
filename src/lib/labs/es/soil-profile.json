@@ -2,7 +2,7 @@
   "title": "Perfil del suelo",
   "hook": "Al cavar bajo las raíces cambia el color del suelo. ¿Ves la misma secuencia en los tres perfiles?",
   "objective": "Lee las capas de arriba abajo. ¿Dónde han dejado huella las raíces, el agua y la roca de abajo?",
-  "modelDescription": "Una cara vertical de suelo, como la pared de un pozo, muestra los horizontes desde la hojarasca de arriba, pasando por la capa superior oscura y el subsuelo, hasta la roca fragmentada de la base, con raíces que bajan desde la superficie y una escala de profundidad al lado. La cara puede cambiar entre un suelo pardo templado, un suelo oscuro de pradera y un suelo tropical muy meteorizado.",
+  "modelDescription": "Las raíces bajan entre la hojarasca y penetran en la capa oscura del suelo. Más abajo están el subsuelo y los fragmentos de roca. Una escala lateral indica la profundidad. Compara el suelo pardo de clima templado con el suelo oscuro de pradera y el suelo tropical muy alterado.",
   "steps": [
     {
       "title": "Observar",

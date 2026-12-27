@@ -2,7 +2,7 @@
   "title": "Pliegues y fallas",
   "hook": "¿Puede la cresta de un pliegue acabar en el fondo de un valle?",
   "objective": "Identifica el pliegue por la edad de sus estratos. Después compara cuánta roca cubre dos túneles situados a la misma altura.",
-  "modelDescription": "Un bloque de roca en capas muestra una estructura cada vez. Los pliegues doblan las capas en un arco, un anticlinal, o en una artesa, un sinclinal. Las fallas rompen el bloque por un plano inclinado: el bloque de arriba baja en una falla normal, sube en una falla inversa y se desliza de lado en una falla de desgarre.",
+  "modelDescription": "Las capas de roca se arquean hacia arriba en un anticlinal y hacia abajo en un sinclinal. Una falla rompe las capas. El bloque situado sobre el plano de falla baja en una falla normal y sube en una inversa. En una falla de rumbo, los dos lados se desplazan horizontalmente uno junto al otro.",
   "steps": [
     {
       "title": "Observar",

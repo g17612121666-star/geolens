@@ -2,7 +2,7 @@
   "title": "Corrientes oceánicas",
   "hook": "El agua que sale de Florida puede llevar calor hacia Europa. Sigue su ruta por el Atlántico Norte.",
   "objective": "Sigue las corrientes superficiales cálidas y frías. ¿Cómo pueden afectar al aire de cada costa?",
-  "modelDescription": "Un globo terrestre muestra las corrientes superficiales de una cuenca oceánica como flechas que recorren un giro subtropical, con una corriente rápida y estrecha en el borde occidental y una amplia y lenta en el borde oriental. El giro del Atlántico Norte rota en sentido horario, y la vista puede pasar a los giros del Atlántico Sur, del Pacífico Norte y Sur y del océano Índico.",
+  "modelDescription": "Las flechas giran en sentido horario en el Atlántico Norte. En el borde occidental, la corriente se estrecha y acelera. Al este se ensancha y pierde velocidad. Puedes comparar ambos bordes en el Atlántico Sur, el Pacífico Norte y Sur y el Índico.",
   "steps": [
     {
       "title": "Observar",

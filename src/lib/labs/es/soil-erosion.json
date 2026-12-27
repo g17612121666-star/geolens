@@ -2,7 +2,7 @@
   "title": "Erosión del suelo",
   "hook": "Una gota de lluvia puede levantar un grano de suelo. ¿Qué lo lleva fuera de la parcela?",
   "objective": "Compara cuánto sedimento sale del suelo desnudo y del cubierto de plantas. ¿Qué cambia al pasar de la lluvia al viento?",
-  "modelDescription": "Dos parcelas de ladera están una al lado de la otra: una de suelo desnudo cortado por pequeños canales, los surcos, y otra cubierta de plantas. Mientras corre el modelo, sigue el suelo que queda en su lugar, el que baja por la ladera y el que sale de la parcela, para poder comparar las dos parcelas. Transporte por viento seco muestra el suelo que el viento se lleva de la parcela desnuda. El descenso de la superficie desnuda está exagerado 30 veces, salvo que compares con la escala real.",
+  "modelDescription": "Pequeños surcos cruzan una ladera desnuda. La ladera contigua está cubierta de plantas. El modelo registra cuánto suelo permanece en su sitio, cuánto baja por la pendiente y cuánto sale de cada parcela. El viento seco arrastra partículas del terreno desnudo. El descenso de esa superficie se amplía 30 veces salvo a escala real.",
   "steps": [
     {
       "title": "Observar",

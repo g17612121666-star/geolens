@@ -2,7 +2,7 @@
   "title": "Curvas de nivel ↔ relieve 3D",
   "hook": "Dos senderos suben el mismo desnivel. ¿Por cuál ganas más altura con cada paso?",
   "objective": "Elige en el mapa la subida más suave. Después comprueba si las curvas dibujan un valle o un espolón.",
-  "modelDescription": "Una colina modelo verde se eleva sobre una base plana, con curvas de nivel marrones dibujadas a su alrededor a alturas iguales y rotuladas en metros. Unas etiquetas marcan un valle y un espolón, y una línea roja de A a B marca un perfil que aparece como un perfil de alturas en el panel de resultados. La colina se puede aplanar en su mapa topográfico, y la montaña Sugarloaf real, en Maryland, puede sustituir a la colina modelo. La altura está exagerada 2.5 veces, salvo que compares a la escala real.",
+  "modelDescription": "Las curvas marrones rodean una colina verde. Cada una une puntos a la misma altura en metros. Hay un valle y un espolón señalados. La línea roja de A a B sigue el recorrido del perfil que aparece en los resultados. Puedes aplanar la colina hasta formar un mapa o elegir Sugarloaf Mountain, en Maryland. La altura se amplía 2,5 veces hasta que elijas la escala real.",
   "steps": [
     {
       "title": "Observar",

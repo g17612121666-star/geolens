@@ -2,7 +2,7 @@
   "title": "Cinta transportadora termohalina",
   "hook": "Al enfriarse, el agua de mar se vuelve más densa. El agua dulce tiene el efecto contrario. ¿Qué cambio pesa más cerca del deshielo?",
   "objective": "Enfría el agua superficial y cambia su salinidad. ¿Cuándo alcanza la densidad necesaria para hundirse?",
-  "modelDescription": "Una sección transversal de una cuenca oceánica va desde una costa tropical cálida hasta una costa polar helada. Un circuito de marcadores sigue el agua cálida que avanza por la superficie hacia el polo, se hunde cerca del hielo, vuelve por el fondo y sube de nuevo. La profundidad está muy exagerada. Una segunda vista compara la densidad de una parcela de agua con la del agua que la rodea.",
+  "modelDescription": "Los marcadores avanzan por la superficie del océano desde los trópicos hacia el hielo polar. Allí se hunden, regresan por el fondo y vuelven a subir. El corte amplía la profundidad para mostrar el camino de regreso. Otra vista compara una porción de agua con su entorno para mostrar cuál es más densa.",
   "steps": [
     {
       "title": "Observar",

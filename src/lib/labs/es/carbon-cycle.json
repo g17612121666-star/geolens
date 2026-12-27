@@ -2,7 +2,7 @@
   "title": "Ciclo del carbono",
   "hook": "Una hoja puede tomar carbono del aire hoy. ¿Cuánto tardaría ese carbono en volver a la atmósfera?",
   "objective": "Sigue el carbono del combustible hasta el aire. ¿Qué reservas cambian rápido y cuáles lo retienen más tiempo?",
-  "modelDescription": "Un bloque de paisaje con bosque, suelo y capas de roca está junto al océano, con la atmósfera encima, y en cada parte se marcan las reservas de carbono. Rutas resaltadas muestran las transferencias entre ellas, como la fotosíntesis, la respiración y la descomposición, el intercambio entre el aire y el océano, el enterramiento en sedimentos y la quema de combustibles fósiles. Al subir la llave de combustibles fósiles, el carbono pasa más rápido de la reserva de combustibles fósiles al aire.",
+  "modelDescription": "Las etiquetas indican dónde se acumula carbono en el bosque, el suelo, la roca, el océano y el aire. Resalta un recorrido para seguir el carbono cuando crecen las plantas, respiran los seres vivos o se descomponen los restos. Otras rutas unen el aire y el océano o llegan al sedimento. Quemar más combustible acelera el paso de carbono de las reservas al aire.",
   "steps": [
     {
       "title": "Observar",

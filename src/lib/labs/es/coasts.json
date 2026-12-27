@@ -2,7 +2,7 @@
   "title": "Costas",
   "hook": "Un pilar de roca se alza en el mar. Busca la parte que antes lo unía al acantilado.",
   "objective": "Sigue una grieta hasta que forme una cueva y luego un arco. En la playa, observa qué ocurre cuando un espigón interrumpe el paso de la arena.",
-  "modelDescription": "Un promontorio de creta con bandas de pedernal se levanta sobre una plataforma de abrasión plana, con olas que rompen contra sus acantilados. El promontorio puede mostrar una cueva marina, un arco, un farallón o un tocón. Otras vistas muestran arena que se mueve a lo largo de una playa, retenida por un espigón, y una flecha que crece a través de una bahía.",
+  "modelDescription": "Las olas rompen contra acantilados de creta con bandas de sílex. A sus pies se extiende una plataforma rocosa plana. Al cambiar de etapa, una cueva se abre en arco y luego un farallón aislado se desgasta hasta quedar un peñasco bajo. Otras vistas muestran un espigón que retiene arena y una flecha litoral que crece en una bahía.",
   "steps": [
     {
       "title": "Observar",

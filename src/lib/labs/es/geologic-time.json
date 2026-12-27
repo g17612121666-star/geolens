@@ -2,7 +2,7 @@
   "title": "El tiempo geológico",
   "hook": "Una vida humana se perdería en la última vuelta de esta espiral. ¿Cuánto hay que ampliar la escala para encontrar nuestra especie?",
   "objective": "Busca dos sucesos en la espiral. ¿Cuántos millones de años los separan?",
-  "modelDescription": "La historia de la Tierra se dibuja como una cinta en espiral alrededor de una columna central, coloreada en franjas para los eones y las eras, desde hace unos 4,540 millones de años en un extremo hasta el presente en el otro. Un marcador se mueve por la cinta, y la vista puede acercarse a los últimos 539 millones de años o a los últimos 2.58 millones de años.",
+  "modelDescription": "Una cinta rodea una columna en espiral. Los colores distinguen eones y eras. El marcador avanza desde la formación de la Tierra hace unos 4540 millones de años hasta hoy. Al acercarte, puedes dedicar toda la cinta a los últimos 539 millones de años o solo a los últimos 2,58 millones.",
   "steps": [
     {
       "title": "Observar",

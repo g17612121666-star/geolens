@@ -2,7 +2,7 @@
   "title": "Los tsunamis",
   "hook": "Una ola apenas visible en alta mar puede crecer al acercarse a la costa. ¿Qué cambia bajo el agua?",
   "objective": "Sigue la misma cresta al pasar por dos boyas. ¿Cómo influye la profundidad del océano en la velocidad y la altura de la ola?",
-  "modelDescription": "Un largo corte del océano va desde aguas profundas hasta una plataforma poco profunda y una costa con un pueblo. Primero el fondo marino sube y eleva el agua de encima; después la ola viaja hacia la costa, se frena y crece en altura a medida que el agua es menos profunda. El levantamiento del fondo marino está ampliado para que se pueda ver.",
+  "modelDescription": "El fondo marino se eleva y levanta el agua que tiene encima. La ola cruza aguas profundas rumbo a un pueblo costero. Al llegar a la plataforma poco profunda, pierde velocidad y gana altura. Compara la cresta en las dos boyas. El modelo exagera el levantamiento del fondo.",
   "steps": [
     {
       "title": "Observar",

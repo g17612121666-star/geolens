@@ -2,7 +2,7 @@
   "title": "Relieve eólico",
   "hook": "¿En qué parte de una barrera te colocarías para protegerte de la arena que arrastra el viento?",
   "objective": "Sigue un grano por la duna. Después compara cómo cambian su recorrido una barrera y las plantas.",
-  "modelDescription": "Una llanura arenosa y plana tiene una duna barjana en forma de media luna cuyos cuernos apuntan a favor del viento, con una flecha que muestra la dirección del viento. Otras vistas muestran yardangs, crestas aerodinámicas talladas en la roca por el viento, y las Great Sand Dunes reales, en Colorado. Al reproducir el modelo, granos de arena agrandados se mueven a favor del viento.",
+  "modelDescription": "Una duna curva se eleva sobre la arena. Sus dos puntas señalan en la misma dirección que la flecha del viento. Los granos ampliados avanzan a saltos. En la vista de la barrera, la arena se acumula cerca de ella. Otras vistas muestran crestas talladas por el viento y las Grandes Dunas de Arena de Colorado.",
   "steps": [
     {
       "title": "Observar",

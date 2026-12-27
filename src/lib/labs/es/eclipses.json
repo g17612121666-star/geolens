@@ -2,7 +2,7 @@
   "title": "Los eclipses",
   "hook": "La Luna puede ocultar todo el Sol o dejar un anillo brillante. ¿Tiene que desplazarse hacia un lado para cambiar la vista?",
   "objective": "Mueve la Luna por la sombra. ¿En qué posiciones se produce un eclipse parcial y en cuáles uno total?",
-  "modelDescription": "La Luna gira alrededor de la Tierra, y la sombra de la Tierra se dibuja detrás de ella como un cono central oscuro, la umbra, dentro de otro más claro, la penumbra. Un primer plano sigue a la Luna a través de la sombra de la Tierra en un eclipse lunar, o la sombra de la Luna hacia la Tierra en un eclipse solar. Girar la dirección de los nodos muestra por qué la mayoría de las lunas llenas y nuevas no entran en la sombra.",
+  "modelDescription": "La sombra de la Tierra tiene un centro oscuro, la umbra, rodeado por una penumbra más clara. En la vista ampliada del eclipse lunar, dos marcas señalan dónde la Luna empieza a tocar la umbra y dónde termina de salir. Al girar la línea de nodos, la Luna puede pasar de largo. En el eclipse solar se sigue la sombra de la Luna hacia la Tierra.",
   "steps": [
     {
       "title": "Observar",
