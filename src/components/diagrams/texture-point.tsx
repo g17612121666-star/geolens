@@ -30,7 +30,7 @@ export function TextureSliders() {
   return (
     <fieldset className="mt-3 grid gap-1 text-sm">
       <legend className="mb-1 text-glacier">
-        {tr("Current sample")}　{tr(soilTexture(sand, clay))}
+        {tr("Current sample")} {tr(soilTexture(sand, clay))}
       </legend>
       {(["sand", "clay"] as const).map((key) => {
         const v = key === "sand" ? sand : clay;
