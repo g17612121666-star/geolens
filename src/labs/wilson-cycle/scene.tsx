@@ -1,3 +1,4 @@
+import { GuideLine } from "../shared/guide-line";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useLabState } from "@/lib/store/lab-controls";
@@ -226,6 +227,29 @@ export default function WilsonCycle() {
             />
           )}
         </group>
+        {stage > 0 && stage < 5 && (
+          <group position={[0, 0.19, D / 2 + 0.015]}>
+            <GuideLine
+              points={[
+                [-gap, 0, 0],
+                [gap, 0, 0],
+              ]}
+              color="#ffe1a0"
+              lineWidth={2}
+            />
+            {[-gap, gap].map((x) => (
+              <GuideLine
+                key={x}
+                points={[
+                  [x, 0.04, 0],
+                  [x, -0.19, 0],
+                ]}
+                color="#ffe1a0"
+                lineWidth={1.6}
+              />
+            ))}
+          </group>
+        )}
         <PlantStand kind="broadleaf" positions={trees} scale={0.09} seed={17} />
         <Arrow
           from={[-1.4, Math.max(0.75, peak + 0.35), 0]}
@@ -243,7 +267,7 @@ export default function WilsonCycle() {
           pos={[0, Math.max(1.3, peak + 0.85), 0]}
           text={tr(STAGES[stage])}
           note={tr(
-            "These are idealized stages of ocean-basin opening and closure. A real basin may skip stages or close along a different line from where it opened; this is not a forecast of the Atlantic’s future.",
+            "These six views follow one possible history. An ocean may close elsewhere than where it opened, and some rifts never become oceans.",
           )}
           occlude={false}
         />
@@ -292,7 +316,7 @@ export default function WilsonCycle() {
             text={tr("Mid-ocean ridge")}
             tone="magma"
             note={tr(
-              "New oceanic crust forms at the ridge where rising mantle partly melts. The ocean floor sinks from about 2.5 km deep at the ridge to about 5 km as the plate cools and thickens away from it; the shelves at the continents' edges stay shallow.",
+              "At the ridge, rising mantle partially melts and supplies magma for new crust. As the plate cools and thickens, the seafloor deepens from about 2.5 to 5 km here.",
             )}
             occlude={false}
           />
@@ -304,7 +328,7 @@ export default function WilsonCycle() {
               text={tr("Volcanic arc")}
               tone="magma"
               note={tr(
-                "Water released from the sinking slab lowers the melting point of the mantle above it; the magma rises to build a chain of volcanoes on the edge of the continent.",
+                "Water escapes from the sinking slab. This helps the mantle above it melt. Rising magma feeds the chain of volcanoes.",
               )}
               occlude={false}
             />
@@ -342,7 +366,7 @@ export default function WilsonCycle() {
               pos={[-0.6, -1.0 * f, D / 2 + 0.05]}
               text={tr("Mountain root")}
               note={tr(
-                "The thickened crust (about 65 km here, against 35 km beside it) bulges down into the mantle. Like an iceberg, the buoyant root is several times deeper than the peaks are high; here the surface relief is drawn twice as tall as the depths, so the root looks shallower than it is.",
+                "The crust here thickens from 35 to about 65 km. Most of the extra thickness lies beneath the mountains. Switch to true scale to compare the root with the peaks.",
               )}
               occlude={false}
             />
@@ -363,15 +387,20 @@ export default function WilsonCycle() {
             </button>
           ))}
         </div>
-        {tr("Stage {n}/6: {stage}.", { n: stage + 1, stage: tr(STAGES[stage]) })}{" "}
+        <strong>{tr(STAGES[stage])}</strong>{" "}
+        {stage > 0 &&
+          stage < 5 &&
+          tr("The gold bar spans {width} km of model ocean.", {
+            width: Math.round((2 * gap) / KM),
+          })}{" "}
         {stage < 3
           ? tr("Extension and spreading can open a basin.")
           : stage < 5
             ? tr(
-                "Oceanic lithosphere sinks at the trench; buoyant continental crust resists being pulled down.",
+                "The oceanic plate sinks at the trench. The lighter continental crust resists sinking.",
               )
             : tr(
-                "Collision thickens and deforms the continental crust; remnants of an ocean may remain in the suture.",
+                "Collision thickens the crust. Look along the seam between the continents for pieces of the old ocean floor.",
               )}{" "}
         <br />
         {tr(

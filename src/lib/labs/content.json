@@ -785,7 +785,7 @@
       "slug": "plate-boundaries",
       "title": "Plate boundaries",
       "hook": "The Atlantic is getting wider, yet the ocean floor off South America sinks beneath land. Follow the plates to see why.",
-      "objective": "Compare the motion at three types of plate boundary and explain how each produces characteristic landforms.",
+      "objective": "Compare the motion on either side of a ridge, a trench and a transform fault. Which boundaries create new ocean floor?",
       "realm": "interior",
       "ages": [
         "NGSS MS",
@@ -818,7 +818,7 @@
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Step back in time until the Atlantic narrows. Then return to the present and locate the Hawaiʻi hotspot. How close is it to a plate boundary?"
+          "body": "Find the Mid-Atlantic Ridge on the present-day globe. Open the ridge section, then switch to the trench. What happens to the crust between the arrows in each view?"
         },
         {
           "id": "explain",
@@ -889,7 +889,7 @@
         }
       ],
       "why": [
-        "At divergent boundaries plates separate, at convergent boundaries they approach, and at transform boundaries they slide past. These relative motions help explain the distribution of ridges, trenches and earthquakes.",
+        "A ridge opens as plates move apart. At a trench, one plate bends beneath another. Along a transform fault the plates slide past each other, so a stream crossing the fault can end up offset.",
         "Plates move only a few centimeters a year, but over tens of millions of years that rearranges the continents. About 200 million years ago most continental crust was joined in Pangaea; spreading at ridges such as the Mid-Atlantic Ridge has since opened new oceans between the pieces.",
         "Past views move modern coastlines using a plate model, so they show continental positions rather than ancient shorelines."
       ],
@@ -3671,7 +3671,7 @@
       "slug": "seafloor-spreading",
       "title": "Seafloor spreading",
       "hook": "A magnetic stripe on one side of a ridge often has a twin on the other. How did they get there?",
-      "objective": "Explain how new oceanic crust forms at a ridge and how magnetic stripes record spreading on either side.",
+      "objective": "Use two matching stripes to work out how quickly new seafloor moves away from the ridge.",
       "realm": "interior",
       "ages": [
         "NGSS MS",
@@ -3700,7 +3700,7 @@
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Press Play and follow the paired markers. Then triple the rate and replay the same reversals. Compare the widths of matching stripes."
+          "body": "Set the full rate to 20 mm per year. Follow the two gold markers. Now replay at 60 mm per year and compare the distances at the same time."
         },
         {
           "id": "explain",
@@ -3771,7 +3771,7 @@
         }
       ],
       "why": [
-        "New oceanic crust forms at a spreading ridge and moves away on both sides. Its age generally increases with distance, while magnetic stripes record changes in Earth’s magnetic polarity.",
+        "Lava cools into new rock along the ridge. As the plates separate, each carries a record of the same magnetic reversals. That is why a band on one side has a partner on the other.",
         "Each strip of new crust keeps the magnetic polarity it had when it cooled at the axis, so the same sequence of stripes is carried out on both flanks. Reversals happen at irregular intervals, so stripe widths vary even when the spreading rate stays the same.",
         "The experiment uses a selected spreading history; real ridges change speed and can spread asymmetrically."
       ],
@@ -10194,7 +10194,7 @@
       "slug": "earthquakes",
       "title": "Earthquakes",
       "hook": "One earthquake leaves two arrivals on a seismogram. Why is there a gap between them?",
-      "objective": "Locate the focus and epicenter of an earthquake and compare how different seismic waves travel through Earth.",
+      "objective": "Which reaches the station first, the P wave or the S wave? Use their arrival times to explain what changes when the earthquake starts deeper.",
       "realm": "hazards",
       "ages": [
         "NGSS MS",
@@ -10226,7 +10226,7 @@
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Drag the Process slider past both arrivals and read the times. Increase Focus depth, then explain why the ray path gets longer."
+          "body": "Select P arrival and look at the first signal. Then select S arrival. Increase the focus depth and compare the gap between the two times."
         },
         {
           "id": "explain",
@@ -10297,7 +10297,7 @@
         }
       ],
       "why": [
-        "An earthquake releases energy when rock slips along a fault. The focus is the source at depth and the epicenter lies above it; different seismic waves transmit the disturbance through and along Earth.",
+        "Slip begins at the focus, deep in the rock. The epicenter is directly above it. Both waves leave together, but the faster P wave reaches the station first.",
         "P-waves travel faster than S-waves (about 6 km/s against 3.5 km/s here), so the P-wave always reaches a seismometer first and the gap between the two arrivals grows with distance. A deeper focus makes the path from focus to station longer, so both waves arrive later and the S–P gap widens.",
         "The model shows how each wave type travels; real shaking and damage also depend on the source, distance, ground and buildings."
       ],
@@ -10654,7 +10654,7 @@
       "slug": "tsunami",
       "title": "Tsunami",
       "hook": "A wave barely visible at sea can grow as it approaches land. What changes beneath it?",
-      "objective": "Explain how seafloor displacement generates a tsunami and why its speed and height change as it enters shallow water.",
+      "objective": "Follow the same crest past two buoys. How does the depth of the ocean affect its speed and height?",
       "realm": "hazards",
       "ages": [
         "NGSS MS",
@@ -10680,7 +10680,7 @@
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Follow the crest toward the shelf. Compare its speed offshore and near the coast. Then read both heights in meters on the chart."
+          "body": "Select the yellow buoy to stop the crest there. Read the height, then select the orange buoy. Compare both readings with the dashed line marking still water."
         },
         {
           "id": "explain",
@@ -10751,7 +10751,7 @@
         }
       ],
       "why": [
-        "A tsunami has a long wavelength and travels faster in deeper water. As it crosses into shallower water, it slows and its amplitude can increase as energy is concentrated into a smaller depth.",
+        "The buoys move up and down as the crest passes. In shallower water the wave slows, and its crests move closer together. Its height can increase even as its speed falls.",
         "Long-wave speed depends only on water depth: c = √(g h). In 4000 m of water a tsunami travels at about 200 m/s, as fast as a jet airliner; on a 100 m shelf it slows to about 30 m/s. The back of the wave, still in deeper water, catches up with the front, so the wavelength shortens and the same energy is squeezed into a shorter wave, which grows taller.",
         "This long-wave calculation ends offshore and excludes breaking, run-up and inundation on land."
       ],
@@ -12566,7 +12566,7 @@
       "slug": "wilson-cycle",
       "title": "Wilson cycle",
       "hook": "Two continents meet where an ocean once lay. What happened to the seafloor between them?",
-      "objective": "Follow the opening and closing of an ocean basin and relate continental collision to the formation of mountain belts.",
+      "objective": "Follow an ocean from the first continental rift to the collision that closes it. Which traces of the ocean survive?",
       "realm": "interior",
       "ages": [
         "HS Earth Sci",
@@ -12590,7 +12590,7 @@
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Switch to Subduction begins and follow the slab. Compare Ocean closes with Continental collision and find the mountain root."
+          "body": "Compare the gold bar in the young and open oceans. Then follow the sinking plate as the ocean closes. At collision, look beneath the mountains for the thickened crust."
         },
         {
           "id": "explain",
@@ -12661,7 +12661,7 @@
         }
       ],
       "why": [
-        "Continental rifting can open an ocean basin, while subduction can later consume oceanic lithosphere and bring continents together. Mountain belts can preserve evidence of oceans that have closed.",
+        "As continents pull apart, new ocean floor forms between them. Later, a sinking plate can carry old ocean floor back into the mantle. When the continents meet, rocks from the former ocean can end up high in a mountain belt.",
         "Old oceanic lithosphere is cold and dense, so it can sink beneath a continent at a trench. Once subduction consumes plate faster than the ridge makes it, the basin narrows. Continental crust is too buoyant to sink far, so when the continents meet the crust crumples and thickens into a mountain belt with a deep root.",
         "The six stages organize possible tectonic changes; they are not a fixed schedule followed by every ocean basin."
       ],

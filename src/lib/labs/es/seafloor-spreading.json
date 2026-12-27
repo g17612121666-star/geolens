@@ -1,7 +1,7 @@
 {
   "title": "La expansión del fondo oceánico",
   "hook": "Una franja magnética a un lado de la dorsal suele tener una gemela al otro lado. ¿Cómo llegaron allí?",
-  "objective": "Explica cómo se forma la nueva corteza oceánica en una dorsal y cómo las franjas magnéticas registran la expansión a cada lado.",
+  "objective": "Usa dos franjas correspondientes para averiguar a qué velocidad se aleja de la dorsal el fondo oceánico nuevo.",
   "modelDescription": "Un bloque de fondo oceánico está partido por una dorsal oceánica, con magma que sube por debajo y corteza nueva que se aleja hacia ambos lados, como muestran las flechas. Unas franjas sobre el fondo marino registran épocas de polaridad magnética normal e invertida y se reflejan entre sí a los dos lados de la dorsal. Unas etiquetas de edad marcan la corteza más antigua en cada extremo.",
   "steps": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "title": "Experimentar",
-      "body": "Pulsa Reproducir y sigue los dos marcadores. Triplica la velocidad y repite las mismas inversiones. Compara la anchura de las franjas correspondientes."
+      "body": "Fija la velocidad total en 20 mm al año. Sigue los dos marcadores dorados. Repite a 60 mm al año y compara las distancias en el mismo instante."
     },
     {
       "title": "Explicar",
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La nueva corteza oceánica se forma en una dorsal de expansión y se aleja hacia ambos lados. En general, su edad aumenta con la distancia, mientras que las franjas magnéticas registran los cambios de polaridad del campo magnético de la Tierra.",
+    "La lava se enfría y forma roca en la dorsal. Al separarse, las placas se llevan el registro de las mismas inversiones magnéticas. Por eso cada franja tiene una pareja al otro lado.",
     "Cada franja de corteza nueva conserva la polaridad magnética que tenía cuando se enfrió en el eje, así que la misma secuencia de franjas se lleva hacia fuera en los dos flancos. Las inversiones ocurren a intervalos irregulares, así que el ancho de las franjas varía aunque la velocidad de expansión no cambie.",
     "El experimento usa una historia de expansión elegida; las dorsales reales cambian de velocidad y pueden expandirse de forma asimétrica."
   ],

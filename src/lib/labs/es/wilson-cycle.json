@@ -1,7 +1,7 @@
 {
   "title": "El ciclo de Wilson",
   "hook": "Dos continentes se encuentran donde antes había un océano. ¿Qué pasó con el fondo marino que los separaba?",
-  "objective": "Sigue la apertura y el cierre de una cuenca oceánica y relaciona la colisión continental con la formación de cordilleras.",
+  "objective": "Sigue un océano desde la primera fractura continental hasta la colisión que lo cierra. ¿Qué huellas del océano quedan?",
   "modelDescription": "Un corte a través de la corteza y el manto muestra una etapa cada vez de la vida de un océano: un continente que se estira y se parte, un océano joven con una dorsal oceánica, un océano ancho, el comienzo de la subducción, el cierre del océano y, por último, dos continentes que chocan y forman montañas con una raíz profunda. Las alturas están exageradas el doble, salvo que cambies a la escala real.",
   "steps": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "title": "Experimentar",
-      "body": "Cambia a Comienza la subducción y sigue la placa que se hunde. Compara El océano se cierra con Colisión continental y encuentra la raíz de la montaña."
+      "body": "Compara la barra dorada en el océano joven y en el abierto. Sigue la placa que se hunde al cerrarse el océano. Tras la colisión, busca la corteza engrosada bajo las montañas."
     },
     {
       "title": "Explicar",
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La ruptura de un continente puede abrir una cuenca oceánica, y más tarde la subducción puede consumir la litosfera oceánica y volver a juntar los continentes. Las cordilleras pueden conservar evidencia de océanos que se cerraron.",
+    "Al separarse los continentes, se forma fondo oceánico entre ellos. Más tarde, una placa que se hunde puede devolver el fondo antiguo al manto. Al chocar los continentes, algunas rocas del océano pueden quedar en lo alto de una cordillera.",
     "La litosfera oceánica antigua es fría y densa, así que puede hundirse bajo un continente en una fosa. Cuando la subducción consume placa más rápido de lo que la dorsal la produce, la cuenca se estrecha. La corteza continental es demasiado ligera para hundirse mucho, así que cuando los continentes se encuentran, la corteza se pliega y se engrosa hasta formar una cordillera con una raíz profunda.",
     "Las seis etapas ordenan cambios tectónicos posibles; no son un calendario fijo que siga toda cuenca oceánica."
   ],

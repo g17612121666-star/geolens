@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -194,6 +195,10 @@ function Seismogram({
             ]}
             color="#b9ae97"
             lineWidth={0.8}
+            transparent
+            depthTest={false}
+            depthWrite={false}
+            renderOrder={7}
           />
         ) : null;
       })}
@@ -257,7 +262,7 @@ function SurfaceRing({
 
 export default function Earthquakes() {
   const tr = useT();
-  const { t, params, trueScale } = useLabState("t", "params", "trueScale");
+  const { t, params, trueScale, setT } = useLabState("t", "params", "trueScale", "setT");
   useLabTick(1 / 45);
   // 30 s lets the surface wave reach the station even from the deepest focus (about 27 s at 40 km).
   const seconds = t * 30,
@@ -400,10 +405,29 @@ export default function Earthquakes() {
           ]}
           color="#f3efe2"
           lineWidth={0.8}
+          transparent
+          depthTest={false}
+          depthWrite={false}
+          renderOrder={7}
           dashed
           dashSize={0.04}
           gapSize={0.05}
         />
+        {/* Follow each body wave along the same ray as the station readout. */}
+        {arrivals.slice(0, 2).map(({ time, color }, index) => {
+          const u = Math.min(1, seconds / time);
+          if (seconds === 0 || seconds > time + 0.65) return null;
+          return (
+            <mesh
+              key={index}
+              renderOrder={8}
+              position={[station[0] * u, -d + (station[1] + 0.03 + d) * u, station[2] * u + 0.012]}
+            >
+              <sphereGeometry args={[u === 1 ? 0.044 : 0.031, 16, 12]} />
+              <meshBasicMaterial color={color} transparent depthTest={false} depthWrite={false} />
+            </mesh>
+          );
+        })}
         <mesh position={[0, -d, 0.01]}>
           <sphereGeometry args={[0.06, 24, 16]} />
           <meshBasicMaterial color="#ffd27a" />
@@ -440,7 +464,7 @@ export default function Earthquakes() {
           priority={2}
           tone="magma"
           note={tr(
-            "Rupture starts at the focus (hypocenter); the red patch shows part of the fault slipping. Here the waves spread as spheres from one point through uniform rock; real ruptures spread across a whole fault surface.",
+            "The red patch marks the fault slipping. Here waves spread from one point in uniform rock. In a real earthquake the rupture can travel along the fault.",
           )}
           occlude={false}
         />
@@ -474,19 +498,30 @@ export default function Earthquakes() {
         />
       </ScienceStudio>
       <ScienceReadout>
-        {seconds.toFixed(1)} {"s · "}
+        <div className="flex gap-1 flex-wrap mb-2">
+          {arrivals.map(({ time }, i) => (
+            <StudyButton
+              key={i}
+              onClick={() => setT(time / 30)}
+              aria-pressed={Math.abs(seconds - time) < 0.005}
+            >
+              {[tr("P arrival"), tr("S arrival"), tr("Surface arrival")][i]}
+            </StudyButton>
+          ))}
+        </div>
+        {seconds.toFixed(1)} {"s  "}
         <span className="text-sandstone">
           {"P: "}
           {w.pRadius.toFixed(1)} {"km"}
         </span>{" "}
-        ·{" "}
+        {"  "}
         <span className="text-glacier">
           {"S: "}
           {w.sRadius.toFixed(1)} {"km"}
         </span>
         {". "}
         {tr(
-          "Ray path to station: {ray} km. Arrivals: P {p} s; S {s} s; surface wave {surface} s.",
+          "The station is {ray} km from the focus. P arrives at {p} s, S at {s} s and the surface wave at {surface} s.",
           {
             ray: rayKm.toFixed(1),
             p: w.pArrival.toFixed(2),
@@ -496,7 +531,7 @@ export default function Earthquakes() {
         )}{" "}
         <br />
         {tr(
-          "The cut face shows each wave front where it crosses the rock, and the rings show where each front reaches the surface. The violet ring is the slower surface wave, which often brings the strongest, longest shaking; here it is what sways the buildings.",
+          "Follow the orange and blue markers to the station. The rings show where the fronts reach the surface. Watch the buildings as the slower violet ring passes.",
         )}
       </ScienceReadout>
     </>
