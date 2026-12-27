@@ -174,7 +174,10 @@ export default function Groundwater() {
             </mesh>
           ))}
           <mesh position={[0, 2 * f, 0]}>
-            <cylinderGeometry args={[0.045, 0.045, 4 * f, 24, 1, true]} />
+            {/* Leave the same front quadrant open as in the cutaway terrain. */}
+            <cylinderGeometry
+              args={[0.045, 0.045, 4 * f, 36, 1, true, Math.PI / 2, Math.PI * 1.5]}
+            />
             <meshStandardMaterial
               color="#c2c7c5"
               metalness={0.8}
@@ -184,7 +187,11 @@ export default function Groundwater() {
           </mesh>
           <mesh position={[0, (atWell / 20) * f, 0]}>
             <cylinderGeometry args={[0.034, 0.034, (atWell / 10) * f, 16]} />
-            <meshBasicMaterial color="#71c5e0" />
+            <meshBasicMaterial color="#3baed4" />
+          </mesh>
+          <mesh position={[0, (atWell / 10) * f, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.05, 0.009, 8, 32]} />
+            <meshBasicMaterial color="#9bf5ff" />
           </mesh>
           {pump > 0 && (
             <>

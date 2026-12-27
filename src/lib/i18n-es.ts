@@ -3,6 +3,40 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "2D view": "Vista en 2D",
+  "WebGL unavailable": "WebGL no disponible",
+  "How high will the water rise?": "¿Hasta dónde subirá el agua?",
+  "Shallow well": "Pozo somero",
+  "Start at the hand pump on the right. The well reaches the water table. How far below the ground is the water in the model?":
+    "Empieza por la bomba de la derecha. El pozo llega al nivel freático. ¿A qué profundidad está el agua en el modelo?",
+  "Artesian well": "Pozo artesiano",
+  "Follow the pipe on the left through the clay. Pressure pushes water up the pipe. It stops below the rim.":
+    "Sigue el tubo de la izquierda a través de la arcilla. La presión hace subir el agua, pero no llega al borde.",
+  "Flowing well": "Pozo surgente",
+  "The middle well opens below the dashed line, so water spills out. Raise the pressure in the model. Does the water reach the top of its taller pipe?":
+    "La boca del pozo central queda bajo la línea discontinua y el agua sale sola. Aumenta la presión en el modelo. ¿Llega el agua al borde del tubo más alto?",
+  "Where does the rain go?": "¿Adónde va la lluvia?",
+  "Start offshore. Sunlight warms the sea and some water evaporates. The salt stays behind.":
+    "Empieza en el mar. El sol lo calienta y parte del agua se evapora. La sal se queda en el mar.",
+  "Wind carries moist air inland. Follow the arrow from the sea to the hills.":
+    "El viento lleva aire húmedo tierra adentro. Sigue la flecha del mar a las colinas.",
+  "Some of that moisture falls as rain. Find the stream below the cloud. How could water reach it?":
+    "Parte de esa humedad cae en forma de lluvia. Busca el arroyo bajo la nube. ¿Cómo podría llegar el agua hasta allí?",
+  Runoff: "Escorrentía",
+  "Water running downhill joins a stream. Trace its bends to the coast.":
+    "El agua que baja por la ladera llega a un arroyo. Sigue sus curvas hasta la costa.",
+  Soil: "Suelo",
+  "On the right, some rain seeps into the hillside. Look for the blue layer under the soil.":
+    "A la derecha, parte de la lluvia se infiltra en la ladera. Busca la capa azul bajo el suelo.",
+  Underground: "Subsuelo",
+  "Water moves through tiny openings in the rock. Here it reaches the coast underground. Where does it come out in the model?":
+    "El agua avanza por pequeños huecos en la roca. Aquí llega al mar bajo tierra. ¿Dónde sale en el modelo?",
+  Plants: "Plantas",
+  "Roots take up water. Leaves release some of it as vapor, returning moisture to the air.":
+    "Las raíces absorben agua. Las hojas devuelven parte de esa humedad al aire en forma de vapor.",
+  "Snow can hold water for months. Follow the meltwater from the mountains to the reservoir.":
+    "La nieve puede almacenar agua durante meses. Sigue el deshielo desde las montañas hasta el embalse.",
+
   "Geolens added highlights, framing and motion. Each adapted figure keeps its original license.":
     "Geolens añadió resaltados, encuadres y movimiento. Cada figura adaptada conserva su licencia original.",
   "Illustrations and licenses": "Imágenes y licencias",

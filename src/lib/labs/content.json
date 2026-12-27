@@ -1449,8 +1449,8 @@
     {
       "slug": "water-cycle",
       "title": "Water cycle stores and flows",
-      "hook": "Water moves between the atmosphere, land and ocean through evaporation, precipitation and flows at and below the surface.",
-      "objective": "Trace water between stores and explain how changes in rainfall or human use affect the amount held in a reservoir.",
+      "hook": "A cloud drops rain on a hillside. Which drops reach the sea first?",
+      "objective": "Trace two routes from the hills to the sea. What happens to the reservoir when a town takes water out?",
       "realm": "water",
       "ages": [
         "NGSS MS",
@@ -1472,22 +1472,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Identify the ocean, atmosphere, snow and ice, soil and groundwater stores. Choose a process in Follow a transfer and trace the highlighted route between stores."
+          "body": "Turn on One route. Follow surface runoff downhill. Then switch to Infiltration. Where does the water go once it disappears from view?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Turn on Drainage basin, then increase Abstraction. Watch the reservoir level and the budget in the readout, and explain how taking water from a local store changes the water available in the catchment."
+          "body": "Find the reservoir. Set Abstraction to 0.5. How much water is left? Check your answer against the amount the town took."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "How can a local water store shrink even though water continues to circulate through the global system?"
+          "body": "The reservoir lost water. Why does the total on the screen still read 10,000 m³?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Choose an answer. Then trace the route that explains it."
         }
       ],
       "questions": [
@@ -1548,9 +1548,9 @@
         }
       ],
       "why": [
-        "Water moves between the atmosphere, land and ocean through evaporation, precipitation and flows at and below the surface. Naming the stores first makes it easier to trace where water comes from and where it goes.",
-        "A reservoir is a local store. Its volume rises or falls with the balance between inputs (precipitation and inflow) and outputs (evaporation, releases and abstraction). When outputs exceed inputs the store shrinks, even though the total amount of water on Earth does not change.",
-        "The tracers show transfer routes; their size and spacing do not show how much water moves along each route."
+        "A raindrop can run straight into a stream. Another can soak into soil, travel through rock and feed the same stream much later.",
+        "Both drops are part of the water cycle. Yet a town can still run short if it takes water from its reservoir faster than rain and streams refill it.",
+        "The moving dots show direction. They all finish a trip in the same time here. In the ground, water usually travels much more slowly."
       ],
       "glossary": [
         {
@@ -1680,6 +1680,10 @@
           {
             "key": "basin",
             "label": "Drainage basin"
+          },
+          {
+            "key": "singlePath",
+            "label": "One route"
           }
         ]
       },
@@ -12152,8 +12156,8 @@
     {
       "slug": "groundwater",
       "title": "Groundwater",
-      "hook": "Groundwater fills connected pores and fractures below the water table.",
-      "objective": "Locate water in connected pores and explain how pumping changes the water table and flow toward a well.",
+      "hook": "A neighbor starts pumping. Why might the water in your well drop too?",
+      "objective": "Watch the water inside the well as you pump. How far does the change extend into the surrounding ground?",
       "realm": "water",
       "ages": [
         "NGSS MS",
@@ -12174,22 +12178,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Before pumping, find the saturated pores and the water table. Raise Pump and compare the well head with the Boundary head."
+          "body": "Leave the pump off. Find the blue water level inside the pipe. Now pump 400 m³ a day. Where does the water level fall most?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Turn on Confined aquifer. Explain why the gold Potentiometric surface sits above the clay layer, and why it shows the level water would rise to in a well, not a lake."
+          "body": "Keep pumping at the same rate and switch on Confined aquifer. The sand below the clay stays full of water. Why does the level in the pipe still fall?"
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "How does lowering the water level in a well change the hydraulic gradient around it?"
+          "body": "Which well would feel the effect more, one nearby or one across the valley? Use the slope of the surface to explain."
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Answer each question, then check your prediction against the well."
         }
       ],
       "questions": [
@@ -12250,9 +12254,9 @@
         }
       ],
       "why": [
-        "Groundwater fills connected pores and fractures below the water table. Pumping lowers hydraulic head near a well, creating a gradient that draws water toward it.",
-        "In a confined aquifer the sand stays fully saturated beneath the clay aquitard, so pumping does not drain the pores. Instead it lowers the water pressure, and the potentiometric surface (the level water would rise to in a well) falls into a cone around the well.",
-        "The steady-flow calculation holds the outer head fixed; it does not determine recharge, long-term depletion or sustainable abstraction."
+        "Water fills tiny spaces between grains of sand. When the pump draws water out, the level falls most at the well. Water nearby then flows toward it.",
+        "Under clay, the sand can stay saturated while pressure drops. The gold surface shows how high water would rise in a pipe at each point. Geologists call this the potentiometric surface.",
+        "The dashed line marks the starting level. The drop from that line to the water in the well is called drawdown. Here the outer boundary stays fixed, so the model cannot tell us how long the supply will last."
       ],
       "glossary": [
         {
