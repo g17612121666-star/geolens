@@ -1,16 +1,16 @@
 {
   "title": "La deriva continental",
-  "hook": "Los continentes se mueven con las placas tectónicas.",
+  "hook": "En Brasil y Namibia aparecen fósiles del mismo reptil de agua dulce. ¿Siempre estuvo el Atlántico entre ambos?",
   "objective": "Compara las posiciones reconstruidas de los continentes a lo largo del tiempo y usa la evidencia de los fósiles y de las costas para discutir cómo estaban dispuestos en Pangea.",
   "modelDescription": "Un globo muestra los continentes en un momento elegido de los últimos 250 millones de años, desde el supercontinente Pangea hasta sus posiciones actuales, con las plataformas continentales claras en sus bordes. Al mover el control de tiempo, los continentes se desplazan hasta sus lugares actuales, y se pueden marcar los fósiles que unen continentes que hoy están separados.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Empieza con la reconstrucción más antigua e identifica los grandes bloques continentales. Compara sus posiciones con el globo actual."
+      "body": "Localiza los fósiles de Mesosaurus en el globo actual. Gira el globo hasta ver las dos costas del Atlántico Sur."
     },
     {
       "title": "Experimentar",
-      "body": "Mueve Ma antes del presente hacia 0 y sigue a la India hacia el norte. Usa la evidencia geológica, además de las costas, al explicar cómo se reconstruyen las posiciones anteriores."
+      "body": "Retrocede 250 millones de años. ¿A qué distancia quedan ahora los yacimientos? Compara sus posiciones con la franja azul del mapa."
     },
     {
       "title": "Explicar",

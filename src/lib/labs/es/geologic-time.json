@@ -1,16 +1,16 @@
 {
   "title": "El tiempo geológico",
-  "hook": "La historia de la Tierra abarca unos 4,540 millones de años.",
+  "hook": "Una vida humana se perdería en la última vuelta de esta espiral. ¿Cuánto hay que ampliar la escala para encontrar nuestra especie?",
   "objective": "Lee fechas en millones de años y compara las duraciones desiguales de los grandes intervalos de la historia de la Tierra.",
   "modelDescription": "La historia de la Tierra se dibuja como una cinta en espiral alrededor de una columna central, coloreada en franjas para los eones y las eras, desde hace unos 4,540 millones de años en un extremo hasta el presente en el otro. Un marcador se mueve por la cinta, y la vista puede acercarse a los últimos 539 millones de años o a los últimos 2.58 millones de años.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Pon la Ventana de tiempo en Historia de la Tierra y mueve Más antiguo → presente hasta el extremo más antiguo."
+      "body": "Recorre la espiral desde la formación de la Tierra hasta el presente. Busca la señal de vida más antigua que aparece en el modelo."
     },
     {
       "title": "Experimentar",
-      "body": "Acércate al presente y luego cambia la Ventana de tiempo a Fanerozoico o Cuaternario."
+      "body": "Pasa al Fanerozoico y después al Cuaternario. Ambos llenan la misma espiral. Compara el tiempo que representa una vuelta."
     },
     {
       "title": "Explicar",

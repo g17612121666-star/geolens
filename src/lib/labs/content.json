@@ -1704,7 +1704,7 @@
     {
       "slug": "solar-system",
       "title": "Solar system",
-      "hook": "Planets differ enormously in size, orbital distance and period.",
+      "hook": "Jupiter dwarfs Earth, but the gap between them dwarfs both. How can you show sizes and distances on one screen?",
       "objective": "Compare the sizes and orbital periods of planets, and explain why planets farther from the Sun take longer to orbit.",
       "realm": "planet",
       "ages": [
@@ -1724,12 +1724,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Play the inner orbits and compare periods and speed around each ellipse."
+          "body": "Compare Earth and Jupiter in the size view. Now look at their orbits. Why would a planet be hard to spot at the same scale as its orbit?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Turn on All eight orbits, then switch to Physical scale (the ×N button, or press T) and compare planet radii with the distances between their orbits."
+          "body": "Include the outer planets and let Neptune complete a circuit. Compare its journey with the number of years that pass on Earth."
         },
         {
           "id": "explain",
@@ -2200,7 +2200,7 @@
     {
       "slug": "universe-scale",
       "title": "Universe scale",
-      "hook": "Distances within the Solar System are commonly measured in astronomical units; distances between stars are more conveniently measured in light-years.",
+      "hook": "A light signal can reach the Moon in just over a second. How long would it take to reach the nearest star beyond the Sun?",
       "objective": "Compare distances within and beyond the Solar System, using light-travel time to make their scale easier to understand.",
       "realm": "planet",
       "ages": [
@@ -2215,12 +2215,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Read the mean Earth–Moon distance, then press Play to send a light signal."
+          "body": "Send a signal to the Moon. Read the travel time on the model clock. Then try the distance from the Sun to Earth."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Switch to physical scale, then use Distance comparison to jump to the Sun–Earth reference and the nearest stellar neighbor."
+          "body": "Choose Proxima Centauri and run the clock again. The animation lasts just as long. What happened to the units on the clock?"
         },
         {
           "id": "explain",
@@ -2412,7 +2412,7 @@
     {
       "slug": "geologic-time",
       "title": "Geologic time",
-      "hook": "Earth’s history spans about 4.54 billion years.",
+      "hook": "An entire human lifetime would disappear into the last turn of this coil. How far must you zoom in to find our species?",
       "objective": "Read dates in millions of years and compare the unequal durations of major intervals in Earth’s history.",
       "realm": "planet",
       "ages": [
@@ -2431,12 +2431,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Set Time window to Earth history and move Oldest → present to the oldest end."
+          "body": "Follow the coil from Earth’s formation toward the present. Find the oldest evidence of life marked on the model."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Move toward the present, then switch Time window to Phanerozoic or Quaternary."
+          "body": "Switch to the Phanerozoic and then the Quaternary. Each fills the same coil. Compare the time represented by one turn."
         },
         {
           "id": "explain",
@@ -2636,7 +2636,7 @@
     {
       "slug": "eclipses",
       "title": "Eclipses",
-      "hook": "An eclipse requires the Sun, Earth and Moon to align closely enough for one body to enter another’s shadow.",
+      "hook": "The Moon can hide the whole Sun or leave a bright ring. Does it have to move sideways to change the view?",
       "objective": "Explain how the Sun, Earth and Moon must align for an eclipse, and identify the regions of total and partial shadow.",
       "realm": "planet",
       "ages": [
@@ -2652,12 +2652,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Start with the lunar shadow close-up and follow the Moon through the penumbra and umbra. Then set Node direction to 60° and compare the miss."
+          "body": "Start at the middle of a solar eclipse. Follow the dark cone behind the Moon. Does its tip reach Earth?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "With Shadow close-up on, set Eclipse close-up to Lunar — full Moon and Node direction to 0°. Drag the Transit slider through the shadow. Then choose Solar — new Moon and compare the nearest and farthest Moon distance: is the Moon's umbra long enough to reach Earth?"
+          "body": "Keep the bodies aligned and move the Moon farther away. Then change the direction of the nodes. Compare the two ways the shadow changes."
         },
         {
           "id": "explain",
@@ -2865,7 +2865,7 @@
     {
       "slug": "tides",
       "title": "Tides",
-      "hook": "The Moon’s gravitational attraction varies across Earth, creating a tide-generating effect with two broad bulges.",
+      "hook": "The Sun and Moon are on opposite sides of Earth at full moon. Why is the tidal range still large?",
       "objective": "Explain how the relative positions of the Moon and Sun produce the difference between spring and neap tides.",
       "realm": "planet",
       "ages": [
@@ -2884,12 +2884,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Play the month and identify the two broad tidal bulges, one toward the Moon and one on the opposite side of Earth."
+          "body": "Compare the tidal range at new moon and full moon. Trace a line through all three bodies each time."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Drag the Month slider to New Moon or Full Moon, then to Quarter Moon. Compare the blue tidal lobes and the relative range in the readout, then describe the difference between spring and neap tides."
+          "body": "Move to first quarter. How does the angle between the Sun and Moon change? Check whether the range grows or shrinks."
         },
         {
           "id": "explain",
@@ -3250,7 +3250,7 @@
     {
       "slug": "continental-drift",
       "title": "Continental drift",
-      "hook": "Continents move with tectonic plates.",
+      "hook": "Fossils of a freshwater reptile turn up in both Brazil and Namibia. Was the Atlantic always in the way?",
       "objective": "Compare reconstructed continental positions through time and use fossil and coastline evidence to discuss the former arrangement of Pangaea.",
       "realm": "interior",
       "ages": [
@@ -3275,12 +3275,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Begin with the older reconstruction and identify the major continental blocks. Compare their positions with the present-day globe."
+          "body": "Find the Mesosaurus sites on the present globe. Turn the globe until you can see both coasts of the South Atlantic."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Move Ma before present toward 0 and follow India northward. Use geological evidence as well as coastlines when explaining how earlier positions are reconstructed."
+          "body": "Go back 250 million years. How close are the sites now? Compare their positions with the blue band on the fossil map."
         },
         {
           "id": "explain",

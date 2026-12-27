@@ -1,4 +1,10 @@
 export const fieldLabs = new Set([
+  "tides",
+  "eclipses",
+  "solar-system",
+  "universe-scale",
+  "continental-drift",
+  "geologic-time",
   "hydrograph",
   "river-hydrology",
   "karst",

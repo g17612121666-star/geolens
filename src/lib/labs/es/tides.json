@@ -1,16 +1,16 @@
 {
   "title": "Las mareas",
-  "hook": "La atracción gravitatoria de la Luna varía de un lado a otro de la Tierra y produce un efecto generador de mareas con dos amplios abultamientos.",
+  "hook": "En luna llena, el Sol y la Luna están a lados opuestos de la Tierra. ¿Por qué sigue siendo grande la amplitud de la marea?",
   "objective": "Explica cómo las posiciones relativas de la Luna y el Sol producen la diferencia entre las mareas vivas y las mareas muertas.",
   "modelDescription": "La Tierra está cubierta por una capa de océano azul estirada en dos abultamientos, uno hacia la Luna y otro en el lado opuesto, mientras la Luna gira alrededor de la Tierra durante un mes y el Sol queda a un lado. Los abultamientos son mayores en la luna nueva y la llena, cuando el Sol y la Luna se alinean, que en los cuartos. Los abultamientos están muy exagerados.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Reproduce el mes e identifica los dos amplios abultamientos de marea, uno hacia la Luna y otro en el lado opuesto de la Tierra."
+      "body": "Compara la amplitud de la marea en luna nueva y luna llena. Traza una línea entre los tres astros en cada caso."
     },
     {
       "title": "Experimentar",
-      "body": "Arrastra el control Mes hasta la luna nueva o la llena, y luego hasta un cuarto. Compara los lóbulos azules de la marea y la amplitud relativa en los resultados, y luego describe la diferencia entre las mareas vivas y las mareas muertas."
+      "body": "Pasa al cuarto creciente. ¿Cómo cambia el ángulo entre el Sol y la Luna? Comprueba si aumenta o disminuye la amplitud."
     },
     {
       "title": "Explicar",
