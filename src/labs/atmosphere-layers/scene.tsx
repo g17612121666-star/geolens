@@ -1,3 +1,4 @@
+import { StudyButton } from "@/labs/shared/study-button";
 import { usePreferences } from "@/lib/preferences";
 import { useMemo, useEffect, useState } from "react";
 import { Html } from "@react-three/drei";
@@ -208,6 +209,8 @@ export default function AtmosphereLayers() {
     [85, -86],
     [120, 80],
   ];
+  const [level, setLevel] = useState(1);
+  const [height, temperature] = temperatures[level];
   return (
     <>
       <ScienceStudio
@@ -250,6 +253,28 @@ export default function AtmosphereLayers() {
         )}
         {profile && (
           <group position={[0, -1, 0]}>
+            <mesh position={[temperature / 100, height / 60, 0.02]}>
+              <sphereGeometry args={[0.045, 24, 16]} />
+              <meshBasicMaterial color="#ffe0a2" />
+            </mesh>
+            <Line
+              points={[
+                [temperature / 100, height / 60, 0],
+                [temperature / 100, 0, 0],
+              ]}
+              color="#f8ce8a"
+              dashed
+              dashSize={0.03}
+              gapSize={0.025}
+            />
+            <Line
+              points={[
+                [-1.15, height / 60, 0],
+                [temperature / 100, height / 60, 0],
+              ]}
+              color="#f8ce8a"
+              lineWidth={2}
+            />
             <Line
               points={temperatures.map(([h, temp]) => [temp / 100, h / 60, 0])}
               color="#efb474"
@@ -341,10 +366,32 @@ export default function AtmosphereLayers() {
             </button>
           </div>
           <p>
-            {tr("At 12 km:")} <strong>{(15 - 12 * lapse).toFixed(1)} °C</strong>{" "}
-            {tr("with a lapse rate of {lapse} °C/km.", { lapse: lapse.toFixed(1) })}
+            {profile ? (
+              <strong>
+                {height} km → {temperature.toFixed(1)} °C
+              </strong>
+            ) : (
+              <>
+                {tr("At 12 km:")} <strong>{(15 - 12 * lapse).toFixed(1)} °C</strong>{" "}
+                {tr("with a lapse rate of {lapse} °C/km.", { lapse: lapse.toFixed(1) })}
+              </>
+            )}
           </p>
         </div>{" "}
+        <div className="mt-1 flex flex-wrap gap-2 justify-center">
+          {temperatures.slice(1).map(([h], i) => (
+            <StudyButton
+              key={h}
+              aria-pressed={profile && level === i + 1}
+              onClick={() => {
+                setLevel(i + 1);
+                setProfile(true);
+              }}
+            >
+              {h} km
+            </StudyButton>
+          ))}
+        </div>
         <br />
         {!profile && (
           <div className="mb-3 grid grid-cols-2 gap-3">

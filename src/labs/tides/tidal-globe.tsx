@@ -1,3 +1,4 @@
+import { StudyButton } from "@/labs/shared/study-button";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -42,7 +43,7 @@ function PotentialEnvelope({ radius, moon }: { radius: number; moon: [number, nu
   );
 }
 export default function Tides() {
-  const { params, t, trueScale } = useLabState("params", "t", "trueScale");
+  const { params, t, trueScale, setT } = useLabState("params", "t", "trueScale", "setT");
   const tr = useT();
   useLabTick(1 / 32);
   const distance = params.distance ?? LUNAR.distance,
@@ -68,6 +69,16 @@ export default function Tides() {
         : springness < 0.15
           ? tr("neap tides (smallest range)")
           : tr("between spring and neap");
+  const high = trace[potentials.indexOf(Math.max(...potentials))];
+  const reference = useMemo(
+    () =>
+      Array.from({ length: 193 }, (_, i): [number, number, number] => [
+        radius * BASE * Math.cos((i * Math.PI) / 96),
+        0,
+        radius * BASE * Math.sin((i * Math.PI) / 96),
+      ]),
+    [radius],
+  );
   const moonLength = Math.hypot(...moon),
     farLobe = moon.map((v) => (-v / moonLength) * radius * (BASE + GAIN * 1.2)) as [
       number,
@@ -95,6 +106,24 @@ export default function Tides() {
         </group>
         {!trueScale && <Atmosphere radius={radius * 1.03} />}
         <PotentialEnvelope radius={radius} moon={moon} />
+        {!trueScale && (
+          <>
+            <Line
+              points={reference}
+              color="#ffe3a0"
+              dashed
+              dashSize={0.055}
+              gapSize={0.04}
+              lineWidth={1.6}
+            />
+            {[1, -1].map((sign) => (
+              <mesh key={sign} position={[sign * high[0], 0, sign * high[2]]}>
+                <sphereGeometry args={[0.042, 20, 16]} />
+                <meshBasicMaterial color="#ffe3a0" />
+              </mesh>
+            ))}
+          </>
+        )}
         <Line points={trace} color="#a5dce6" lineWidth={2} />
         <Line
           points={Array.from(
@@ -154,6 +183,21 @@ export default function Tides() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {["New Moon", "First quarter", "Full Moon", "Last quarter"].map((name, i) => (
+            <StudyButton
+              key={name}
+              aria-pressed={Math.abs((t % 1) - i / 4) < 0.00001}
+              onClick={() => setT(i / 4)}
+            >
+              {tr(name)}
+            </StudyButton>
+          ))}
+        </div>
+        {!trueScale &&
+          tr(
+            "Watch the two gold markers move against the fixed circle as the Moon travels around Earth.",
+          )}{" "}
         {tr(
           "Day {day} of an ideal synodic month · {lit}% illuminated · {tide} · relative equatorial range {range} (spring 2.19, neap 0.81) · Moon {km} thousand km away.",
           {

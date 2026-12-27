@@ -91,3 +91,33 @@ export function equilibriumTide(
     sun = direction[0] / d;
   return 0.5 * (3 * mu * mu - 1) + 0.46 * 0.5 * (3 * sun * sun - 1);
 }
+
+// Normalized times in the short full-Moon window. Inclination can move closest
+// approach away from the center of the window, even on a grazing transit.
+export function umbralPass(node: number, aligned: boolean, distance: number, window: number) {
+  function gap(t: number) {
+    const [x, y, z] = lunarPosition(0.5 + (t - 0.5) * window, node, aligned, distance);
+    return Math.hypot(y, z) - LUNAR.moon - shadowRadii(LUNAR.earth, LUNAR.au, -x).umbra;
+  }
+  let lo = 0,
+    hi = 1;
+  for (let i = 0; i < 46; i++) {
+    const a = (2 * lo + hi) / 3,
+      b = (lo + 2 * hi) / 3;
+    if (gap(a) < gap(b)) hi = b;
+    else lo = a;
+  }
+  const mid = (lo + hi) / 2;
+  if (gap(mid) >= 0) return null;
+  function contact(outside: number) {
+    if (gap(outside) < 0) return null;
+    let inside = mid;
+    for (let i = 0; i < 36; i++) {
+      const q = (outside + inside) / 2;
+      if (gap(q) < 0) inside = q;
+      else outside = q;
+    }
+    return inside;
+  }
+  return [contact(0), mid, contact(1)] as const;
+}

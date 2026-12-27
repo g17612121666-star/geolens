@@ -1,3 +1,4 @@
+import { StudyButton } from "@/labs/shared/study-button";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { StarMesh } from "@/components/globe/star";
@@ -21,7 +22,7 @@ function Body({ name, radius, stop }: { name: string; radius: number; stop: numb
 }
 export default function UniverseScale() {
   const tr = useT();
-  const { params, t, trueScale } = useLabState("params", "t", "trueScale");
+  const { params, t, trueScale, setT } = useLabState("params", "t", "trueScale", "setT");
   useLabTick(1 / 24);
   const stop = Math.round(params.zoom ?? 0),
     s = distanceModel(stop, t),
@@ -111,14 +112,15 @@ export default function UniverseScale() {
           ]}
           color="#718787"
         />
-        {Array.from({ length: 7 }, (_, i) => (
+        {Array.from({ length: 5 }, (_, i) => (
           <Line
             key={i}
             points={[
-              [-3 + i, -0.56, 0],
-              [-3 + i, -0.44, 0],
+              [-3 + i * 1.5, -0.56, 0],
+              [-3 + i * 1.5, -0.44, 0],
             ]}
-            color="#718787"
+            color={t >= i / 4 ? "#ffc971" : "#718787"}
+            lineWidth={2}
           />
         ))}
         <Line
@@ -129,6 +131,20 @@ export default function UniverseScale() {
           color="#e3c27d"
           lineWidth={1.5}
         />
+        <Line
+          points={[
+            [-3 + 6 * t, 0, 0],
+            [-3 + 6 * t, -0.5, 0],
+          ]}
+          dashed
+          dashSize={0.035}
+          gapSize={0.032}
+          color="#edca86"
+        />
+        <mesh position={[-3 + 6 * t, -0.5, 0]}>
+          <sphereGeometry args={[0.044, 16, 12]} />
+          <meshBasicMaterial color="#ffe2a1" />
+        </mesh>
         {/* Light pulse: a bright core with a soft additive glow and a fading wake. */}
         <mesh position={[-3 + 6 * t, 0, 0]}>
           <sphereGeometry args={[0.04, 24, 16]} />
@@ -190,6 +206,23 @@ export default function UniverseScale() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+            <StudyButton key={f} aria-pressed={Math.abs(t - f) < 0.00001} onClick={() => setT(f)}>
+              {f * 100}%
+            </StudyButton>
+          ))}
+          <strong>
+            {tr("Time left {value}", {
+              value:
+                stop === 2
+                  ? tr("{n} years", {
+                      n: (((1 - t) * s.lightSeconds) / (365.25 * 86400)).toFixed(2),
+                    })
+                  : ((1 - t) * s.lightSeconds).toFixed(2) + " s",
+            })}
+          </strong>
+        </div>
         {tr("Light travel time {time} · signal progress {p}% · elapsed {elapsed}.", {
           time: lightTime,
           p: (t * 100).toFixed(0),
