@@ -128,7 +128,7 @@
     "reasoning": "La erosión remontante alarga un río en su nacimiento. Un río más empinado, o uno sobre roca más débil, erosiona hacia atrás más rápido; cuando rompe la divisoria, el agua toma la ruta más baja y empinada, así que el otro río pierde su cabecera."
   },
   "teacher": {
-    "script": "Identifica las dos rutas del agua separadas y sus salidas.\n\nPon Etapa de formación en Acercándose a la divisoria y luego en Después de la captura, y reproduce la nueva ruta del agua.",
+    "script": "Den un nombre a cada salida. Desde un punto aguas arriba, sigan el agua hasta su destino. Avancen hasta la captura y repitan desde el mismo punto.",
     "pitfalls": [
       "Presenta la captura fluvial como el resultado de la evolución del drenaje y de la erosión, no como un cambio instantáneo sin causa.",
       "Explica cómo una divisoria de aguas puede desplazarse a medida que los sistemas fluviales vecinos erosionan sus cabeceras.",

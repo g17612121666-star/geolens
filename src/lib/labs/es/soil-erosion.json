@@ -128,7 +128,7 @@
     "reasoning": "Las gotas de lluvia que golpean el suelo desnudo sueltan partículas, y la escorrentía rápida se las lleva. Las hojas y los restos de plantas absorben el impacto y las raíces sujetan el suelo, así que se desprenden menos partículas y se pierde menos. El valor 0.15 es una elección del modelo, no una constante medida."
   },
   "teacher": {
-    "script": "Identifica la parcela desnuda y la cubierta, y luego encuentra las tres reservas de sedimento: en su lugar, en transporte y exportado.\n\nPulsa Reproducir o arrastra Proceso y compara las dos parcelas. Luego activa Transporte por viento seco.",
+    "script": "Cubran una parcela y dejen la otra desnuda. Sigan las primeras partículas que se mueven. ¿Cuánto suelo sale de cada parcela? Repitan con viento seco.",
     "pitfalls": [
       "Trata los coeficientes elegidos como datos de entrada del modelo, no como mediciones de un terreno concreto.",
       "Distingue el suelo desprendido en la superficie del sedimento que al final sale de la parcela.",

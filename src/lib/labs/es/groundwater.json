@@ -128,7 +128,7 @@
     "reasoning": "El agua subterránea fluye de una carga más alta a una más baja a través de los poros conectados. El bombeo extrae agua en el pozo y baja ahí la carga, así que el nivel freático se inclina hacia él. En un acuífero confinado, el bombeo baja la presión del agua en lugar de vaciar los poros."
   },
   "teacher": {
-    "script": "Antes de bombear, encuentra los poros saturados y el nivel freático. Sube el Bombeo y compara la carga en el pozo con la Carga en el límite: la diferencia es el abatimiento que muestra la lectura.\n\nActiva Acuífero confinado. La superficie potenciométrica dorada es el nivel hasta el que subiría el agua en un pozo; el acuífero bajo la arcilla sigue saturado aunque ese nivel baje.",
+    "script": "Comparen el nivel del pozo con el del borde del modelo. Aumenten el bombeo y midan la diferencia. Luego confinen el acuífero. ¿Qué indica ahora el nivel del tubo?",
     "pitfalls": [
       "Muestra el agua subterránea ocupando poros y fracturas, en lugar de presentar los ríos subterráneos como lo habitual.",
       "Explica que el bombeo saca agua de una reserva existente y puede bajar el nivel freático.",

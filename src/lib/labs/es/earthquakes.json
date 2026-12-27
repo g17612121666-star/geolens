@@ -128,7 +128,7 @@
     "reasoning": "Las ondas P viajan más rápido que las S, así que se separan mientras viajan. El intervalo es igual a la distancia multiplicada por (1/3.5 − 1/6) segundos por kilómetro, así que medir el intervalo da la distancia; los intervalos de tres estaciones permiten ubicar el epicentro."
   },
   "teacher": {
-    "script": "Encuentra el hipocentro, el epicentro y el escarpe de falla, que está en otro lugar. Pon la Profundidad del foco en 20 km y predice qué frente de onda llega primero al sismómetro.\n\nArrastra el control Proceso más allá de las dos llegadas y lee los tiempos. Aumenta la Profundidad del foco y explica por qué se alarga la trayectoria.",
+    "script": "Señalen dónde empezó la ruptura bajo tierra. Pidan a alguien que marque el punto justo encima. Ahora busquen el escarpe de falla. ¿Por qué puede aparecer en otro lugar?",
     "pitfalls": [
       "Distingue la magnitud de un terremoto de la intensidad del movimiento que se siente en un lugar concreto.",
       "Ubica el epicentro en la superficie, sobre el foco, y explica que las ondas S no atraviesan el núcleo externo líquido.",

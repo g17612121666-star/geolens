@@ -128,7 +128,7 @@
     "reasoning": "La luz viaja a una velocidad fija en el vacío, unos 300,000 km/s, así que su tiempo de viaje es una medida directa de la distancia. Un tiempo de años en lugar de minutos significa que la estrella más cercana está unas 270,000 veces más lejos que el Sol."
   },
   "teacher": {
-    "script": "Lee la distancia media entre la Tierra y la Luna y luego pulsa Reproducir para enviar una señal de luz.\n\nCambia a la escala real y luego usa Comparación de distancias para saltar a la referencia Sol–Tierra y a la estrella vecina más cercana.",
+    "script": "Envíen una señal luminosa a la Luna y cuenten los segundos. Antes de elegir un destino más lejano, decidan si aún conviene medir el tiempo en segundos.",
     "pitfalls": [
       "Define el año luz como una distancia antes de usarlo para comparar objetos.",
       "Usa las medidas indicadas, no el ancho de un símbolo de ubicación, para comparar el tamaño de las estrellas.",

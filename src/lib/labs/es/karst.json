@@ -128,7 +128,7 @@
     "reasoning": "El agua con dióxido de carbono disuelto forma un ácido carbónico débil, que disuelve la calcita: CaCO₃ + CO₂ + H₂O → Ca²⁺ + 2HCO₃⁻. La disolución es más rápida a lo largo de las diaclasas, así que crecen hasta formar fisuras, dolinas y cuevas."
   },
   "teacher": {
-    "script": "Empieza con Corte desactivado: los estudiantes nombran los clints, las grietas y la dolina solo desde la superficie y predicen adónde va el agua.\n\nArrastra Apertura de las diaclasas para mostrar que la disolución se concentra a lo largo de las diaclasas. Luego activa Corte y sigue la ruta discontinua desde la dolina hasta la galería y el manantial. Pregunta por qué la calcita se disuelve al entrar pero se deposita como estalactitas y estalagmitas en la cueva (el dióxido de carbono escapa al aire de la cueva).",
+    "script": "Empiecen con la roca entera. ¿Por dónde podría desaparecer la lluvia? Abran el corte y sigan una grieta hacia la cueva. ¿Dónde podría reaparecer el agua?",
     "pitfalls": [
       "Relaciona las formas de disolución con el agua que se mueve a través de roca soluble, en lugar de suponer que toda depresión es volcánica.",
       "Distingue las cuevas de disolución en caliza de los tubos de lava formados durante la actividad volcánica.",

@@ -119,7 +119,7 @@
     "reasoning": "Cada curva de nivel une puntos de igual altura y las líneas vecinas difieren en la equidistancia. Donde la altura cambia rápido en poca distancia, las líneas tienen que estar más juntas. Las curvas se doblan aguas arriba donde cruzan un valle porque el terreno baja hacia el arroyo."
   },
   "teacher": {
-    "script": "Desactiva y activa Colina 3D para comparar el mapa topográfico con la colina. Sigue un valle y un espolón, y compara hacia dónde se doblan sus curvas de nivel.\n\nCambia la Equidistancia sin cambiar el relieve. Compara las curvas de nivel muy juntas y las muy separadas, y explica la diferencia de pendiente.",
+    "script": "Oculten la colina. Pidan a la clase que marque una subida empinada y otra suave. Vuelvan a mostrar la colina y recorran ambas rutas desde la misma altura.",
     "pitfalls": [
       "Cuenta los intervalos de altura entre las curvas de nivel al calcular un cambio de elevación.",
       "Usa los valores de las curvas para saber hacia dónde sube el terreno; el norte del mapa no necesariamente apunta cuesta arriba.",

@@ -734,7 +734,7 @@
         }
       ],
       "teacher": {
-        "script": "Rotate the cutaway, then change Cutaway and Separate layers. Identify the four layers and read their material states.\n\nSet Separate layers back to 0%, then turn on P/S waves and press Play. Compare how the waves travel through the solid mantle and the liquid outer core.",
+        "script": "Ask where the Kola drill stopped. Open the cutaway and find that layer. Then trace a seismic wave toward the core. What can the wave tell us that a drill cannot?",
         "pitfalls": [
           "Describe the mantle as predominantly solid rock that can deform slowly, rather than as a global magma ocean.",
           "Use the wave illustration to discuss transmission through materials; it does not calculate seismic shadow zones.",
@@ -941,7 +941,7 @@
         }
       ],
       "teacher": {
-        "script": "Rotate the present-day globe. Teal marks divergent boundaries, coral convergent and sand transform. Turn on Boundary section and change Boundary type to compare their motion.\n\nIncrease Time before present to step back toward Pangaea in 10 Ma snapshots. Return to 0 Ma and turn on Hawaiʻi hotspot to find Hawaiʻi.",
+        "script": "Start with the San Andreas Fault. Have two students slide their hands past each other. Now find a boundary on the globe where their hands would have to move apart.",
         "pitfalls": [
           "Distinguish countries from tectonic plates; the United Kingdom lies on the Eurasian plate.",
           "Check that arrows show the relative movement of the plates, including motion parallel to a transform boundary.",
@@ -1174,7 +1174,7 @@
         }
       ],
       "teacher": {
-        "script": "Turn 3D hill off and on to compare the contour map with the hill. Follow a valley and a spur, then compare the direction in which their contours bend.\n\nChange Contour interval while keeping the terrain fixed. Compare tightly spaced and widely spaced contours and explain the difference in slope.",
+        "script": "Hide the hill. Ask the class to mark a steep climb and a gentle one on the map. Bring the hill back and follow both routes from the same starting height.",
         "pitfalls": [
           "Count the height intervals between contour lines when calculating a change in elevation.",
           "Use the contour values to identify uphill; north on the map does not necessarily point up the slope.",
@@ -1404,7 +1404,7 @@
         }
       ],
       "teacher": {
-        "script": "Follow the bed from the steeper upper reach through bends to the gentler lower reach. These are parts of one river.\n\nRaise Discharge and compare the water level and the width of the wet channel. Play follows the water downstream; the channel itself does not erode.",
+        "script": "Pick a place to moor a boat before the neck narrows. After the cutoff, ask who can still sail downstream. Trace the old channel to explain what changed.",
         "pitfalls": [
           "Trace the upper, middle and lower courses as connected parts of one river system.",
           "Distinguish a delta from a tidal estuary when discussing a river mouth.",
@@ -1602,7 +1602,7 @@
         }
       ],
       "teacher": {
-        "script": "Identify the ocean, atmosphere, snow and ice, soil and groundwater stores. Choose a process in Follow a transfer and trace the highlighted route between stores.\n\nTurn on Drainage basin, then increase Abstraction. Watch the reservoir level and the budget in the readout, and explain how taking water from a local store changes the water available in the catchment.",
+        "script": "Imagine a drop landing on the forest. Ask one group to get it back to the air and another to get it to a well. Compare the routes. Where could the water stay for a while?",
         "pitfalls": [
           "Name each water store before tracing the transfers between them.",
           "Distinguish the amount of water stored in a river from the volume passing through it over time.",
@@ -1853,7 +1853,7 @@
         }
       ],
       "teacher": {
-        "script": "Play the inner orbits and compare periods and speed around each ellipse.\n\nTurn on All eight orbits, then switch to physical scale and compare planet radii with the distances between their orbits.",
+        "script": "Ask which planet will finish a lap first. Follow Mercury and Earth from the same moment. Then switch to physical scale. Why is Mercury suddenly so hard to find?",
         "pitfalls": [
           "Orbit spacing in the orbital view uses one au scale, but in teaching scale the Sun and planets are enlarged by different amounts; in the radius comparison the spacing is only a display arrangement.",
           "Describe planetary rings as collections of particles rather than solid discs.",
@@ -2340,7 +2340,7 @@
         }
       ],
       "teacher": {
-        "script": "Read the mean Earth–Moon distance, then press Play to send a light signal.\n\nSwitch to physical scale, then use Distance comparison to jump to the Sun–Earth reference and the nearest stellar neighbor.",
+        "script": "Send a light signal to the Moon. Ask the class to count the seconds. Before choosing a more distant target, decide whether seconds will still be a useful unit.",
         "pitfalls": [
           "Define a light-year as a distance before using it to compare objects.",
           "Use the stated measurements rather than the width of a locator symbol to compare stellar sizes.",
@@ -2560,7 +2560,7 @@
         }
       ],
       "teacher": {
-        "script": "Set Time window to Earth history and move Oldest → present to the oldest end.\n\nMove toward the present, then switch Time window to Phanerozoic or Quaternary.",
+        "script": "Find the age of the trilobite on the full timeline. Zoom in until its neighbors are easy to read. What changed about the spacing? What stayed the same about its age?",
         "pitfalls": [
           "Read the numerical dates rather than the width of an event marker to judge its duration.",
           "Distinguish the coiled time display from a column showing the thickness of real rocks.",
@@ -2779,7 +2779,7 @@
         }
       ],
       "teacher": {
-        "script": "Predict whether every full Moon enters Earth’s shadow. Keep the real tilt and set Node direction to 60°. Observe the miss.\n\nWith Shadow close-up on, set Eclipse close-up to Lunar and Node direction to 0°. Drag the Transit slider through the shadow. Then choose Solar and compare the nearest and farthest Moon distance.",
+        "script": "Keep the real tilt and set the node direction to 60°. Why does the full Moon miss the shadow? In the lunar close-up, set the direction to 0° and drag the Moon through the shadow.",
         "pitfalls": [
           "Distinguish ordinary lunar phases from eclipses caused by one body entering another’s shadow.",
           "Use the Moon’s orbital tilt of about 5° to explain why an eclipse does not occur every month.",
@@ -3010,7 +3010,7 @@
         }
       ],
       "teacher": {
-        "script": "Play the month and identify the two broad tidal bulges, one toward the Moon and one on the opposite side of Earth.\n\nPause at New Moon or Full Moon, then at Quarter Moon, and compare the blue tidal lobes. Describe the difference between spring and neap tides.",
+        "script": "Stop at first quarter and sketch the directions to the Sun and Moon. Advance to full Moon. Which arrangement gives the larger difference between high and low water in the model?",
         "pitfalls": [
           "Explain that spring tides refer to an increased tidal range and can occur in any season.",
           "Include both sides of the equilibrium tidal pattern when discussing the Moon’s influence.",
@@ -3407,7 +3407,7 @@
         }
       ],
       "teacher": {
-        "script": "Begin with the older reconstruction and identify the major continental blocks. Compare their positions with the present-day globe.\n\nMove Ma before present toward 0 and follow India northward. Use geological evidence as well as coastlines when explaining how earlier positions are reconstructed.",
+        "script": "Show the Antarctic leaf first. Ask where else the class would look for the same fossil. Then bring the southern continents together and see which finds become neighbors.",
         "pitfalls": [
           "Explain that Pangaea was one of several supercontinents and that oceanic crust moves with the plates.",
           "Use continental margins and geological evidence rather than matching modern beaches alone.",
@@ -3823,7 +3823,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the ridge axis and the age labels at each end of the section. Set Full spreading rate to 25 mm/year and work out the half rate for each flank.\n\nPress Play to run the reversal sequence and follow the paired markers. Compare wide and narrow stripes; reversals do not happen at regular intervals.",
+        "script": "Point to the ridge and pick a stripe on one side. Ask a partner to find its match across the ridge. Increase the spreading rate. What happens to the width of bands formed over the same time?",
         "pitfalls": [
           "Explain magnetic stripes as records preserved in cooling crust, rather than as waves moving across the seabed.",
           "Compare the age of crust on either side of the ridge, and distinguish spreading from movement along the San Andreas transform system.",
@@ -4020,7 +4020,7 @@
         }
       ],
       "teacher": {
-        "script": "Open Layer globe and name regions 1–4 using the key. Use Separate layers to pull the regions apart, then set it back to 0%. Switch to Physical scale and compare the thickness of the atmosphere with Earth’s radius.\n\nOpen Temperature profile. At a lapse rate of 6.5 °C/km, the air at 12 km is 15 − 12 × 6.5 = −63 °C. Set the lapse rate to 4 °C/km and check that it becomes 15 − 12 × 4 = −33 °C.",
+        "script": "Have students trace the temperature curve upward with a finger. Stop each time the trend reverses. Compare those heights with the boundaries on the globe.",
         "pitfalls": [
           "Set Separate layers back to 0% before comparing layer thicknesses.",
           "Explain that the tropopause separates layers within the atmosphere; air continues above it.",
@@ -4229,7 +4229,7 @@
         }
       ],
       "teacher": {
-        "script": "Set Albedo to 0.3 and turn Greenhouse return off. Read the surface temperature, then explain why the incoming 1361 W/m² is divided by four.\n\nTurn Greenhouse return on. Compare what the surface emits with what leaves to space at the top of the atmosphere. Is the top-of-atmosphere balance still zero?",
+        "script": "Set albedo to 0.3. Ask how much of the incoming sunlight returns to space. Keep albedo fixed and switch greenhouse return on. Which energy flow changed this time?",
         "pitfalls": [
           "Make clear that the model shows energy transfers; it does not predict future climate.",
           "Explain albedo as the fraction of incoming sunlight reflected, and distinguish shortwave sunlight from outgoing longwave radiation.",
@@ -4842,7 +4842,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the Hadley, Ferrel and Polar cells on the globe. Follow the surface easterlies and westerlies.\n\nCompare the Ferrel cell, kept going by weather systems, with the heat-driven Hadley and Polar cells. Play a year to shift the ITCZ, then explain why the real ITCZ moves less neatly.",
+        "script": "Trace the westerlies to the Pacific coast. Ask the class to predict the next rainfall bar before moving east of the Cascades. Why does it drop even though the latitude stays the same?",
         "pitfalls": [
           "Use the three-cell model as a broad circulation pattern rather than three equal, fixed cells.",
           "Locate the United Kingdom in the midlatitudes rather than in the Hadley cell, and allow the ITCZ to shift seasonally.",
@@ -5034,7 +5034,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the cold air, the warm sector and the cool air ahead. Compare the slopes of the cold front and the warm front.\n\nDrag the Process slider to 0.70, where the cold front catches the warm front and the warm sector disappears from the ground. Keep going and read in the results panel how high the warm air has been lifted.",
+        "script": "Predict which station will get a spell of warm air. Advance to 0.70 and watch the cold front catch the warm front. Where has the warm air gone?",
         "pitfalls": [
           "Use the three-dimensional slope of a front to explain cloud and rainfall patterns beyond its line on a map.",
           "Compare the slopes of warm and cold fronts without drawing either as a perfectly vertical wall.",
@@ -5207,7 +5207,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the low and trace how surface air converges on it. Note the direction of spin seen from above, then turn on Southern hemisphere.\n\nTurn on Anticyclone. How is air spreading out (divergence) different from air spinning (rotation)? Name the vertical motion shown by the exaggerated center arrow.",
+        "script": "Trace one arrow near the low. Does it spiral inward or outward? Switch hemispheres and repeat. Ask which part of the motion reversed and which stayed the same.",
         "pitfalls": [
           "Check the hemisphere before describing the direction of circulation around high and low pressure.",
           "Distinguish a midlatitude cyclone with fronts from a tropical cyclone driven by warm-ocean conditions.",
@@ -5396,7 +5396,7 @@
         }
       ],
       "teacher": {
-        "script": "Choose Tropical and ask students to describe where it occurs. Then choose Dry and discuss why rainfall matters as well as temperature.\n\nLocate Washington, DC as a temperate example, then compare Saint Paul, Minnesota, and Nuuk. Ask students why a city’s classification should not be assigned to its whole country.\n\nFinish by distinguishing climate from today’s weather. Discuss why vegetation also depends on soil, land use and disturbance, then use Check to test the explanation.",
+        "script": "Show Singapore and Cairo without naming their climates. Ask what evidence would help if both had a hot day. Use the rain clues first, then reveal the map.",
         "pitfalls": [
           "Use long-term temperature and rainfall patterns to explain climate classes rather than treating them as today’s weather.",
           "Keep a reference point’s climate separate from the range of climates found across a whole country.",
@@ -5617,7 +5617,7 @@
         }
       ],
       "teacher": {
-        "script": "Use Basin overlay to show the drainage divide and trace the edge of the basin. Identify which slopes drain toward the same outlet.\n\nFollow a tributary to its confluence with the main river. Hide the labels and ask a partner to find the source, confluence and outlet.",
+        "script": "Put two drops of rain on opposite sides of a ridge. Trace both downhill before revealing the divide. Will they leave through the same outlet?",
         "pitfalls": [
           "Trace the full land area draining toward the outlet, not only the river channels.",
           "Clarify whether watershed means the drainage divide or the whole basin in the terminology being used.",
@@ -5856,7 +5856,7 @@
         }
       ],
       "teacher": {
-        "script": "Play the storm and pause at the dashed lines that mark the rainfall peak (2 h) and the discharge peak; the gap between them is the lag time shown in the readout.\n\nSet Urban cover to 0 and then 1 with Rain unchanged, and record peak discharge and lag time each time. Then change Rain alone: the peak scales with rainfall but the lag stays the same, because in this model timing depends on the catchment, not on how much rain falls.",
+        "script": "Pause when rain is heaviest. Is the river still rising? Continue to peak discharge and count the hours between the two peaks. Where was the water in the meantime?",
         "pitfalls": [
           "Distinguish river stage, which is a water level, from discharge, which is a volume passing per unit time.",
           "Compare the rainfall peak with the discharge peak and explain the processes that produce a time lag.",
@@ -6066,7 +6066,7 @@
         }
       ],
       "teacher": {
-        "script": "Read the gold (rain-fed) and blue (snow-fed) discharge curves. Drag the Year slider through winter and find where water is stored as snow.\n\nFollow the spring melt and compare its flow peak with the rain-fed river's winter peak. Turn on Dam on snow-fed river and compare the peak and the delayed release.",
+        "script": "Follow the snow-fed river through winter. Ask where the water is stored. Move to spring and compare the timing of its peak with that of the rain-fed river.",
         "pitfalls": [
           "Compare regimes across different climates rather than applying one annual pattern to every river.",
           "Distinguish a monthly river regime from the short-term response shown by a storm hydrograph.",
@@ -6253,7 +6253,7 @@
         }
       ],
       "teacher": {
-        "script": "Choose North Atlantic and find its western and eastern boundary currents. Follow the arrows and name the Gulf Stream and the Canary Current.\n\nSwitch to South Atlantic and explain why it turns the opposite way. Then visit all five subtropical gyres.",
+        "script": "Follow the North Atlantic current arrows along the two coasts. Which side carries cooler water toward the equator? Locate Mauritania on that side of the basin.",
         "pitfalls": [
           "Distinguish wind-driven surface gyres from the deeper overturning circulation.",
           "Explain that the Gulf Stream transports heat as part of a wider ocean–atmosphere system.",
@@ -6466,7 +6466,7 @@
         }
       ],
       "teacher": {
-        "script": "In the basin section, trace the warm upper limb from the tropical coast to the icy polar coast, the sinking there, the deep return and the upwelling. Name winds and mixing as drivers as well as density.\n\nChoose Density experiment and compare the parcel's density with the reference water. With Process at 0 the parcel is at mid-depth; at 4 °C and 35 g/kg, press Play and watch it sink.",
+        "script": "Trace the warm surface current toward colder water. Pause where it sinks. Ask which two measurements would help explain why this water is denser than its surroundings.",
         "pitfalls": [
           "Treat the conveyor image as a simplified representation of interconnected circulation rather than a single enclosed pipe.",
           "Connect deep-water formation with seawater density and conditions at high latitudes.",
@@ -6724,7 +6724,7 @@
         }
       ],
       "teacher": {
-        "script": "Identify the five carbon stores and read their starting amounts. Close the Fossil-fuel tap and press Play: the stores stay level because exchanges balance, not because nothing moves.\n\nIn Follow a transfer, choose Photosynthesis, then Respiration / decay. Open the Fossil-fuel tap, drag the Process slider toward model year 100, and compare the fall in the fossil-fuel store with the total carbon burned.",
+        "script": "Begin with carbon in a fallen leaf. Trace a route back to the air. Then change the fossil fuel flow and check which stores gain or lose carbon.",
         "pitfalls": [
           "Keep the carbon stores visible while explaining how each transfer changes their contents.",
           "Explain that combustion moves existing carbon between stores rather than creating new carbon atoms.",
@@ -6958,7 +6958,7 @@
         }
       ],
       "teacher": {
-        "script": "Start at ENSO 0 (neutral) and find the west, the east and the thermocline. Trace the rising air in the west and the surface trade winds blowing toward it.\n\nMove ENSO toward +1 (El Niño) and compare the eastern temperature and thermocline depth. Then try −1 (La Niña) and explain the stronger west–east contrast.",
+        "script": "Mark the depth of the thermocline in the eastern Pacific at neutral conditions. Switch to El Niño, then La Niña. When can cold water reach the surface most easily?",
         "pitfalls": [
           "Locate the changing trade winds, warm water and rising air in the tropical Pacific before discussing effects elsewhere.",
           "Describe ENSO as a pattern that changes the likelihood of regional conditions rather than a forecast for a specific day.",
@@ -7149,7 +7149,7 @@
         }
       ],
       "teacher": {
-        "script": "Compare Mountain with Plain at the common scale. Use the readout to distinguish elevation (highest point) from local relief (highest minus lowest point).\n\nSet Right landform to Plateau and explain its high, flat surface. Then compare Hill with Basin and rotate the view. Point out that the steepest slopes on the plateau are at its edges, and that the basin floor is the lowest point in its sample.",
+        "script": "Compare a mountain and a plain at the same scale. Ask which measurement needs just one height and which needs two. Could a plain sit high above sea level?",
         "pitfalls": [
           "Use landform categories to organize observations without treating them as universal rules with sharp boundaries.",
           "Distinguish a canyon cut into a landscape from a mountain range raised by tectonic processes.",
@@ -7400,7 +7400,7 @@
         }
       ],
       "teacher": {
-        "script": "Follow the water downstream, then find the lip, the resistant cap and the plunge pool.\n\nChange Retreat to move the lip upstream, then set Feature to Pothole close-up or V-shaped valley.",
+        "script": "Find the pool below the falls. Ask where the lip will be after the next collapse. Increase retreat and trace the gorge between the old and new positions.",
         "pitfalls": [
           "Compare valley shapes and rock conditions rather than describing every river valley as a canyon.",
           "Students often think a waterfall moves downstream with the water. Show that undercutting and collapse move the lip upstream while the flow stays downstream.",
@@ -7647,7 +7647,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the point bar on the inside of the bend and the river cliff (cut bank) on the outside.\n\nCompare Overbank floodplain (toggle Overbank water) with Delta mouth, then change Grain diameter in the settling tube.",
+        "script": "Choose a bend and predict where a sandbar will grow. Check the inside bank. Around the next bend, is the bar still on the same side of the page?",
         "pitfalls": [
           "Distinguish sediment accumulation in a delta from processes operating in a tidal estuary.",
           "Locate inner-bank deposition and outer-bank erosion correctly when interpreting a meander.",
@@ -7877,7 +7877,7 @@
         }
       ],
       "teacher": {
-        "script": "Identify the two separate water routes and their outlets.\n\nSet Formation stage to Approaching the divide, then After capture, and play the new water route.",
+        "script": "Give each outlet a name. Start upstream and say which outlet the water reaches. Advance through capture, then trace the very same starting point again.",
         "pitfalls": [
           "Present river capture as the result of evolving drainage and erosion rather than an instantaneous change without a cause.",
           "Explain how a drainage divide can migrate as neighboring river systems erode their headwaters.",
@@ -8086,7 +8086,7 @@
         }
       ],
       "teacher": {
-        "script": "Look into the sea cave and find its back wall. Change Headland stage to compare the arch, stack and stump on the wave-cut platform.\n\nSet Environment to Beach transport and switch on Groyne, then choose Spit and bay and change Spit extent.",
+        "script": "Look into the cave and find its back wall. Which part must disappear to make an arch? Advance again and ask what keeps the stack separate from the headland.",
         "pitfalls": [
           "Consider sediment inputs and outputs when explaining how a coastal landform changes.",
           "Distinguish a stack of resistant rock from a spit built by sediment deposition.",
@@ -8353,7 +8353,7 @@
         }
       ],
       "teacher": {
-        "script": "Ask students to point to where the glacier gains ice and where it loses it, then press Play and follow one orange marker from the accumulation area past the equilibrium line to the snout.\n\nLower Ice extent: the snout moves up-valley but the markers still move down-valley. Ask how both can be true (melting at the snout outpaces the ice arriving). Switch off Ice to show the U-shaped trough and the earlier moraine.",
+        "script": "Mark the ice front. Watch one particle as the front retreats. Can the ice travel down the valley while the glacier gets shorter? Use both observations to answer.",
         "pitfalls": [
           "Compare Yosemite’s glacial trough with a predominantly river-cut canyon to distinguish the processes shaping them.",
           "Explain that glaciers can occur in high mountains as well as polar regions.",
@@ -8600,7 +8600,7 @@
         }
       ],
       "teacher": {
-        "script": "Start with Cutaway off: students name the clints, grykes and doline from the surface alone and predict where the water goes.\n\nDrag Joint opening to show that dissolution concentrates along joints. Then switch Cutaway on and trace the dashed route from the doline to the passage and spring. Ask why calcite dissolves on the way in but is deposited as stalactites and stalagmites in the cave (carbon dioxide escaping into cave air).",
+        "script": "Keep the rock intact at first. Ask where rain could disappear from the surface. Open the cutaway and follow a crack toward the cave. Where could the water emerge?",
         "pitfalls": [
           "Connect solution landforms with water moving through soluble rock rather than assuming every hollow is volcanic.",
           "Distinguish limestone solution caves from lava tubes formed during volcanic activity.",
@@ -8807,7 +8807,7 @@
         }
       ],
       "teacher": {
-        "script": "Choose Anticline and find the oldest bed. Then choose Syncline and explain why bed age, not shape alone, defines each fold.\n\nChoose Normal fault and name the hanging wall before pressing Play. Choose Reverse fault to see the opposite slip, then Strike-slip fault to see sideways movement.",
+        "script": "Compare the two tunnel entrances. Ask which has more rock overhead. Now erode the fold and compare again. Did the tunnels move or did the surface change?",
         "pitfalls": [
           "Identify the hanging wall and footwall from their positions relative to the fault plane before describing movement.",
           "Explain how rock can deform over geological time; a soft classroom material only helps visualize the resulting shape.",
@@ -9020,7 +9020,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the wind arrow and the dune horns pointing downwind.\n\nChange Dune position, then compare Barchan dune with Yardang ridges. Play shows enlarged grains moving downwind.",
+        "script": "Watch the grains on open sand. Add a fence and trace one path behind its middle and another beyond the end. Where would you expect the first drift to grow?",
         "pitfalls": [
           "Explain that deserts can have rocky or gravel surfaces as well as areas covered by dunes.",
           "Check that the horns of a barchan dune point downwind when students describe its shape.",
@@ -9243,7 +9243,7 @@
         }
       ],
       "teacher": {
-        "script": "Ask students to identify the three rock groups, loose sediment and magma, and to follow the arrow on each arc to see which way a change runs.\n\nCompare a metamorphism route with a melting route, then set temperature and pressure for each. Students should find that metamorphism needs heat and pressure below melting, while the melting routes need roughly 650 °C or more, depending on the rock and its water content.",
+        "script": "Begin with lava cooling under water. Ask one group to trace a route to sediment and another to metamorphic rock. Which route can avoid melting altogether?",
         "pitfalls": [
           "Distinguish molten material from igneous rock, which forms after the melt cools and solidifies.",
           "Explain that some metamorphic rocks are foliated while others are not.",
@@ -9522,7 +9522,7 @@
         }
       ],
       "teacher": {
-        "script": "Choose Temperate brown soil and read the depth scale. Name the O, A, Bw and C horizons, then explain why a soil need not have E or R horizons.\n\nChoose Mollisol example and compare its thick, dark topsoil. Then choose Oxisol example and discuss its gradual boundaries and intense weathering.",
+        "script": "Read the depth scale from the surface down. Ask a partner to find the same boundary by color alone. Where do the two estimates disagree? Compare with the next profile.",
         "pitfalls": [
           "Compare the selected profile with other environments rather than presenting it as a universal sequence of horizons.",
           "Distinguish surface topsoil from the underlying horizons and from the bedrock represented by the R horizon.",
@@ -9728,7 +9728,7 @@
         }
       ],
       "teacher": {
-        "script": "Read the sand, silt and clay axes and locate the selected mixture in the texture triangle. Check that its fractions add to 100%.\n\nChange Sand % and Clay % and follow the point between texture classes; silt makes up the rest. Explain how the particle sizes differ, then distinguish texture from soil structure.",
+        "script": "Choose a mixture and add the three percentages. Increase sand while keeping clay fixed. Which fraction must decrease? Follow the point across the triangle.",
         "pitfalls": [
           "Classify mineral texture using the proportions of sand, silt and clay, not the soil’s color or a commercial label.",
           "Check that the three mineral fractions total 100% before plotting a point on the triangle.",
@@ -9924,7 +9924,7 @@
         }
       ],
       "teacher": {
-        "script": "Choose Freezing in a joint and compare the volume before and after freezing. Use Compare physical scale to separate the real widening from the ×10 exaggeration.\n\nChoose Carbonate dissolution and read the reaction and the mass totals. Then choose Root growth and name its mechanical and chemical effects.",
+        "script": "Find the water in the joint. Predict how much space it will need after freezing. Compare the two volumes, then ask what would change if the water had room to expand.",
         "pitfalls": [
           "Distinguish weathering in place from erosion that removes and transports material.",
           "Explain how water, temperature, organisms and rock type influence which weathering processes are effective.",
@@ -10134,7 +10134,7 @@
         }
       ],
       "teacher": {
-        "script": "Identify the bare and covered plots, then find the three sediment stores: in place, in transport and exported.\n\nPress Play or drag Process and compare the two plots. Then switch on Dry wind transport.",
+        "script": "Cover one plot and leave the other bare. Follow the first particles that move. How much soil crosses each boundary? Switch to dry wind and compare again.",
         "pitfalls": [
           "Treat the selected coefficients as model inputs rather than measurements from a particular field.",
           "Distinguish soil detached at the surface from sediment that is eventually exported from the plot.",
@@ -10352,7 +10352,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the hypocenter, the epicenter and the fault scarp, which is in a different place. Set Focus depth to 20 km and predict which wave front reaches the seismometer first.\n\nDrag the Process slider past both arrivals and read the times. Increase Focus depth, then explain why the ray path gets longer.",
+        "script": "Point to the rupture’s starting point underground. Ask someone to mark the spot directly above it. Now locate the fault scarp. Why might it appear somewhere else?",
         "pitfalls": [
           "Distinguish earthquake magnitude from the intensity of shaking experienced at a particular location.",
           "Locate the epicenter at the surface above the focus, and explain that S-waves do not pass through the liquid outer core.",
@@ -10562,7 +10562,7 @@
         }
       ],
       "teacher": {
-        "script": "Move Viscosity to compare a broad shield with a steeper composite cone. Then raise Gas drive on its own: with enough gas, even runny basalt can erupt explosively. Sticky magma with little gas builds a lava dome instead.\n\nUse the Cutaway slider to look inside. Follow the magma from the chamber up the conduit and watch its gas bubbles grow; in an explosive eruption, find where the froth shatters into ash. Then turn on Fissure vents: a fissure is a crack in the ground, not a type of magma.",
+        "script": "Sketch the volcano’s outline at low viscosity. Raise viscosity and draw the new outline over the first. How far does lava spread in each case? Compare the steeper outline with Fuji.",
         "pitfalls": [
           "Compare effusive and explosive activity rather than assuming every volcano erupts in the same way.",
           "Include hotspot and divergent-boundary examples as well as volcanoes around subduction zones.",
@@ -10807,7 +10807,7 @@
         }
       ],
       "teacher": {
-        "script": "Drag Process through the first stage, where the seafloor rises and lifts the water above it. How does this differ from a wind-driven storm surge? Then follow the wave in the second stage as it travels toward the shelf.\n\nRead the wave’s speed in deep water and again in shallow water. Use the chart, drawn in meters, to compare wave heights.",
+        "script": "Pause just as the seafloor rises. Ask which part of the water moves first. Follow the wave toward land. How do its height and spacing change as the water gets shallower?",
         "pitfalls": [
           "Distinguish a tsunami from astronomical tides and wind-driven storm surge, such as Hurricane Katrina’s surge or the 1953 North Sea flood.",
           "Explain why a tsunami can have a small wave height in deep water and change greatly as it enters shallow water.",
@@ -11005,7 +11005,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the eye, eyewall and rainbands. Follow the arrows for inflow, rising air and outflow, and find the sinking air in the eye.\n\nRead the wind profile and find its peak at 30 km. Change Intensity and watch the center pressure: why is that number only a model estimate?",
+        "script": "Find the eye from above. Open the cutaway and follow the air toward the center. Where does it rise? Compare the eyewall with the peak on the wind graph.",
         "pitfalls": [
           "Distinguish a tropical cyclone from a midlatitude windstorm and apply intensity scales only to the storms they describe.",
           "Locate the strongest winds around the eyewall rather than in the relatively calm eye.",
@@ -11224,7 +11224,7 @@
         }
       ],
       "teacher": {
-        "script": "Locate the equator and prime meridian, then follow a parallel and a meridian around the globe.\n\nChange Latitude first, then Longitude. Ask students which arc grows with each slider (gold for latitude, blue for longitude), then set Latitude to 0°, 40.7° and 80° and compare the readout's length of 1° of longitude.",
+        "script": "Start at the equator. Ask a student to travel east without changing latitude. Now turn north. Which coordinate stays fixed on the second leg?",
         "pitfalls": [
           "Check the east–west convention using a known location; New York is west of Greenwich.",
           "Distinguish the prime meridian from the International Date Line, and place 0° latitude, 0° longitude on the equator.",
@@ -11437,7 +11437,7 @@
         }
       ],
       "teacher": {
-        "script": "Compare Greenland and Africa on the globe before flattening it. Predict which properties may change on the map.\n\nFlatten each projection fully. Compare the equal-sized circles at low and high latitudes, then describe the trade-off between area and shape.",
+        "script": "Compare Africa and Greenland on the globe. Before flattening it, ask which will appear to grow more. Try an equal-area map next. Which comparison becomes easier?",
         "pitfalls": [
           "Compare the properties a projection preserves with those it distorts before choosing it for a task.",
           "Use the globe to check area comparisons, including the enlarged appearance of Greenland on a Mercator map.",
@@ -11665,7 +11665,7 @@
         }
       ],
       "teacher": {
-        "script": "Read the map’s scale and locate its eastings and northings. Distinguish the full 100 km square from a selected 100 m square.\n\nSet Easting, then Northing, and read the six-figure reference. Then explain how the UTM zone and 100 km square letters (such as 18T WL) identify which 100 km square it lies in.\n\nTurn on British National Grid to show that Ordnance Survey maps use the same easting-then-northing method, with a two-letter code (such as SH) in place of the zone and square letters.",
+        "script": "Ask a partner to find a square using only the first pair of grid lines. Then give a more precise reference. How far apart could two points in the original square have been?",
         "pitfalls": [
           "Read eastings before northings and distinguish the projected grid from latitude and longitude.",
           "Explain that a six-figure reference identifies a 100 m square rather than an exact point within it.",
@@ -11892,7 +11892,7 @@
         }
       ],
       "teacher": {
-        "script": "Find the crown, the curved shear surface and the toe. Read the starting factor of safety, then open How to read these results for the soil strength values.\n\nIncrease Pore pressure and explain why resistance falls as effective stress drops. Once the factor of safety is below 1, press Play to watch the slump rotate.",
+        "script": "Mark the crown and toe. Raise pore pressure until the factor of safety falls below 1, then press Play. Does the block stay upright as it slides?",
         "pitfalls": [
           "Consider slope material, gravity and water pressure together rather than attributing every failure to wave erosion.",
           "Distinguish a rockfall from a slide or flow by describing how the material moves.",
@@ -12302,7 +12302,7 @@
         }
       ],
       "teacher": {
-        "script": "Before pumping, find the saturated pores and the water table. Raise Pump and compare the well head with the Boundary head: the difference is the drawdown shown in the readout.\n\nTurn on Confined aquifer. The gold potentiometric surface is the level water would rise to in a well; the aquifer below the clay stays saturated even when that level falls.",
+        "script": "Compare the water level at the well with the level at the edge of the model. Increase pumping and measure the difference. Then confine the aquifer. What does the level in the pipe tell you now?",
         "pitfalls": [
           "Show groundwater occupying pores and fractures rather than presenting underground rivers as the usual arrangement.",
           "Explain that pumping removes water from an existing store and can lower the water table.",
@@ -12713,7 +12713,7 @@
         }
       ],
       "teacher": {
-        "script": "Choose Continental rift, then Young ocean and Open ocean. Find the ridge and the thin oceanic crust.\n\nSwitch to Subduction begins and follow the slab. Compare Ocean closes with Continental collision and find the mountain root.",
+        "script": "Start with the continental rift and follow the gap as an ocean opens. Then step forward to collision. Which rocks could still tell us an ocean was once here?",
         "pitfalls": [
           "Use Pangaea as one example within a longer history of continental assembly and breakup.",
           "Place Iceland at a divergent boundary rather than using it as an example of continental collision.",
@@ -12928,7 +12928,7 @@
         }
       ],
       "teacher": {
-        "script": "Locate the crest, backslope and toe, which share one parent material. Read the three soil thicknesses.\n\nIncrease Slope and watch the backslope soil thin while the toe soil thickens. Use Compare physical scale to tell soil thickness apart from the height of the slope.",
+        "script": "Follow rain from the crest to the foot of the slope. Ask where the soil will stay wet longest. Compare the colors there with those uphill, keeping the parent material in mind.",
         "pitfalls": [
           "Consider slope position, drainage and material movement alongside climate when comparing soils along a hillslope.",
           "Use evidence of erosion and accumulation rather than assuming that the thickest soil must occur at the crest.",
@@ -13120,7 +13120,7 @@
         }
       ],
       "teacher": {
-        "script": "Define permafrost and explain how ground ice differs from a glacier. Play one year and watch the active layer thaw down to the dashed line.\n\nIncrease Wedge development and trace the tapering wedge of ice. Explain how winter cracking, meltwater and refreezing make it grow, then set View to Polygon network.",
+        "script": "Watch a full year before naming the layers. Which ground thaws in summer? Mark its deepest thaw and check what remains frozen beneath it.",
         "pitfalls": [
           "Distinguish processes in cold ground from erosion and deposition by moving glacier ice.",
           "Explain ice wedges through repeated cracking and freezing rather than describing them as river channels.",
@@ -13352,7 +13352,7 @@
         }
       ],
       "teacher": {
-        "script": "Set Onshore wind and Pressure drop to zero and find the reference sea level (dashed line). Raise Onshore wind, then compare two values of Shelf depth.\n\nSet Onshore wind to zero and Pressure drop to 3000 Pa to see the pressure effect alone. Then combine both, and switch to Physical scale (1:1) to see how small the rise is beside the shelf.",
+        "script": "Set onshore wind and pressure drop to zero. Mark the waterline. Change just the wind, reset it, then change just the pressure. Which trial moves the waterline farther inland?",
         "pitfalls": [
           "Distinguish storm surge from a tsunami by explaining the process that raises the water level.",
           "Consider wind-driven water accumulation and atmospheric pressure as well as waves on the surface.",

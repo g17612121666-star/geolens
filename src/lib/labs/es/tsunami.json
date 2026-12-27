@@ -128,7 +128,7 @@
     "reasoning": "La velocidad de un tsunami depende de la profundidad del agua: c = √(g h). La parte trasera de la ola, todavía en aguas más profundas, alcanza al frente, que va más lento, así que la longitud de onda se acorta. La misma energía queda en una ola más corta, así que la ola crece en altura."
   },
   "teacher": {
-    "script": "Arrastra el control Proceso por la primera etapa, en la que el fondo marino sube y eleva el agua de encima. ¿En qué se diferencia de una marejada ciclónica causada por el viento? Luego sigue la ola en la segunda etapa mientras viaja hacia la plataforma.\n\nLee la velocidad de la ola en aguas profundas y otra vez en aguas poco profundas. Usa el gráfico, en metros, para comparar la altura de la ola.",
+    "script": "Paren en cuanto suba el fondo marino. ¿Qué parte del agua se mueve primero? Sigan la ola hacia tierra. ¿Cómo cambian su altura y la distancia entre crestas al disminuir la profundidad?",
     "pitfalls": [
       "Distingue un tsunami de las mareas astronómicas y de la marejada ciclónica causada por el viento, como la del huracán Katrina o la inundación del mar del Norte de 1953.",
       "Explica por qué un tsunami puede tener una altura de ola pequeña en aguas profundas y cambiar mucho al entrar en aguas poco profundas.",

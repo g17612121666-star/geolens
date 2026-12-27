@@ -128,7 +128,7 @@
     "reasoning": "El viento arrastra el agua superficial hacia la costa hasta que la pendiente de la superficie del mar empuja hacia atrás con la misma fuerza con que el viento empuja hacia adelante. En aguas poco profundas, el mismo esfuerzo del viento necesita una pendiente más pronunciada para equilibrarse, así que el agua se acumula más alto. La presión del aire más baja deja que la superficie del mar se abombe un poco hacia arriba."
   },
   "teacher": {
-    "script": "Pon Viento hacia tierra y Caída de presión en cero y encuentra el nivel del mar de referencia (línea discontinua). Sube el Viento hacia tierra y luego compara dos valores de Profundidad de la plataforma.\n\nPon Viento hacia tierra en cero y Caída de presión en 3000 Pa para ver solo el efecto de la presión. Luego combina ambos y cambia a Escala real (1:1) para ver lo pequeña que es la subida al lado de la plataforma.",
+    "script": "Pongan en cero el viento hacia tierra y la caída de presión. Marquen la orilla. Cambien solo el viento, vuelvan a cero y cambien solo la presión. ¿En qué ensayo llega el agua más lejos?",
     "pitfalls": [
       "Distingue la marejada ciclónica de un tsunami explicando el proceso que eleva el nivel del agua.",
       "Ten en cuenta la acumulación de agua causada por el viento y la presión atmosférica, además de las olas de la superficie.",

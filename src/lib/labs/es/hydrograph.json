@@ -132,7 +132,7 @@
     "reasoning": "Las calles y los techos impiden que el agua se infiltre en el suelo, y los drenajes la llevan rápido al río. Se almacena y se frena menos agua, así que más lluvia llega al cauce en menos tiempo."
   },
   "teacher": {
-    "script": "Reproduce la tormenta y haz una pausa en las líneas discontinuas que marcan el pico de lluvia (2 h) y el pico de caudal; el intervalo entre ellas es el tiempo de retardo que muestra la lectura.\n\nPon la Cobertura urbana en 0 y luego en 1 sin cambiar la Lluvia, y anota cada vez el caudal máximo y el tiempo de retardo. Luego cambia solo la Lluvia: el pico crece con la lluvia, pero el retardo no cambia, porque en este modelo el momento depende de la cuenca, no de cuánta lluvia cae.",
+    "script": "Paren cuando más llueva. ¿Sigue creciendo el río? Avancen hasta el caudal máximo y cuenten las horas entre los dos picos. ¿Dónde estuvo el agua durante ese tiempo?",
     "pitfalls": [
       "Distingue el nivel del río, que es una altura del agua, del caudal, que es un volumen que pasa por unidad de tiempo.",
       "Compara el pico de lluvia con el pico de caudal y explica los procesos que producen el retardo.",

@@ -128,7 +128,7 @@
     "reasoning": "Las mareas se deben a la diferencia en la atracción de la Luna y del Sol de un lado a otro de la Tierra, que estira los océanos en dos abultamientos. El efecto de marea de la Luna es aproximadamente el doble que el del Sol, así que los efectos alineados se suman en una gran amplitud, mientras que los efectos en ángulo recto se restan pero dejan en su lugar la marea de la Luna."
   },
   "teacher": {
-    "script": "Reproduce el mes e identifica los dos amplios abultamientos de marea, uno hacia la Luna y otro en el lado opuesto de la Tierra.\n\nHaz una pausa en luna nueva o luna llena y luego en cuarto lunar, y compara los lóbulos azules de la marea. Describe la diferencia entre las mareas vivas y las mareas muertas.",
+    "script": "Paren en cuarto creciente y dibujen las direcciones del Sol y la Luna. Avancen hasta la luna llena. ¿En qué posición es mayor la diferencia entre pleamar y bajamar en el modelo?",
     "pitfalls": [
       "Explica que las mareas vivas se refieren a una mayor amplitud de marea y pueden ocurrir en cualquier estación del año.",
       "Incluye los dos lados del patrón de marea de equilibrio al hablar de la influencia de la Luna.",

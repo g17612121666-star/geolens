@@ -123,7 +123,7 @@
     "reasoning": "Los granos grandes de arena dejan poros grandes por los que el agua drena rápido. Las partículas diminutas de arcilla dejan poros muy pequeños y una gran superficie, que retienen el agua con fuerza y solo la dejan moverse despacio."
   },
   "teacher": {
-    "script": "Lee los ejes de arena, limo y arcilla, y ubica la mezcla elegida en el triángulo de texturas. Comprueba que sus fracciones sumen 100%.\n\nCambia Arena % y Arcilla % y sigue el punto entre las clases de textura; el limo completa el resto. Explica en qué se diferencian los tamaños de las partículas y luego distingue la textura de la estructura del suelo.",
+    "script": "Elijan una mezcla y sumen los tres porcentajes. Aumenten la arena sin cambiar la arcilla. ¿Qué fracción tiene que disminuir? Sigan el punto en el triángulo.",
     "pitfalls": [
       "Clasifica la textura mineral con las proporciones de arena, limo y arcilla, no con el color del suelo ni con una etiqueta comercial.",
       "Comprueba que las tres fracciones minerales sumen 100% antes de marcar un punto en el triángulo.",

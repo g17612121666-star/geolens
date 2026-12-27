@@ -132,7 +132,7 @@
     "reasoning": "El ataque de las olas se concentra en las diaclasas y las fallas, y las agranda hasta formar cuevas. Cuando se unen las cuevas de ambos lados, se forma un arco. La erosión en su base y la meteorización del techo hacen que se derrumbe, y el farallón aislado se sigue desgastando."
   },
   "teacher": {
-    "script": "Mira dentro de la cueva marina y encuentra su pared del fondo. Cambia la Etapa del promontorio para comparar el arco, el farallón y el tocón sobre la plataforma de abrasión.\n\nPon Ambiente en Transporte en la playa y activa Espigón; luego elige Flecha y bahía y cambia Extensión de la flecha.",
+    "script": "Miren al fondo de la cueva. ¿Qué parte debe desaparecer para que se abra un arco? Avancen otra etapa y expliquen qué separa el farallón del promontorio.",
     "pitfalls": [
       "Ten en cuenta las entradas y salidas de sedimento al explicar cómo cambia una forma del relieve costero.",
       "Distingue un farallón de roca resistente de una flecha litoral formada por depósito de sedimento.",

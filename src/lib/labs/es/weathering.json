@@ -123,7 +123,7 @@
     "reasoning": "El hielo es menos denso que el agua (917 frente a 1000 kg/m³), así que el agua que se congela ocupa más espacio y abre las grietas como una cuña. El ácido carbónico débil reacciona con la calcita y se la lleva disuelta. Los dos procesos descomponen la roca sin transportarla, y esa es la diferencia con la erosión."
   },
   "teacher": {
-    "script": "Elige Congelación en una diaclasa y compara el volumen antes y después de congelarse. Usa Comparar con la escala real para separar el ensanchamiento real de la exageración ×10.\n\nElige Disolución de carbonatos y lee la reacción y las masas totales. Luego elige Crecimiento de raíces y nombra sus efectos mecánicos y químicos.",
+    "script": "Localicen el agua en la grieta. ¿Cuánto espacio ocupará al congelarse? Comparen los volúmenes. ¿Qué cambiaría si el agua tuviera espacio para expandirse?",
     "pitfalls": [
       "Distingue la meteorización, que ocurre en el lugar, de la erosión, que quita y transporta material.",
       "Explica cómo el agua, la temperatura, los organismos y el tipo de roca influyen en qué procesos de meteorización son eficaces.",

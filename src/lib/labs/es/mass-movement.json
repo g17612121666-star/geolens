@@ -128,7 +128,7 @@
     "reasoning": "La fricción depende de cuánto se aprietan los granos del suelo entre sí. La presión del agua en los poros separa los granos y reduce este esfuerzo efectivo, mientras el peso que impulsa el deslizamiento casi no cambia. Cuando la resistencia cae por debajo de la fuerza que impulsa, la ladera falla."
   },
   "teacher": {
-    "script": "Encuentra la corona, la superficie de cizalla curva y el pie. Lee el factor de seguridad inicial y luego abre Cómo leer estos resultados para ver los valores de resistencia del suelo.\n\nAumenta la Presión de poros y explica por qué baja la resistencia al disminuir el esfuerzo efectivo. Cuando el factor de seguridad baje de 1, pulsa Reproducir para ver girar el deslizamiento.",
+    "script": "Marquen la cabecera y el pie. Aumenten la presión del agua en los poros hasta que el factor de seguridad baje de 1. Inicien la animación. ¿Se mantiene vertical el bloque al deslizarse?",
     "pitfalls": [
       "Ten en cuenta juntos el material de la ladera, la gravedad y la presión del agua, en lugar de atribuir cada rotura de ladera a la erosión de las olas.",
       "Distingue un desprendimiento de rocas de un deslizamiento o un flujo describiendo cómo se mueve el material.",

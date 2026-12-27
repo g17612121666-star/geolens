@@ -127,7 +127,7 @@
     "reasoning": "Apretar acorta la corteza plegando las capas o empujando un bloque por encima de otro. Estirar la alarga, así que el bloque de techo baja. La cizalla lateral mueve los bloques en horizontal uno junto al otro, como a lo largo de la falla de San Andrés."
   },
   "teacher": {
-    "script": "Elige Anticlinal y encuentra la capa más antigua. Luego elige Sinclinal y explica por qué la edad de las capas, y no solo la forma, define cada pliegue.\n\nElige Falla normal y nombra el bloque de techo antes de pulsar Reproducir. Elige Falla inversa para ver el deslizamiento opuesto y luego Falla de desgarre para ver el movimiento lateral.",
+    "script": "Comparen las entradas de los túneles. ¿Cuál tiene más roca encima? Apliquen la erosión y vuelvan a comparar. ¿Se movieron los túneles o cambió la superficie?",
     "pitfalls": [
       "Identifica el bloque de techo y el bloque de piso por su posición respecto al plano de falla antes de describir el movimiento.",
       "Explica cómo la roca puede deformarse a lo largo del tiempo geológico; un material blando en el salón solo ayuda a visualizar la forma resultante.",
