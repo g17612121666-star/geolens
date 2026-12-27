@@ -1,7 +1,7 @@
 {
   "title": "Erosión fluvial",
   "hook": "El río fluye aguas abajo, pero el borde de una cascada puede retroceder río arriba. ¿Cómo cede la roca?",
-  "objective": "Explica cómo la erosión fluvial forma cascadas, gargantas y marmitas, y distingue el retroceso de una cascada de la dirección del flujo.",
+  "objective": "Haz retroceder la cascada. ¿Qué ocurre con la poza al pie del salto y con la garganta que deja atrás?",
   "modelDescription": "Un río pasa sobre una capa de roca resistente y cae como cascada en una poza, excavando río abajo una garganta de paredes empinadas. Los lados del bloque muestran las capas de roca que atraviesa la garganta. Otras vistas muestran marmitas en el lecho de un río, un valle en V y el Gran Cañón real, en Arizona. El relieve se agranda 1.5 veces, salvo que cambies a la escala real.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "El agua en movimiento puede arrancar y transportar material del lecho y las orillas de un río. La acción hidráulica y la abrasión contribuyen a la erosión, y las diferencias de resistencia de las rocas pueden influir en las formas que resultan.",
+    "El agua y las piedras excavan una poza al pie de la cascada. Al desgastarse la roca blanda bajo una cornisa resistente, la cornisa puede caer. El siguiente salto empieza un poco más arriba.",
     "El agua y las piedras de la poza desgastan la roca más débil que hay bajo la capa resistente. La capa, sin apoyo, queda en voladizo y se derrumba, así que el borde se desplaza río arriba aunque el agua siga fluyendo río abajo, y deja atrás una garganta.",
     "Las etapas muestran cómo cambian las formas del relieve; no están cronometradas con una tasa de erosión medida."
   ],

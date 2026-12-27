@@ -1,7 +1,7 @@
 {
   "title": "Depósito fluvial",
   "hook": "En una curva crece un banco de arena mientras se desmorona la orilla opuesta. Sigue la corriente más rápida para ver por qué.",
-  "objective": "Explica dónde depositan sedimento los ríos y compara cómo se forman las barras de meandro, los diques naturales y los deltas.",
+  "objective": "Busca sedimento en una curva, junto al cauce desbordado y en la desembocadura. ¿Qué frena el agua en cada lugar?",
   "modelDescription": "Un río forma una curva a través de una llanura de inundación boscosa, y los lados del bloque muestran el sedimento de debajo. La arena forma una barra de meandro en el lado interior de la curva, mientras que el agua más rápida del lado exterior excava una orilla empinada, la orilla de erosión. Otras vistas muestran un río que se desborda sobre su llanura de inundación y una desembocadura que forma un delta.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "El sedimento se deposita cuando las condiciones de transporte ya no lo mantienen en movimiento. Las curvas interiores, las llanuras de inundación y las desembocaduras crean ambientes distintos para clasificar y almacenar el sedimento.",
+    "La corriente mantiene un grano en movimiento mientras puede transportarlo. Al perder velocidad, suelen depositarse primero los granos gruesos. El barro fino puede recorrer mucha más distancia.",
     "En una curva, el flujo más rápido y profundo se desvía hacia la orilla exterior y la socava, mientras que una corriente en espiral (helicoidal) arrastra el sedimento del lecho hacia la orilla interior, más lenta y menos profunda, donde forma una barra de meandro. Cuando el agua de una crecida sale del cauce, o un río entra en el mar, el flujo se extiende y se frena, así que los granos más gruesos se depositan primero: junto a las orillas forman diques naturales, y en la desembocadura forman un delta.",
     "El experimento de sedimentación aparte describe pequeñas esferas de cuarzo en agua quieta; la turbulencia del río y la floculación pueden cambiar su comportamiento."
   ],

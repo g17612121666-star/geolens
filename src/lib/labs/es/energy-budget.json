@@ -1,7 +1,7 @@
 {
   "title": "El balance de energía de la Tierra",
   "hook": "Las nubes pueden devolver luz solar al espacio. ¿Cuánta energía queda para calentar la Tierra?",
-  "objective": "Sigue la energía que entra y sale de la Tierra, y explica cómo la reflexión y la absorción atmosférica afectan a la temperatura de la superficie.",
+  "objective": "Cambia la cantidad de luz que refleja la Tierra. Mantén ese valor y observa cómo afecta la atmósfera a la temperatura del suelo.",
   "modelDescription": "Un pequeño paisaje costero bajo un cielo con una capa de nubes muestra los flujos de energía como flechas: la luz solar que llega del Sol, la parte que reflejan al espacio las nubes y la superficie, y el calor infrarrojo que sube del suelo. En el aire flotan moléculas de gases de efecto invernadero. Con Retorno de efecto invernadero activado, la atmósfera devuelve hacia la superficie parte del calor que sale.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La Tierra refleja parte de la luz solar que le llega y absorbe el resto. Su temperatura se ajusta hasta que la radiación térmica que sale equilibra la energía absorbida; los gases de efecto invernadero cambian el intercambio de radiación térmica.",
+    "Una superficie clara devuelve más luz al espacio. Queda menos energía para calentar el suelo. A su vez, el suelo emite radiación infrarroja. La atmósfera absorbe parte de ella y vuelve a emitir una parte hacia el suelo.",
     "Con Retorno de efecto invernadero activado, la superficie recibe la luz solar más el infrarrojo que la capa emite de vuelta hacia abajo, así que debe emitir más, y estar más caliente, que sin la capa. Solo una parte del infrarrojo de la superficie escapa directamente, pero una vez alcanzado el balance, el infrarrojo que sale al espacio sigue siendo igual a la luz solar absorbida.",
     "Este modelo sencillo solo incluye la radiación; deja fuera la convección, la evaporación y el tiempo atmosférico."
   ],

@@ -1,7 +1,7 @@
 {
   "title": "La meteorización",
   "hook": "El agua cabe en una grieta. Al congelarse necesita más espacio.",
-  "objective": "Compara cómo el agua que se congela, el agua débilmente ácida y las raíces que crecen descomponen la roca en su lugar.",
+  "objective": "Compara el hielo, las raíces y el agua ácida en una grieta. ¿Qué procesos alteran los propios minerales?",
   "modelDescription": "Un bloque de roca en capas descansa sobre una base de hierba, con una grieta, una diaclasa, que lo recorre hacia abajo. En una vista, el agua de la diaclasa se congela y el hielo ensancha la grieta, que se muestra diez veces más grande que el cambio real, salvo que cambies a la escala real. Otras vistas muestran la caliza disolviéndose en agua ligeramente ácida y raíces que crecen dentro de la roca.",
   "steps": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "why": [
-    "La meteorización cambia la roca en su lugar. El agua que se congela, la disolución química y la actividad biológica pueden debilitarla mediante mecanismos distintos, que a menudo actúan juntos antes de que la erosión transporte el material.",
+    "El hielo y las raíces pueden separar las paredes de una grieta. Los ácidos débiles pueden disolver los minerales de esas paredes. Los tres procesos modifican la roca antes de que se desplacen los fragmentos.",
     "El agua que se congela y las raíces que crecen empujan las paredes de la diaclasa y rompen la roca físicamente sin cambiar sus minerales. En cambio, el ácido carbónico reacciona con la calcita, así que el sólido se reduce mientras la misma masa de carbonato de calcio se va disuelta en forma de iones.",
     "Las masas de agua y de calcita que se muestran se conservan, pero el volumen del agua crece cerca de un 9 % al congelarse. Las animaciones no calculan la rapidez de la meteorización."
   ],

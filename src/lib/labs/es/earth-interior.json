@@ -1,7 +1,7 @@
 {
   "title": "El interior de la Tierra",
   "hook": "Un terremoto lejano envía ondas a través de la Tierra. Algunas llegan al otro lado. ¿Qué detiene a las demás?",
-  "objective": "Identifica las capas principales de la Tierra y explica cómo las ondas sísmicas aportan evidencia de que el núcleo externo es líquido.",
+  "objective": "Sigue una onda sísmica desde la corteza a través del manto. ¿Qué indica que el núcleo externo es líquido?",
   "modelDescription": "A un globo terrestre se le ha quitado una cuña para mostrar sus capas, una dentro de otra: una corteza delgada, el manto sólido y grueso, el núcleo externo líquido y el núcleo interno sólido en el centro. Las capas se pueden separar. Con las ondas P y S activadas, los frentes de onda se extienden desde un foco a través del interior, así que puedes comparar cómo cruza cada tipo el manto sólido y el núcleo externo líquido.",
   "steps": [
     {
@@ -64,7 +64,7 @@
     }
   ],
   "why": [
-    "Las ondas sísmicas revelan una Tierra con capas que difieren en composición y en estado físico. El manto es sobre todo roca sólida, el núcleo externo es líquido y el núcleo interno es sólido.",
+    "Las ondas atraviesan materiales que están fuera de nuestro alcance. Incluso el manto, que fluye lentamente durante millones de años, se comporta como un sólido al paso de una onda sísmica.",
     "Las ondas P son de compresión y atraviesan tanto sólidos como líquidos. Las ondas S son de cizalla, y un líquido no resiste el cizallamiento, así que las ondas S registradas en el lado opuesto de la Tierra no pueden haber cruzado el núcleo externo. Esta zona de sombra de las ondas S es la principal evidencia de que el núcleo externo es líquido.",
     "El corte muestra una estructura de referencia. Sus trayectorias de ondas indican qué capas transmiten cada onda; no calculan los tiempos de llegada de los terremotos."
   ],

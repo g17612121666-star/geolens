@@ -1,7 +1,7 @@
 {
   "title": "Erosión del suelo",
   "hook": "Una gota de lluvia puede levantar un grano de suelo. ¿Qué lo lleva fuera de la parcela?",
-  "objective": "Compara la pérdida de suelo con distinta cobertura vegetal y explica cómo la escorrentía se lleva el sedimento de una ladera.",
+  "objective": "Compara cuánto sedimento sale del suelo desnudo y del cubierto de plantas. ¿Qué cambia al pasar de la lluvia al viento?",
   "modelDescription": "Dos parcelas de ladera están una al lado de la otra: una de suelo desnudo cortado por pequeños canales, los surcos, y otra cubierta de plantas. Mientras corre el modelo, sigue el suelo que queda en su lugar, el que baja por la ladera y el que sale de la parcela, para poder comparar las dos parcelas. Transporte por viento seco muestra el suelo que el viento se lleva de la parcela desnuda. El descenso de la superficie desnuda está exagerado 30 veces, salvo que compares con la escala real.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Las gotas de lluvia y el agua que fluye pueden desprender y llevarse el suelo. La cobertura del terreno reduce la exposición y puede frenar el transporte, mientras que el sedimento depositado queda dentro de la cuenca hasta que vuelve a moverse.",
+    "Una gota puede soltar granos antes de que el agua corra ladera abajo. Las hojas amortiguan el impacto. Los tallos y la hojarasca también frenan el agua y dan tiempo a que se depositen algunos granos.",
     "El desprendimiento y la exportación son pasos distintos. Primero, el impacto de las gotas, la escorrentía o el viento sueltan el suelo; luego, ese sedimento pasa un tiempo en transporte, bajando por la ladera o depositándose por un rato, antes de que una parte cruce el borde de la parcela. Por eso la exportación va detrás del desprendimiento, y la reserva en transporte guarda la diferencia.",
     "El balance de sedimentos elegido es una comparación escolar; las tasas de erosión locales requieren datos sobre la lluvia, el suelo y el manejo del terreno."
   ],

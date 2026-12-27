@@ -1,7 +1,7 @@
 {
   "title": "Las mareas",
   "hook": "En luna llena, el Sol y la Luna están a lados opuestos de la Tierra. ¿Por qué sigue siendo grande la amplitud de la marea?",
-  "objective": "Explica cómo las posiciones relativas de la Luna y el Sol producen la diferencia entre las mareas vivas y las mareas muertas.",
+  "objective": "Compara la amplitud de las mareas en luna llena y cuarto creciente. ¿Dónde está el Sol en cada vista?",
   "modelDescription": "La Tierra está cubierta por una capa de océano azul estirada en dos abultamientos, uno hacia la Luna y otro en el lado opuesto, mientras la Luna gira alrededor de la Tierra durante un mes y el Sol queda a un lado. Los abultamientos son mayores en la luna nueva y la llena, cuando el Sol y la Luna se alinean, que en los cuartos. Los abultamientos están muy exagerados.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La atracción gravitatoria de la Luna varía de un lado a otro de la Tierra y produce un efecto generador de mareas con dos amplios abultamientos. El Sol también contribuye: cuando sus efectos se alinean producen mareas vivas, y cuando son aproximadamente perpendiculares producen mareas muertas.",
+    "La Luna atrae con más fuerza el lado cercano de la Tierra que el lejano. Respecto al centro terrestre, esa diferencia estira el océano a lo largo del eje Tierra-Luna. El Sol también lo estira, a veces en otra dirección.",
     "En la luna nueva y la llena, el Sol y la Luna están en una misma línea, así que sus lóbulos de marea apuntan en la misma dirección y se suman: la amplitud es grande (mareas vivas). En los cuartos forman un ángulo recto, así que los lóbulos del Sol rellenan los bajos de la Luna: la amplitud es menor (mareas muertas), pero nunca cero, porque el efecto de la Luna es aproximadamente el doble que el del Sol.",
     "Estas son mareas de equilibrio; las costas, la profundidad del océano y la resonancia de las cuencas influyen mucho en la altura y la hora reales de las mareas."
   ],

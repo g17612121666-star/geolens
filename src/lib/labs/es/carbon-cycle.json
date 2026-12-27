@@ -1,7 +1,7 @@
 {
   "title": "Ciclo del carbono",
   "hook": "Una hoja puede tomar carbono del aire hoy. ¿Cuánto tardaría ese carbono en volver a la atmósfera?",
-  "objective": "Sigue el carbono entre reservas rápidas y lentas, y explica cómo la quema de combustibles fósiles transfiere carbono a la atmósfera.",
+  "objective": "Sigue el carbono del combustible hasta el aire. ¿Qué reservas cambian rápido y cuáles lo retienen más tiempo?",
   "modelDescription": "Un bloque de paisaje con bosque, suelo y capas de roca está junto al océano, con la atmósfera encima, y en cada parte se marcan las reservas de carbono. Rutas resaltadas muestran las transferencias entre ellas, como la fotosíntesis, la respiración y la descomposición, el intercambio entre el aire y el océano, el enterramiento en sedimentos y la quema de combustibles fósiles. Al subir la llave de combustibles fósiles, el carbono pasa más rápido de la reserva de combustibles fósiles al aire.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "El carbono se mueve entre la atmósfera, los seres vivos, los suelos, el océano y las rocas. La fotosíntesis, la respiración y otras transferencias conectan reservas que funcionan en escalas de tiempo muy distintas.",
+    "Una hoja puede tomar carbono del aire y devolverlo en un año. El carbono de los combustibles fósiles puede permanecer enterrado millones de años. Al quemarlos, vuelve al aire en unos instantes.",
     "Una reserva se mantiene cuando sus entradas son iguales a sus salidas: al principio, la fotosíntesis toma 60 Pg C al año del aire, y la respiración y la descomposición devuelven 60. La quema de combustibles fósiles añade una entrada extra al aire desde una reserva lenta que no se rellena en escalas de tiempo humanas, así que el carbono se acumula en el aire y se reparte hacia las plantas y el océano, mientras el total se mantiene igual.",
     "El balance sigue solo unas pocas reservas y transferencias con cantidades inventadas, así que no describe todo el ciclo global del carbono."
   ],

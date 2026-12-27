@@ -1,7 +1,7 @@
 {
   "title": "Referencias de cuadrícula",
   "hook": "Una referencia de cuadrícula te guía desde una esquina. ¿Cuánto avanzas al este antes de girar al norte?",
-  "objective": "Lee y marca una referencia de cuadrícula de seis cifras en un mapa de la Cuadrícula Nacional de EE. UU. (UTM), ubicando la coordenada este antes que la norte.",
+  "objective": "Da a otra persona una referencia de seis cifras. ¿Puede encontrar el mismo cuadrado avanzando primero al este y después al norte?",
   "modelDescription": "Una hoja de mapa está dividida en una cuadrícula, con las coordenadas este a lo largo de la parte inferior y las coordenadas norte subiendo por el lado, una escala gráfica, curvas de nivel y un río. Un alfiler marca la esquina suroeste del cuadrado de 100 metros elegido, y unas líneas van desde él hasta los bordes del mapa para leer su coordenada este y su coordenada norte. Se puede cambiar la Cuadrícula Nacional de EE. UU. por la Cuadrícula Nacional Británica para comparar.",
   "steps": [
     {
@@ -64,7 +64,7 @@
     }
   ],
   "why": [
-    "Una referencia de cuadrícula ubica un cuadrado con la coordenada este seguida de la coordenada norte. Más dígitos identifican un cuadrado más pequeño, mientras que la zona y el código de letras identifican el cuadrado de 100 km en el que está.",
+    "Dentro del cuadrado de 100 km indicado, las tres primeras cifras sitúan el borde oeste de un cuadrado de 100 m. Las otras tres sitúan su borde sur. Juntas identifican una pequeña superficie.",
     "La coordenada este mide qué tan al este del borde occidental del cuadrado estás, y la norte, qué tan al norte de su borde sur, así que vas a lo largo antes de subir. Cada par de cifras extra divide el cuadrado entre diez: dentro de un cuadrado de 100 km, dos cifras dan un cuadrado de 10 km, cuatro dan 1 km y seis dan 100 m. Los mismos números se repiten en cada cuadrado de 100 km, así que hacen falta letras para decir cuál es: la zona UTM y las letras del cuadrado en la Cuadrícula Nacional de EE. UU. (como 18T WL), o un solo par de letras en la Cuadrícula Nacional Británica (como SH).",
     "El mapa es ficticio, y una referencia más precisa no hace por sí sola que una medida sea más exacta."
   ],

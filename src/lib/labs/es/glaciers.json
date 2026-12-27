@@ -1,7 +1,7 @@
 {
   "title": "Relieve glaciar",
   "hook": "El frente del glaciar ha retrocedido cuesta arriba. Una piedra sobre el hielo sigue bajando. ¿Cómo se explica?",
-  "objective": "Explica cómo el hielo en movimiento da forma a un valle, y distingue la dirección del flujo del hielo del avance o el retroceso de su borde.",
+  "objective": "Sigue por separado un fragmento de hielo y el frente del glaciar. ¿Pueden avanzar en direcciones opuestas mientras el hielo excava el valle?",
   "modelDescription": "Un glaciar de valle fluye por un valle en U desde los campos de nieve de su cabecera, pasando por la línea de equilibrio, hasta su frente, con marcadores naranjas que se mueven valle abajo dentro del hielo. Al bajar la extensión del hielo, el frente retrocede valle arriba mientras los marcadores siguen bajando. Otras vistas muestran circos, aristas y un pico piramidal, y el valle de Yosemite real, en California. El relieve se agranda 1.5 veces, salvo que cambies a la escala real.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "El hielo de un glaciar fluye pendiente abajo por la gravedad, incluso cuando su borde retrocede. La erosión del hielo y de los derrubios que lleva puede profundizar los valles y dar forma a circos, aristas y picos piramidales.",
+    "La gravedad hace bajar el hielo por el valle. Si en el frente se derrite más hielo del que llega, el frente retrocede cuesta arriba aunque el hielo siga bajando.",
     "Por encima de la línea de equilibrio, la nieve que sobrevive a cada verano se compacta en hielo; por debajo, cada año se derrite más hielo del que cae como nieve. El hielo se deforma y se desliza pendiente abajo por su propio peso, y lleva hielo desde la zona de acumulación hacia el frente. Cuando la fusión en el frente quita hielo más rápido de lo que el flujo lo entrega, el frente retrocede valle arriba aunque el propio hielo siga moviéndose valle abajo.",
     "Cambiar la extensión del hielo compara posiciones del borde; no invierte el flujo del hielo ni calcula el balance de masa del glaciar."
   ],

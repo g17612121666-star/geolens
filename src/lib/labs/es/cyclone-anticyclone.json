@@ -1,7 +1,7 @@
 {
   "title": "Ciclón y anticiclón",
   "hook": "El viento en superficie gira hacia el centro de una baja presión. ¿Adónde va el aire al llegar allí?",
-  "objective": "Compara la presión y el flujo de aire alrededor de un ciclón y de un anticiclón, y relaciona cada patrón con el tiempo que puede traer.",
+  "objective": "Compara los vientos alrededor de altas y bajas presiones. ¿Dónde es más probable que se formen nubes?",
   "modelDescription": "Un mapa del tiempo sobre tierra y mar muestra un sistema de baja presión: isobaras curvas alrededor del centro, un frente frío, un frente cálido y una banda de nubes en forma de coma. Las flechas muestran el aire de superficie que entra en espiral hacia la baja y asciende en el centro. Al cambiar a un anticiclón, el aire desciende y sale en espiral, y el sentido del giro se invierte en el hemisferio sur.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Alrededor de un sistema de baja presión, el aire tiende a converger cerca de la superficie; alrededor de una alta, tiende a divergir. La rotación y la fricción determinan el sentido de la circulación y el flujo que cruza las isobaras.",
+    "Cerca del suelo, el aire gira hacia la baja presión y asciende. Al enfriarse, el vapor puede condensarse. En una alta presión, el aire baja, se calienta y se dispersa cerca del suelo. A menudo el cielo se despeja.",
     "El aire no puede amontonarse ni vaciarse en la superficie. Donde el aire de superficie converge hacia una baja tiene que ascender, se enfría y a menudo forma nubes; donde diverge desde una alta, el aire desciende desde arriba para reemplazarlo y se calienta, lo que tiende a despejar el cielo. La rotación es una propiedad aparte: el sentido del giro depende del hemisferio, pero la convergencia y la divergencia no.",
     "Estos sistemas de presión idealizados muestran patrones de circulación; las nubes y la lluvia dependen de la humedad y la estabilidad, además de la presión."
   ],

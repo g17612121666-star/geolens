@@ -1,7 +1,7 @@
 {
   "title": "Cuenca hidrográfica",
   "hook": "Dos gotas caen a pocos pasos de distancia en una cresta. ¿Llegarán al mismo río?",
-  "objective": "Sigue el recorrido del agua por una cuenca hidrográfica y explica cómo la divisoria de aguas conecta los afluentes con una salida compartida.",
+  "objective": "Sigue dos afluentes hasta la salida de la cuenca. ¿Dónde tendría que caer la lluvia para llegar a otro río?",
   "modelDescription": "Un paisaje boscoso en forma de cuenco drena por un río principal y sus afluentes hacia una sola salida. El contorno de la cuenca sigue la divisoria de aguas por las cumbres que la rodean, y las etiquetas marcan el nacimiento, una confluencia y la salida. El relieve está exagerado para que la forma de la cuenca se vea con facilidad.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Una cuenca hidrográfica recoge el agua que fluye hacia una salida común. La divisoria de aguas la separa de las cuencas vecinas; los afluentes conectan los aportes de las laderas con el río principal.",
+    "Una cresta puede enviar a valles distintos gotas que caen a pocos pasos entre sí. Si sigues las tierras altas que rodean los arroyos de una misma salida, trazas la divisoria de aguas.",
     "La lluvia que cae en cualquier punto dentro de la divisoria baja por la pendiente hasta el cauce más cercano. Los afluentes recogen el agua de sus propias laderas y la entregan al río principal en una confluencia, así que el caudal aumenta río abajo hasta que todo sale por la salida.",
     "El terreno es una cuenca didáctica inventada, y los trazos en movimiento muestran rutas, no tiempos de viaje medidos."
   ],

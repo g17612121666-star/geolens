@@ -1,7 +1,7 @@
 {
   "title": "Catena de suelos",
   "hook": "Los suelos de la cima y del pie de la ladera se formaron sobre la misma roca. ¿Por qué son distintos?",
-  "objective": "Compara los perfiles del suelo desde la cima hasta el pie de una ladera y explica cómo los conecta el movimiento del agua y del sedimento.",
+  "objective": "Compara los suelos formados sobre el mismo material en la cima y al pie de una ladera. ¿Dónde se acumulan el agua y las partículas finas?",
   "modelDescription": "Una ladera está cortada para mostrar el suelo a lo largo de ella, desde la cima, bajando por la ladera media empinada, hasta el pie, todo formado a partir de la misma roca parental. El suelo es delgado donde la pendiente es fuerte y más grueso en el pie, donde se acumula el material. Al aumentar la pendiente, el suelo de la ladera media se adelgaza y el del pie se engrosa.",
   "steps": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "why": [
-    "Los suelos a lo largo de una ladera están conectados por el movimiento del agua y del sedimento. La parte alta de las laderas puede perder material mientras la parte baja lo recibe, lo que crea diferencias aunque el material parental sea parecido.",
+    "El agua drena desde la cima y puede acumularse al pie de la ladera. También arrastra sedimentos finos cuesta abajo. Esas diferencias de drenaje y depósito pueden originar suelos muy distintos sobre el mismo material.",
     "En la ladera media, más empinada, la reptación del suelo, la salpicadura de la lluvia y el lavado superficial mueven el suelo ladera abajo más rápido de lo que la meteorización puede reponerlo, así que el suelo se mantiene delgado. En el pie, este coluvión se acumula, y el agua que drena desde arriba mantiene saturado el subsuelo durante largos periodos, así que se vuelve gris y moteado (gleizado).",
     "El patrón de espesores elegido es un ejemplo; el clima, el drenaje y el uso del suelo pueden producir una catena distinta."
   ],

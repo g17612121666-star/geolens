@@ -1,7 +1,7 @@
 {
   "title": "La deriva continental",
   "hook": "En Brasil y Namibia aparecen fósiles del mismo reptil de agua dulce. ¿Siempre estuvo el Atlántico entre ambos?",
-  "objective": "Compara las posiciones reconstruidas de los continentes a lo largo del tiempo y usa la evidencia de los fósiles y de las costas para discutir cómo estaban dispuestos en Pangea.",
+  "objective": "Acerca los continentes australes. ¿Coinciden los lugares con fósiles tan bien como los márgenes continentales?",
   "modelDescription": "Un globo muestra los continentes en un momento elegido de los últimos 250 millones de años, desde el supercontinente Pangea hasta sus posiciones actuales, con las plataformas continentales claras en sus bordes. Al mover el control de tiempo, los continentes se desplazan hasta sus lugares actuales, y se pueden marcar los fósiles que unen continentes que hoy están separados.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Los continentes se mueven con las placas tectónicas. Las evidencias geológicas que coinciden a ambos lados de los océanos ayudaron a establecer la deriva continental, y las reconstrucciones de placas combinan evidencias para estimar las posiciones anteriores de los continentes.",
+    "El encaje de las costas da una pista, aunque su forma cambia. Encontrar las mismas plantas terrestres en rocas de edad similar en distintos continentes permite comprobar de otra manera cómo encajaban.",
     "Las placas se mueven solo unos pocos centímetros al año, pero a lo largo de decenas de millones de años eso suma miles de kilómetros: la India cruzó el océano de Tetis y chocó con Eurasia, y el Atlántico se abrió cuando las Américas se separaron de Europa y África.",
     "Las costas actuales se mueven con un modelo de reconstrucción; las costas antiguas también dependían del nivel del mar, la erosión y la sedimentación."
   ],

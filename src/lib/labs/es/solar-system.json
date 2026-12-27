@@ -1,7 +1,7 @@
 {
   "title": "El sistema solar",
   "hook": "Júpiter es enorme junto a la Tierra, pero la distancia entre ambos es mucho mayor. ¿Cómo mostrar tamaños y distancias en una pantalla?",
-  "objective": "Compara el tamaño y el periodo orbital de los planetas, y explica por qué los planetas más alejados del Sol tardan más en dar la vuelta.",
+  "objective": "Compara el tamaño de los planetas y mide una vuelta alrededor del Sol. ¿Por qué dura tanto un año en Neptuno?",
   "modelDescription": "El Sol está en el centro y los planetas se mueven por sus órbitas elípticas, empezando por los cuatro planetas interiores; se pueden mostrar las ocho órbitas. Otras vistas alinean los planetas para comparar su tamaño o muestran un planeta de cerca. Los tamaños y las distancias están ampliados para enseñar, salvo que cambies a la escala real.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Los planetas son muy distintos en tamaño, distancia orbital y periodo. Las leyes de Kepler relacionan la distancia con el periodo orbital y explican por qué un planeta se mueve más rápido cerca del Sol que lejos de él.",
+    "Neptuno recorre un camino mucho más largo que la Tierra. Además, se mueve más despacio porque a esa distancia la atracción del Sol es menor. Ambos efectos alargan su año.",
     "La tercera ley de Kepler (T² ∝ a³) significa que el periodo crece más rápido que la distancia: Marte, a unas 1.5 UA, tarda unos 1.9 años, mientras que Neptuno, a unas 30 UA, tarda unos 165 años. Los planetas más lejanos recorren un camino más largo y además se mueven más despacio.",
     "El experimento orbital usa elementos de referencia fijos y posiciones iniciales elegidas, así que no muestra dónde están hoy los planetas."
   ],

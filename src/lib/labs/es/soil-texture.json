@@ -1,7 +1,7 @@
 {
   "title": "Triángulo de texturas del suelo",
   "hook": "Dos suelos contienen la misma cantidad de arena. ¿Puede ser uno mucho más pegajoso que el otro?",
-  "objective": "Usa las proporciones de arena, limo y arcilla para clasificar un suelo, y explica cómo su textura afecta el movimiento del agua.",
+  "objective": "Marca una mezcla en el triángulo. Si sustituyes arena por arcilla, ¿cómo podría moverse el agua por el suelo?",
   "modelDescription": "Un triángulo divide los suelos en clases de textura según sus porcentajes de arena, limo y arcilla, con un punto que marca la mezcla elegida. Un frasco muestra el suelo asentado en capas, y tres platos comparan el tamaño de las partículas de arena, limo y arcilla.",
   "steps": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "why": [
-    "La textura del suelo describe las proporciones de arena, limo y arcilla. Estas fracciones suman 100%, y su mezcla influye en propiedades como la retención de agua y el drenaje.",
+    "Arena, limo y arcilla indican tamaños de partículas. El agua puede drenar rápido entre los poros grandes de la arena. Los poros diminutos de los suelos arcillosos suelen retenerla con más fuerza.",
     "Los granos de arena son mucho más grandes que las placas de arcilla, así que los suelos arenosos tienen poros grandes que drenan rápido y retienen poca agua, mientras que los suelos ricos en arcilla tienen poros diminutos que retienen el agua con fuerza y drenan despacio. Como las fracciones deben sumar 100%, subir una fracción siempre baja otra y mueve el punto hacia el vértice de esa fracción.",
     "La textura es una de las influencias en el comportamiento del suelo; la estructura, la materia orgánica y la compactación también afectan el movimiento del agua."
   ],

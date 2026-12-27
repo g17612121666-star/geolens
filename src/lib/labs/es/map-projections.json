@@ -1,7 +1,7 @@
 {
   "title": "Proyecciones cartográficas",
   "hook": "En algunos mapas Groenlandia parece casi tan grande como África. ¿Qué pasa al volver a formar el globo?",
-  "objective": "Compara cómo las proyecciones cartográficas representan una Tierra curva en una superficie plana, e identifica las distorsiones que introduce cada una.",
+  "objective": "Aplana el globo de dos maneras. ¿Qué mapa usarías para comparar superficies y cuál para comparar ángulos locales?",
   "modelDescription": "Un globo terrestre con círculos dorados iguales en el ecuador y a 60 grados norte y sur puede abrirse y aplanarse hasta formar un mapa. Al aplanarse, los círculos se estiran o se encogen para mostrar cómo cada proyección (Mercator, cilíndrica equivalente o Winkel de compromiso) distorsiona el área y la forma.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Una proyección cartográfica pasa posiciones de una superficie curva a un plano. Toda proyección distorsiona alguna combinación de área, forma, distancia y dirección, así que la elección correcta depende del propósito del mapa.",
+    "Intenta aplanar una cáscara de naranja. Tendrá que estirarse, arrugarse o romperse. Con los mapas ocurre algo parecido. Al conservar las áreas se deforman algunas figuras. Al conservar los ángulos locales cambia la escala de un lugar a otro.",
     "En un mapa cilíndrico, cada paralelo se dibuja tan largo como el ecuador, así que a 60° N o S el mapa se estira de este a oeste al doble de su longitud real. Mercator estira de norte a sur en la misma medida para conservar las formas y los ángulos locales, así que allí las áreas aparecen cuatro veces más grandes. El mapa equivalente, en cambio, aplasta a la mitad de norte a sur, lo que mantiene las áreas reales pero aplana las formas.",
     "Juzga cada proyección cuando esté totalmente aplanada; las formas intermedias son una transición visual, no una proyección aparte."
   ],

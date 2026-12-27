@@ -1,7 +1,7 @@
 {
   "title": "Tipos de relieve",
   "hook": "Una meseta alta puede ser casi plana. ¿Cómo puede tener más desnivel una colina más baja?",
-  "objective": "Compara la altitud y la forma de montañas, colinas, mesetas, llanuras y cuencas con una misma escala.",
+  "objective": "Compara los cinco paisajes a la misma escala. ¿Cuáles están muy altos sobre el mar pero tienen poco desnivel local?",
   "modelDescription": "Dos bloques de terreno están uno al lado del otro para comparar sus formas a la misma escala. Cada uno puede ser una montaña, una colina, una meseta, una llanura o una cuenca. El panel de resultados da la altitud y el relieve local de cada uno.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La altitud, el relieve, la pendiente y la forma describen propiedades distintas del terreno. Una meseta puede estar muy por encima del nivel del mar y seguir siendo bastante plana, y una cuenca se define por estar más baja que el terreno cercano.",
+    "La altitud indica a qué altura está un punto sobre el nivel del mar. El desnivel indica cuánto sube o baja el terreno entre dos puntos. Una meseta puede estar muy alta y tener una superficie casi llana.",
     "La altitud es la altura sobre el nivel del mar; el relieve local es la diferencia entre el terreno más alto y el más bajo de los alrededores. Una meseta y una montaña pueden ser altas, pero la meseta tiene una cima amplia y de pendiente suave limitada por bordes empinados, mientras que la montaña se eleva hasta un pico con laderas empinadas por todos lados. Una llanura y una meseta pueden ser planas; la meseta está muy por encima del terreno que la rodea. Una cuenca se define por estar más baja que su entorno, no por su altura absoluta.",
     "Las cinco muestras de terreno usan una misma escala para compararlas; la forma por sí sola no establece el proceso ni el tipo de roca que formaron un paisaje."
   ],

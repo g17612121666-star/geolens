@@ -1,7 +1,7 @@
 {
   "title": "Los movimientos en masa",
   "hook": "Una ladera puede mantenerse estable durante años y ceder tras una lluvia intensa. ¿Qué cambia entre los granos del suelo?",
-  "objective": "Identifica las partes principales de un deslizamiento rotacional y explica cómo la lluvia puede reducir la estabilidad de una ladera.",
+  "objective": "Sigue la cabecera y el pie del deslizamiento. ¿Cómo influye el agua de los poros en la estabilidad de la ladera?",
   "modelDescription": "Una ladera con hierba está cortada para mostrar sus capas y una superficie curva bajo la pendiente por donde puede fallar. Al subir la presión del agua en el suelo, la ladera se debilita, y cuando falla, el bloque de suelo que está sobre la superficie curva gira y se desliza cuesta abajo, dejando un escarpe en la corona y un pie abultado.",
   "steps": [
     {
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "La gravedad empuja una ladera cuesta abajo, mientras que la fricción y la cohesión se resisten al movimiento. Una presión del agua en los poros cada vez mayor puede reducir el esfuerzo efectivo y la resistencia, y hacer menos estable una superficie de deslizamiento elegida.",
+    "La presión del agua en los poros reduce la fuerza que aprieta los granos entre sí. Disminuye así el rozamiento que frena el deslizamiento. Si el terreno cede sobre una superficie curva, un bloque puede inclinarse al bajar.",
     "El agua de los poros separa los granos del suelo, así que una parte menor del peso del suelo aprieta los granos entre sí a lo largo de la superficie de deslizamiento. La fricción depende de ese esfuerzo efectivo, así que la resistencia baja mientras el peso que impulsa el movimiento casi no cambia; cuando la resistencia cae por debajo de la fuerza que impulsa, el factor de seguridad baja de 1.",
     "El factor de seguridad se aplica a la ladera inicial y a su superficie de deslizamiento elegida; la rotación posterior es ilustrativa, no un recorrido calculado."
   ],
