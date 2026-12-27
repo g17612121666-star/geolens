@@ -52,6 +52,7 @@ export default function FieldGuide({
     plate = plates[slug],
     stops = plate.stops;
   const modelStop = useLabControls(({ params }) => {
+    if (slug === "enso") return params.enso > 0.3 ? 1 : params.enso < -0.3 ? 2 : 0;
     if (slug === "water-cycle")
       return stops.findIndex((s) => s.params.transfer === params.transfer);
     if (slug === "groundwater") return params.confined > 0.5 ? (params.head === 37 ? 2 : 1) : 0;
@@ -134,10 +135,10 @@ export default function FieldGuide({
             >
               <img
                 className="block w-full"
-                src={base + plate.file}
+                src={base + (step.frame ?? plate.file)}
                 width={plate.width}
                 height={plate.height}
-                alt={tr(plate.title)}
+                alt={step.frame ? tr(step.name) : tr(plate.title)}
               />
               {fold && (
                 <img
@@ -159,7 +160,7 @@ export default function FieldGuide({
               )}
               {!dune &&
                 stops.map((stop, i) =>
-                  (fold || zoom) && i !== index ? null : (
+                  (fold || zoom || step.frame) && i !== index ? null : (
                     <button
                       key={i}
                       type="button"

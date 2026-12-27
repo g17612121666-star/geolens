@@ -1,16 +1,16 @@
 {
   "title": "El balance de energía de la Tierra",
-  "hook": "La Tierra refleja parte de la luz solar que le llega y absorbe el resto.",
+  "hook": "Las nubes pueden devolver luz solar al espacio. ¿Cuánta energía queda para calentar la Tierra?",
   "objective": "Sigue la energía que entra y sale de la Tierra, y explica cómo la reflexión y la absorción atmosférica afectan a la temperatura de la superficie.",
   "modelDescription": "Un pequeño paisaje costero bajo un cielo con una capa de nubes muestra los flujos de energía como flechas: la luz solar que llega del Sol, la parte que reflejan al espacio las nubes y la superficie, y el calor infrarrojo que sube del suelo. En el aire flotan moléculas de gases de efecto invernadero. Con Retorno de efecto invernadero activado, la atmósfera devuelve hacia la superficie parte del calor que sale.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Pon el Albedo en 0.3 y desactiva Retorno de efecto invernadero. Lee la temperatura de la superficie y luego explica por qué los 1361 W/m² que llegan se dividen entre cuatro."
+      "body": "Sigue la luz solar entrante. Suma las cantidades reflejada y absorbida. ¿Cómo se compara el total con la energía que llega?"
     },
     {
       "title": "Experimentar",
-      "body": "Activa Retorno de efecto invernadero. Compara lo que emite la superficie con lo que sale al espacio en el tope de la atmósfera. ¿Sigue siendo cero el balance en el tope de la atmósfera?"
+      "body": "Sube el albedo y comprueba la temperatura de la superficie. Recupera el albedo inicial antes de desactivar la capa de efecto invernadero."
     },
     {
       "title": "Explicar",

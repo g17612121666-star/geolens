@@ -3874,7 +3874,7 @@
     {
       "slug": "atmosphere-layers",
       "title": "Atmosphere as a thin film",
-      "hook": "Atmospheric layers are distinguished mainly by how temperature changes with altitude.",
+      "hook": "A rising balloon cools at first. Higher up, its thermometer starts climbing again. Where does the trend turn?",
       "objective": "Identify the main atmospheric layers and explain how changes in temperature with height help distinguish them.",
       "realm": "atmosphere",
       "ages": [
@@ -3893,12 +3893,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Open Layer globe and name regions 1–4 using the key. Use Separate layers to pull the regions apart, then set it back to 0%. Switch to Physical scale and compare the thickness of the atmosphere with Earth’s radius."
+          "body": "Trace the temperature curve from sea level. Each time it changes direction, find the nearby boundary on the globe."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Open Temperature profile. At a lapse rate of 6.5 °C/km, the air at 12 km is 15 − 12 × 6.5 = −63 °C. Set the lapse rate to 4 °C/km and check that it becomes 15 − 12 × 4 = −33 °C."
+          "body": "Increase the rate of cooling with height. Compare the new temperature at 12 km with the first reading. What stayed the same near the ground?"
         },
         {
           "id": "explain",
@@ -4072,7 +4072,7 @@
     {
       "slug": "energy-budget",
       "title": "Earth’s energy budget",
-      "hook": "Earth reflects some incoming sunlight and absorbs the rest.",
+      "hook": "Clouds can send sunlight back to space. How much energy is left to warm Earth?",
       "objective": "Trace energy entering and leaving Earth, and explain how reflection and atmospheric absorption affect the surface temperature.",
       "realm": "atmosphere",
       "ages": [
@@ -4102,12 +4102,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Set Albedo to 0.3 and turn Greenhouse return off. Read the surface temperature, then explain why the incoming 1361 W/m² is divided by four."
+          "body": "Follow the incoming sunlight. Add the reflected and absorbed amounts. How does the total compare with the incoming energy?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Turn Greenhouse return on. Compare what the surface emits with what leaves to space at the top of the atmosphere. Is the top-of-atmosphere balance still zero?"
+          "body": "Raise the albedo and check the surface temperature. Then restore the starting albedo before you switch off the greenhouse layer."
         },
         {
           "id": "explain",
@@ -4893,7 +4893,7 @@
     {
       "slug": "fronts",
       "title": "Fronts as wedges",
-      "hook": "A weather front separates air masses with different temperature and density.",
+      "hook": "A warm front passes one town. Farther along its path, the warm air never touches the ground. What caught up with it?",
       "objective": "Compare warm, cold and occluded fronts, and explain how the movement of contrasting air masses produces cloud and rain.",
       "realm": "atmosphere",
       "ages": [
@@ -4909,12 +4909,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the cold air, the warm sector and the cool air ahead. Compare the slopes of the cold front and the warm front."
+          "body": "Pause while the warm air still touches the ground. Trace each sloping boundary down to the surface. Which front is steeper?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Drag the Process slider to 0.70, where the cold front catches the warm front and the warm sector disappears from the ground. Keep going and read in the results panel how high the warm air has been lifted."
+          "body": "Advance slowly until the fronts meet. Compare the two stations. At which one would you feel a spell of warm air?"
         },
         {
           "id": "explain",
@@ -6323,7 +6323,7 @@
     {
       "slug": "thermohaline",
       "title": "Thermohaline conveyor",
-      "hook": "Seawater density depends on temperature and salinity.",
+      "hook": "Cooling seawater makes it denser. Adding fresh water has the opposite effect. Which change wins near melting ice?",
       "objective": "Explain how cooling and changes in salinity affect seawater density, then relate sinking and rising water to ocean overturning.",
       "realm": "water",
       "ages": [
@@ -6341,12 +6341,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "In the basin section, trace the warm upper limb from the tropical coast to the icy polar coast, the sinking there, the deep return and the upwelling. Name winds and mixing as drivers as well as density."
+          "body": "Follow the surface current toward colder water. Where does the flow turn downward? Trace its return at depth."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Choose Density experiment and compare the parcel's density with the reference water. With Process at 0 the parcel is at mid-depth; at 4 °C and 35 g/kg, press Play and watch it sink."
+          "body": "In the density experiment, cool the parcel to 4 °C. Keep it cold as you lower its salinity. When does it start to rise?"
         },
         {
           "id": "explain",
@@ -6563,7 +6563,7 @@
     {
       "slug": "carbon-cycle",
       "title": "Carbon cycle",
-      "hook": "Carbon moves among the atmosphere, organisms, soils, ocean and rocks.",
+      "hook": "A leaf can take carbon from the air today. How soon could the same carbon get back there?",
       "objective": "Trace carbon between fast and slow stores, and explain how burning fossil fuels transfers carbon into the atmosphere.",
       "realm": "water",
       "ages": [
@@ -6592,12 +6592,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Drag the Process slider to 0 and read the starting amount in each of the five carbon stores. Set the Fossil-fuel tap to 0 and press Play: the stores stay level because exchanges balance, not because nothing moves."
+          "body": "Follow photosynthesis into a plant. Then choose respiration and decay. Which way does the carbon move now?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "In Follow a transfer, choose Photosynthesis, then Respiration / decay, and compare their rates. Raise the Fossil-fuel tap, drag the Process slider to 1 (model year 100), and compare the fall in the Fossil fuel store with the Burned total. Then find which stores gained that carbon."
+          "body": "Compare the two transfers across the sea surface. Finally, raise fossil fuel emissions. Which store supplies that extra carbon?"
         },
         {
           "id": "explain",
@@ -6818,7 +6818,7 @@
     {
       "slug": "enso",
       "title": "ENSO and the Walker cell",
-      "hook": "Across the tropical Pacific, trade winds, warm surface water and the thermocline interact.",
+      "hook": "Rain clouds gather over Indonesia most years. During El Niño, many form farther east. Follow the warm water to see why.",
       "objective": "Compare normal Pacific conditions with El Niño and La Niña, and explain how changes in winds and ocean temperature affect rainfall.",
       "realm": "water",
       "ages": [
@@ -6837,12 +6837,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Start at ENSO 0 (neutral) and find the west, the east and the thermocline. Trace the rising air in the west and the surface trade winds blowing toward it."
+          "body": "Start in the neutral phase. Compare the depth of the gold line near Indonesia and Peru. Which side has the deeper layer of warm water?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Move ENSO toward +1 (El Niño) and compare the eastern temperature and thermocline depth. Then try −1 (La Niña) and explain the stronger west–east contrast."
+          "body": "Choose El Niño and use the dashed line to spot the change off Peru. Now try La Niña. Watch the cold water rise and check where the rain falls."
         },
         {
           "id": "explain",
@@ -10849,7 +10849,7 @@
     {
       "slug": "tropical-cyclone",
       "title": "Tropical cyclone",
-      "hook": "A tropical cyclone draws moist air inward near the surface, with strong ascent in the eyewall and outflow aloft.",
+      "hook": "A town in the eye of a hurricane can see clear sky even as the strongest winds blow nearby.",
       "objective": "Identify the eye, eyewall and rainbands of a tropical cyclone and explain how warm ocean water supports its circulation.",
       "realm": "hazards",
       "ages": [
@@ -10879,12 +10879,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the eye, eyewall and rainbands. Follow the arrows for inflow, rising air and outflow, and find the sinking air in the eye."
+          "body": "Look down on the spiral rainbands. Open the cutaway and find the ring of tall clouds around the eye."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Read the wind profile and find its peak at 30 km. Change Intensity and watch the center pressure: why is that number only a model estimate?"
+          "body": "Follow the air up the eyewall and out across the cloud tops. Then look inside the eye. Which way does the air move there?"
         },
         {
           "id": "explain",

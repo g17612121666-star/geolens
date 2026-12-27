@@ -1,16 +1,16 @@
 {
   "title": "ENOS y la celda de Walker",
-  "hook": "En el Pacífico tropical interactúan los vientos alisios, el agua superficial cálida y la termoclina.",
+  "hook": "La mayoría de los años se forman nubes de lluvia sobre Indonesia. Durante El Niño, muchas aparecen más al este. Sigue el agua cálida para entender por qué.",
   "objective": "Compara las condiciones normales del Pacífico con El Niño y La Niña, y explica cómo los cambios en los vientos y en la temperatura del océano afectan la lluvia.",
   "modelDescription": "Una sección transversal del océano Pacífico tropical muestra agua superficial cálida en el oeste, agua más fría en el este y la termoclina, que separa la capa cálida del agua más fría de abajo. Un circuito de aire, la celda de Walker, sube sobre el oeste cálido y baja en el este, con los alisios soplando hacia el oeste en superficie. Al pasar hacia El Niño o La Niña se desplazan el agua cálida y la termoclina. La profundidad está muy exagerada.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Empieza en ENOS 0 (neutral) y encuentra el oeste, el este y la termoclina. Sigue el aire que asciende en el oeste y los alisios de superficie que soplan hacia allí."
+      "body": "Empieza en la fase neutra. Compara la profundidad de la línea dorada cerca de Indonesia y de Perú. ¿En qué lado es más gruesa la capa cálida?"
     },
     {
       "title": "Experimentar",
-      "body": "Mueve ENOS hacia +1 (El Niño) y compara la temperatura del este y la profundidad de la termoclina. Luego prueba −1 (La Niña) y explica el mayor contraste entre oeste y este."
+      "body": "Elige El Niño y usa la línea discontinua para ver el cambio frente a Perú. Prueba ahora La Niña. Observa el ascenso del agua fría y localiza la lluvia."
     },
     {
       "title": "Explicar",

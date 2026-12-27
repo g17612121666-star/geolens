@@ -1,16 +1,16 @@
 {
   "title": "Ciclón tropical",
-  "hook": "Un ciclón tropical atrae aire húmedo hacia adentro cerca de la superficie, con un ascenso intenso en la pared del ojo y una salida de aire en altura.",
+  "hook": "En el ojo de un huracán puede verse el cielo despejado mientras a poca distancia soplan los vientos más fuertes.",
   "objective": "Identifica el ojo, la pared del ojo y las bandas de lluvia de un ciclón tropical, y explica cómo el agua cálida del océano mantiene su circulación.",
   "modelDescription": "Se muestra un ciclón tropical cortado por la mitad: el ojo despejado en el centro, el alto anillo de nubes de la pared del ojo y las bandas de lluvia en espiral. Las flechas muestran el aire cálido y húmedo que entra cerca del mar, sube por la pared del ojo, sale por la parte alta y desciende en el ojo. Al cambiar la intensidad cambian los vientos y la presión del centro. Las nubes se dibujan cinco veces más altas de lo real, salvo que cambies a la escala real.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra el ojo, la pared del ojo y las bandas de lluvia. Sigue las flechas de la entrada de aire, el ascenso y la salida, y encuentra el aire que desciende en el ojo."
+      "body": "Mira las bandas de lluvia en espiral desde arriba. Abre el corte y busca el anillo de nubes altas que rodea el ojo."
     },
     {
       "title": "Experimentar",
-      "body": "Lee el perfil del viento y encuentra su máximo a 30 km. Cambia Intensidad y observa la presión del centro: ¿por qué ese número es solo una estimación del modelo?"
+      "body": "Sigue el aire que sube por la pared del ojo y sale por encima de las nubes. Mira dentro del ojo. ¿Hacia dónde se mueve el aire allí?"
     },
     {
       "title": "Explicar",

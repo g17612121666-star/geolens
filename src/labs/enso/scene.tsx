@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
-import { useLabState } from "@/lib/store/lab-controls";
+import { useLabControls, useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { ensoSection } from "@/lib/ocean-circulation-science";
 import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
@@ -21,11 +21,33 @@ import { terrainBlockGeometry } from "../shared/science-geometry";
 import { fbm } from "../shared/hazard-utils";
 import { Tag } from "../shared/kit";
 import { CloudVolume, RainStreaks } from "../atmosphere-layers/weather-volumes";
+import { FlowFilaments } from "../atmosphere-layers/weather-volumes";
 import { FlowStreaks } from "../thermal-circulation/air";
 import { cellPoint, type Cell } from "../thermal-circulation/cell";
 import { SeaSurface } from "./sea-surface";
 import { SST_GRADIENT } from "./sst";
 import { useT } from "@/lib/i18n";
+function CoastalUpwelling({ strength, scale }: { strength: number; scale: number }) {
+  const t = useLabControls((s) => s.t);
+  // Draw the current on the front of the section. It turns offshore below
+  // the surface, even at the strongest La Niña setting.
+  const paths = useMemo(
+    () =>
+      [0, 1, 2].map((lane) =>
+        Array.from({ length: 37 }, (_, i): [number, number, number] => {
+          const u = i / 36;
+          return [
+            2.36 - 0.13 * lane - 1.35 * u ** 4,
+            -(12 + 12 * lane + 370 * (1 - u) ** 2) * scale,
+            0.84,
+          ];
+        }),
+      ),
+    [scale],
+  );
+  return <FlowFilaments paths={paths} t={t} color="#98f2ff" speed={strength} />;
+}
+
 export default function Enso() {
   const tr = useT();
   const { params, trueScale } = useLabState("params", "trueScale");
@@ -45,11 +67,9 @@ export default function Enso() {
       <ScienceStudio
         slug="enso"
         camera={[1.3, 3.1, 6.6]}
-        scale={tr(
-          "Ocean depths ×10,000 · 15,000 km section · atmospheric loop and coastal relief schematic",
-        )}
+        scale={tr("The section spans 15,000 km. Depths are enlarged 10,000 times.")}
         trueScale={tr(
-          "Ocean uses 1 scene unit = 3000 km · atmospheric arrows and coastal relief remain schematic",
+          "Ocean scale is 3,000 km per unit. Airflow and coastal relief are schematic.",
         )}
       >
         <RockPrism
@@ -88,7 +108,7 @@ export default function Enso() {
         <LandBlock side="east" base={bottom} />
         <Tag
           pos={[-2.78, 0.45, 0.85]}
-          text={tr("Indonesia · Australia")}
+          text={tr("Indonesia and Australia")}
           short={tr("Indonesia")}
           priority={1}
           note={tr(
@@ -98,7 +118,7 @@ export default function Enso() {
         />
         <Tag
           pos={[2.85, 0.95, 0.85]}
-          text={tr("Peru · Andes")}
+          text={tr("Andes of Peru")}
           short={tr("Peru")}
           priority={1}
           note={tr(
@@ -106,15 +126,16 @@ export default function Enso() {
           )}
           occlude={false}
         />
-        {[2.05, 2.25, 2.42].map((x, k) => (
-          <Arrow
-            key={`up-${k}`}
-            from={[x, bottom * 0.55, 0.5 - k * 0.5]}
-            to={[x, -0.03, 0.5 - k * 0.5]}
-            color="#5fb7d6"
-            width={0.4 + 1.0 * Math.max(0, c.upwelling)}
-          />
-        ))}
+        {!trueScale &&
+          [2.05, 2.25, 2.42].map((x, k) => (
+            <Arrow
+              key={`up-${k}`}
+              from={[x, bottom * 0.55, 0.5 - k * 0.5]}
+              to={[x, -0.03, 0.5 - k * 0.5]}
+              color="#5fb7d6"
+              width={0.4 + 1.0 * Math.max(0, c.upwelling)}
+            />
+          ))}
         {/* Deep convection over the warmest water: a cluster of towering storm clouds. */}
         {(
           [
@@ -161,10 +182,24 @@ export default function Enso() {
             width={1}
           />
         ))}
+        {!trueScale && <CoastalUpwelling scale={f} strength={c.upwelling} />}
+        {!trueScale && Math.abs(c.eastDepth - 60) > 1 && (
+          <Line
+            points={[
+              [-2.5, -180 * f, 0.825],
+              [2.5, -60 * f, 0.825],
+            ]}
+            dashed
+            dashSize={0.065}
+            gapSize={0.045}
+            color="#e8f6fa"
+            lineWidth={1.5}
+          />
+        )}
         {!trueScale && (
           <Arrow
             from={[2, -400 * f, 0.86]}
-            to={[2, -(400 - 250 * c.upwelling) * f, 0.86]}
+            to={[2, -Math.max(18, 400 - 250 * c.upwelling) * f, 0.86]}
             color="#82cbd7"
             width={1}
           />
@@ -198,7 +233,7 @@ export default function Enso() {
         />
         <Tag
           pos={[-2.1, 0.06, 1.15]}
-          text={tr("West · {c} °C", { c: c.westTemperature.toFixed(1) })}
+          text={tr("West {c} °C", { c: c.westTemperature.toFixed(1) })}
           note={tr(
             "Idealized western equatorial Pacific, toward Indonesia. Temperatures are set teaching values, not observations.",
           )}
@@ -206,7 +241,7 @@ export default function Enso() {
         />
         <Tag
           pos={[2.1, 0.06, 1.15]}
-          text={tr("East · {c} °C", { c: c.eastTemperature.toFixed(1) })}
+          text={tr("East {c} °C", { c: c.eastTemperature.toFixed(1) })}
           note={tr(
             "Idealized eastern equatorial Pacific, toward South America. Stronger trades usually favor a shallower eastern thermocline and stronger cold-water upwelling.",
           )}
@@ -215,9 +250,12 @@ export default function Enso() {
       </ScienceStudio>
       <ScienceReadout>
         {tr(
-          "{phase} · thermocline west {west} m / east {east} m. Gold: idealized thermocline; amber: warmer upper water; blue: colder water.",
+          "{phase}. The gold line lies {west} m below the surface in the west and {east} m in the east.",
           { phase: tr(c.phase), west: c.westDepth.toFixed(0), east: c.eastDepth.toFixed(0) },
         )}{" "}
+        {!trueScale &&
+          Math.abs(c.eastDepth - 60) > 1 &&
+          tr("The dashed line marks the neutral phase.")}{" "}
         {/* The key may wrap on a phone; non-breaking spaces keep the swatch beside its ends. */}
         <span>
           {tr("Sea surface 20 °C")}
@@ -232,7 +270,7 @@ export default function Enso() {
         </span>
         <br />
         {tr(
-          "The ENSO slider picks a set state; Play only moves the air and does not show years or a forecast. Teleconnections shift the odds (El Niño winters are more often wet across the southern United States) but do not decide any particular season.",
+          "Change the phase to move the rain clouds. Press Play to follow the air and the upwelling off Peru. The motion shows a pattern within one phase. It cannot predict next winter’s rain.",
         )}
       </ScienceReadout>
     </>

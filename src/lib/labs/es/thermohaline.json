@@ -1,16 +1,16 @@
 {
   "title": "Cinta transportadora termohalina",
-  "hook": "La densidad del agua de mar depende de la temperatura y la salinidad.",
+  "hook": "Al enfriarse, el agua de mar se vuelve más densa. El agua dulce tiene el efecto contrario. ¿Qué cambio pesa más cerca del deshielo?",
   "objective": "Explica cómo el enfriamiento y los cambios de salinidad afectan la densidad del agua de mar, y relaciona el hundimiento y el ascenso del agua con la circulación de vuelco del océano.",
   "modelDescription": "Una sección transversal de una cuenca oceánica va desde una costa tropical cálida hasta una costa polar helada. Un circuito de marcadores sigue el agua cálida que avanza por la superficie hacia el polo, se hunde cerca del hielo, vuelve por el fondo y sube de nuevo. La profundidad está muy exagerada. Una segunda vista compara la densidad de una parcela de agua con la del agua que la rodea.",
   "steps": [
     {
       "title": "Observar",
-      "body": "En la sección de la cuenca, sigue la rama superior cálida desde la costa tropical hasta la costa polar helada, el hundimiento allí, el retorno profundo y el afloramiento. Nombra los vientos y la mezcla como motores, además de la densidad."
+      "body": "Sigue la corriente superficial hacia aguas más frías. ¿Dónde empieza a hundirse? Sigue su regreso en profundidad."
     },
     {
       "title": "Experimentar",
-      "body": "Elige Experimento de densidad y compara la densidad de la parcela con la del agua de referencia. Con Proceso en 0, la parcela está a media profundidad; con 4 °C y 35 g/kg, pulsa Reproducir y observa cómo se hunde."
+      "body": "En el experimento de densidad, enfría la muestra a 4 °C. Mantén la temperatura mientras reduces la salinidad. ¿Cuándo empieza a subir?"
     },
     {
       "title": "Explicar",

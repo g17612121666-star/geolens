@@ -7,6 +7,7 @@ export type Stop = {
   x: number;
   y: number;
   trace?: string;
+  frame?: string;
   time?: number;
   slice?: number;
   explode?: number;
@@ -24,6 +25,354 @@ const commons = "https://commons.wikimedia.org/wiki/File:";
 const cc = "https://creativecommons.org/licenses/";
 
 export const plates: Record<string, Plate> = {
+  enso: {
+    title: msg("Which side of the Pacific gets the rain?"),
+    file: "enso27.png",
+    width: 520,
+    height: 362,
+    credits: [
+      [
+        "NOAA JetStream, Effects of ENSO in the Pacific",
+        "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns",
+        "US government imagery",
+        "https://www.noaa.gov/disclaimer",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Neutral"),
+        note: msg(
+          "Follow the trade winds west toward Indonesia. They pile warm water against the western shore. Where are the tallest clouds?",
+        ),
+        x: 24,
+        y: 41,
+        trace: "M405.6 191.9 L130.0 173.8 Q98.8 159.3 98.8 94.1",
+        params: { enso: 0 },
+        frame: "enso27.png",
+      },
+      {
+        name: msg("El Niño"),
+        note: msg(
+          "As the trades weaken, warm water spreads east. Look for the cloud bank over the central Pacific. Compare the depth of the gold line at each end of the model.",
+        ),
+        x: 51,
+        y: 46,
+        trace: "M119.6 206.3 L265.2 217.2 Q270.4 130.3 228.8 43.4",
+        params: { enso: 1 },
+        frame: "enso28.png",
+      },
+      {
+        name: msg("La Niña"),
+        note: msg(
+          "Stronger trades steepen the boundary between warm and cold water. On the right, cold water rises near South America. Check the temperature there in 3D.",
+        ),
+        x: 86,
+        y: 65,
+        trace: "M405.6 275.1 Q452.4 275.1 447.2 224.4",
+        params: { enso: -1 },
+        frame: "enso29.png",
+      },
+    ],
+  },
+  fronts: {
+    title: msg("Which front lifts warm air more steeply?"),
+    file: "front7.jpg",
+    width: 275,
+    height: 225,
+    credits: [
+      [
+        "NOAA JetStream, Air Masses",
+        "https://www.noaa.gov/jetstream/synoptic/air-masses",
+        "US government imagery",
+        "https://www.noaa.gov/disclaimer",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Warm front"),
+        note: msg(
+          "Follow the green arrow. The warm air slides up a gentle slope over cooler air. Find the same shallow slope on the right of the model.",
+        ),
+        x: 44,
+        y: 68,
+        trace: "M68.8 173.2 Q134.8 137.2 203.5 101.2",
+        params: {},
+        time: 0.12,
+        frame: "front7.jpg",
+      },
+      {
+        name: msg("Cold front"),
+        note: msg(
+          "Now the blue wedge pushes under the warm air. Look for the tall cloud above its edge. How much ground still separates the two fronts in 3D?",
+        ),
+        x: 57,
+        y: 57,
+        trace: "M214.5 130.5 Q148.5 128.2 132.0 58.5",
+        params: {},
+        time: 0.56,
+        frame: "front6.jpg",
+      },
+      {
+        name: msg("Catch up"),
+        note: msg(
+          "Keep an eye on the foot of the cold front. In 3D it has now caught the warm front. Can you still find warm air touching the ground?",
+        ),
+        x: 38,
+        y: 75,
+        trace: "M38.5 153.0 L104.5 168.8",
+        params: {},
+        time: 0.91,
+        frame: "front6.jpg",
+      },
+    ],
+  },
+  "energy-budget": {
+    title: msg("Where does sunlight go after it reaches Earth?"),
+    file: "budget55.png",
+    width: 720,
+    height: 480,
+    credits: [
+      [
+        "NASA Earth Observatory, Robert Simmon, after Trenberth et al. (2009)",
+        "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/",
+        "US government imagery",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Reflection"),
+        note: msg(
+          "Start with the yellow arrows. In this estimate, 29 of every 100 units of sunlight go straight back to space. Set the model close to that share.",
+        ),
+        x: 13,
+        y: 33,
+        trace: "M244.8 9.6 L129.6 374.4 L21.6 4.8",
+        params: { albedo: 0.3, greenhouse: 1 },
+      },
+      {
+        name: msg("Brighter planet"),
+        note: msg(
+          "Imagine more bright cloud cover. Increase the reflected share to half in the model. How much sunlight is left to warm the planet?",
+        ),
+        x: 19,
+        y: 76,
+        trace: "M280.8 14.4 L136.8 369.6",
+        params: { albedo: 0.5, greenhouse: 1 },
+      },
+      {
+        name: msg("Infrared"),
+        note: msg(
+          "On the right, the atmosphere sends heat back down. Return to the original reflectivity and switch off the absorbing layer in 3D. Which arrow disappears?",
+        ),
+        x: 91,
+        y: 65,
+        trace: "M640.8 235.2 L640.8 379.2",
+        params: { albedo: 0.3, greenhouse: 0 },
+      },
+    ],
+  },
+  "carbon-cycle": {
+    title: msg("Where can carbon go after a leaf takes it in?"),
+    file: "carbon41.jpg",
+    width: 720,
+    height: 480,
+    credits: [
+      [
+        "NASA Earth Observatory, adapted from the US Department of Energy",
+        "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
+        "US government imagery",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Leaves"),
+        note: msg(
+          "Follow the arrow down into the canopy. Plants take carbon from the air as they make sugars. White numbers show stores. Colored numbers show yearly transfers in this historical estimate.",
+        ),
+        x: 18,
+        y: 24,
+        trace: "M79.2 24.0 Q57.6 120.0 165.6 254.4",
+        params: { flux: 0, fossil: 0.2 },
+      },
+      {
+        name: msg("Soil microbes"),
+        note: msg(
+          "A fallen leaf feeds microbes. Follow the arrow from the soil back to the air as they break it down and release carbon dioxide.",
+        ),
+        x: 34,
+        y: 60,
+        trace: "M259.2 302.4 Q216.0 220.8 280.8 192.0",
+        params: { flux: 1, fossil: 0.2 },
+      },
+      {
+        name: msg("Ocean uptake"),
+        note: msg(
+          "Some of that gas can dissolve in seawater. Compare the two arrows crossing the sea surface. In which direction is the larger transfer in the drawing?",
+        ),
+        x: 69,
+        y: 47,
+        trace: "M468.0 129.6 Q468.0 201.6 511.2 264.0",
+        params: { flux: 2, fossil: 0.2 },
+      },
+      {
+        name: msg("Fossil carbon"),
+        note: msg(
+          "Now look below the soil. Burning buried fuels moves carbon into the air much faster than those deposits formed. Try the higher emissions setting.",
+        ),
+        x: 46,
+        y: 34,
+        trace: "M331.2 211.2 L331.2 48.0",
+        params: { flux: 7, fossil: 0.85 },
+      },
+    ],
+  },
+  "tropical-cyclone": {
+    title: msg("Why is the sky clearer inside the eye?"),
+    file: "tropical7.jpg",
+    width: 544,
+    height: 297,
+    credits: [
+      [
+        "NOAA JetStream, Tropical Cyclone Structure",
+        "https://www.noaa.gov/jetstream/tropical/tropical-cyclone-introduction/tropical-cyclone-structure",
+        "US government imagery",
+        "https://www.noaa.gov/disclaimer",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Rainbands"),
+        note: msg(
+          "Start near the outer edge. Follow a curved band of clouds toward the center. Turn the model to see the gaps between bands.",
+        ),
+        x: 73,
+        y: 69,
+        trace: "M495.0 207.9 Q478.7 157.4 391.7 163.3 T282.9 133.7",
+        params: { sh: 0, intensity: 0.7, satellite: 0 },
+        slice: 0,
+      },
+      {
+        name: msg("Eyewall"),
+        note: msg(
+          "Open the storm. The tallest ring of cloud surrounds the eye. Follow the rising air until it turns outward near the cloud top.",
+        ),
+        x: 39,
+        y: 44,
+        trace: "M212.2 163.3 L212.2 83.2 Q266.6 35.6 380.8 62.4",
+        params: { sh: 0, intensity: 0.7, satellite: 0 },
+        slice: 0.56,
+      },
+      {
+        name: msg("Eye"),
+        note: msg(
+          "Look down the middle of the ring. Air sinks and warms here, so droplets evaporate. Where do you see the strongest winds in the model?",
+        ),
+        x: 32,
+        y: 54,
+        trace: "M185.0 95.0 L185.0 160.4",
+        params: { sh: 0, intensity: 0.7, satellite: 0 },
+        slice: 1,
+      },
+    ],
+  },
+  "atmosphere-layers": {
+    title: msg("Does it always get colder as you climb?"),
+    file: "layers6.jpg",
+    width: 428,
+    height: 531,
+    credits: [
+      [
+        "NOAA JetStream, Layers of the Atmosphere",
+        "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere",
+        "US government imagery",
+        "https://www.noaa.gov/disclaimer",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Lower air"),
+        note: msg(
+          "Read the yellow curve from the bottom up. It heads left as the air cools. In 3D, compare the temperature at sea level with the temperature at 12 km.",
+        ),
+        x: 35,
+        y: 86,
+        trace: "M286.8 499.1 L149.8 456.7",
+        params: { lapse: 6.5 },
+        explode: 0,
+      },
+      {
+        name: msg("Stratosphere"),
+        note: msg(
+          "Above the first bend the curve turns right. Ozone absorbs ultraviolet light and warms this layer. Separate the shells in the model to locate it.",
+        ),
+        x: 55,
+        y: 60,
+        trace: "M149.8 424.8 L171.2 387.6 L252.5 318.6",
+        params: { lapse: 6.5 },
+        explode: 0.45,
+      },
+      {
+        name: msg("Cold boundary"),
+        note: msg(
+          "Trace the curve back to its coldest point near 85 km. Change the cooling rate near the ground. Which part of the model profile moves?",
+        ),
+        x: 19,
+        y: 35,
+        trace: "M252.5 318.6 L81.3 185.8",
+        params: { lapse: 9 },
+        explode: 0,
+      },
+    ],
+  },
+  thermohaline: {
+    title: msg("What makes surface water sink in the North Atlantic?"),
+    file: "ocean.jpg",
+    width: 1280,
+    height: 720,
+    credits: [
+      [
+        "NASA Scientific Visualization Studio, The Great Ocean Conveyor Belt",
+        "https://svs.gsfc.nasa.gov/3658/",
+        "US government imagery",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Northbound flow"),
+        note: msg(
+          "Find the current leaving the east coast of North America. Follow it northeast across the Atlantic. In the section, look for the upper branch.",
+        ),
+        x: 30,
+        y: 61,
+        trace: "M268.8 489.6 Q384.0 446.4 460.8 424.8 T627.2 288.0",
+        params: { view: 0 },
+      },
+      {
+        name: msg("Cooling"),
+        note: msg(
+          "Farther north, the sea gives up heat to the air. Test a parcel at 4 °C with the same salinity as the surrounding water. Which way does it move?",
+        ),
+        x: 50,
+        y: 38,
+        trace: "M614.4 302.4 L691.2 194.4",
+        params: { view: 1, temperature: 4, salinity: 35 },
+      },
+      {
+        name: msg("Freshening"),
+        note: msg(
+          "Near Greenland, melting ice adds fresh water. Keep the parcel cold but lower its salinity. Compare its density with the reference water again.",
+        ),
+        x: 40,
+        y: 23,
+        trace: "M537.6 122.4 L512.0 230.4",
+        params: { view: 1, temperature: 4, salinity: 32 },
+      },
+    ],
+  },
+
   "rock-cycle": {
     title: msg("Can a rock change without melting?"),
     file: "rock-cycle.png",
