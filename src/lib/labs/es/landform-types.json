@@ -1,16 +1,16 @@
 {
   "title": "Tipos de relieve",
-  "hook": "La altitud, el relieve, la pendiente y la forma describen propiedades distintas del terreno.",
+  "hook": "Una meseta alta puede ser casi plana. ¿Cómo puede tener más desnivel una colina más baja?",
   "objective": "Compara la altitud y la forma de montañas, colinas, mesetas, llanuras y cuencas con una misma escala.",
   "modelDescription": "Dos bloques de terreno están uno al lado del otro para comparar sus formas a la misma escala. Cada uno puede ser una montaña, una colina, una meseta, una llanura o una cuenca. El panel de resultados da la altitud y el relieve local de cada uno.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Compara Montaña con Llanura a la misma escala. Usa los resultados para distinguir la altitud (el punto más alto) del relieve local (el punto más alto menos el más bajo)."
+      "body": "Compara la montaña y la llanura a la misma escala. Lee los puntos más altos y más bajos de cada una."
     },
     {
       "title": "Experimentar",
-      "body": "Pon Relieve derecho en Meseta y explica su superficie alta y plana. Luego compara Colina con Cuenca y gira la vista."
+      "body": "Sustituye la montaña por una meseta. Compara la altitud de las cimas y después el desnivel hasta el terreno cercano."
     },
     {
       "title": "Explicar",

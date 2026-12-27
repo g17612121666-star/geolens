@@ -1,16 +1,16 @@
 {
   "title": "Los volcanes",
-  "hook": "La composición del magma, su contenido de gas y las condiciones de su ascenso influyen en el tipo de erupción.",
+  "hook": "Algunas lavas se extienden lejos de la boca y otras se acumulan cerca. ¿Cómo cambia la forma del volcán?",
   "objective": "Explica cómo la viscosidad del magma influye en la forma del volcán y en el tipo de erupción, con los volcanes en escudo y los compuestos como ejemplos.",
   "modelDescription": "Un volcán aparece con las laderas recortadas para dejar ver la cámara magmática y el conducto que sube hasta la boca. La viscosidad cambia la forma del volcán, de un escudo amplio a un cono compuesto empinado, y el empuje del gas cambia la erupción, de lava que fluye a una columna explosiva de ceniza. También se pueden mostrar fisuras eruptivas y los volcanes reales Mauna Loa y monte Santa Helena. Las erupciones se dibujan para mostrar los procesos, no a escala.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Mueve Viscosidad para comparar un escudo amplio con un cono compuesto más empinado. Luego sube solo Empuje del gas: con suficiente gas, incluso el basalto fluido puede tener una erupción explosiva. En cambio, el magma viscoso con poco gas forma un domo de lava."
+      "body": "Cambia la viscosidad sin variar el gas. Compara la anchura y la pendiente de los conos."
     },
     {
       "title": "Experimentar",
-      "body": "Usa el control Corte para mirar dentro. Sigue el magma desde la cámara por el conducto y observa cómo crecen sus burbujas de gas; en una erupción explosiva, busca dónde la espuma se rompe en ceniza. Luego activa Fisuras eruptivas: una fisura es una grieta en el suelo, no un tipo de magma."
+      "body": "Aumenta el gas. Después cambia del conducto central a una fisura. ¿Por dónde sale ahora la lava?"
     },
     {
       "title": "Explicar",
@@ -140,9 +140,17 @@
     "Activa Volcanes reales (USGS) para comparar el Mauna Loa y el monte Santa Helena con datos de elevación del USGS a la misma escala (alturas desde el nivel del mar, exageradas ×3 a menos que actives Comparar con la escala real)."
   ],
   "controls": {
-    "visc": { "label": "Viscosidad" },
-    "gas": { "label": "Empuje del gas" },
-    "real": { "label": "Volcanes reales (USGS)" },
-    "fissure": { "label": "Fisuras eruptivas" }
+    "visc": {
+      "label": "Viscosidad"
+    },
+    "gas": {
+      "label": "Empuje del gas"
+    },
+    "real": {
+      "label": "Volcanes reales (USGS)"
+    },
+    "fissure": {
+      "label": "Fisuras eruptivas"
+    }
   }
 }

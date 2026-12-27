@@ -1033,7 +1033,7 @@
     {
       "slug": "contours",
       "title": "Contours ↔ 3D terrain",
-      "hook": "A contour joins places at the same elevation.",
+      "hook": "Two paths gain the same height. Which one makes you climb faster with each step?",
       "objective": "Relate contour spacing and shape to the height and slope of a landscape, then distinguish a valley from a spur.",
       "realm": "skills",
       "ages": [
@@ -1053,12 +1053,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Turn 3D hill off and on to compare the contour map with the hill. Follow a valley and a spur, then compare the direction in which their contours bend."
+          "body": "Find a steep face on the model hill. Switch to the flat map. How far apart are the lines on that side?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Change Contour interval while keeping the terrain fixed. Compare tightly spaced and widely spaced contours and explain the difference in slope."
+          "body": "Double the contour interval. Count the lines on the same slope again. Has the hill changed?"
         },
         {
           "id": "explain",
@@ -5071,7 +5071,7 @@
     {
       "slug": "cyclone-anticyclone",
       "title": "Cyclone and anticyclone",
-      "hook": "Around a low-pressure system, air tends to converge near the surface; around a high it tends to diverge.",
+      "hook": "Surface winds spiral into a low. Where does the air go when it reaches the center?",
       "objective": "Compare pressure and airflow around a cyclone and an anticyclone, then relate each pattern to the weather it can bring.",
       "realm": "atmosphere",
       "ages": [
@@ -5087,12 +5087,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the low and trace how surface air converges on it. Note the direction of spin seen from above, then turn on Southern hemisphere."
+          "body": "Start with low pressure in the Northern Hemisphere. Follow one arrow close to the ground, then look above the center."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Turn on Anticyclone. How is air spreading out (divergence) different from air spinning (rotation)? Name the vertical motion shown by the exaggerated center arrow."
+          "body": "Keep the pressure low and change hemispheres. Then switch to high pressure. Which change reverses the vertical motion?"
         },
         {
           "id": "explain",
@@ -6111,7 +6111,7 @@
     {
       "slug": "ocean-currents",
       "title": "Ocean currents",
-      "hook": "Surface winds and Earth’s rotation help organize subtropical ocean gyres.",
+      "hook": "Water leaving Florida can carry heat toward Europe. Follow its route around the North Atlantic.",
       "objective": "Follow the major surface currents and explain how winds and ocean heat transport contribute to regional climate.",
       "realm": "water",
       "ages": [
@@ -6129,12 +6129,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Choose North Atlantic and find its western and eastern boundary currents. Follow the arrows and name the Gulf Stream and the Canary Current."
+          "body": "Find the Gulf Stream and follow the markers around the basin. On which side do they move faster?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Switch to South Atlantic and explain why it turns the opposite way. Then visit all five subtropical gyres."
+          "body": "Switch to the South Atlantic. Compare the direction of the loop and the speed along each coast."
         },
         {
           "id": "explain",
@@ -7008,7 +7008,7 @@
     {
       "slug": "landform-types",
       "title": "Landform types",
-      "hook": "Elevation, relief, slope and shape describe different properties of terrain.",
+      "hook": "A high plateau can be almost flat. How can a lower hill have more local relief?",
       "objective": "Compare the elevation and shape of mountains, hills, plateaus, plains and basins using a shared scale.",
       "realm": "landforms",
       "ages": [
@@ -7025,12 +7025,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Compare Mountain with Plain at the common scale. Use the readout to distinguish elevation (highest point) from local relief (highest minus lowest point)."
+          "body": "Compare the mountain and the plain at the same scale. Read the highest and lowest points on each."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Right landform to Plateau and explain its high, flat surface. Then compare Hill with Basin and rotate the view."
+          "body": "Replace the mountain with a plateau. Compare the elevation of the tops, then compare the drop to nearby ground."
         },
         {
           "id": "explain",
@@ -7246,7 +7246,7 @@
     {
       "slug": "river-erosion",
       "title": "River erosion",
-      "hook": "Flowing water can detach and transport material from a river’s bed and banks.",
+      "hook": "A river flows downstream, yet the lip of a waterfall can travel upstream. How does the rock give way?",
       "objective": "Explain how river erosion forms waterfalls, gorges and potholes, and distinguish the retreat of a waterfall from the direction of flow.",
       "realm": "landforms",
       "ages": [
@@ -7271,12 +7271,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Follow the water downstream, then find the lip, the resistant cap and the plunge pool."
+          "body": "Find the resistant ledge and the pool below it. Look behind the falling water for the undercut."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Change Retreat to move the lip upstream, then set Feature to Pothole close-up or V-shaped valley."
+          "body": "Increase retreat and compare the old lip with the new one. What shape does the waterfall leave behind?"
         },
         {
           "id": "explain",
@@ -7734,7 +7734,7 @@
     {
       "slug": "river-capture",
       "title": "River capture",
-      "hook": "Headward erosion can extend one river into a neighboring basin and divert its headwaters.",
+      "hook": "A river changes course and a broad valley loses most of its water. Can you find the bend where the change happened?",
       "objective": "Explain how headward erosion can divert a river’s headwaters and identify evidence left in the old channel.",
       "realm": "landforms",
       "ages": [
@@ -7752,12 +7752,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Identify the two separate water routes and their outlets."
+          "body": "Before capture, trace each stream from its headwaters to its outlet. Find the ridge that separates them."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Formation stage to Approaching the divide, then After capture, and play the new water route."
+          "body": "Advance one stage at a time. Follow the same headwaters again. Which outlet now receives both flows?"
         },
         {
           "id": "explain",
@@ -9371,7 +9371,7 @@
     {
       "slug": "soil-profile",
       "title": "Soil profile",
-      "hook": "A soil profile exposes horizons formed by organic inputs, weathering and material movement.",
+      "hook": "Dig below the roots and the soil changes color. Can you find the same sequence in all three pits?",
       "objective": "Identify the horizons in a soil profile and compare how water, organic matter and parent material influence their development.",
       "realm": "soils",
       "ages": [
@@ -9389,12 +9389,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Choose Temperate brown soil and read the depth scale. Name the O, A, Bw and C horizons, then explain why a soil need not have E or R horizons."
+          "body": "Start at the leaf litter in the brown soil. Read the depth where the dark surface layer ends."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Choose Mollisol example and compare its thick, dark topsoil. Then choose Oxisol example and discuss its gradual boundaries and intense weathering."
+          "body": "Keep the depth scale in view as you switch profiles. Which has the thickest dark surface horizon?"
         },
         {
           "id": "explain",
@@ -9989,7 +9989,7 @@
     {
       "slug": "soil-erosion",
       "title": "Soil erosion",
-      "hook": "Raindrops and flowing water can detach and carry soil.",
+      "hook": "A raindrop can lift a grain of soil. What carries it beyond the edge of the plot?",
       "objective": "Compare soil loss under different vegetation cover and explain how runoff carries sediment away from a slope.",
       "realm": "soils",
       "ages": [
@@ -10010,12 +10010,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Identify the bare and covered plots, then find the three sediment stores: in place, in transport and exported."
+          "body": "Compare the bare and covered plots in the same rain. Watch where loose grains collect."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Press Play or drag Process and compare the two plots. Then switch on Dry wind transport."
+          "body": "Switch to wind. Check the amount of soil that crosses the boundary of each plot."
         },
         {
           "id": "explain",
@@ -10404,7 +10404,7 @@
     {
       "slug": "volcanoes",
       "title": "Volcanoes",
-      "hook": "Magma composition, gas content and the conditions of ascent influence eruption style.",
+      "hook": "Some lava spreads far from a vent. Other lava piles up close to it. How does that change the shape of a volcano?",
       "objective": "Explain how magma viscosity influences volcanic form and eruption style, using shield and composite volcanoes as examples.",
       "realm": "hazards",
       "ages": [
@@ -10433,12 +10433,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Move Viscosity to compare a broad shield with a steeper composite cone. Then raise Gas drive on its own: with enough gas, even runny basalt can erupt explosively. Sticky magma with little gas builds a lava dome instead."
+          "body": "Change viscosity while you keep the gas setting fixed. Compare the width and slope of the cones."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Use the Cutaway slider to look inside. Follow the magma from the chamber up the conduit and watch its gas bubbles grow; in an explosive eruption, find where the froth shatters into ash. Then turn on Fissure vents: a fissure is a crack in the ground, not a type of magma."
+          "body": "Raise the gas setting. Then switch from a central vent to a fissure. Where does lava emerge now?"
         },
         {
           "id": "explain",
@@ -11077,7 +11077,7 @@
     {
       "slug": "graticule",
       "title": "Graticule and coordinates",
-      "hook": "Latitude measures an angle north or south of the equator, while longitude measures an angle east or west of the prime meridian.",
+      "hook": "New York and Madrid lie almost the same distance north of the equator. How would you tell them apart using coordinates?",
       "objective": "Use latitude and longitude to locate a point on Earth, and relate longitude to differences in local solar time.",
       "realm": "skills",
       "ages": [
@@ -11096,12 +11096,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Locate the equator and prime meridian, then follow a parallel and a meridian around the globe."
+          "body": "Start at New York and follow its parallel east. What stays constant as you cross the Atlantic?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Change Latitude first: the marker slides north or south along its meridian and the gold arc grows from the equator. Then change Longitude: the globe turns to carry the marker east or west, and the blue arc grows along the equator from the prime meridian. Read the hemisphere letters and the local solar-time difference."
+          "body": "Now follow a meridian south. Watch the latitude as you pass the equator."
         },
         {
           "id": "explain",
@@ -11288,7 +11288,7 @@
     {
       "slug": "map-projections",
       "title": "Map projections",
-      "hook": "A map projection transfers positions from a curved surface to a plane.",
+      "hook": "Greenland looks nearly as large as Africa on some maps. What happens when you wrap the map back around a globe?",
       "objective": "Compare how map projections represent a curved Earth on a flat surface, identifying the distortions each introduces.",
       "realm": "skills",
       "ages": [
@@ -11307,12 +11307,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Compare Greenland and Africa on the globe before flattening it. Predict which properties may change on the map."
+          "body": "Start with a globe and unfold the Mercator map. Watch the circles at high latitudes."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Drag Flatten to 1.00 for each choice in Projection. Compare the equal-sized gold circles at the equator and at 60° N and S, then describe the trade-off between area and shape."
+          "body": "Keep the map flat and switch to equal area. Compare Greenland with Africa again. Which shapes changed most?"
         },
         {
           "id": "explain",
@@ -11506,7 +11506,7 @@
     {
       "slug": "grid-references",
       "title": "Grid references",
-      "hook": "A grid reference locates a square using eastings followed by northings.",
+      "hook": "A grid reference works like directions from a corner. How far east do you go before you turn north?",
       "objective": "Read and plot a six-figure grid reference on a US National Grid (UTM) map, locating the easting before the northing.",
       "realm": "skills",
       "ages": [
@@ -11525,12 +11525,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Read the map’s scale and locate its eastings and northings. Distinguish the full 100 km square from the selected 100 m square: the pin marks its southwest corner, because at this scale a 100 m square is far too small to see."
+          "body": "Set the easting to 246. Follow the bottom edge of the grid until you reach the right column."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Easting, then Northing, and read the six-figure reference. Explain how the UTM zone and 100 km square letters (such as 18T WL) say which 100 km square it lies in. Then turn on British National Grid to compare the Ordnance Survey version, which uses one letter pair (such as SH)."
+          "body": "Keep that column and change the northing from 513 to 813. How far did you move on the map?"
         },
         {
           "id": "explain",
@@ -12786,7 +12786,7 @@
     {
       "slug": "soil-catena",
       "title": "Soil catena",
-      "hook": "Soils along a slope are linked by movement of water and sediment.",
+      "hook": "The soils at the top and foot of this slope formed on the same rock. Why do they look different?",
       "objective": "Compare soil profiles from the crest to the foot of a slope and explain how water and sediment movement connect them.",
       "realm": "soils",
       "ages": [
@@ -12803,12 +12803,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Locate the crest, backslope and toe, which share one parent material. Read the three soil thicknesses."
+          "body": "Read the soil thickness at the crest, midway down the slope and at the foot."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Increase Slope and watch the backslope soil thin while the toe soil thickens. Use Compare physical scale to tell soil thickness apart from the height of the slope."
+          "body": "Steepen the slope. Follow the sediment downhill and check which profile gets thicker."
         },
         {
           "id": "explain",
@@ -12974,7 +12974,7 @@
     {
       "slug": "periglacial",
       "title": "Periglacial landforms",
-      "hook": "Permafrost is ground that remains at or below 0 °C for at least two consecutive years.",
+      "hook": "The ground thaws each summer, yet ice survives just below it. How deep does the thaw reach?",
       "objective": "Explain how repeated freezing and thawing produce ice wedges and patterned ground in cold landscapes.",
       "realm": "landforms",
       "ages": [
@@ -12991,12 +12991,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Define permafrost and explain how ground ice differs from a glacier. Play one year and watch the active layer thaw down to the dashed line."
+          "body": "Play one year in the section view. Find the deepest point reached by the summer thaw."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Increase Wedge development and trace the tapering wedge of ice. Explain how winter cracking, meltwater and refreezing make it grow, then set View to Polygon network."
+          "body": "Now look down from above. Match a polygon edge to the ice wedge in the section."
         },
         {
           "id": "explain",
@@ -13194,7 +13194,7 @@
     {
       "slug": "storm-surge",
       "title": "Storm surge",
-      "hook": "Onshore winds push water toward the coast, while lower atmospheric pressure also raises the water surface.",
+      "hook": "The same onshore wind can raise the sea farther on one coast than another. Look beneath the water for a clue.",
       "objective": "Explain how strong winds and low atmospheric pressure can raise coastal water levels, especially over a shallow shelf.",
       "realm": "hazards",
       "ages": [
@@ -13220,12 +13220,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Set Onshore wind and Pressure drop to zero: the water lies on the reference sea level (dashed line). Raise Onshore wind, then compare the setup at the coast for two values of Shelf depth."
+          "body": "Start with the wind and pressure drop at zero. Find the reference waterline. Now turn up the wind."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Onshore wind to zero and Pressure drop to 3000 Pa to see the pressure effect alone. Then combine both, and switch to Physical scale (1:1) to see how small the rise is beside the shelf."
+          "body": "Keep the wind steady and reduce the water depth offshore. Compare the water level at the coast. Then try a pressure drop on its own."
         },
         {
           "id": "explain",

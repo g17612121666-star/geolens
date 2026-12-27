@@ -1,16 +1,16 @@
 {
   "title": "Corrientes oceánicas",
-  "hook": "Los vientos de superficie y la rotación de la Tierra ayudan a organizar los giros oceánicos subtropicales.",
+  "hook": "El agua que sale de Florida puede llevar calor hacia Europa. Sigue su ruta por el Atlántico Norte.",
   "objective": "Sigue las principales corrientes superficiales y explica cómo los vientos y el transporte de calor del océano influyen en el clima regional.",
   "modelDescription": "Un globo terrestre muestra las corrientes superficiales de una cuenca oceánica como flechas que recorren un giro subtropical, con una corriente rápida y estrecha en el borde occidental y una amplia y lenta en el borde oriental. El giro del Atlántico Norte rota en sentido horario, y la vista puede pasar a los giros del Atlántico Sur, del Pacífico Norte y Sur y del océano Índico.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Elige Atlántico Norte y encuentra sus corrientes de borde occidental y oriental. Sigue las flechas y nombra la corriente del Golfo y la corriente de Canarias."
+      "body": "Busca la corriente del Golfo y sigue los marcadores por la cuenca. ¿En qué lado avanzan más rápido?"
     },
     {
       "title": "Experimentar",
-      "body": "Cambia a Atlántico Sur y explica por qué rota en sentido contrario. Luego visita los cinco giros subtropicales."
+      "body": "Pasa al Atlántico Sur. Compara el sentido del giro y la velocidad junto a cada costa."
     },
     {
       "title": "Explicar",

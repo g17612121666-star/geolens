@@ -1,16 +1,16 @@
 {
   "title": "Relieve periglaciar",
-  "hook": "El permafrost es terreno que se mantiene a 0 °C o menos durante al menos dos años seguidos.",
+  "hook": "El terreno se descongela cada verano, pero debajo queda hielo. ¿Hasta dónde llega el deshielo?",
   "objective": "Explica cómo el congelamiento y el deshielo repetidos producen cuñas de hielo y suelos estructurados en los paisajes fríos.",
   "modelDescription": "Una sección de terreno congelado muestra el permafrost bajo una delgada capa activa que se descongela cada verano, con una línea discontinua que marca la profundidad del deshielo. Una cuña de hielo se adelgaza hacia abajo desde una grieta en la superficie y crece a medida que el agrietamiento y la recongelación se repiten cada año. Otra vista muestra el patrón de polígonos que forman las cuñas de hielo en la superficie de la tundra.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Define el permafrost y explica en qué se diferencia el hielo del suelo de un glaciar. Reproduce un año y observa cómo la capa activa se descongela hasta la línea discontinua."
+      "body": "Reproduce un año en el corte. Busca la mayor profundidad que alcanza el deshielo estival."
     },
     {
       "title": "Experimentar",
-      "body": "Aumenta Desarrollo de la cuña y sigue la cuña de hielo que se adelgaza hacia abajo. Explica cómo la hacen crecer el agrietamiento invernal, el agua de deshielo y la recongelación, y luego pon Vista en Red de polígonos."
+      "body": "Mira desde arriba. Relaciona el borde de un polígono con la cuña de hielo del corte."
     },
     {
       "title": "Explicar",

@@ -1,16 +1,16 @@
 {
   "title": "Perfil del suelo",
-  "hook": "Un perfil del suelo deja ver horizontes formados por los aportes orgánicos, la meteorización y el movimiento de materiales.",
+  "hook": "Al cavar bajo las raíces cambia el color del suelo. ¿Ves la misma secuencia en los tres perfiles?",
   "objective": "Identifica los horizontes de un perfil del suelo y compara cómo influyen en su desarrollo el agua, la materia orgánica y el material parental.",
   "modelDescription": "Una cara vertical de suelo, como la pared de un pozo, muestra los horizontes desde la hojarasca de arriba, pasando por la capa superior oscura y el subsuelo, hasta la roca fragmentada de la base, con raíces que bajan desde la superficie y una escala de profundidad al lado. La cara puede cambiar entre un suelo pardo templado, un suelo oscuro de pradera y un suelo tropical muy meteorizado.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Elige Suelo pardo templado y lee la escala de profundidad. Nombra los horizontes O, A, Bw y C, y luego explica por qué un suelo no tiene por qué tener horizontes E o R."
+      "body": "Empieza en la hojarasca del suelo pardo. Lee a qué profundidad termina la capa superficial oscura."
     },
     {
       "title": "Experimentar",
-      "body": "Elige Ejemplo de Mollisol y compara su capa superior gruesa y oscura. Luego elige Ejemplo de Oxisol y comenta sus límites graduales y su meteorización intensa."
+      "body": "Mira la escala de profundidad al cambiar de perfil. ¿Cuál tiene el horizonte superficial oscuro más grueso?"
     },
     {
       "title": "Explicar",
