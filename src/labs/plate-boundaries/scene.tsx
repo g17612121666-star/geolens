@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
@@ -38,7 +39,7 @@ function GlobeSpin({ faceHawaii, children }: { faceHawaii: boolean; children: Re
 }
 
 export default function Plates() {
-  const { params } = useLabState("params");
+  const { params, setParam } = useLabState("params", "setParam");
   const tr = useT();
   useLabTick(1 / 16);
   const age = params.ageMa ?? 0,
@@ -99,6 +100,29 @@ export default function Plates() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        {age < 5 && (
+          <div className="flex flex-wrap gap-1 mb-2">
+            {section && (
+              <StudyButton onClick={() => setParam("section", 0)}>
+                {tr("Back to globe")}
+              </StudyButton>
+            )}
+            {[tr("Ridge section"), tr("Trench section"), tr("Transform section")].map(
+              (label, i) => (
+                <StudyButton
+                  key={i}
+                  aria-pressed={section && kind === i}
+                  onClick={() => {
+                    setParam("boundary", i);
+                    setParam("section", 1);
+                  }}
+                >
+                  {label}
+                </StudyButton>
+              ),
+            )}
+          </div>
+        )}
         {section ? (
           [
             tr("The plates separate, allowing new oceanic crust to form at the ridge."),
@@ -109,7 +133,7 @@ export default function Plates() {
           <>
             <p>
               {tr(
-                "Present-day plate boundaries. White arrows show the direction each plate moves relative to the hotspots; arrow length is not speed. A boundary's type depends on how the two plates move relative to each other.",
+                "White arrows show direction relative to hotspots. Their length is fixed. Compare the arrows on both sides of a boundary before opening its section.",
               )}
             </p>
             <div className="mt-2 grid grid-cols-3 gap-2 text-sm">
@@ -141,7 +165,7 @@ export default function Plates() {
               "Arrows show relative plate motion. Compare the section with the surface pattern on the globe.",
             )
           : tr(
-              "The older views carry modern coastlines backward using a plate reconstruction; past sea levels and shorelines also differed.",
+              "The reconstruction moves today’s coastlines back in time. Past sea levels would have shifted the actual shoreline.",
             )}
       </ScienceReadout>
     </>
@@ -244,7 +268,7 @@ function PlateMotion() {
         const r = 1.262,
           p = new THREE.Vector3(...latLonToXYZ(m.lat, m.lon, r)),
           up = p.clone().normalize(),
-          north = new THREE.Vector3(...latLonToXYZ(m.lat + 0.5, m.lon, r)).sub(p).normalize(),
+          north = new THREE.Vector3(0, 1, 0).projectOnPlane(up).normalize(),
           east = new THREE.Vector3().crossVectors(north, up).normalize(),
           b = (m.bearing * Math.PI) / 180,
           dir = north

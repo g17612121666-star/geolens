@@ -1,7 +1,7 @@
 {
   "title": "Los límites de placas",
   "hook": "El Atlántico se ensancha, mientras que frente a la costa del Pacífico de Sudamérica el fondo se hunde bajo el continente. Sigue las placas para entender por qué.",
-  "objective": "Compara el movimiento en tres tipos de límite de placas y explica cómo cada uno produce formas del relieve características.",
+  "objective": "Compara el movimiento a ambos lados de una dorsal, una fosa y una falla transformante. ¿Dónde se forma fondo oceánico nuevo?",
   "modelDescription": "Un globo terrestre muestra los límites de placas actuales como líneas de colores: verde azulado para los límites divergentes, donde las placas se separan; coral para los convergentes, donde se acercan; y color arena para los transformantes, donde se deslizan una junto a otra. Las flechas muestran el movimiento de las placas. El globo puede retroceder hacia Pangea en instantáneas de 10 millones de años, marcar el punto caliente de Hawái y mostrar un corte a través de un tipo de límite.",
   "steps": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "title": "Experimentar",
-      "body": "Retrocede en el tiempo hasta que se estreche el Atlántico. Vuelve al presente y localiza el punto caliente de Hawái. ¿A qué distancia está del límite de placa más cercano?"
+      "body": "Localiza la dorsal mesoatlántica en el globo actual. Abre el corte de la dorsal y luego el de la fosa. ¿Qué pasa con la corteza entre las flechas en cada vista?"
     },
     {
       "title": "Explicar",
@@ -69,7 +69,7 @@
     }
   ],
   "why": [
-    "En los límites divergentes las placas se separan, en los convergentes se acercan y en los transformantes se deslizan una junto a otra. Estos movimientos relativos ayudan a explicar la distribución de las dorsales, las fosas y los terremotos.",
+    "Las placas se separan en una dorsal. En una fosa, una placa se curva y se hunde bajo otra. A lo largo de una falla transformante, las placas se deslizan lateralmente y pueden desplazar el cauce de un río.",
     "Las placas se mueven solo unos pocos centímetros al año, pero a lo largo de decenas de millones de años eso reorganiza los continentes. Hace unos 200 millones de años, la mayor parte de la corteza continental estaba unida en Pangea; desde entonces, la expansión en dorsales como la mesoatlántica ha abierto nuevos océanos entre los fragmentos.",
     "Las vistas del pasado mueven las costas actuales con un modelo de placas, así que muestran las posiciones de los continentes, no las costas antiguas."
   ],
@@ -136,7 +136,9 @@
     "Si el 3D no está disponible, usa las fotografías y el Estudio de mapamundi."
   ],
   "controls": {
-    "ageMa": { "label": "Tiempo antes del presente" },
+    "ageMa": {
+      "label": "Tiempo antes del presente"
+    },
     "boundary": {
       "label": "Tipo de límite",
       "options": [
@@ -145,7 +147,11 @@
         "Transformante — se deslizan"
       ]
     },
-    "hotspot": { "label": "Punto caliente de Hawái" },
-    "section": { "label": "Corte del límite" }
+    "hotspot": {
+      "label": "Punto caliente de Hawái"
+    },
+    "section": {
+      "label": "Corte del límite"
+    }
   }
 }

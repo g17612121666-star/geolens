@@ -3,6 +3,57 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "The reconstruction moves today’s coastlines back in time. Past sea levels would have shifted the actual shoreline.":
+    "La reconstrucción lleva las costas actuales al pasado. Los cambios del nivel del mar habrían desplazado la línea de costa real.",
+  "White arrows show direction relative to hotspots. Their length is fixed. Compare the arrows on both sides of a boundary before opening its section.":
+    "Las flechas blancas indican la dirección respecto a los puntos calientes. Tienen longitud fija. Compara ambos lados de un límite antes de abrir el corte.",
+  "Collision thickens the crust. Look along the seam between the continents for pieces of the old ocean floor.":
+    "La colisión engrosa la corteza. Busca restos del antiguo fondo oceánico donde se unen los continentes.",
+  "The oceanic plate sinks at the trench. The lighter continental crust resists sinking.":
+    "La placa oceánica se hunde en la fosa. La corteza continental, más ligera, se resiste a hundirse.",
+  "The crust here thickens from 35 to about 65 km. Most of the extra thickness lies beneath the mountains. Switch to true scale to compare the root with the peaks.":
+    "La corteza pasa aquí de 35 a unos 65 km de espesor. La mayor parte del aumento queda bajo las montañas. Pasa a la escala real para comparar la raíz con las cumbres.",
+  "Water escapes from the sinking slab. This helps the mantle above it melt. Rising magma feeds the chain of volcanoes.":
+    "La placa que se hunde libera agua. Esto facilita la fusión del manto superior. El magma asciende y alimenta la cadena de volcanes.",
+  "At the ridge, rising mantle partially melts and supplies magma for new crust. As the plate cools and thickens, the seafloor deepens from about 2.5 to 5 km here.":
+    "En la dorsal, parte del manto ascendente se funde y aporta magma para la nueva corteza. Al enfriarse y engrosarse la placa, el fondo pasa aquí de unos 2,5 a 5 km de profundidad.",
+  "These six views follow one possible history. An ocean may close elsewhere than where it opened, and some rifts never become oceans.":
+    "Las seis vistas muestran una historia posible. Un océano puede cerrarse lejos de donde se abrió. Algunas fracturas nunca llegan a formar océanos.",
+  "Play follows a sample of magnetic reversals over a million years. Look for matching stripes. Above 40 mm/year this model smooths out the ridge. In nature the change is gradual, and broad rises are common above 80 mm/year.":
+    "La animación simula inversiones magnéticas durante un millón de años. Busca las franjas que coinciden. En el modelo la dorsal se suaviza por encima de 40 mm al año. En la naturaleza el cambio es gradual y las elevaciones amplias son comunes por encima de 80 mm al año.",
+  "The plates slide past each other between the ridge segments. Earthquakes can start here. Beyond the ridges the line continues as a fracture zone.":
+    "Las placas se deslizan una junto a la otra entre los tramos de la dorsal. Aquí pueden originarse sismos. Más allá de la dorsal, la línea continúa como zona de fractura.",
+  "A greater supply of magma can build a broad rise along the ridge. Compare its crest with the valley at low spreading rates.":
+    "Un mayor aporte de magma puede levantar una amplia elevación en la dorsal. Compara su cresta con el valle que aparece a velocidades bajas.",
+  "Choose a buoy to stop the crest there. The dashed line marks still water. Read the height on the chart because the model enlarges the wave. It stops before the wave reaches shore.":
+    "Elige una boya para detener allí la cresta. La línea discontinua indica el nivel en reposo. Lee la altura en la gráfica porque el modelo amplía la ola. El cálculo termina antes de la orilla.",
+  "The seabed rises {uplift} m, lifting the water above it. The gold arrow exaggerates that rise. As the water spreads both ways, we follow the wave heading toward land.":
+    "El fondo sube {uplift} m y levanta el agua. La flecha dorada exagera ese ascenso. El agua se extiende en ambas direcciones y seguimos la ola que va hacia tierra.",
+  "Sea level along a 500 km section. The vertical scale runs from two meters below still water to two meters above.":
+    "Nivel del mar a lo largo de 500 km. La escala vertical va desde dos metros por debajo del nivel de reposo hasta dos metros por encima.",
+  "The calculation ends offshore in 100 m of water. It cannot tell us which buildings would flood.":
+    "El cálculo termina mar adentro, a 100 m de profundidad. No permite saber qué edificios se inundarían.",
+  "In deep water the wave travels at about 200 m/s with an amplitude of only 0.5 m. Its period is 20 minutes. The front edge shows the depth used in the calculation.":
+    "En aguas profundas la ola viaja a unos 200 m/s con una amplitud de apenas 0,5 m. Su período es de 20 minutos. El borde frontal muestra la profundidad usada en el cálculo.",
+  "Follow the orange and blue markers to the station. The rings show where the fronts reach the surface. Watch the buildings as the slower violet ring passes.":
+    "Sigue los marcadores naranja y azul hasta la estación. Los anillos muestran dónde llegan los frentes a la superficie. Mira los edificios cuando pase el anillo violeta, más lento.",
+  "The red patch marks the fault slipping. Here waves spread from one point in uniform rock. In a real earthquake the rupture can travel along the fault.":
+    "La zona roja marca el deslizamiento. Aquí las ondas parten de un punto en roca uniforme. En un terremoto real, la ruptura puede avanzar por la falla.",
+  "Transform section": "Corte transformante",
+  "Trench section": "Corte de fosa",
+  "Ridge section": "Corte de dorsal",
+  "Back to globe": "Volver al globo",
+  "The gold bar spans {width} km of model ocean.":
+    "La barra dorada abarca {width} km de océano en el modelo.",
+  "Each gold marker has traveled {distance} km from the ridge.":
+    "Cada marcador dorado se ha alejado {distance} km de la dorsal.",
+  "Yellow buoy": "Boya amarilla",
+  "Orange buoy": "Boya naranja",
+  "The station is {ray} km from the focus. P arrives at {p} s, S at {s} s and the surface wave at {surface} s.":
+    "La estación está a {ray} km del foco. P llega a los {p} s, S a los {s} s y la onda superficial a los {surface} s.",
+  "Surface arrival": "Llegada superficial",
+  "S arrival": "Llegada de S",
+  "P arrival": "Llegada de P",
   "Sand wears away the blunt end of each ridge. Wind carries the loose grains away, leaving long grooves aligned with the prevailing wind.":
     "La arena desgasta el extremo romo de cada cresta. El viento se lleva los granos sueltos y deja surcos en la dirección del viento dominante.",
   "Grains bounce and roll up the gentle slope. Fine dust stays aloft. The grains and ripples are enlarged here.":

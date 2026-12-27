@@ -130,6 +130,7 @@ export default function SeafloorSpreading() {
     exaggeration = trueScale ? 1 : 12,
     half = rate / 2,
     slowRidge = rate < 40;
+  const markerKm = (0.2 + t) * half;
   const height = useMemo(
     () => (x: number, z: number) => floorHeight(x, z, rate, exaggeration),
     [rate, exaggeration],
@@ -243,12 +244,22 @@ export default function SeafloorSpreading() {
         <Arrow from={[-0.25, 0.4, -0.6]} to={[-1.1, 0.4, -0.6]} color="#96d0cd" width={1.3} />
         <Arrow from={[0.25, 0.4, -0.6]} to={[1.1, 0.4, -0.6]} color="#96d0cd" width={1.3} />
         {[-1, 1].map((side) => {
-          const x = (side * (0.2 + t) * half) / 20;
+          const x = (side * markerKm) / 20;
           return (
-            <mesh key={side} position={[x, height(x, -0.6) + 0.045, -0.6]}>
-              <sphereGeometry args={[0.045, 20, 16]} />
-              <meshBasicMaterial color="#e9c885" />
-            </mesh>
+            <group key={side}>
+              <Line
+                points={Array.from({ length: 41 }, (_, i) => {
+                  const along = (x * i) / 40;
+                  return [along, height(along, -0.6) + 0.028, -0.6] as [number, number, number];
+                })}
+                color="#ffdf83"
+                lineWidth={2}
+              />
+              <mesh position={[x, height(x, -0.6) + 0.045, -0.6]}>
+                <sphereGeometry args={[0.045, 20, 16]} />
+                <meshBasicMaterial color="#e9c885" />
+              </mesh>
+            </group>
           );
         })}
         <Tag
@@ -261,7 +272,7 @@ export default function SeafloorSpreading() {
                   "At slow spreading rates the ridge crest is a faulted rift valley. Basalt forms at the axis and moves away on each flank. Decompression makes only a small fraction of the mantle melt.",
                 )
               : tr(
-                  "At faster spreading rates more magma reaches the axis and the crest becomes a smoother rise instead of a rift valley; the broadest axial highs are found at fast ridges such as the East Pacific Rise. Basalt forms at the axis and moves away on each flank.",
+                  "A greater supply of magma can build a broad rise along the ridge. Compare its crest with the valley at low spreading rates.",
                 )
           }
           occlude={false}
@@ -272,7 +283,7 @@ export default function SeafloorSpreading() {
           priority={1}
           tone="sandstone"
           note={tr(
-            "Between the two ridge segments the plates slide past each other; earthquakes occur here. Beyond the segments the same line continues as an inactive fracture zone (dashed), where crust of different ages meets.",
+            "The plates slide past each other between the ridge segments. Earthquakes can start here. Beyond the ridges the line continues as a fracture zone.",
           )}
           occlude={false}
         />
@@ -321,13 +332,16 @@ export default function SeafloorSpreading() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        {tr("Each gold marker has traveled {distance} km from the ridge.", {
+          distance: markerKm.toFixed(1),
+        })}{" "}
         {tr(
           "Full spreading rate {rate} mm/year · each flank {half} mm/year. Teal and sand-colored stripes record opposite magnetic polarities, mirrored on each flank.",
           { rate, half: half.toFixed(1) },
         )}{" "}
         <br />
         {tr(
-          "Play runs a made-up reversal record through 1 Ma to show the symmetry; it is not the real reversal timescale. The seafloor deepens with the square root of its age. In this model the rift valley gives way to a smoother axial rise above about 40 mm/year; real ridges change more gradually, and broad axial highs are typical of fast ridges (above about 80 mm/year).",
+          "Play follows a sample of magnetic reversals over a million years. Look for matching stripes. Above 40 mm/year this model smooths out the ridge. In nature the change is gradual, and broad rises are common above 80 mm/year.",
         )}
       </ScienceReadout>
     </>

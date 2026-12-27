@@ -1,7 +1,7 @@
 {
   "title": "Los terremotos",
   "hook": "Un terremoto deja dos llegadas en el sismograma. ¿Por qué pasa un tiempo entre ellas?",
-  "objective": "Localiza el foco y el epicentro de un terremoto y compara cómo viajan por la Tierra los distintos tipos de ondas sísmicas.",
+  "objective": "¿Qué llega antes a la estación, la onda P o la S? Usa los tiempos de llegada para explicar qué cambia si el sismo comienza a mayor profundidad.",
   "modelDescription": "Un bloque de terreno muestra el hipocentro, donde la falla se desliza bajo tierra, el epicentro en la superficie justo encima y un escarpe de falla. Los frentes de las ondas P y S se extienden como anillos desde el hipocentro hacia un sismómetro, que dibuja las llegadas en su registro. Hacer el foco más profundo alarga el camino de las ondas hasta el sismómetro.",
   "steps": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "title": "Experimentar",
-      "body": "Arrastra el control Proceso más allá de las dos llegadas y lee los tiempos. Aumenta la Profundidad del foco y explica por qué se alarga la trayectoria."
+      "body": "Elige la llegada de P y busca la primera señal. Luego elige la de S. Aumenta la profundidad del foco y compara el intervalo entre ambas llegadas."
     },
     {
       "title": "Explicar",
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Un terremoto libera energía cuando la roca se desliza a lo largo de una falla. El foco es la fuente en profundidad y el epicentro está encima; distintas ondas sísmicas transmiten la perturbación a través de la Tierra y a lo largo de su superficie.",
+    "El deslizamiento empieza en el foco, dentro de la roca. El epicentro está justo encima. Las dos ondas salen juntas, pero la P viaja más rápido y llega primero.",
     "Las ondas P viajan más rápido que las ondas S (aquí, unos 6 km/s frente a 3.5 km/s), así que la onda P siempre llega primero a un sismómetro y el intervalo entre las dos llegadas crece con la distancia. Un foco más profundo alarga el camino del foco a la estación, así que las dos ondas llegan más tarde y el intervalo S–P se amplía.",
     "El modelo muestra cómo viaja cada tipo de onda; la sacudida y los daños reales también dependen de la fuente, la distancia, el terreno y los edificios."
   ],

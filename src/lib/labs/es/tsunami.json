@@ -1,7 +1,7 @@
 {
   "title": "Los tsunamis",
   "hook": "Una ola apenas visible en alta mar puede crecer al acercarse a la costa. ¿Qué cambia bajo el agua?",
-  "objective": "Explica cómo un movimiento del fondo marino genera un tsunami y por qué cambian su velocidad y su altura al entrar en aguas poco profundas.",
+  "objective": "Sigue la misma cresta al pasar por dos boyas. ¿Cómo influye la profundidad del océano en la velocidad y la altura de la ola?",
   "modelDescription": "Un largo corte del océano va desde aguas profundas hasta una plataforma poco profunda y una costa con un pueblo. Primero el fondo marino sube y eleva el agua de encima; después la ola viaja hacia la costa, se frena y crece en altura a medida que el agua es menos profunda. El levantamiento del fondo marino está ampliado para que se pueda ver.",
   "steps": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "title": "Experimentar",
-      "body": "Sigue la cresta hasta la plataforma continental. Compara la velocidad en alta mar y cerca de la costa. Luego lee ambas alturas en metros en la gráfica."
+      "body": "Elige la boya amarilla para detener la cresta allí. Lee la altura y elige la boya naranja. Compara ambos valores con la línea discontinua que marca el nivel del agua en reposo."
     },
     {
       "title": "Explicar",
@@ -74,7 +74,7 @@
     }
   ],
   "why": [
-    "Un tsunami tiene una longitud de onda muy larga y viaja más rápido en aguas más profundas. Al pasar a aguas menos profundas se frena, y su amplitud puede aumentar porque la energía se concentra en una profundidad menor.",
+    "Las boyas suben y bajan al pasar la cresta. En aguas menos profundas la ola pierde velocidad y las crestas se acercan. La altura puede aumentar aunque disminuya la velocidad.",
     "La velocidad de las ondas largas depende solo de la profundidad del agua: c = √(g h). En 4000 m de agua, un tsunami viaja a unos 200 m/s, tan rápido como un avión de pasajeros; sobre una plataforma de 100 m se frena a unos 30 m/s. La parte trasera de la ola, todavía en aguas más profundas, alcanza al frente, así que la longitud de onda se acorta y la misma energía se comprime en una ola más corta, que crece en altura.",
     "Este cálculo de ondas largas termina mar adentro y no incluye la rotura de la ola, su ascenso por la costa ni la inundación en tierra."
   ],

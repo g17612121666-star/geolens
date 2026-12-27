@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -53,7 +54,7 @@ function floorMetres(x: number, z: number) {
 
 export default function Tsunami() {
   const tr = useT();
-  const { t, trueScale } = useLabState("t", "trueScale");
+  const { t, trueScale, setT } = useLabState("t", "trueScale", "setT");
   useLabTick(1 / 55);
   const source = t < 0.15,
     uplift = Math.min(1, t / 0.15),
@@ -116,6 +117,11 @@ export default function Tsunami() {
     [],
   );
   const NZ = 24;
+  // Use actual transect samples for both the buoy positions and jump times.
+  const gauges = [
+    Math.round((TRANSECT.points.length - 1) * 0.26),
+    Math.round((TRANSECT.points.length - 1) * 0.92),
+  ];
   const water = useMemo(() => {
     const g = new THREE.BufferGeometry(),
       pos = new Float32Array(xs.length * NZ * 3),
@@ -269,6 +275,33 @@ export default function Tsunami() {
           color="#a8e2ee"
           lineWidth={2}
         />
+        <Line
+          points={[
+            [X0, 0, HALF + 0.007],
+            [X1, 0, HALF + 0.007],
+          ]}
+          color="#f4f5df"
+          dashed
+          dashSize={0.055}
+          gapSize={0.04}
+          lineWidth={1.4}
+        />
+        {gauges.map((j, i) => (
+          <group key={j} position={[xs[j], heights[j], 0.28]}>
+            <mesh>
+              <cylinderGeometry args={[0.045, 0.064, 0.046, 18]} />
+              <meshStandardMaterial color={i ? "#ff8f56" : "#ffdf65"} />
+            </mesh>
+            <mesh position={[0, 0.075, 0]}>
+              <cylinderGeometry args={[0.006, 0.009, 0.11, 10]} />
+              <meshStandardMaterial color="#34444c" />
+            </mesh>
+            <mesh position={[0, 0.136, 0]}>
+              <sphereGeometry args={[0.014, 12, 8]} />
+              <meshBasicMaterial color="#fff9ec" />
+            </mesh>
+          </group>
+        ))}
         <PlantStand kind="palm" positions={trees} scale={0.06} seed={3} />
         <Buildings items={town} ground={ground} />
         {source ? (
@@ -328,7 +361,7 @@ export default function Tsunami() {
           text={tr("Deep ocean · 4000 m")}
           short={tr("Deep ocean")}
           note={tr(
-            "An idealized offshore disturbance sends out a 20-minute wave packet with a 0.5 m amplitude. In deep water the wave is fast (about 200 m/s) but low. Seamounts and the trench are illustrative; the front face follows the modeled depth profile exactly.",
+            "In deep water the wave travels at about 200 m/s with an amplitude of only 0.5 m. Its period is 20 minutes. The front edge shows the depth used in the calculation.",
           )}
           occlude={false}
         />
@@ -346,7 +379,7 @@ export default function Tsunami() {
           text={tr("Coast · run-up not modeled")}
           short={tr("Coast")}
           note={tr(
-            "The coastal town shows what is at risk. This model stops at 100 m depth; breaking, run-up and inundation are not calculated.",
+            "The calculation ends offshore in 100 m of water. It cannot tell us which buildings would flood.",
           )}
           occlude={false}
         />
@@ -364,12 +397,27 @@ export default function Tsunami() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="flex flex-wrap gap-1 mb-1">
+          {gauges.map((j, i) => {
+            const sample = TRANSECT.points[j];
+            const at = 0.15 + (0.85 * sample.travel) / (TRANSECT.totalTravel + 1200);
+            return (
+              <StudyButton
+                key={j}
+                onClick={() => setT(at)}
+                aria-pressed={Math.abs(t - at) < 0.00001}
+              >
+                {i ? tr("Orange buoy") : tr("Yellow buoy")} ({elevation(sample).toFixed(2)} m)
+              </StudyButton>
+            );
+          })}
+        </div>
         <svg
           viewBox="0 0 600 125"
           className="mx-auto h-24 w-full"
           role="img"
           aria-label={tr(
-            "Sea-surface displacement in meters across a 500 kilometer transect; vertical axis minus two to plus two meters",
+            "Sea level along a 500 km section. The vertical scale runs from two meters below still water to two meters above.",
           )}
         >
           {[-2, 0, 2].map((y) => (
@@ -397,7 +445,7 @@ export default function Tsunami() {
         </svg>
         {source
           ? tr(
-              "Source stage: the seafloor rises {uplift} m and lifts the water above it by the same amount. The gold block and arrow show the uplift (enlarged). The hump then splits into two waves of about half its height; this transect follows the one heading for the coast.",
+              "The seabed rises {uplift} m, lifting the water above it. The gold arrow exaggerates that rise. As the water spreads both ways, we follow the wave heading toward land.",
               { uplift: uplift.toFixed(2) },
             )
           : tr(
@@ -411,7 +459,7 @@ export default function Tsunami() {
             )}{" "}
         <br />
         {tr(
-          "Two stages: a set seafloor uplift, then a simple long-wave model. The gold line follows the crest; the chart shows the true sea-surface height in meters. Fault rupture, breaking, run-up and inundation are not modeled.",
+          "Choose a buoy to stop the crest there. The dashed line marks still water. Read the height on the chart because the model enlarges the wave. It stops before the wave reaches shore.",
         )}
       </ScienceReadout>
     </>
