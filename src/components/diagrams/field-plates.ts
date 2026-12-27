@@ -25,6 +25,308 @@ const commons = "https://commons.wikimedia.org/wiki/File:";
 const cc = "https://creativecommons.org/licenses/";
 
 export const plates: Record<string, Plate> = {
+  tides: {
+    title: msg("When do the Sun and Moon pull along the same line?"),
+    file: "tidal300.png",
+    width: 1024,
+    height: 600,
+    credits: [
+      [
+        "NASA, Vi Nguyen, stills from Lunar and Solar Tides",
+        "https://science.nasa.gov/moon/tides/",
+        "NASA media guidelines",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("New moon"),
+        note: msg(
+          "The Moon lies between Earth and the Sun. Their tidal effects line up. Check the range in the model before moving on.",
+        ),
+        x: 82,
+        y: 50,
+        trace: "M573.4 300.0 L1003.5 300.0",
+        params: {},
+        time: 0,
+        frame: "tidal300.png",
+      },
+      {
+        name: msg("First quarter"),
+        note: msg(
+          "The directions to the Sun and Moon now form a right angle. Compare the smaller tidal range with your first reading.",
+        ),
+        x: 55,
+        y: 8,
+        trace: "M563.2 36.0 L563.2 300.0 L1003.5 300.0",
+        params: {},
+        time: 0.25,
+        frame: "tidal350.png",
+      },
+      {
+        name: msg("Full moon"),
+        note: msg(
+          "The Moon is on the other side of Earth. The three bodies line up again. Is the range closer to the new moon or the first quarter value?",
+        ),
+        x: 29,
+        y: 50,
+        trace: "M297.0 300.0 L1003.5 300.0",
+        params: {},
+        time: 0.5,
+        frame: "tidal50.png",
+      },
+      {
+        name: msg("Last quarter"),
+        note: msg(
+          "Find the right angle again. In the model, follow one place on the rotating Earth. The monthly change in tidal range is slower than the rise and fall at that place.",
+        ),
+        x: 55,
+        y: 92,
+        trace: "M563.2 570.0 L563.2 300.0 L1003.5 300.0",
+        params: {},
+        time: 0.75,
+        frame: "tidal150.png",
+      },
+    ],
+  },
+  eclipses: {
+    title: msg("Why does a bright ring sometimes remain?"),
+    file: "shadow40.jpg",
+    width: 853,
+    height: 285,
+    credits: [
+      [
+        "NASA, Joseph Matus, Bill Dunford and Bill Ingalls",
+        "https://science.nasa.gov/eclipses/types/",
+        "NASA media guidelines",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Total"),
+        note: msg(
+          "On the left the Moon covers the bright solar disk. In 3D, follow the narrow dark cone all the way to Earth.",
+        ),
+        x: 17,
+        y: 50,
+        trace: "M145.0 34.2 A106.6 106.9 0.0 2.9 8.5 48.2 102.4",
+        params: { eclipse: 1, shadow: 1, align: 0, node: 0, distance: 356500 },
+        time: 0.5,
+      },
+      {
+        name: msg("Annular"),
+        note: msg(
+          "Keep the alignment but move the Moon farther away. Its apparent disk shrinks. Where does the tip of the dark cone end now?",
+        ),
+        x: 50,
+        y: 50,
+        trace: "M426.5 22.8 A119.4 119.7 0.0 2.9 8.5 142.2 68.2",
+        params: { eclipse: 1, shadow: 1, align: 0, node: 0, distance: 406700 },
+        time: 0.5,
+      },
+      {
+        name: msg("Partial"),
+        note: msg(
+          "The photo on the right shows a bright crescent. In this example the central shadow misses Earth. Look for the wider, lighter part of the shadow that still reaches it.",
+        ),
+        x: 91,
+        y: 50,
+        trace: "M673.9 37.0 Q827.4 142.5 673.9 250.8",
+        params: { eclipse: 1, shadow: 1, align: 0, node: 12, distance: 384400 },
+        time: 0.5,
+      },
+    ],
+  },
+  "solar-system": {
+    title: msg("How do you fit eight planets in one picture?"),
+    file: "scales39.jpg",
+    width: 2925,
+    height: 2229,
+    credits: [
+      [
+        "NASA, Solar System Scales",
+        "https://science.nasa.gov/resource/solar-system-scales-artists-concept/",
+        "NASA media guidelines",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Inner planets"),
+        note: msg(
+          "Find Earth in the small cluster on the left. The artist enlarged all the planets relative to their orbits. Compare the four inner paths in 3D.",
+        ),
+        x: 15,
+        y: 22,
+        trace: "M175.5 468.1 L292.5 579.5 L438.8 490.4 L585.0 557.2",
+        params: { view: 0, outer: 0, planet: 2, span: 2 },
+      },
+      {
+        name: msg("Jupiter"),
+        note: msg(
+          "Jupiter dominates the picture. In the size comparison, estimate how many Earths would fit side by side across its diameter.",
+        ),
+        x: 38,
+        y: 36,
+        trace: "M614.2 802.4 L1579.5 802.4",
+        params: { view: 1, outer: 1, planet: 4, span: 2 },
+      },
+      {
+        name: msg("Outer orbits"),
+        note: msg(
+          "Look for blue Neptune above Saturn’s rings. Switch back to orbits and follow Neptune for 165 years. How many trips does Earth make in that time?",
+        ),
+        x: 81,
+        y: 20,
+        trace: "M2018.2 535.0 L2369.2 445.8",
+        params: { view: 0, outer: 1, planet: 7, span: 165 },
+        time: 0,
+      },
+    ],
+  },
+  "universe-scale": {
+    title: msg("How long would a flash of light take?"),
+    file: "sizes39.jpg",
+    width: 2020,
+    height: 660,
+    credits: [
+      [
+        "NASA and Lunar and Planetary Institute, Solar System Sizes",
+        "https://science.nasa.gov/resource/solar-system-sizes/",
+        "NASA media guidelines",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("From Earth"),
+        note: msg(
+          "Find Earth, the third small planet from the left. The lineup compares sizes. Use the model to send a light signal from Earth to the Moon.",
+        ),
+        x: 18,
+        y: 50,
+        trace: "M181.8 330.0 L363.6 330.0",
+        params: { zoom: 0 },
+        time: 0,
+      },
+      {
+        name: msg("Across one orbit radius"),
+        note: msg(
+          "The bright edge on the left belongs to the Sun. The gap in this picture is compressed. Read the light travel time for one astronomical unit in 3D.",
+        ),
+        x: 3,
+        y: 50,
+        trace: "M60.6 330.0 L363.6 330.0",
+        params: { zoom: 1 },
+        time: 0,
+      },
+      {
+        name: msg("Beyond the picture"),
+        note: msg(
+          "The nearest star beyond the Sun lies far outside this frame. Watch the clock change units when you send the signal toward Proxima Centauri.",
+        ),
+        x: 96,
+        y: 50,
+        trace: "M1494.8 330.0 L1999.8 330.0",
+        params: { zoom: 2 },
+        time: 0,
+      },
+    ],
+  },
+  "continental-drift": {
+    title: msg("How did the same fossils end up across an ocean?"),
+    file: "fossil.png",
+    width: 577,
+    height: 443,
+    credits: [
+      [
+        "USGS, fossil evidence on Gondwana",
+        "https://commons.wikimedia.org/wiki/File:Snider-Pellegrini_Wegener_fossil_map-i18n.png",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Snider-Pellegrini_Wegener_fossil_map-i18n.png",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("South America"),
+        note: msg(
+          "The blue band marks Mesosaurus fossils. Locate Brazil on the present globe. What separates its fossil sites from those in southern Africa?",
+        ),
+        x: 35,
+        y: 74,
+        trace: "M196.2 336.7 L225.0 305.7",
+        params: { ageMa: 0, fossils: 1 },
+      },
+      {
+        name: msg("South Atlantic"),
+        note: msg(
+          "Move back in time. Watch the Atlantic narrow between Brazil and Namibia. The map shows the older arrangement you are approaching.",
+        ),
+        x: 41,
+        y: 66,
+        trace: "M201.9 332.2 L265.4 261.4",
+        params: { ageMa: 100, fossils: 1 },
+      },
+      {
+        name: msg("Gondwana"),
+        note: msg(
+          "Now the ends of the blue band lie close together. Follow the green plant fossils from South America across Africa to Antarctica and Australia.",
+        ),
+        x: 65,
+        y: 61,
+        trace: "M173.1 310.1 L317.4 172.8 Q415.4 124.0 375.1 261.4 Q357.7 292.4 525.1 279.1",
+        params: { ageMa: 250, fossils: 1 },
+      },
+    ],
+  },
+  "geologic-time": {
+    title: msg("How much of Earth’s history fits at the right edge?"),
+    file: "g8-1_1.png",
+    width: 1283,
+    height: 201,
+    credits: [
+      [
+        "Steven Earle, Physical Geology Fig. 8.3",
+        "https://opentextbc.ca/geology/chapter/8-1-the-geological-time-scale/",
+        "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Archean"),
+        note: msg(
+          "Start in the purple band. Find the 3,500 million year mark on the coil. The textbook rounds Earth’s age to 4,600 million years. The model uses 4,540 million.",
+        ),
+        x: 24,
+        y: 53,
+        trace: "M179.6 106.5 L577.4 106.5",
+        params: { window: 0, position: 0.2290748898678414 },
+      },
+      {
+        name: msg("Proterozoic"),
+        note: msg(
+          "Follow the long red band. Even a billion years before the present, Earth was already more than three billion years old.",
+        ),
+        x: 75,
+        y: 53,
+        trace: "M577.4 106.5 L1116.2 106.5",
+        params: { window: 0, position: 0.7797356828193833 },
+      },
+      {
+        name: msg("Phanerozoic"),
+        note: msg(
+          "The blue strip is only the last part of the timeline. Expand it to fill the coil. Can you find the boundary 66 million years ago?",
+        ),
+        x: 92,
+        y: 53,
+        trace: "M1116.2 106.5 L1270.2 106.5",
+        params: { window: 1, position: 0.8775055679287305 },
+      },
+    ],
+  },
+
   hydrograph: {
     title: msg("Which parts of this neighborhood shed rain fastest?"),
     file: "impervious.jpg",

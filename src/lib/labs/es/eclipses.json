@@ -1,16 +1,16 @@
 {
   "title": "Los eclipses",
-  "hook": "Un eclipse requiere que el Sol, la Tierra y la Luna se alineen lo suficiente para que un cuerpo entre en la sombra de otro.",
+  "hook": "La Luna puede ocultar todo el Sol o dejar un anillo brillante. ¿Tiene que desplazarse hacia un lado para cambiar la vista?",
   "objective": "Explica cómo deben alinearse el Sol, la Tierra y la Luna para que haya un eclipse, e identifica las regiones de sombra total y parcial.",
   "modelDescription": "La Luna gira alrededor de la Tierra, y la sombra de la Tierra se dibuja detrás de ella como un cono central oscuro, la umbra, dentro de otro más claro, la penumbra. Un primer plano sigue a la Luna a través de la sombra de la Tierra en un eclipse lunar, o la sombra de la Luna hacia la Tierra en un eclipse solar. Girar la dirección de los nodos muestra por qué la mayoría de las lunas llenas y nuevas no entran en la sombra.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Empieza con el primer plano de la sombra en un eclipse lunar y sigue a la Luna a través de la penumbra y la umbra. Luego pon la Dirección de los nodos en 60° y compara cómo falla la alineación."
+      "body": "Empieza en la mitad de un eclipse solar. Sigue el cono oscuro detrás de la Luna. ¿Llega su punta a la Tierra?"
     },
     {
       "title": "Experimentar",
-      "body": "Con el Primer plano de la sombra activado, pon Primer plano del eclipse en Lunar — luna llena y la Dirección de los nodos en 0°. Arrastra el control Tránsito a través de la sombra. Luego elige Solar — luna nueva y compara la distancia más cercana y la más lejana de la Luna: ¿es la umbra de la Luna lo bastante larga para llegar a la Tierra?"
+      "body": "Mantén la alineación y aleja la Luna. Después cambia la dirección de los nodos. Compara los dos cambios de la sombra."
     },
     {
       "title": "Explicar",
@@ -143,13 +143,21 @@
     "La vista cercana abarca 8.5 horas alrededor de la luna llena o la luna nueva; Reproducir y el control Tránsito siguen ese intervalo."
   ],
   "controls": {
-    "node": { "label": "Dirección de los nodos" },
-    "distance": { "label": "Distancia de la Luna" },
+    "node": {
+      "label": "Dirección de los nodos"
+    },
+    "distance": {
+      "label": "Distancia de la Luna"
+    },
     "eclipse": {
       "label": "Primer plano del eclipse",
       "options": ["Lunar — luna llena", "Solar — luna nueva"]
     },
-    "align": { "label": "Alineación para eclipses" },
-    "shadow": { "label": "Primer plano de la sombra" }
+    "align": {
+      "label": "Alineación para eclipses"
+    },
+    "shadow": {
+      "label": "Primer plano de la sombra"
+    }
   }
 }

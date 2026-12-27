@@ -3,6 +3,64 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "When do the Sun and Moon pull along the same line?":
+    "¿Cuándo actúan el Sol y la Luna sobre la misma línea?",
+  "New moon": "Luna nueva",
+  "The Moon lies between Earth and the Sun. Their tidal effects line up. Check the range in the model before moving on.":
+    "La Luna está entre la Tierra y el Sol. Sus efectos sobre las mareas se suman. Consulta la amplitud en el modelo antes de avanzar.",
+  "The directions to the Sun and Moon now form a right angle. Compare the smaller tidal range with your first reading.":
+    "Las direcciones del Sol y la Luna forman ahora un ángulo recto. Compara la menor amplitud de la marea con tu primera lectura.",
+  "Full moon": "Luna llena",
+  "The Moon is on the other side of Earth. The three bodies line up again. Is the range closer to the new moon or the first quarter value?":
+    "La Luna está al otro lado de la Tierra. Los tres cuerpos vuelven a alinearse. ¿Se parece más la amplitud a la de luna nueva o a la del cuarto creciente?",
+  "Find the right angle again. In the model, follow one place on the rotating Earth. The monthly change in tidal range is slower than the rise and fall at that place.":
+    "Busca de nuevo el ángulo recto. Sigue un punto de la Tierra mientras gira. La amplitud mensual cambia más despacio que el nivel del agua en ese lugar.",
+  "Why does a bright ring sometimes remain?": "¿Por qué a veces queda un anillo brillante?",
+  Total: "Total",
+  "On the left the Moon covers the bright solar disk. In 3D, follow the narrow dark cone all the way to Earth.":
+    "A la izquierda, la Luna tapa el disco brillante del Sol. En 3D sigue el cono oscuro y estrecho hasta la Tierra.",
+  Annular: "Anular",
+  "Keep the alignment but move the Moon farther away. Its apparent disk shrinks. Where does the tip of the dark cone end now?":
+    "Mantén la alineación y aleja la Luna. Su disco aparente se reduce. ¿Dónde acaba ahora la punta del cono oscuro?",
+  Partial: "Parcial",
+  "The photo on the right shows a bright crescent. In this example the central shadow misses Earth. Look for the wider, lighter part of the shadow that still reaches it.":
+    "La foto de la derecha muestra una media luna brillante. En este ejemplo, la sombra central pasa de largo. Busca la zona más amplia y clara que aún alcanza la Tierra.",
+  "How do you fit eight planets in one picture?": "¿Cómo caben ocho planetas en una imagen?",
+  "Find Earth in the small cluster on the left. The artist enlarged all the planets relative to their orbits. Compare the four inner paths in 3D.":
+    "Busca la Tierra en el grupo pequeño de la izquierda. La ilustración amplía los planetas respecto a sus órbitas. Compara las cuatro trayectorias interiores en 3D.",
+  "Jupiter dominates the picture. In the size comparison, estimate how many Earths would fit side by side across its diameter.":
+    "Júpiter domina la imagen. En la comparación de tamaños, calcula cuántas Tierras cabrían en fila a lo largo de su diámetro.",
+  "Outer orbits": "Órbitas exteriores",
+  "Look for blue Neptune above Saturn’s rings. Switch back to orbits and follow Neptune for 165 years. How many trips does Earth make in that time?":
+    "Busca el azul de Neptuno sobre los anillos de Saturno. Vuelve a las órbitas y sigue a Neptuno durante 165 años. ¿Cuántas vueltas da la Tierra en ese tiempo?",
+  "How long would a flash of light take?": "¿Cuánto tardaría un destello de luz?",
+  "From Earth": "Desde la Tierra",
+  "Find Earth, the third small planet from the left. The lineup compares sizes. Use the model to send a light signal from Earth to the Moon.":
+    "Busca la Tierra, el tercer planeta pequeño desde la izquierda. La imagen compara tamaños. Usa el modelo para enviar una señal de luz de la Tierra a la Luna.",
+  "Across one orbit radius": "Un radio orbital",
+  "The bright edge on the left belongs to the Sun. The gap in this picture is compressed. Read the light travel time for one astronomical unit in 3D.":
+    "El borde brillante de la izquierda pertenece al Sol. La imagen comprime la distancia. Consulta en 3D cuánto tarda la luz en recorrer una unidad astronómica.",
+  "Beyond the picture": "Fuera de la imagen",
+  "The nearest star beyond the Sun lies far outside this frame. Watch the clock change units when you send the signal toward Proxima Centauri.":
+    "La estrella más cercana después del Sol queda muy lejos de esta imagen. Mira cómo cambia la unidad del reloj al enviar la señal hacia Próxima Centauri.",
+  "How did the same fossils end up across an ocean?":
+    "¿Cómo llegaron los mismos fósiles a ambos lados del océano?",
+  "The blue band marks Mesosaurus fossils. Locate Brazil on the present globe. What separates its fossil sites from those in southern Africa?":
+    "La franja azul marca fósiles de Mesosaurus. Localiza Brasil en el globo actual. ¿Qué separa sus yacimientos de los del sur de África?",
+  "Move back in time. Watch the Atlantic narrow between Brazil and Namibia. The map shows the older arrangement you are approaching.":
+    "Retrocede en el tiempo. Observa cómo se estrecha el Atlántico entre Brasil y Namibia. El mapa muestra la disposición antigua a la que te acercas.",
+  Gondwana: "Gondwana",
+  "Now the ends of the blue band lie close together. Follow the green plant fossils from South America across Africa to Antarctica and Australia.":
+    "Los extremos de la franja azul quedan ahora cerca. Sigue los fósiles vegetales en verde desde Sudamérica hasta Australia pasando por África y la Antártida.",
+  "How much of Earth’s history fits at the right edge?":
+    "¿Cuánta historia de la Tierra cabe en el extremo derecho?",
+  "Start in the purple band. Find the 3,500 million year mark on the coil. The textbook rounds Earth’s age to 4,600 million years. The model uses 4,540 million.":
+    "Empieza en la banda morada. Busca la marca de 3500 millones de años en la espiral. El libro redondea la edad de la Tierra a 4600 millones de años. El modelo usa 4540 millones.",
+  "Follow the long red band. Even a billion years before the present, Earth was already more than three billion years old.":
+    "Sigue la larga franja roja. Hace mil millones de años la Tierra ya tenía más de tres mil millones de años.",
+  "The blue strip is only the last part of the timeline. Expand it to fill the coil. Can you find the boundary 66 million years ago?":
+    "La franja azul ocupa solo el final de la escala. Amplíala hasta llenar la espiral. ¿Encuentras el límite de hace 66 millones de años?",
+
   "Current sample": "Muestra actual",
   "Which parts of this neighborhood shed rain fastest?":
     "¿Qué zonas del barrio evacuan antes la lluvia?",

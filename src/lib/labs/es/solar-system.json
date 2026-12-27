@@ -1,16 +1,16 @@
 {
   "title": "El sistema solar",
-  "hook": "Los planetas son muy distintos en tamaño, distancia orbital y periodo.",
+  "hook": "Júpiter es enorme junto a la Tierra, pero la distancia entre ambos es mucho mayor. ¿Cómo mostrar tamaños y distancias en una pantalla?",
   "objective": "Compara el tamaño y el periodo orbital de los planetas, y explica por qué los planetas más alejados del Sol tardan más en dar la vuelta.",
   "modelDescription": "El Sol está en el centro y los planetas se mueven por sus órbitas elípticas, empezando por los cuatro planetas interiores; se pueden mostrar las ocho órbitas. Otras vistas alinean los planetas para comparar su tamaño o muestran un planeta de cerca. Los tamaños y las distancias están ampliados para enseñar, salvo que cambies a la escala real.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Reproduce las órbitas interiores y compara los periodos y la velocidad a lo largo de cada elipse."
+      "body": "Compara la Tierra y Júpiter en la vista de tamaños. Luego mira sus órbitas. ¿Por qué cuesta ver un planeta a la misma escala que su órbita?"
     },
     {
       "title": "Experimentar",
-      "body": "Activa Las ocho órbitas y luego cambia a la Escala real (el botón ×N o la tecla T) y compara los radios de los planetas con las distancias entre sus órbitas."
+      "body": "Incluye los planetas exteriores y deja que Neptuno complete una vuelta. ¿Cuántos años pasan en la Tierra durante el recorrido?"
     },
     {
       "title": "Explicar",
@@ -157,7 +157,11 @@
       "label": "Planeta elegido",
       "options": ["Mercurio", "Venus", "Tierra", "Marte", "Júpiter", "Saturno", "Urano", "Neptuno"]
     },
-    "span": { "label": "Duración del modelo" },
-    "outer": { "label": "Las ocho órbitas" }
+    "span": {
+      "label": "Duración del modelo"
+    },
+    "outer": {
+      "label": "Las ocho órbitas"
+    }
   }
 }

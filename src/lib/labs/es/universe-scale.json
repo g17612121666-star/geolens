@@ -1,16 +1,16 @@
 {
   "title": "La escala del universo",
-  "hook": "Las distancias dentro del sistema solar suelen medirse en unidades astronómicas; las distancias entre estrellas se miden mejor en años luz.",
+  "hook": "Una señal de luz llega a la Luna en poco más de un segundo. ¿Cuánto tardaría en llegar a la estrella más cercana después del Sol?",
   "objective": "Compara distancias dentro y fuera del sistema solar, usando el tiempo que tarda la luz en recorrerlas para entender mejor su escala.",
   "modelDescription": "La Tierra y la Luna están en los dos extremos de una línea recta marcada con una escala de distancias, y un pulso de luz viaja por ella desde la Tierra hacia la Luna. La vista puede saltar a la distancia del Sol a la Tierra y a la estrella más cercana después del Sol. Las distancias están comprimidas para enseñar, salvo que cambies a la escala real.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Lee la distancia media entre la Tierra y la Luna y luego pulsa Reproducir para enviar una señal de luz."
+      "body": "Envía una señal a la Luna. Lee el tiempo de viaje en el reloj del modelo. Prueba después la distancia del Sol a la Tierra."
     },
     {
       "title": "Experimentar",
-      "body": "Cambia a la escala real y luego usa Comparación de distancias para saltar a la referencia Sol–Tierra y a la estrella vecina más cercana."
+      "body": "Elige Próxima Centauri y vuelve a poner en marcha el reloj. La animación dura lo mismo. ¿Qué ha pasado con las unidades del reloj?"
     },
     {
       "title": "Explicar",
