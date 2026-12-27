@@ -1,16 +1,16 @@
 {
   "title": "Referencias de cuadrícula",
-  "hook": "Una referencia de cuadrícula ubica un cuadrado con la coordenada este seguida de la coordenada norte.",
+  "hook": "Una referencia de cuadrícula te guía desde una esquina. ¿Cuánto avanzas al este antes de girar al norte?",
   "objective": "Lee y marca una referencia de cuadrícula de seis cifras en un mapa de la Cuadrícula Nacional de EE. UU. (UTM), ubicando la coordenada este antes que la norte.",
   "modelDescription": "Una hoja de mapa está dividida en una cuadrícula, con las coordenadas este a lo largo de la parte inferior y las coordenadas norte subiendo por el lado, una escala gráfica, curvas de nivel y un río. Un alfiler marca la esquina suroeste del cuadrado de 100 metros elegido, y unas líneas van desde él hasta los bordes del mapa para leer su coordenada este y su coordenada norte. Se puede cambiar la Cuadrícula Nacional de EE. UU. por la Cuadrícula Nacional Británica para comparar.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Lee la escala del mapa y ubica sus coordenadas este y norte. Distingue el cuadrado completo de 100 km del cuadrado de 100 m elegido: el alfiler marca su esquina suroeste, porque a esta escala un cuadrado de 100 m es demasiado pequeño para verse."
+      "body": "Fija la coordenada este en 246. Sigue el borde inferior hasta encontrar la columna correcta."
     },
     {
       "title": "Experimentar",
-      "body": "Ajusta Coordenada este y luego Coordenada norte, y lee la referencia de seis cifras. Explica cómo la zona UTM y las letras del cuadrado de 100 km (como 18T WL) indican en qué cuadrado de 100 km está. Luego activa Cuadrícula Nacional Británica para comparar la versión del Ordnance Survey, que usa un solo par de letras (como SH)."
+      "body": "En esa columna cambia la coordenada norte de 513 a 813. ¿Cuánto avanzaste en el mapa?"
     },
     {
       "title": "Explicar",

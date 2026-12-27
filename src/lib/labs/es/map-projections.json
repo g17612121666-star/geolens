@@ -1,16 +1,16 @@
 {
   "title": "Proyecciones cartográficas",
-  "hook": "Una proyección cartográfica pasa posiciones de una superficie curva a un plano.",
+  "hook": "En algunos mapas Groenlandia parece casi tan grande como África. ¿Qué pasa al volver a formar el globo?",
   "objective": "Compara cómo las proyecciones cartográficas representan una Tierra curva en una superficie plana, e identifica las distorsiones que introduce cada una.",
   "modelDescription": "Un globo terrestre con círculos dorados iguales en el ecuador y a 60 grados norte y sur puede abrirse y aplanarse hasta formar un mapa. Al aplanarse, los círculos se estiran o se encogen para mostrar cómo cada proyección (Mercator, cilíndrica equivalente o Winkel de compromiso) distorsiona el área y la forma.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Compara Groenlandia y África en el globo antes de aplanarlo. Predice qué propiedades pueden cambiar en el mapa."
+      "body": "Empieza con el globo y despliega el mapa de Mercator. Observa los círculos en latitudes altas."
     },
     {
       "title": "Experimentar",
-      "body": "Arrastra Aplanar hasta 1.00 para cada opción de Proyección. Compara los círculos dorados del mismo tamaño en el ecuador y a 60° N y S, y luego describe el equilibrio entre el área y la forma."
+      "body": "Mantén el mapa plano y cambia a la proyección equivalente. Compara de nuevo Groenlandia y África. ¿Qué formas cambiaron más?"
     },
     {
       "title": "Explicar",

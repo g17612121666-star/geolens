@@ -1,16 +1,16 @@
 {
   "title": "Catena de suelos",
-  "hook": "Los suelos a lo largo de una ladera están conectados por el movimiento del agua y del sedimento.",
+  "hook": "Los suelos de la cima y del pie de la ladera se formaron sobre la misma roca. ¿Por qué son distintos?",
   "objective": "Compara los perfiles del suelo desde la cima hasta el pie de una ladera y explica cómo los conecta el movimiento del agua y del sedimento.",
   "modelDescription": "Una ladera está cortada para mostrar el suelo a lo largo de ella, desde la cima, bajando por la ladera media empinada, hasta el pie, todo formado a partir de la misma roca parental. El suelo es delgado donde la pendiente es fuerte y más grueso en el pie, donde se acumula el material. Al aumentar la pendiente, el suelo de la ladera media se adelgaza y el del pie se engrosa.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Ubica la cima, la ladera media y el pie, que comparten un mismo material parental. Lee los tres espesores del suelo."
+      "body": "Lee el espesor del suelo en la cima, a media ladera y al pie."
     },
     {
       "title": "Experimentar",
-      "body": "Aumenta Pendiente y observa cómo el suelo de la ladera media se adelgaza mientras el del pie se engrosa. Usa Comparar con la escala real para distinguir el espesor del suelo de la altura de la ladera."
+      "body": "Aumenta la pendiente. Sigue los sedimentos cuesta abajo y comprueba qué perfil se hace más grueso."
     },
     {
       "title": "Explicar",

@@ -1,16 +1,16 @@
 {
   "title": "Red geográfica y coordenadas",
-  "hook": "La latitud mide un ángulo al norte o al sur del ecuador, mientras que la longitud mide un ángulo al este o al oeste del meridiano de origen.",
+  "hook": "Nueva York y Madrid están casi a la misma distancia al norte del ecuador. ¿Cómo las distinguirías por sus coordenadas?",
   "objective": "Usa la latitud y la longitud para ubicar un punto en la Tierra, y relaciona la longitud con las diferencias de hora solar local.",
   "modelDescription": "Un globo terrestre está cubierto por una red de líneas de latitud y longitud, con el ecuador y el meridiano de origen marcados. Un marcador muestra el lugar elegido: al cambiar la latitud se desliza al norte o al sur por su meridiano, y al cambiar la longitud el globo gira para llevarlo al este o al oeste. Unos arcos trazados desde el ecuador y desde el meridiano de origen muestran los dos ángulos.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Ubica el ecuador y el meridiano de origen, y luego sigue un paralelo y un meridiano alrededor del globo."
+      "body": "Desde Nueva York, sigue el paralelo al este. ¿Qué valor se mantiene al cruzar el Atlántico?"
     },
     {
       "title": "Experimentar",
-      "body": "Cambia primero Latitud: el marcador se desliza al norte o al sur por su meridiano y el arco dorado crece desde el ecuador. Luego cambia Longitud: el globo gira para llevar el marcador al este o al oeste, y el arco azul crece por el ecuador desde el meridiano de origen. Lee las letras de los hemisferios y la diferencia de hora solar local."
+      "body": "Sigue un meridiano hacia el sur. Observa la latitud al pasar el ecuador."
     },
     {
       "title": "Explicar",

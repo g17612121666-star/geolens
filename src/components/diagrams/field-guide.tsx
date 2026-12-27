@@ -113,6 +113,9 @@ export default function FieldGuide({
         {tr("Return to the map after the exercise to compare all five cities.")}
       </p>
     );
+  const file = step.frame ?? plate.file;
+  const [width, height] = step.frameSize ?? [plate.width, plate.height];
+  const photo = file.startsWith("/photos/verified/");
   function content(large: boolean) {
     return (
       <>
@@ -126,19 +129,26 @@ export default function FieldGuide({
           </button>
         </div>
         <div className="plate-mat">
-          <div className="overflow-hidden">
+          <div
+            className={
+              photo
+                ? "flex aspect-[4/3] items-center justify-center overflow-hidden bg-void"
+                : "overflow-hidden"
+            }
+          >
             <div
               className="relative plate-detail"
               style={{
+                width: photo ? Math.min(100, (75 * width) / height) + "%" : undefined,
                 transformOrigin: origin(step.x) + "% " + origin(step.y) + "%",
                 transform: zoom ? "scale(" + scale + ")" : "scale(1)",
               }}
             >
               <img
                 className="block w-full"
-                src={base + (step.frame ?? plate.file)}
-                width={plate.width}
-                height={plate.height}
+                src={photo ? file : base + file}
+                width={width}
+                height={height}
                 alt={step.frame ? tr(step.name) : tr(plate.title)}
               />
               {fold && (
@@ -154,7 +164,7 @@ export default function FieldGuide({
                   key={index}
                   aria-hidden="true"
                   className="absolute inset-0 w-full h-full"
-                  viewBox={"0 0 " + plate.width + " " + plate.height}
+                  viewBox={"0 0 " + width + " " + height}
                 >
                   <Tracer path={step.trace} active={active} />
                 </svg>
@@ -252,7 +262,7 @@ export default function FieldGuide({
         <details className="mt-3 text-xs leading-5 text-mist">
           <summary className="cursor-pointer">{tr("Illustrations and licenses")}</summary>
           {plate.credits.map(([author, url, license, terms]) => (
-            <p key={author}>
+            <p key={url + author}>
               <a target="_blank" rel="noreferrer" href={url}>
                 {author}
               </a>{" "}

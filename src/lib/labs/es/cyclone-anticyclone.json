@@ -1,16 +1,16 @@
 {
   "title": "Ciclón y anticiclón",
-  "hook": "Alrededor de un sistema de baja presión, el aire tiende a converger cerca de la superficie; alrededor de una alta, tiende a divergir.",
+  "hook": "El viento en superficie gira hacia el centro de una baja presión. ¿Adónde va el aire al llegar allí?",
   "objective": "Compara la presión y el flujo de aire alrededor de un ciclón y de un anticiclón, y relaciona cada patrón con el tiempo que puede traer.",
   "modelDescription": "Un mapa del tiempo sobre tierra y mar muestra un sistema de baja presión: isobaras curvas alrededor del centro, un frente frío, un frente cálido y una banda de nubes en forma de coma. Las flechas muestran el aire de superficie que entra en espiral hacia la baja y asciende en el centro. Al cambiar a un anticiclón, el aire desciende y sale en espiral, y el sentido del giro se invierte en el hemisferio sur.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra la baja y sigue cómo converge hacia ella el aire de superficie. Fíjate en el sentido del giro visto desde arriba y luego activa Hemisferio sur."
+      "body": "Empieza con una baja presión en el hemisferio norte. Sigue una flecha cerca del suelo y mira sobre el centro."
     },
     {
       "title": "Experimentar",
-      "body": "Activa Anticiclón. ¿En qué se diferencia el aire que se dispersa (divergencia) del aire que gira (rotación)? Nombra el movimiento vertical que muestra la flecha exagerada del centro."
+      "body": "Mantén la presión baja y cambia de hemisferio. Después pasa a alta presión. ¿Qué cambio invierte el movimiento vertical?"
     },
     {
       "title": "Explicar",

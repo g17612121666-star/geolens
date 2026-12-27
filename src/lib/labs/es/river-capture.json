@@ -1,16 +1,16 @@
 {
   "title": "Captura fluvial",
-  "hook": "La erosión remontante puede extender un río hasta una cuenca vecina y desviar su cabecera.",
+  "hook": "Un río cambia de curso y un valle ancho pierde casi toda su agua. ¿Encuentras el recodo donde cambió de rumbo?",
   "objective": "Explica cómo la erosión remontante puede desviar la cabecera de un río e identifica las pruebas que quedan en el antiguo cauce.",
   "modelDescription": "Un bloque de paisaje muestra dos valles fluviales separados por terreno alto. En etapas posteriores, uno de los ríos erosiona hacia atrás, hacia la divisoria, la atraviesa y captura la cabecera del otro río, que entonces fluye por una ruta nueva hacia otra salida.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Identifica las dos rutas del agua separadas y sus salidas."
+      "body": "Antes de la captura, sigue cada río desde su cabecera hasta su salida. Localiza la cresta que los separa."
     },
     {
       "title": "Experimentar",
-      "body": "Pon Etapa de formación en Acercándose a la divisoria y luego en Después de la captura, y reproduce la nueva ruta del agua."
+      "body": "Avanza etapa por etapa. Sigue de nuevo las mismas cabeceras. ¿Qué salida recibe ahora ambos caudales?"
     },
     {
       "title": "Explicar",

@@ -1,16 +1,16 @@
 {
   "title": "Curvas de nivel ↔ relieve 3D",
-  "hook": "Una curva de nivel une lugares que están a la misma altura.",
+  "hook": "Dos senderos suben el mismo desnivel. ¿Por cuál ganas más altura con cada paso?",
   "objective": "Relaciona la separación y la forma de las curvas de nivel con la altura y la pendiente de un paisaje, y luego distingue un valle de un espolón.",
   "modelDescription": "Una colina modelo verde se eleva sobre una base plana, con curvas de nivel marrones dibujadas a su alrededor a alturas iguales y rotuladas en metros. Unas etiquetas marcan un valle y un espolón, y una línea roja de A a B marca un perfil que aparece como un perfil de alturas en el panel de resultados. La colina se puede aplanar en su mapa topográfico, y la montaña Sugarloaf real, en Maryland, puede sustituir a la colina modelo. La altura está exagerada 2.5 veces, salvo que compares a la escala real.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Desactiva y activa Colina 3D para comparar el mapa topográfico con la colina. Sigue un valle y un espolón, y compara hacia dónde se doblan sus curvas de nivel."
+      "body": "Busca una ladera empinada en la colina. Pasa al mapa plano. ¿Qué separación hay entre las curvas de ese lado?"
     },
     {
       "title": "Experimentar",
-      "body": "Cambia la Equidistancia sin cambiar el relieve. Compara las curvas de nivel muy juntas y las muy separadas, y explica la diferencia de pendiente."
+      "body": "Duplica la equidistancia y cuenta de nuevo las curvas de esa ladera. ¿Ha cambiado la colina?"
     },
     {
       "title": "Explicar",

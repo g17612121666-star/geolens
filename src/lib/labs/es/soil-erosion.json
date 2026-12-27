@@ -1,16 +1,16 @@
 {
   "title": "Erosión del suelo",
-  "hook": "Las gotas de lluvia y el agua que fluye pueden desprender y llevarse el suelo.",
+  "hook": "Una gota de lluvia puede levantar un grano de suelo. ¿Qué lo lleva fuera de la parcela?",
   "objective": "Compara la pérdida de suelo con distinta cobertura vegetal y explica cómo la escorrentía se lleva el sedimento de una ladera.",
   "modelDescription": "Dos parcelas de ladera están una al lado de la otra: una de suelo desnudo cortado por pequeños canales, los surcos, y otra cubierta de plantas. Mientras corre el modelo, sigue el suelo que queda en su lugar, el que baja por la ladera y el que sale de la parcela, para poder comparar las dos parcelas. Transporte por viento seco muestra el suelo que el viento se lleva de la parcela desnuda. El descenso de la superficie desnuda está exagerado 30 veces, salvo que compares con la escala real.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Identifica la parcela desnuda y la cubierta, y luego encuentra las tres reservas de sedimento: en su lugar, en transporte y exportado."
+      "body": "Compara las parcelas con y sin cubierta bajo la misma lluvia. Observa dónde se acumulan los granos sueltos."
     },
     {
       "title": "Experimentar",
-      "body": "Pulsa Reproducir o arrastra Proceso y compara las dos parcelas. Luego activa Transporte por viento seco."
+      "body": "Cambia al viento. Comprueba cuánto suelo cruza el borde de cada parcela."
     },
     {
       "title": "Explicar",

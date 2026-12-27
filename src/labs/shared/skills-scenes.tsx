@@ -7,9 +7,6 @@ import { ScienceStudio, ScienceReadout } from "./science-kit";
 import { Tag } from "./kit";
 import { projectedPosition, geographicCircle } from "../map-projections/projection";
 import { terrainBlockGeometry } from "./science-geometry";
-import { SectionMaterial } from "./section-material";
-import { withSurfaceY } from "./section-utils";
-import { landSectionGlsl } from "./land-section";
 import { msg, useT } from "@/lib/i18n";
 
 /** Fictional relief for the coordinate exercise (u east, v south, both 0–1). */
@@ -120,19 +117,14 @@ function SurveyPaper({ attach }: { attach?: string }) {
   return <meshStandardMaterial attach={attach} map={texture} roughness={0.95} />;
 }
 
-/** Map sheet raised into a relief block: same contours, now visible as landforms, with cut
- * faces showing the ground beneath. */
-const SHEET_SECTION = landSectionGlsl({ rock: "sandstone", soil: 0.03, regolith: 0.05, beds: 9 });
+/** Map sheet raised into a relief block: same contours, now visible as landforms. */
 function ReliefSheet() {
-  const geometry = useMemo(
-    () => withSurfaceY(terrainBlockGeometry(mapHeight, 4, 4, 180, -0.18), mapHeight),
-    [],
-  );
+  const geometry = useMemo(() => terrainBlockGeometry(mapHeight, 4, 4, 180, -0.06), []);
   useEffect(() => () => geometry.dispose(), [geometry]);
   return (
     <mesh geometry={geometry} receiveShadow castShadow>
       <SurveyPaper attach="material-0" />
-      <SectionMaterial attach="material-1" glsl={SHEET_SECTION} surface cacheKey="grid-sheet" />
+      <meshStandardMaterial attach="material-1" color="#686f61" roughness={0.96} />
     </mesh>
   );
 }

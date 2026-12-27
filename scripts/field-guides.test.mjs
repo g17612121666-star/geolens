@@ -32,7 +32,8 @@ test("each guide has local images, source links and distinct model settings", ()
   }
   for (const file of files) {
     assert.ok(credits.includes(file));
-    const data = readFileSync(new URL(file, root));
+    const asset = file.startsWith("/photos/verified/") ? ".." + file : file;
+    const data = readFileSync(new URL(asset, root));
     assert.equal(data[0], file.endsWith(".png") ? 137 : 255);
   }
 });
@@ -64,6 +65,29 @@ test("diagram stops use controls available in the corresponding model", () => {
           assert.ok([0, 1].includes(value), label);
         else assert.ok(local[slug]?.[key]?.includes(value), label);
       }
+    }
+  }
+});
+
+test("field photographs use reviewed local files and retain their source and license", () => {
+  const manifest = JSON.parse(
+    readFileSync(new URL("../public/photos/manifest.json", import.meta.url), "utf8"),
+  );
+  for (const plate of Object.values(plates)) {
+    for (const stop of plate.stops) {
+      if (!stop.frame?.startsWith("/photos/verified/")) continue;
+      const photo = manifest.items.find(
+        (item) => item.path === stop.frame && item.exists && !item.requiresReview,
+      );
+      assert.ok(photo, stop.frame);
+      assert.ok(stop.frameSize?.every((n) => Number.isInteger(n) && n > 0));
+      assert.ok(
+        plate.credits.some(
+          ([, url, , terms]) =>
+            url === photo.sourceUrl && terms === photo.licenseUrl.replace(/^http:/, "https:"),
+        ),
+        stop.frame,
+      );
     }
   }
 });

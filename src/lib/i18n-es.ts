@@ -3,6 +3,149 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Close lines": "Curvas juntas",
+  "Look for the narrow strip of tightly packed contours on this Yosemite map. In the model, rotate the hill until its steep side faces you.":
+    "Busca la franja de curvas muy juntas en el mapa de Yosemite. Gira la colina del modelo hasta ver de frente su ladera más empinada.",
+  "Gentle slope": "Pendiente suave",
+  "Farther right the contours spread out. Flatten the model. Can you still pick out its steepest side without seeing the relief?":
+    "Más a la derecha las curvas se separan. Aplana el modelo. ¿Aún reconoces la ladera más empinada sin ver el relieve?",
+  "Contour interval": "Equidistancia",
+  "The map stays fixed. In 3D double the height between contours. The hill keeps its shape even though fewer lines cross it.":
+    "El mapa permanece fijo. En 3D duplica el desnivel entre curvas. La colina conserva su forma aunque la crucen menos líneas.",
+  "How steep is the climb?": "¿Qué pendiente tiene la subida?",
+  "Go east": "Hacia el este",
+  "Find a vertical grid line on this map of Covington, Louisiana. Read its number at the top. In the practice grid, follow the easting first.":
+    "Busca una línea vertical en este mapa de Covington, Luisiana. Lee el número de arriba. En la cuadrícula de práctica sigue primero la coordenada este.",
+  "Then north": "Después al norte",
+  "Look along the left margin for northings. Raise the northing in the practice grid but keep the easting fixed. Which way does the marker move?":
+    "Busca las coordenadas norte en el margen izquierdo. Aumenta solo la coordenada norte en la cuadrícula de práctica. ¿Hacia dónde se mueve el marcador?",
+  "Another grid": "Otra cuadrícula",
+  "This map covers northeast Scotland. Switch to the British grid in the model. You still read east before north, but the reference belongs to another system.":
+    "Este mapa muestra el noreste de Escocia. Pasa a la cuadrícula británica del modelo. Sigues leyendo primero el este, pero cambia el sistema de referencia.",
+  "Which number comes first?": "¿Qué número va primero?",
+  "Start on the Atlantic coast of North America. Follow the parallel east from New York. Which part of Europe lies at about the same latitude?":
+    "Empieza en la costa atlántica de Norteamérica. Sigue el paralelo de Nueva York hacia el este. ¿Qué parte de Europa está a una latitud parecida?",
+  "Across the Atlantic": "Al otro lado del Atlántico",
+  "Keep latitude fixed and move to central Spain. The globe turns through more than 70 degrees of longitude. Did you cross the equator?":
+    "Mantén la latitud y pasa al centro de España. El globo gira más de 70 grados de longitud. ¿Has cruzado el ecuador?",
+  "Follow a meridian": "Sigue un meridiano",
+  "Stay on that longitude and head south. Find where the meridian crosses the equator in the Gulf of Guinea.":
+    "Mantén esa longitud y avanza hacia el sur. Busca dónde cruza el meridiano el ecuador en el golfo de Guinea.",
+  "Can two places share the same latitude?": "¿Pueden dos lugares compartir latitud?",
+  "Compare Greenland with Africa on this Mercator map. Look at the circles in the model. Which ones grow most as the globe opens out?":
+    "Compara Groenlandia y África en este mapa de Mercator. Mira los círculos del modelo. ¿Cuáles crecen más al desplegar el globo?",
+  "Equal area": "Áreas iguales",
+  "The photograph uses Mollweide. The model uses another equal-area projection with straight meridians. Compare the relative areas of Greenland and Africa again.":
+    "La imagen usa Mollweide. El modelo emplea otra proyección equivalente con meridianos rectos. Compara de nuevo las áreas de Groenlandia y África.",
+  "Paper globe": "Globo de papel",
+  "These tapered paper strips fit around a globe. Imagine joining their edges. Now fold the model halfway back toward a sphere and watch the gaps near the poles.":
+    "Estas tiras de papel se ajustan a un globo. Imagina que unes sus bordes. Devuelve el modelo a medio camino de la esfera y observa los espacios cerca de los polos.",
+  "How large is Greenland next to Africa?": "¿Qué tamaño tiene Groenlandia comparada con África?",
+  "Start near Florida. Follow the Gulf Stream northeast, then trace the rest of the loop in 3D. The line on the satellite image is a sketch of the route.":
+    "Empieza junto a Florida. Sigue la corriente del Golfo hacia el noreste y completa el giro en 3D. La línea sobre la imagen satelital resume la ruta.",
+  "Cross the equator and follow the coast of Brazil south. Which way does the current turn as it heads toward southern Africa?":
+    "Cruza el ecuador y sigue la costa de Brasil hacia el sur. ¿Hacia dónde gira la corriente al dirigirse hacia el sur de África?",
+  "Look east of Madagascar. Compare the sense of rotation with the South Atlantic. Use the moving markers to find the faster side.":
+    "Mira al este de Madagascar. Compara el sentido de giro con el del Atlántico Sur. Busca el lado más rápido con los marcadores móviles.",
+  "Which way does water turn in each ocean?": "¿Hacia dónde gira el agua en cada océano?",
+  "On this US weather chart the closed lines in the west surround a high. In the model, follow the air near the ground. Does it move inward or outward?":
+    "En este mapa de Estados Unidos las líneas cerradas del oeste rodean un anticiclón. Sigue el aire junto al suelo en el modelo. ¿Entra o sale?",
+  "Find the low near the Gulf Coast. Keep the same hemisphere as you change pressure. Compare both the spin and the vertical motion.":
+    "Busca la baja presión cerca de la costa del golfo. Cambia la presión sin cambiar de hemisferio. Compara el giro y el movimiento vertical.",
+  "Southern Hemisphere": "Hemisferio sur",
+  "These clouds spiral around Cyclone Evan in the South Pacific. Switch hemispheres and watch the arrows. Does the rising air also change direction?":
+    "Estas nubes giran alrededor del ciclón Evan en el Pacífico Sur. Cambia de hemisferio y mira las flechas. ¿También cambia de dirección el aire ascendente?",
+  "Where does air go near the ground?": "¿Adónde va el aire cerca del suelo?",
+  "Mountain range": "Cordillera",
+  "Follow a snowy ridge in the Himalayas down to a neighboring valley. Compare that drop with the relief of a hill in the model.":
+    "Sigue una cresta nevada del Himalaya hasta un valle cercano. Compara ese desnivel con el de una colina en el modelo.",
+  "River plain": "Llanura fluvial",
+  "Trace the broad valley floor below the mountains. Compare the plain with a plateau. Which of the two can be high above sea level and still look flat?":
+    "Sigue el fondo del valle al pie de las montañas. Compara la llanura con una meseta. ¿Cuál puede tener mucha altitud y aun así parecer plana?",
+  "Basin or plain?": "¿Cuenca o llanura?",
+  "The photo shows only part of the landscape. Turn both models and look for high ground around the edges. Where could water collect?":
+    "La foto muestra solo una parte del paisaje. Gira los dos modelos y busca terreno elevado en los bordes. ¿Dónde podría acumularse agua?",
+  "What makes a landscape mountainous?": "¿Qué hace que un paisaje sea montañoso?",
+  "Follow the falling water to the dark pool. In the model, find the softer rock behind the falling water.":
+    "Sigue el agua hasta la poza oscura. Busca en el modelo la roca más blanda detrás de la caída.",
+  "Look at the lip of the fall. As the lower rock wears away, the ledge loses support. Advance the model and check where the new lip forms.":
+    "Fíjate en el borde de la cascada. Al desgastarse la roca inferior, el saliente pierde apoyo. Avanza el modelo y busca el nuevo borde.",
+  "Gorge walls": "Paredes de la garganta",
+  "Compare these steep walls with the sides of the valley in 3D. Which valley opens out more toward the top?":
+    "Compara estas paredes escarpadas con las laderas del valle en 3D. ¿Qué valle se ensancha más en la parte alta?",
+  "How can a waterfall move upstream?": "¿Cómo retrocede una cascada río arriba?",
+  "Two outlets": "Dos salidas",
+  "Start with the broad floor of the Aitrach valley. In the model, follow each stream to its own outlet before either changes course.":
+    "Empieza en el fondo ancho del valle del Aitrach. En el modelo sigue cada río hasta su salida antes de que cambien de curso.",
+  "Low pass": "Paso bajo",
+  "Find the notch between the hills. A pass like this can mark a former river route. Watch the head of the lower stream approach the divide in 3D.":
+    "Busca el paso entre las colinas. Puede señalar un antiguo cauce. Mira en 3D cómo la cabecera del río inferior se acerca a la divisoria.",
+  "Small stream": "Arroyo pequeño",
+  "Follow the winding stream across this broad valley. In the model, trace the water that used to reach the eastern outlet. Where does it go now?":
+    "Sigue el arroyo sinuoso por el valle ancho. En el modelo rastrea el agua que antes llegaba a la salida oriental. ¿Adónde va ahora?",
+  "Why is this valley so wide for such a small stream?":
+    "¿Por qué es tan ancho el valle para un arroyo tan pequeño?",
+  "A pale band": "Una franja clara",
+  "This podzolic soil has a pale layer below the litter. Compare it with the brown soil in 3D. Which layers can you match by color alone?":
+    "Este suelo podzólico tiene una capa clara bajo la hojarasca. Compáralo con el suelo pardo en 3D. ¿Qué capas reconoces solo por el color?",
+  "Dark topsoil": "Capa superficial oscura",
+  "Start at the grass roots and move down the measuring tape. Compare the thickness of the surface horizon with the Mollisol example.":
+    "Empieza en las raíces y baja por la cinta métrica. Compara el espesor del horizonte superficial con el del molisol del modelo.",
+  "Red subsoil": "Subsuelo rojo",
+  "In this Oxisol the red color continues well below the roots. Look for the deepest weathered layer in the model.":
+    "En este oxisol el color rojo continúa muy por debajo de las raíces. Busca la capa alterada más profunda en el modelo.",
+  "Which layers stand out in a soil pit?": "¿Qué capas destacan en un perfil de suelo?",
+  "First splash": "Primer impacto",
+  "Look for the tiny particles above the ground. A single drop can loosen them. Start with the bare plot and follow the first rain.":
+    "Busca las partículas que saltan del suelo. Basta una gota para soltarlas. Empieza en la parcela desnuda y sigue la primera lluvia.",
+  "Runoff paths": "Rutas de escorrentía",
+  "Follow a narrow channel downhill. Now add vegetation in the model. Compare the amount of soil that leaves each plot.":
+    "Sigue un surco cuesta abajo. Añade vegetación en el modelo y compara la cantidad de suelo que sale de cada parcela.",
+  "Wind transport": "Transporte por viento",
+  "Find the leading edge of the dust cloud. Change the model to wind and watch the exposed grains. Which ones get past the vegetation?":
+    "Busca el frente de la nube de polvo. Activa el viento en el modelo y observa los granos expuestos. ¿Cuáles atraviesan la vegetación?",
+  "How does a grain of soil leave a field?": "¿Cómo sale del campo un grano de suelo?",
+  "Central vent": "Conducto central",
+  "Follow the skyline up Mount Fuji. In 3D, open the cone to see how a central vent feeds the summit.":
+    "Sigue el perfil del monte Fuji hasta la cima. Abre el cono en 3D para ver cómo llega el magma por el conducto central.",
+  Fissure: "Fisura",
+  "Look for the glowing line at Kamoamoa. Switch to a fissure eruption. How does the lava spread when it starts along a crack?":
+    "Busca la línea incandescente de Kamoamoa. Pasa a una erupción fisural. ¿Cómo se extiende la lava cuando sale por una grieta?",
+  "Valley deposits": "Depósitos del valle",
+  "Pale deposits fill the valley at Pinatubo. Return to the central vent and raise the gas content. Follow the material that descends the flanks.":
+    "Los depósitos claros rellenan el valle del Pinatubo. Vuelve al conducto central y aumenta el gas. Sigue el material que baja por las laderas.",
+  "Where does lava reach the surface?": "¿Por dónde sale la lava?",
+  "Shallow soil": "Suelo somero",
+  "Find the rock close to the surface. Compare that thin cover with the soil on the crest in 3D. Begin with a gentle slope.":
+    "Busca la roca cercana a la superficie. Compara esa cubierta fina con el suelo de la cima en 3D. Empieza con una pendiente suave.",
+  "Steeper slope": "Pendiente mayor",
+  "Keep the photo for reference and steepen the model. Which profile loses the most thickness as material moves downhill?":
+    "Conserva la foto como referencia y aumenta la pendiente. ¿Qué perfil pierde más espesor al desplazarse el material cuesta abajo?",
+  "Wet ground": "Suelo húmedo",
+  "Compare the gray and rusty patches. They record changes in oxygen availability. Where would water linger longest along the model slope?":
+    "Compara las manchas grises y rojizas. Reflejan cambios en la disponibilidad de oxígeno. ¿Dónde permanecería más tiempo el agua en la ladera del modelo?",
+  "Where does soil collect on a slope?": "¿Dónde se acumula el suelo en una ladera?",
+  "From above": "Desde arriba",
+  "Find two adjacent polygons in this Alaska landscape. Look for the same shared edge in the overhead model.":
+    "Busca dos polígonos vecinos en este paisaje de Alaska. Localiza el borde común en la vista superior del modelo.",
+  "Imagine cutting across one edge. The winter section shows ice beneath the crack. How far down does the wedge reach?":
+    "Imagina un corte que atraviese un borde. La sección de invierno muestra hielo bajo la grieta. ¿Hasta dónde llega la cuña?",
+  "Summer thaw": "Deshielo estival",
+  "Keep the wedge size fixed and move to summer. The shallow active layer thaws. How much ice remains below it?":
+    "Mantén el tamaño de la cuña y pasa al verano. La capa activa superficial se descongela. ¿Cuánto hielo queda debajo?",
+  "What lies under these polygons?": "¿Qué hay bajo estos polígonos?",
+  "Before the storm": "Antes de la tormenta",
+  "Find the Mississippi delta where the river meets the Gulf. Start the model with no onshore wind and no pressure drop. Note the waterline.":
+    "Busca el delta del Misisipi donde el río llega al golfo. Empieza sin viento hacia tierra ni caída de presión. Fíjate en el nivel del mar.",
+  "Onshore wind": "Viento hacia tierra",
+  "The road follows the coast on the Bolivar Peninsula. Trace the direction from sea to land. Apply wind in that direction over a deep shelf in 3D.":
+    "La carretera sigue la costa de la península de Bolívar. Traza la dirección del mar a tierra. Aplica ese viento sobre una plataforma profunda en 3D.",
+  "Shallow shelf": "Plataforma somera",
+  "Keep wind speed fixed and reduce the depth to 10 m. Compare how far the water reaches inland. This experiment isolates depth and does not reconstruct Hurricane Ike.":
+    "Mantén el viento y reduce la profundidad a 10 m. Compara hasta dónde llega el agua tierra adentro. El experimento aísla el efecto de la profundidad sin reconstruir el huracán Ike.",
+  "Why does water pile up on a shallow shelf?":
+    "¿Por qué se acumula agua en una plataforma poco profunda?",
+
   "When do the Sun and Moon pull along the same line?":
     "¿Cuándo actúan el Sol y la Luna sobre la misma línea?",
   "New moon": "Luna nueva",

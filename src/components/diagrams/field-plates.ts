@@ -8,6 +8,7 @@ export type Stop = {
   y: number;
   trace?: string;
   frame?: string;
+  frameSize?: [width: number, height: number];
   time?: number;
   slice?: number;
   explode?: number;
@@ -25,6 +26,896 @@ const commons = "https://commons.wikimedia.org/wiki/File:";
 const cc = "https://creativecommons.org/licenses/";
 
 export const plates: Record<string, Plate> = {
+  contours: {
+    title: msg("How steep is the climb?"),
+    file: "/photos/verified/yosemite-topographic-sheet.jpg",
+    width: 1280,
+    height: 1011,
+    credits: [
+      [
+        "USGS",
+        "https://commons.wikimedia.org/wiki/File:Yosemite-creek-campground-topo.jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Yosemite-creek-campground-topo.jpg",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Close lines"),
+        note: msg(
+          "Look for the narrow strip of tightly packed contours on this Yosemite map. In the model, rotate the hill until its steep side faces you.",
+        ),
+        x: 59,
+        y: 46,
+        trace: "M704.0 444.8 L819.2 485.3",
+        params: { place: 0, mode3d: 1, interval: 10 },
+        frame: "/photos/verified/yosemite-topographic-sheet.jpg",
+        frameSize: [1280, 1011],
+      },
+      {
+        name: msg("Gentle slope"),
+        note: msg(
+          "Farther right the contours spread out. Flatten the model. Can you still pick out its steepest side without seeing the relief?",
+        ),
+        x: 83,
+        y: 30,
+        trace: "M972.8 242.6 L1177.6 353.9",
+        params: { place: 0, mode3d: 0, interval: 10 },
+        frame: "/photos/verified/yosemite-topographic-sheet.jpg",
+        frameSize: [1280, 1011],
+      },
+      {
+        name: msg("Contour interval"),
+        note: msg(
+          "The map stays fixed. In 3D double the height between contours. The hill keeps its shape even though fewer lines cross it.",
+        ),
+        x: 46,
+        y: 54,
+        trace: "M448.0 556.0 L691.2 556.0",
+        params: { place: 0, mode3d: 1, interval: 20 },
+        frame: "/photos/verified/yosemite-topographic-sheet.jpg",
+        frameSize: [1280, 1011],
+      },
+    ],
+  },
+  "grid-references": {
+    title: msg("Which number comes first?"),
+    file: "/photos/verified/usgs-us-topo-utm-grid.jpg",
+    width: 1440,
+    height: 960,
+    credits: [
+      [
+        "U.S. Geological Survey, US Topo 7.5-minute map for Covington, LA (2018)",
+        "https://commons.wikimedia.org/wiki/File:USGS_Topo_Map_Covington,_LA_2018.pdf",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:USGS_Topo_Map_Covington,_LA_2018.pdf",
+      ],
+      [
+        "Contains Ordnance Survey data © Crown copyright and database right",
+        "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_1-250000_-_NO.jpg",
+        "Open Government Licence v3.0",
+        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Go east"),
+        note: msg(
+          "Find a vertical grid line on this map of Covington, Louisiana. Read its number at the top. In the practice grid, follow the easting first.",
+        ),
+        x: 40,
+        y: 10,
+        trace: "M100.8 86.4 L576.0 86.4 L576.0 518.4",
+        params: { easting: 246, northing: 513, bng: 0 },
+        frame: "/photos/verified/usgs-us-topo-utm-grid.jpg",
+        frameSize: [1440, 960],
+      },
+      {
+        name: msg("Then north"),
+        note: msg(
+          "Look along the left margin for northings. Raise the northing in the practice grid but keep the easting fixed. Which way does the marker move?",
+        ),
+        x: 7,
+        y: 42,
+        trace: "M100.8 777.6 L100.8 403.2 L576.0 403.2",
+        params: { easting: 246, northing: 813, bng: 0 },
+        frame: "/photos/verified/usgs-us-topo-utm-grid.jpg",
+        frameSize: [1440, 960],
+      },
+      {
+        name: msg("Another grid"),
+        note: msg(
+          "This map covers northeast Scotland. Switch to the British grid in the model. You still read east before north, but the reference belongs to another system.",
+        ),
+        x: 48,
+        y: 51,
+        trace: "M256.0 998.4 L614.4 998.4 L614.4 652.8",
+        params: { easting: 246, northing: 813, bng: 1 },
+        frame: "/photos/verified/os-northeast-scotland-grid.jpg",
+        frameSize: [1280, 1280],
+      },
+    ],
+  },
+  graticule: {
+    title: msg("Can two places share the same latitude?"),
+    file: "/photos/verified/nasa-blue-marble-july.jpg",
+    width: 1920,
+    height: 960,
+    credits: [
+      [
+        "Reto Stöckli, NASA Earth Observatory",
+        "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "public domain",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("New York"),
+        note: msg(
+          "Start on the Atlantic coast of North America. Follow the parallel east from New York. Which part of Europe lies at about the same latitude?",
+        ),
+        x: 29.45,
+        y: 27.4,
+        trace: "M565.4 263.0 H940.8",
+        params: { lat: 40.7, lon: -74 },
+        frame: "/photos/verified/nasa-blue-marble-july.jpg",
+        frameSize: [1920, 960],
+      },
+      {
+        name: msg("Across the Atlantic"),
+        note: msg(
+          "Keep latitude fixed and move to central Spain. The globe turns through more than 70 degrees of longitude. Did you cross the equator?",
+        ),
+        x: 49,
+        y: 27.4,
+        trace: "M565.4 263.0 H940.8",
+        params: { lat: 40.7, lon: -3.7 },
+        frame: "/photos/verified/nasa-blue-marble-july.jpg",
+        frameSize: [1920, 960],
+      },
+      {
+        name: msg("Follow a meridian"),
+        note: msg(
+          "Stay on that longitude and head south. Find where the meridian crosses the equator in the Gulf of Guinea.",
+        ),
+        x: 49,
+        y: 50,
+        trace: "M940.8 263.0 V960.0",
+        params: { lat: 0, lon: -3.7 },
+        frame: "/photos/verified/nasa-blue-marble-july.jpg",
+        frameSize: [1920, 960],
+      },
+    ],
+  },
+  "map-projections": {
+    title: msg("How large is Greenland next to Africa?"),
+    file: "/photos/verified/mercator-blue-marble.jpg",
+    width: 1280,
+    height: 992,
+    credits: [
+      [
+        "Mdf",
+        "https://commons.wikimedia.org/wiki/File:Mercator-projection.jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Mercator-projection.jpg",
+      ],
+      [
+        "Strebe",
+        "https://commons.wikimedia.org/wiki/File:Mollweide_projection_SW.jpg",
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0",
+      ],
+      [
+        "Hondius, Jodocus; Rossi, Giuseppe Di.",
+        "https://commons.wikimedia.org/wiki/File:Terrestrial_globe_gores._LOC_2008627640.tif",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Terrestrial_globe_gores._LOC_2008627640.tif",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Mercator"),
+        note: msg(
+          "Compare Greenland with Africa on this Mercator map. Look at the circles in the model. Which ones grow most as the globe opens out?",
+        ),
+        x: 38,
+        y: 17,
+        trace: "M448.0 99.2 Q550.4 79.4 550.4 228.2 L473.6 277.8 Z",
+        params: { projection: 0, morph: 1 },
+        frame: "/photos/verified/mercator-blue-marble.jpg",
+        frameSize: [1280, 992],
+      },
+      {
+        name: msg("Equal area"),
+        note: msg(
+          "The photograph uses Mollweide. The model uses another equal-area projection with straight meridians. Compare the relative areas of Greenland and Africa again.",
+        ),
+        x: 54,
+        y: 49,
+        trace: "M601.6 219.0 Q768.0 206.1 819.2 347.8 L716.8 450.8 L665.6 347.8 Z",
+        params: { projection: 1, morph: 1 },
+        frame: "/photos/verified/mollweide-blue-marble.jpg",
+        frameSize: [1280, 644],
+      },
+      {
+        name: msg("Paper globe"),
+        note: msg(
+          "These tapered paper strips fit around a globe. Imagine joining their edges. Now fold the model halfway back toward a sphere and watch the gaps near the poles.",
+        ),
+        x: 31,
+        y: 46,
+        trace: "M396.8 72.2 Q332.8 301.0 396.8 529.8 Q460.8 301.0 396.8 72.2",
+        params: { projection: 2, morph: 0.5 },
+        frame: "/photos/verified/hondius-globe-gores-1615.jpg",
+        frameSize: [1280, 602],
+      },
+    ],
+  },
+  "ocean-currents": {
+    title: msg("Which way does water turn in each ocean?"),
+    file: "/photos/verified/nasa-blue-marble-july.jpg",
+    width: 1920,
+    height: 960,
+    credits: [
+      [
+        "Reto Stöckli, NASA Earth Observatory",
+        "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "public domain",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("North Atlantic"),
+        note: msg(
+          "Start near Florida. Follow the Gulf Stream northeast, then trace the rest of the loop in 3D. The line on the satellite image is a sketch of the route.",
+        ),
+        x: 28,
+        y: 35,
+        trace:
+          "M537.6 345.6 Q576.0 240.0 748.8 220.8 Q902.4 220.8 844.8 336.0 Q825.6 412.8 633.6 403.2 Q537.6 393.6 537.6 345.6",
+        params: { basin: 0 },
+        frame: "/photos/verified/nasa-blue-marble-july.jpg",
+        frameSize: [1920, 960],
+      },
+      {
+        name: msg("South Atlantic"),
+        note: msg(
+          "Cross the equator and follow the coast of Brazil south. Which way does the current turn as it heads toward southern Africa?",
+        ),
+        x: 39,
+        y: 63,
+        trace:
+          "M748.8 576.0 Q710.4 691.2 883.2 691.2 Q1036.8 691.2 1017.6 614.4 Q1017.6 528.0 748.8 576.0",
+        params: { basin: 1 },
+        frame: "/photos/verified/nasa-blue-marble-july.jpg",
+        frameSize: [1920, 960],
+      },
+      {
+        name: msg("Indian Ocean"),
+        note: msg(
+          "Look east of Madagascar. Compare the sense of rotation with the South Atlantic. Use the moving markers to find the faster side.",
+        ),
+        x: 65,
+        y: 63,
+        trace:
+          "M1248.0 595.2 Q1190.4 691.2 1420.8 691.2 Q1574.4 691.2 1555.2 595.2 Q1478.4 537.6 1248.0 595.2",
+        params: { basin: 4 },
+        frame: "/photos/verified/nasa-blue-marble-july.jpg",
+        frameSize: [1920, 960],
+      },
+    ],
+  },
+  "cyclone-anticyclone": {
+    title: msg("Where does air go near the ground?"),
+    file: "/photos/verified/nws-surface-1998.jpg",
+    width: 1247,
+    height: 818,
+    credits: [
+      [
+        "National Weather Service Office in Burlington, Vermont",
+        "https://commons.wikimedia.org/wiki/File:NWS_Surface_map_1998-01-06.gif",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:NWS_Surface_map_1998-01-06.gif",
+      ],
+      [
+        "NASA image courtesy Jeff Schmaltz, LANCE MODIS Rapid Response. Caption by Michon Scott.",
+        "https://commons.wikimedia.org/wiki/File:Evan_Dec_16_2012_0135Z.jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Evan_Dec_16_2012_0135Z.jpg",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("High pressure"),
+        note: msg(
+          "On this US weather chart the closed lines in the west surround a high. In the model, follow the air near the ground. Does it move inward or outward?",
+        ),
+        x: 24,
+        y: 61,
+        trace: "M286.8 490.8 Q324.2 458.1 349.2 507.2 T224.5 531.7",
+        params: { anti: 1, sh: 0 },
+        frame: "/photos/verified/nws-surface-1998.jpg",
+        frameSize: [1247, 818],
+      },
+      {
+        name: msg("Low pressure"),
+        note: msg(
+          "Find the low near the Gulf Coast. Keep the same hemisphere as you change pressure. Compare both the spin and the vertical motion.",
+        ),
+        x: 56,
+        y: 79,
+        trace: "M611.0 670.8 Q735.7 736.2 748.2 638.0 Q710.8 597.1 685.9 646.2",
+        params: { anti: 0, sh: 0 },
+        frame: "/photos/verified/nws-surface-1998.jpg",
+        frameSize: [1247, 818],
+      },
+      {
+        name: msg("Southern Hemisphere"),
+        note: msg(
+          "These clouds spiral around Cyclone Evan in the South Pacific. Switch hemispheres and watch the arrows. Does the rising air also change direction?",
+        ),
+        x: 48,
+        y: 45,
+        trace: "M235.2 448.0 Q509.6 281.6 646.8 627.2 Q637.0 832.0 470.4 716.8",
+        params: { anti: 0, sh: 1 },
+        frame: "/photos/verified/evan-2012-modis.jpg",
+        frameSize: [980, 1280],
+      },
+    ],
+  },
+  "landform-types": {
+    title: msg("What makes a landscape mountainous?"),
+    file: "/photos/verified/himalaya-iss.jpg",
+    width: 1280,
+    height: 843,
+    credits: [
+      [
+        "NASA",
+        "https://commons.wikimedia.org/wiki/File:Himalayas.jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Himalayas.jpg",
+      ],
+      [
+        "Pseudopanax at English Wikipedia",
+        "https://commons.wikimedia.org/wiki/File:Ahuriri_River_plain_in_autumn.jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Ahuriri_River_plain_in_autumn.jpg",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Mountain range"),
+        note: msg(
+          "Follow a snowy ridge in the Himalayas down to a neighboring valley. Compare that drop with the relief of a hill in the model.",
+        ),
+        x: 50,
+        y: 36,
+        trace: "M384.0 151.7 Q576.0 210.8 652.8 370.9 L729.6 522.7",
+        params: { left: 0, right: 1 },
+        frame: "/photos/verified/himalaya-iss.jpg",
+        frameSize: [1280, 843],
+      },
+      {
+        name: msg("River plain"),
+        note: msg(
+          "Trace the broad valley floor below the mountains. Compare the plain with a plateau. Which of the two can be high above sea level and still look flat?",
+        ),
+        x: 55,
+        y: 68,
+        trace: "M153.6 482.4 Q640.0 511.2 1126.4 468.0",
+        params: { left: 3, right: 2 },
+        frame: "/photos/verified/ahuriri-river-plain.jpg",
+        frameSize: [1280, 720],
+      },
+      {
+        name: msg("Basin or plain?"),
+        note: msg(
+          "The photo shows only part of the landscape. Turn both models and look for high ground around the edges. Where could water collect?",
+        ),
+        x: 30,
+        y: 56,
+        trace: "M128.0 309.6 Q384.0 525.6 755.2 417.6",
+        params: { left: 4, right: 3 },
+        frame: "/photos/verified/ahuriri-river-plain.jpg",
+        frameSize: [1280, 720],
+      },
+    ],
+  },
+  "river-erosion": {
+    title: msg("How can a waterfall move upstream?"),
+    file: "/photos/verified/cwmorthin-plunge-pool.jpg",
+    width: 1280,
+    height: 854,
+    credits: [
+      [
+        "Brian Deegan",
+        "https://commons.wikimedia.org/wiki/File:Cwmorthin_Waterfall_and_Plunge_Pool_-_geograph.org.uk_-_6935615.jpg",
+        "CC BY-SA 2.0",
+        "https://creativecommons.org/licenses/by-sa/2.0",
+      ],
+      [
+        "Karthoo",
+        "https://commons.wikimedia.org/wiki/File:Wutachschlucht_Ausblick_Felsengalerie.jpg",
+        "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Plunge pool"),
+        note: msg(
+          "Follow the falling water to the dark pool. In the model, find the softer rock behind the falling water.",
+        ),
+        x: 49,
+        y: 64,
+        trace: "M640.0 316.0 L627.2 538.0 Q678.4 614.9 768.0 589.3",
+        params: { feature: 0, retreat: 0.05 },
+        frame: "/photos/verified/cwmorthin-plunge-pool.jpg",
+        frameSize: [1280, 854],
+      },
+      {
+        name: msg("Overhang"),
+        note: msg(
+          "Look at the lip of the fall. As the lower rock wears away, the ledge loses support. Advance the model and check where the new lip forms.",
+        ),
+        x: 49,
+        y: 37,
+        trace: "M550.4 307.4 L691.2 307.4",
+        params: { feature: 0, retreat: 0.9 },
+        frame: "/photos/verified/cwmorthin-plunge-pool.jpg",
+        frameSize: [1280, 854],
+      },
+      {
+        name: msg("Gorge walls"),
+        note: msg(
+          "Compare these steep walls with the sides of the valley in 3D. Which valley opens out more toward the top?",
+        ),
+        x: 54,
+        y: 68,
+        trace: "M201.6 358.4 L422.4 947.2 L566.4 947.2 L739.2 460.8",
+        params: { feature: 2, retreat: 0.9 },
+        frame: "/photos/verified/wutach-gorge.jpg",
+        frameSize: [960, 1280],
+      },
+    ],
+  },
+  "river-capture": {
+    title: msg("Why is this valley so wide for such a small stream?"),
+    file: "/photos/verified/aitrach-valley.jpg",
+    width: 1280,
+    height: 853,
+    credits: [
+      [
+        "Ustill",
+        "https://commons.wikimedia.org/wiki/File:Trockental_Feldbergdonau-Aitrachtal_Schwaebische-Alb.jpg",
+        "CC BY-SA 3.0 de",
+        "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      ],
+      [
+        "DanHobley",
+        "https://commons.wikimedia.org/wiki/File:Wind_gap_in_Karu_valley,_Ladakh.JPG",
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0",
+      ],
+      [
+        "Dave Fergusson",
+        "https://commons.wikimedia.org/wiki/File:Misfit_stream.jpg",
+        "CC BY-SA 2.0",
+        "https://creativecommons.org/licenses/by-sa/2.0",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Two outlets"),
+        note: msg(
+          "Start with the broad floor of the Aitrach valley. In the model, follow each stream to its own outlet before either changes course.",
+        ),
+        x: 44,
+        y: 61,
+        trace: "M192.0 528.9 L1126.4 477.7",
+        params: { stage: 0 },
+        frame: "/photos/verified/aitrach-valley.jpg",
+        frameSize: [1280, 853],
+      },
+      {
+        name: msg("Low pass"),
+        note: msg(
+          "Find the notch between the hills. A pass like this can mark a former river route. Watch the head of the lower stream approach the divide in 3D.",
+        ),
+        x: 50,
+        y: 27,
+        trace: "M320.0 192.0 L640.0 307.2 L947.2 153.6",
+        params: { stage: 1 },
+        frame: "/photos/verified/wind-gap-karu.jpg",
+        frameSize: [1280, 960],
+      },
+      {
+        name: msg("Small stream"),
+        note: msg(
+          "Follow the winding stream across this broad valley. In the model, trace the water that used to reach the eastern outlet. Where does it go now?",
+        ),
+        x: 43,
+        y: 67,
+        trace: "M332.8 244.8 Q192.0 259.2 307.2 288.0 T166.4 345.6",
+        params: { stage: 2 },
+        frame: "/photos/verified/misfit-gleann-nan-eun.jpg",
+        frameSize: [640, 480],
+      },
+    ],
+  },
+  "soil-profile": {
+    title: msg("Which layers stand out in a soil pit?"),
+    file: "/photos/verified/karelian-podzolic-soil.jpg",
+    width: 655,
+    height: 1280,
+    credits: [
+      [
+        "The original uploader was Michaila vnuk at Ukrainian Wikipedia.",
+        "https://commons.wikimedia.org/wiki/File:Podzols.JPG",
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0",
+      ],
+      [
+        "Soil Science on Flickr",
+        "https://commons.wikimedia.org/wiki/File:Aridic_Calciustoll_(coarse-loamy,_carbonatic,_isohyperthermic).jpg",
+        "CC BY 2.0",
+        "https://creativecommons.org/licenses/by/2.0",
+      ],
+      [
+        "Samuel Rios, USDA NRCS",
+        "https://commons.wikimedia.org/wiki/File:Soil_Survey_(20210204-SR-NRCS-001).jpg",
+        "public domain",
+        "https://commons.wikimedia.org/wiki/File:Soil_Survey_(20210204-SR-NRCS-001).jpg",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("A pale band"),
+        note: msg(
+          "This podzolic soil has a pale layer below the litter. Compare it with the brown soil in 3D. Which layers can you match by color alone?",
+        ),
+        x: 38,
+        y: 19,
+        trace: "M150.7 243.2 L497.8 243.2",
+        params: { profile: 0 },
+        frame: "/photos/verified/karelian-podzolic-soil.jpg",
+        frameSize: [655, 1280],
+      },
+      {
+        name: msg("Dark topsoil"),
+        note: msg(
+          "Start at the grass roots and move down the measuring tape. Compare the thickness of the surface horizon with the Mollisol example.",
+        ),
+        x: 44,
+        y: 26,
+        trace: "M563.2 60.5 L563.2 441.1",
+        params: { profile: 1 },
+        frame: "/photos/verified/ponce-calciustoll.jpg",
+        frameSize: [1280, 865],
+      },
+      {
+        name: msg("Red subsoil"),
+        note: msg(
+          "In this Oxisol the red color continues well below the roots. Look for the deepest weathered layer in the model.",
+        ),
+        x: 46,
+        y: 65,
+        trace: "M440.7 217.6 L440.7 1126.4",
+        params: { profile: 2 },
+        frame: "/photos/verified/nipe-oxisol.jpg",
+        frameSize: [958, 1280],
+      },
+    ],
+  },
+  "soil-erosion": {
+    title: msg("How does a grain of soil leave a field?"),
+    file: "/photos/verified/nrcs-raindrop-soil-splash.jpg",
+    width: 1280,
+    height: 914,
+    credits: [
+      [
+        "US Navy, USDA NRCS Photo Gallery, NRCSIA99138",
+        "https://commons.wikimedia.org/wiki/File:NRCSIA99138_-_Iowa_(2977)(NRCS_Photo_Gallery).tif",
+        "public domain",
+        "https://commons.wikimedia.org/wiki/File:NRCSIA99138_-_Iowa_(2977)(NRCS_Photo_Gallery).tif",
+      ],
+      [
+        "Till Niermann (User:Till.niermann)",
+        "https://commons.wikimedia.org/wiki/File:Loess_landscape_china.jpg",
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/",
+      ],
+      [
+        "Arthur Rothstein",
+        "https://commons.wikimedia.org/wiki/File:Dust_bowl,_Texas_Panhandle,_TX_fsa.8b27276_edit.jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Dust_bowl,_Texas_Panhandle,_TX_fsa.8b27276_edit.jpg",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("First splash"),
+        note: msg(
+          "Look for the tiny particles above the ground. A single drop can loosen them. Start with the bare plot and follow the first rain.",
+        ),
+        x: 67,
+        y: 38,
+        trace: "M550.4 658.1 Q665.6 109.7 960.0 466.1",
+        params: { veg: 0, wind: 0 },
+        frame: "/photos/verified/nrcs-raindrop-soil-splash.jpg",
+        frameSize: [1280, 914],
+        time: 0.15,
+      },
+      {
+        name: msg("Runoff paths"),
+        note: msg(
+          "Follow a narrow channel downhill. Now add vegetation in the model. Compare the amount of soil that leaves each plot.",
+        ),
+        x: 43,
+        y: 55,
+        trace: "M409.6 316.0 Q614.4 478.2 678.4 674.7",
+        params: { veg: 1, wind: 0 },
+        frame: "/photos/verified/shanxi-loess-hills.jpg",
+        frameSize: [1280, 854],
+        time: 0.9,
+      },
+      {
+        name: msg("Wind transport"),
+        note: msg(
+          "Find the leading edge of the dust cloud. Change the model to wind and watch the exposed grains. Which ones get past the vegetation?",
+        ),
+        x: 60,
+        y: 50,
+        trace: "M217.6 590.9 Q512.0 285.9 1088.0 524.1",
+        params: { veg: 1, wind: 1 },
+        frame: "/photos/verified/dustbowl-texas-rothstein.jpg",
+        frameSize: [1280, 953],
+        time: 0.75,
+      },
+    ],
+  },
+  volcanoes: {
+    title: msg("Where does lava reach the surface?"),
+    file: "/photos/verified/fuji-kawaguchiko.jpg",
+    width: 1280,
+    height: 857,
+    credits: [
+      [
+        "Midori",
+        "https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG",
+        "CC BY 3.0",
+        "https://creativecommons.org/licenses/by/3.0",
+      ],
+      [
+        "United States Geological Survey",
+        "https://commons.wikimedia.org/wiki/File:Kamoamoa_2011-03-05_Puu_Oo_background.jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Kamoamoa_2011-03-05_Puu_Oo_background.jpg",
+      ],
+      [
+        "USGS",
+        "https://commons.wikimedia.org/wiki/File:Pinatubo91_marella_river_pyroclastic_flow_deposits_07-01-91.jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Pinatubo91_marella_river_pyroclastic_flow_deposits_07-01-91.jpg",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Central vent"),
+        note: msg(
+          "Follow the skyline up Mount Fuji. In 3D, open the cone to see how a central vent feeds the summit.",
+        ),
+        x: 49,
+        y: 40,
+        trace: "M268.8 488.5 L614.4 291.4 L960.0 488.5",
+        params: { real: 0, fissure: 0, visc: 0.8, gas: 0.35 },
+        frame: "/photos/verified/fuji-kawaguchiko.jpg",
+        frameSize: [1280, 857],
+        slice: 0.58,
+      },
+      {
+        name: msg("Fissure"),
+        note: msg(
+          "Look for the glowing line at Kamoamoa. Switch to a fissure eruption. How does the lava spread when it starts along a crack?",
+        ),
+        x: 55,
+        y: 60,
+        trace: "M504.0 576.0 L732.0 392.0",
+        params: { real: 0, fissure: 1, visc: 0.1, gas: 0.25 },
+        frame: "/photos/verified/kamoamoa-fissure-2011.jpg",
+        frameSize: [1200, 800],
+        slice: 0,
+      },
+      {
+        name: msg("Valley deposits"),
+        note: msg(
+          "Pale deposits fill the valley at Pinatubo. Return to the central vent and raise the gas content. Follow the material that descends the flanks.",
+        ),
+        x: 47,
+        y: 59,
+        trace: "M806.4 366.8 Q563.2 426.5 345.6 648.3",
+        params: { real: 0, fissure: 0, visc: 0.85, gas: 0.95 },
+        frame: "/photos/verified/pinatubo-pyroclastic-deposits.jpg",
+        frameSize: [1280, 853],
+        time: 0.8,
+        slice: 0,
+      },
+    ],
+  },
+  "soil-catena": {
+    title: msg("Where does soil collect on a slope?"),
+    file: "/photos/verified/berder-ranker.jpg",
+    width: 1280,
+    height: 960,
+    credits: [
+      [
+        "CWALTER",
+        "https://commons.wikimedia.org/wiki/File:2013-morbihan-ile-berder-rankosol-granite0109.jpg",
+        "CC BY-SA 4.0",
+        "https://creativecommons.org/licenses/by-sa/4.0",
+      ],
+      [
+        "Plorpy2",
+        "https://commons.wikimedia.org/wiki/File:GleyClay.jpg",
+        "CC0",
+        "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Shallow soil"),
+        note: msg(
+          "Find the rock close to the surface. Compare that thin cover with the soil on the crest in 3D. Begin with a gentle slope.",
+        ),
+        x: 35,
+        y: 52,
+        trace: "M448.0 211.2 L448.0 566.4",
+        params: { slope: 0.2 },
+        frame: "/photos/verified/berder-ranker.jpg",
+        frameSize: [1280, 960],
+      },
+      {
+        name: msg("Steeper slope"),
+        note: msg(
+          "Keep the photo for reference and steepen the model. Which profile loses the most thickness as material moves downhill?",
+        ),
+        x: 69,
+        y: 55,
+        trace: "M307.2 345.6 Q601.6 393.6 985.6 624.0",
+        params: { slope: 0.8 },
+        frame: "/photos/verified/berder-ranker.jpg",
+        frameSize: [1280, 960],
+      },
+      {
+        name: msg("Wet ground"),
+        note: msg(
+          "Compare the gray and rusty patches. They record changes in oxygen availability. Where would water linger longest along the model slope?",
+        ),
+        x: 38,
+        y: 63,
+        trace: "M300.3 780.8 L912.5 780.8",
+        params: { slope: 1 },
+        frame: "/photos/verified/gley-redox-samples.jpg",
+        frameSize: [1155, 1280],
+      },
+    ],
+  },
+  periglacial: {
+    title: msg("What lies under these polygons?"),
+    file: "/photos/verified/noatak-patterned-ground.jpg",
+    width: 1280,
+    height: 854,
+    credits: [
+      [
+        "NPS Photo",
+        "https://commons.wikimedia.org/wiki/File:Polygon_patterns_on_the_tundra_develop_from_yearly_freeze-thaw_cycles._Wedges_of_ice_that_extend_vertically_into_the_ground_(c4f83de0-1dd8-b71c-07b5-b2f3b36bcc0e).jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Polygon_patterns_on_the_tundra_develop_from_yearly_freeze-thaw_cycles._Wedges_of_ice_that_extend_vertically_into_the_ground_(c4f83de0-1dd8-b71c-07b5-b2f3b36bcc0e).jpg",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("From above"),
+        note: msg(
+          "Find two adjacent polygons in this Alaska landscape. Look for the same shared edge in the overhead model.",
+        ),
+        x: 60,
+        y: 56,
+        trace: "M473.6 341.6 L614.4 247.7 L819.2 333.1 L742.4 520.9 L499.2 495.3 Z",
+        params: { view: 1, cycles: 0.55 },
+        frame: "/photos/verified/noatak-patterned-ground.jpg",
+        frameSize: [1280, 854],
+        time: 0.7,
+      },
+      {
+        name: msg("Winter crack"),
+        note: msg(
+          "Imagine cutting across one edge. The winter section shows ice beneath the crack. How far down does the wedge reach?",
+        ),
+        x: 46,
+        y: 45,
+        trace: "M409.6 375.8 L819.2 367.2",
+        params: { view: 0, cycles: 0.55 },
+        frame: "/photos/verified/noatak-patterned-ground.jpg",
+        frameSize: [1280, 854],
+        time: 0.8,
+      },
+      {
+        name: msg("Summer thaw"),
+        note: msg(
+          "Keep the wedge size fixed and move to summer. The shallow active layer thaws. How much ice remains below it?",
+        ),
+        x: 48,
+        y: 64,
+        trace: "M358.4 538.0 L883.2 538.0",
+        params: { view: 0, cycles: 0.55 },
+        frame: "/photos/verified/noatak-patterned-ground.jpg",
+        frameSize: [1280, 854],
+        time: 0.44,
+      },
+    ],
+  },
+  "storm-surge": {
+    title: msg("Why does water pile up on a shallow shelf?"),
+    file: "/photos/verified/place-us-la.jpg",
+    width: 1280,
+    height: 792,
+    credits: [
+      [
+        "Jesse Allen, NASA Earth Observatory",
+        "https://commons.wikimedia.org/wiki/File:Hurricane_Katrina_Erodes_the_U.S._Gulf_Coast,_Natural_Hazards_DVIDS762243.jpg",
+        "public domain",
+        "https://commons.wikimedia.org/wiki/File:Hurricane_Katrina_Erodes_the_U.S._Gulf_Coast,_Natural_Hazards_DVIDS762243.jpg",
+      ],
+      [
+        "NOAA Photo Library",
+        "https://commons.wikimedia.org/wiki/File:Wea04170_(9630442296).jpg",
+        "Public domain",
+        "https://commons.wikimedia.org/wiki/File:Wea04170_(9630442296).jpg",
+      ],
+    ],
+    stops: [
+      {
+        name: msg("Before the storm"),
+        note: msg(
+          "Find the Mississippi delta where the river meets the Gulf. Start the model with no onshore wind and no pressure drop. Note the waterline.",
+        ),
+        x: 58,
+        y: 38,
+        trace: "M499.2 198.0 Q640.0 269.3 832.0 332.6",
+        params: { wind: 0, pressure: 0, depth: 60 },
+        frame: "/photos/verified/place-us-la.jpg",
+        frameSize: [1280, 792],
+      },
+      {
+        name: msg("Onshore wind"),
+        note: msg(
+          "The road follows the coast on the Bolivar Peninsula. Trace the direction from sea to land. Apply wind in that direction over a deep shelf in 3D.",
+        ),
+        x: 56,
+        y: 59,
+        trace: "M1088.0 605.6 L576.0 460.6",
+        params: { wind: 35, pressure: 0, depth: 60 },
+        frame: "/photos/verified/ike-bolivar-surge.jpg",
+        frameSize: [1280, 853],
+      },
+      {
+        name: msg("Shallow shelf"),
+        note: msg(
+          "Keep wind speed fixed and reduce the depth to 10 m. Compare how far the water reaches inland. This experiment isolates depth and does not reconstruct Hurricane Ike.",
+        ),
+        x: 42,
+        y: 56,
+        trace: "M1088.0 605.6 L281.6 383.9",
+        params: { wind: 35, pressure: 0, depth: 10 },
+        frame: "/photos/verified/ike-bolivar-surge.jpg",
+        frameSize: [1280, 853],
+      },
+    ],
+  },
+
   tides: {
     title: msg("When do the Sun and Moon pull along the same line?"),
     file: "tidal300.png",
