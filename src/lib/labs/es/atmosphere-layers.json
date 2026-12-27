@@ -1,16 +1,16 @@
 {
   "title": "La atmósfera, una capa delgada",
-  "hook": "Las capas de la atmósfera se distinguen sobre todo por cómo cambia la temperatura con la altitud.",
+  "hook": "Al principio, el termómetro de un globo que asciende marca temperaturas cada vez más bajas. ¿Dónde vuelve a subir la temperatura?",
   "objective": "Identifica las principales capas de la atmósfera y explica cómo los cambios de temperatura con la altura ayudan a distinguirlas.",
   "modelDescription": "Un globo terrestre está envuelto en capas delgadas de colores que representan las capas de la atmósfera, numeradas del 1 al 4 desde la troposfera hasta la termosfera. Las capas se pueden separar, y la escala real muestra lo delgadas que son comparadas con el radio de la Tierra. La vista del perfil de temperatura representa la temperatura del aire frente a la altura.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Abre Globo de capas y nombra las regiones 1–4 con la leyenda. Usa Separar capas para apartar las regiones y luego vuelve a ponerlo en 0 %. Cambia a la Escala real y compara el grosor de la atmósfera con el radio de la Tierra."
+      "body": "Sigue la curva de temperatura desde el nivel del mar. Cada vez que cambie de dirección, busca el límite cercano en el globo."
     },
     {
       "title": "Experimentar",
-      "body": "Abre Perfil de temperatura. Con un gradiente térmico de 6.5 °C/km, el aire a 12 km está a 15 − 12 × 6.5 = −63 °C. Pon el Gradiente térmico en 4 °C/km y comprueba que pasa a 15 − 12 × 4 = −33 °C."
+      "body": "Aumenta el enfriamiento con la altura. Compara la nueva temperatura a 12 km con la inicial. ¿Qué se mantuvo igual cerca del suelo?"
     },
     {
       "title": "Explicar",

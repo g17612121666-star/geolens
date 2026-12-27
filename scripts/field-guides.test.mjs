@@ -21,6 +21,7 @@ test("each guide has local images, source links and distinct model settings", ()
     const settings = new Set();
     for (const stop of plate.stops) {
       assert.ok(stop.x > 0 && stop.x < 100 && stop.y > 0 && stop.y < 100);
+      if (stop.frame) files.push(stop.frame);
       const { params, time, slice, explode } = stop;
       for (const value of [time, slice, explode]) {
         if (value !== undefined) assert.ok(value >= 0 && value <= 1);

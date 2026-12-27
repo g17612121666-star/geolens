@@ -3,6 +3,88 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "West {c} °C": "Oeste {c} °C",
+  "East {c} °C": "Este {c} °C",
+  "Indonesia and Australia": "Indonesia y Australia",
+  "Andes of Peru": "Andes del Perú",
+  "{phase}. The gold line lies {west} m below the surface in the west and {east} m in the east.":
+    "{phase}. La línea dorada está a {west} m bajo la superficie en el oeste y a {east} m en el este.",
+  "Change the phase to move the rain clouds. Press Play to follow the air and the upwelling off Peru. The motion shows a pattern within one phase. It cannot predict next winter’s rain.":
+    "Cambia la fase para mover las nubes de lluvia. Pulsa Reproducir para seguir el aire y el afloramiento frente a Perú. El movimiento ilustra una sola fase. No permite predecir las lluvias del próximo invierno.",
+  "The section spans 15,000 km. Depths are enlarged 10,000 times.":
+    "El corte abarca 15 000 km. Las profundidades se amplían 10 000 veces.",
+  "Ocean scale is 3,000 km per unit. Airflow and coastal relief are schematic.":
+    "Cada unidad representa 3000 km de océano. El flujo de aire y el relieve costero son esquemáticos.",
+  "The dashed line marks the neutral phase.": "La línea discontinua marca la fase neutra.",
+
+  "Which side of the Pacific gets the rain?": "¿En qué lado del Pacífico llueve?",
+  "Follow the trade winds west toward Indonesia. They pile warm water against the western shore. Where are the tallest clouds?":
+    "Sigue los alisios hacia Indonesia. Acumulan agua cálida en la costa occidental. ¿Dónde están las nubes más altas?",
+  "As the trades weaken, warm water spreads east. Look for the cloud bank over the central Pacific. Compare the depth of the gold line at each end of the model.":
+    "Al debilitarse los alisios, el agua cálida se extiende hacia el este. Busca las nubes sobre el Pacífico central. Compara la profundidad de la línea dorada en ambos extremos del modelo.",
+  "Stronger trades steepen the boundary between warm and cold water. On the right, cold water rises near South America. Check the temperature there in 3D.":
+    "Los alisios más fuertes inclinan la separación entre el agua cálida y la fría. A la derecha, el agua fría asciende junto a Sudamérica. Comprueba la temperatura en 3D.",
+  "Which front lifts warm air more steeply?":
+    "¿Qué frente eleva el aire cálido con mayor pendiente?",
+  "Follow the green arrow. The warm air slides up a gentle slope over cooler air. Find the same shallow slope on the right of the model.":
+    "Sigue la flecha verde. El aire cálido se desliza sobre el aire fresco por una pendiente suave. Búscala a la derecha del modelo.",
+  "Now the blue wedge pushes under the warm air. Look for the tall cloud above its edge. How much ground still separates the two fronts in 3D?":
+    "Ahora la cuña azul se mete bajo el aire cálido. Busca la nube alta sobre su borde. ¿Qué distancia separa aún los dos frentes en 3D?",
+  "Catch up": "Alcance",
+  "Keep an eye on the foot of the cold front. In 3D it has now caught the warm front. Can you still find warm air touching the ground?":
+    "Fíjate en la base del frente frío. En 3D ya ha alcanzado al cálido. ¿Queda aire cálido en contacto con el suelo?",
+  "Where does sunlight go after it reaches Earth?":
+    "¿Adónde va la luz solar cuando llega a la Tierra?",
+  Reflection: "Reflexión",
+  "Start with the yellow arrows. In this estimate, 29 of every 100 units of sunlight go straight back to space. Set the model close to that share.":
+    "Empieza por las flechas amarillas. En esta estimación, 29 de cada 100 unidades de luz vuelven al espacio. El modelo usa una proporción cercana.",
+  "Brighter planet": "Planeta más claro",
+  "Imagine more bright cloud cover. Increase the reflected share to half in the model. How much sunlight is left to warm the planet?":
+    "Imagina más nubes claras. Sube la proporción reflejada a la mitad en el modelo. ¿Cuánta energía solar queda para calentar el planeta?",
+  Infrared: "Infrarrojo",
+  "On the right, the atmosphere sends heat back down. Return to the original reflectivity and switch off the absorbing layer in 3D. Which arrow disappears?":
+    "A la derecha, la atmósfera emite calor hacia abajo. Recupera la reflectividad inicial y desactiva la capa absorbente en 3D. ¿Qué flecha desaparece?",
+  "Where can carbon go after a leaf takes it in?":
+    "¿Adónde puede ir el carbono que absorbe una hoja?",
+  Leaves: "Hojas",
+  "Follow the arrow down into the canopy. Plants take carbon from the air as they make sugars. White numbers show stores. Colored numbers show yearly transfers in this historical estimate.":
+    "Sigue la flecha hasta las copas. Las plantas toman carbono del aire para fabricar azúcares. En esta estimación histórica, el blanco indica reservas y los colores indican flujos anuales.",
+  "Soil microbes": "Microbios del suelo",
+  "A fallen leaf feeds microbes. Follow the arrow from the soil back to the air as they break it down and release carbon dioxide.":
+    "Una hoja caída alimenta a los microbios. Sigue la flecha desde el suelo al aire. Al descomponer la hoja, los microbios liberan dióxido de carbono.",
+  "Ocean uptake": "Absorción oceánica",
+  "Some of that gas can dissolve in seawater. Compare the two arrows crossing the sea surface. In which direction is the larger transfer in the drawing?":
+    "Parte del gas puede disolverse en el mar. Compara las dos flechas que cruzan la superficie. ¿En qué dirección es mayor el flujo en el dibujo?",
+  "Fossil carbon": "Carbono fósil",
+  "Now look below the soil. Burning buried fuels moves carbon into the air much faster than those deposits formed. Try the higher emissions setting.":
+    "Ahora mira bajo el suelo. Al quemar combustibles fósiles, el carbono pasa al aire mucho más rápido de lo que se formaron los depósitos. Prueba un nivel de emisiones más alto.",
+  "Why is the sky clearer inside the eye?": "¿Por qué está más despejado el ojo?",
+  "Start near the outer edge. Follow a curved band of clouds toward the center. Turn the model to see the gaps between bands.":
+    "Empieza en el borde y sigue una banda curva de nubes hacia el centro. Gira el modelo para ver los espacios entre las bandas.",
+  "Open the storm. The tallest ring of cloud surrounds the eye. Follow the rising air until it turns outward near the cloud top.":
+    "Abre el ciclón. El anillo de nubes más altas rodea el ojo. Sigue el aire que asciende hasta que se desvía hacia fuera en la cima.",
+  "Look down the middle of the ring. Air sinks and warms here, so droplets evaporate. Where do you see the strongest winds in the model?":
+    "Mira el centro del anillo. Aquí el aire baja y se calienta, por lo que se evaporan las gotas. ¿Dónde ves los vientos más fuertes en el modelo?",
+  "Does it always get colder as you climb?": "¿Siempre baja la temperatura al subir?",
+  "Lower air": "Aire cerca del suelo",
+  "Read the yellow curve from the bottom up. It heads left as the air cools. In 3D, compare the temperature at sea level with the temperature at 12 km.":
+    "Lee la curva amarilla desde abajo. Se desplaza hacia la izquierda al enfriarse el aire. En 3D, compara la temperatura al nivel del mar y a 12 km.",
+  "Above the first bend the curve turns right. Ozone absorbs ultraviolet light and warms this layer. Separate the shells in the model to locate it.":
+    "Tras el primer recodo, la curva gira a la derecha. El ozono absorbe luz ultravioleta y calienta esta capa. Separa las capas en el modelo para encontrarla.",
+  "Cold boundary": "Límite frío",
+  "Trace the curve back to its coldest point near 85 km. Change the cooling rate near the ground. Which part of the model profile moves?":
+    "Sigue la curva hasta el punto más frío, cerca de los 85 km. Cambia el ritmo de enfriamiento junto al suelo. ¿Qué parte del perfil se mueve?",
+  "What makes surface water sink in the North Atlantic?":
+    "¿Por qué se hunde el agua en el Atlántico Norte?",
+  "Northbound flow": "Flujo hacia el norte",
+  "Find the current leaving the east coast of North America. Follow it northeast across the Atlantic. In the section, look for the upper branch.":
+    "Busca la corriente que sale de la costa este de Norteamérica. Síguela hacia el noreste por el Atlántico. En el corte, busca la rama superior.",
+  "Farther north, the sea gives up heat to the air. Test a parcel at 4 °C with the same salinity as the surrounding water. Which way does it move?":
+    "Más al norte, el mar pierde calor hacia el aire. Prueba con agua a 4 °C y la misma salinidad que su entorno. ¿Hacia dónde se mueve?",
+  Freshening: "Aporte de agua dulce",
+  "Near Greenland, melting ice adds fresh water. Keep the parcel cold but lower its salinity. Compare its density with the reference water again.":
+    "Cerca de Groenlandia, el deshielo aporta agua dulce. Mantén fría la muestra y reduce su salinidad. Vuelve a comparar su densidad con la del agua de referencia.",
+
   "Can a rock change without melting?": "¿Puede cambiar una roca sin fundirse?",
   Cooling: "Enfriamiento",
   "Follow the blue arrow out of the magma. Crystals grow as the melt cools. Where would lava cool faster, at the surface or deep underground?":

@@ -1,4 +1,11 @@
 export const fieldLabs = new Set([
+  "enso",
+  "fronts",
+  "energy-budget",
+  "carbon-cycle",
+  "tropical-cyclone",
+  "atmosphere-layers",
+  "thermohaline",
   "rock-cycle",
   "earth-interior",
   "earthquakes",
