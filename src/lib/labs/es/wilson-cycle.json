@@ -128,7 +128,7 @@
     "reasoning": "La expansión en la dorsal ensancha el océano. Con el tiempo, la corteza oceánica antigua y densa se hunde en una zona de subducción y el océano se cierra. La corteza continental es demasiado ligera para subducir, así que se pliega y se apila, y forma montañas altas con una raíz profunda, como en el Himalaya y en los antiguos Apalaches."
   },
   "teacher": {
-    "script": "Elige Rift continental y luego Océano joven y Océano abierto. Encuentra la dorsal y la corteza oceánica delgada.\n\nCambia a Comienza la subducción y sigue la placa que se hunde. Compara El océano se cierra con Colisión continental y encuentra la raíz de la montaña.",
+    "script": "Empiecen en el rift continental y sigan la separación mientras se abre un océano. Avancen hasta la colisión. ¿Qué rocas podrían indicar que aquí hubo un océano?",
     "pitfalls": [
       "Usa Pangea como un ejemplo dentro de una historia más larga de unión y ruptura de continentes.",
       "Ubica Islandia en un límite divergente, en lugar de usarla como ejemplo de colisión continental.",

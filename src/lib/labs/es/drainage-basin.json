@@ -128,7 +128,7 @@
     "reasoning": "El agua fluye cuesta abajo. La divisoria es la línea de terreno más alto entre cuencas, así que separa las laderas que drenan hacia una salida de las que drenan hacia otra."
   },
   "teacher": {
-    "script": "Usa Contorno de la cuenca para mostrar la divisoria de aguas y sigue el borde de la cuenca. Identifica qué laderas drenan hacia la misma salida.\n\nSigue un afluente hasta su confluencia con el río principal. Oculta las etiquetas y pide a un compañero que encuentre el nacimiento, la confluencia y la salida.",
+    "script": "Coloquen dos gotas a ambos lados de una cresta. Sigan sus recorridos antes de mostrar la divisoria. ¿Saldrán por el mismo punto?",
     "pitfalls": [
       "Sigue toda la superficie que drena hacia la salida, no solo los cauces de los ríos.",
       "Aclara qué significa cada término en el vocabulario que usan: la divisoria de aguas (o parteaguas) es el borde; la cuenca es toda el área que drena.",

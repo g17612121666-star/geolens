@@ -2,7 +2,7 @@
   "seasons": [
     {
       "id": "meteosat-march-equinox",
-      "caption": "Meteosat satellite image at the March equinox: the terminator runs nearly pole to pole, as in the model when neither hemisphere tilts toward the Sun."
+      "caption": "In this March equinox image from Meteosat, follow the edge of daylight from pole to pole. Which hemisphere gets the longer day?"
     },
     {
       "id": "sunrise-solstice-panorama"
@@ -11,7 +11,7 @@
   "rotation": [
     {
       "id": "meteosat-march-equinox",
-      "caption": "Meteosat satellite image showing the day–night terminator. Earth's eastward rotation carries every place across this boundary at sunrise and sunset."
+      "caption": "Meteosat caught the boundary between daylight and darkness. Pick a place near the boundary. As Earth turns eastward, will that place enter daylight or leave it?"
     },
     {
       "id": "greenwich-meridian",
@@ -25,7 +25,7 @@
   "moon-phases": [
     {
       "id": "first-quarter-moon-2019",
-      "caption": "A first-quarter Moon: half the visible disc is lit when the Moon is about 90° from the Sun in our sky, as in the model's quarter position."
+      "caption": "Half the disk is lit at first quarter. From Earth, the Moon appears about a quarter of a turn away from the Sun."
     },
     {
       "id": "nearly-full-moon-viatour",
@@ -35,7 +35,7 @@
   "earth-interior": [
     {
       "id": "kola-borehole-site-2020",
-      "caption": "The Kola Superdeep Borehole site. At 12.262 km it is the deepest hole ever drilled, yet it did not get through the continental crust."
+      "caption": "At Kola, the drill went down 12.262 km. Even at that depth it was still in the crust."
     },
     {
       "id": "swarm-core-field",
@@ -52,7 +52,7 @@
   "plate-boundaries": [
     {
       "id": "carrizo-san-andreas",
-      "caption": "The San Andreas Fault, California: a transform boundary where the plates slide past each other horizontally."
+      "caption": "Trace the San Andreas Fault across California’s Carrizo Plain. The two sides move past each other along this line."
     },
     {
       "id": "himalaya-iss",
@@ -66,7 +66,7 @@
   "contours": [
     {
       "id": "edale-lose-hill",
-      "caption": "The Vale of Edale and Lose Hill, Peak District. Compare the real valley and spur shapes with the contour patterns the model draws."
+      "caption": "Follow the valley floor at Edale in England. Where would the contour lines crowd together on the way up Lose Hill?"
     },
     {
       "id": "yosemite-topographic-sheet",
@@ -76,7 +76,7 @@
   "rivers": [
     {
       "id": "cwmorthin-plunge-pool",
-      "caption": "A waterfall and plunge pool at Cwmorthin, Wales: a steep step typical of an upper course, where the long profile is steepest."
+      "caption": "Water drops into a pool at Cwmorthin in Wales. What would this short, steep step look like on a graph of the river bed?"
     },
     {
       "id": "hannibal-mississippi-levee",
@@ -90,7 +90,7 @@
   "water-cycle": [
     {
       "id": "cameroon-forest-canopy",
-      "caption": "Forest canopy in Cameroon. Leaves intercept rainfall and return water to the air by transpiration."
+      "caption": "Rain can collect on the leaves of this forest in Cameroon. Water also travels up from the roots and escapes as vapor through the leaves."
     },
     {
       "id": "sawtooth-snowmelt",
@@ -104,7 +104,7 @@
   "solar-system": [
     {
       "id": "messenger-mercury",
-      "caption": "NASA MESSENGER mosaic of Mercury, a small rocky terrestrial planet close to the Sun."
+      "caption": "NASA assembled this view of Mercury from MESSENGER images. Look for the round scars left by impacts on its rocky surface."
     },
     {
       "id": "voyager-neptune-disc",
@@ -118,7 +118,7 @@
   "sun-earth": [
     {
       "id": "sdo-visible-sunspots",
-      "caption": "NASA SDO view of the photosphere with a large sunspot group: the visible surface that supplies the sunlight in the model."
+      "caption": "The dark spots in this image from NASA’s Solar Dynamics Observatory lie on the photosphere. This visible layer gives off most of the sunlight that reaches Earth."
     },
     {
       "id": "meteosat-december-solstice",
@@ -128,7 +128,7 @@
   "universe-scale": [
     {
       "id": "eso-orion-stars",
-      "caption": "Stars and nebulae in Orion. Stars that look close together in the sky can lie hundreds of light-years apart."
+      "caption": "These stars appear close together in Orion. The view from Earth hides how far apart they may be along our line of sight."
     },
     {
       "id": "sdo-venus-transit",
@@ -138,7 +138,7 @@
   "geologic-time": [
     {
       "id": "mount-stephen-trilobite",
-      "caption": "A Middle Cambrian trilobite, roughly 500 million years old, from the Mount Stephen beds, Canada. Fossils mark positions on the timeline."
+      "caption": "This trilobite from Mount Stephen in Canada lived roughly 500 million years ago. Find the Cambrian on the timeline."
     },
     {
       "id": "kpg-trinidad-lake",
@@ -152,7 +152,7 @@
   "eclipses": [
     {
       "id": "nasa-lunar-eclipse-2000",
-      "caption": "A total lunar eclipse in January 2000. The Moon lies in Earth's umbra and is lit only by reddened light refracted through Earth's atmosphere."
+      "caption": "During the January 2000 eclipse, sunlight filtered through Earth’s atmosphere gave the Moon a red glow inside the shadow."
     },
     {
       "id": "sdo-venus-transit",
@@ -162,7 +162,7 @@
   "tides": [
     {
       "id": "first-quarter-moon-2019",
-      "caption": "A first-quarter Moon. With the Sun and Moon at right angles, their tidal effects partly cancel, favoring neap tides."
+      "caption": "At first quarter the Moon appears half lit. From Earth, the directions to the Moon and Sun form a right angle. This favors neap tides."
     },
     {
       "id": "nearly-full-moon-viatour",
@@ -172,7 +172,7 @@
   "solar-altitude": [
     {
       "id": "meteosat-december-solstice",
-      "caption": "Meteosat satellite image at the December solstice. The Sun is overhead at the Tropic of Capricorn, so northern noon altitudes are at their lowest."
+      "caption": "Meteosat captured Earth at the December solstice. The midday Sun is directly overhead on the Tropic of Capricorn. What happens to its height as you travel north from there?"
     },
     {
       "id": "meteosat-march-equinox",
@@ -185,7 +185,7 @@
   "continental-drift": [
     {
       "id": "antarctic-glossopteris-fossil",
-      "caption": "A Glossopteris leaf fossil from Antarctica. The same plant fossils on separate southern continents suggest they were once joined in Pangaea."
+      "caption": "This Glossopteris leaf was preserved in Antarctica. Fossils of the same plant occur on land now separated by oceans."
     },
     {
       "id": "noaa-south-atlantic-bathymetry",
@@ -209,7 +209,7 @@
   "seafloor-spreading": [
     {
       "id": "noaa-emag2-anomalies",
-      "caption": "NOAA EMAG2 magnetic-anomaly map. Bands that run parallel to the mid-ocean ridges record reversals of Earth's magnetic field."
+      "caption": "On NOAA’s EMAG2 map, look for stripes running along ocean ridges. Cooling lava recorded the direction of Earth’s magnetic field."
     },
     {
       "id": "noaa-south-atlantic-bathymetry",
@@ -223,7 +223,7 @@
   "atmosphere-layers": [
     {
       "id": "lake-charles-sounding",
-      "caption": "A radiosonde sounding from Lake Charles, Louisiana. Weather balloons measure temperature with height, giving the profile the model uses to define the layers."
+      "caption": "A balloon carried instruments above Lake Charles, Louisiana. Follow the temperature trace from the ground upward."
     },
     {
       "id": "nasa-ozone-2023",
@@ -237,7 +237,7 @@
   "energy-budget": [
     {
       "id": "ceres-reflected-2000-2015",
-      "caption": "NASA CERES satellite map of reflected sunlight, 2000–2015 average: shortwave energy that clouds, ice and bright surfaces send back to space."
+      "caption": "NASA’s CERES instruments measured reflected sunlight. Compare the icy poles with the dark ocean in this average for 2000–2015."
     },
     {
       "id": "ceres-longwave-2015",
@@ -275,7 +275,7 @@
   "three-cell": [
     {
       "id": "hawaii-windward-leeward",
-      "caption": "MODIS satellite image of Hawaiʻi. Northeasterly trade winds, the surface branch of the Hadley cell, bring rain to windward slopes."
+      "caption": "Hawaiʻi’s trade winds arrive from the northeast. In this MODIS image, compare the green slopes facing the wind with the sheltered side."
     },
     {
       "id": "sossusvlei-dunes",
@@ -285,7 +285,7 @@
   "fronts": [
     {
       "id": "nws-surface-1998",
-      "caption": "A US National Weather Service surface chart with cold, warm and occluded fronts drawn between air masses as a storm develops."
+      "caption": "Find the triangles and semicircles on this US weather chart. They show which way the cold and warm fronts are moving."
     },
     {
       "id": "japan-extratropical-cyclone",
@@ -295,7 +295,7 @@
   "cyclone-anticyclone": [
     {
       "id": "nws-surface-1998",
-      "caption": "A US National Weather Service surface chart marking H and L pressure centers. Winds blow counterclockwise around lows in the Northern Hemisphere."
+      "caption": "Find an H and an L on the US surface chart. Where do the pressure lines lie closest together?"
     },
     {
       "id": "evan-2012-modis",
@@ -305,7 +305,7 @@
   "climate-types": [
     {
       "id": "cameroon-forest-canopy",
-      "caption": "Tropical rainforest in Cameroon: a landscape example of an Af (tropical wet) climate."
+      "caption": "This forest in Cameroon grows in a wet tropical climate. What rainfall records would you need to check whether it has a dry season?"
     },
     {
       "id": "sossusvlei-dunes",
@@ -319,7 +319,7 @@
   "drainage-basin": [
     {
       "id": "rhine-moselle-confluence",
-      "caption": "The Moselle joins the Rhine at Koblenz, Germany: a confluence, where a tributary meets the main river."
+      "caption": "At Koblenz in Germany, the Moselle flows into the Rhine. Trace both rivers upstream from the point where they meet."
     },
     {
       "id": "sawtooth-snowmelt",
@@ -333,7 +333,7 @@
   "hydrograph": [
     {
       "id": "stillaguamish-flood",
-      "caption": "The Stillaguamish River in flood. Overbank water like this happens near the peak of a storm hydrograph."
+      "caption": "The Stillaguamish has spread beyond its banks. A gauge record would tell us whether the water was still rising when this photo was taken."
     },
     {
       "id": "place-uk-som",
@@ -343,7 +343,7 @@
   "river-hydrology": [
     {
       "id": "sawtooth-snowmelt",
-      "caption": "Snowmelt in Idaho's Sawtooth Mountains. Nival regimes peak when stored snow melts in spring and early summer."
+      "caption": "Snow in Idaho’s Sawtooth Mountains stores water through winter. As it melts, streams can rise long after the snow fell."
     },
     {
       "id": "glen-canyon-dam",
@@ -357,7 +357,7 @@
   "ocean-currents": [
     {
       "id": "mauritania-upwelling-modis",
-      "caption": "MODIS satellite image off Mauritania. The Canary Current, an eastern boundary current, is linked to upwelling of nutrient-rich water here."
+      "caption": "Off Mauritania, winds can push surface water away from land. Nutrient-rich water rises from below and feeds blooms visible to MODIS."
     },
     {
       "id": "aquarius-salinity-2011",
@@ -367,7 +367,7 @@
   "thermohaline": [
     {
       "id": "noaa-ctd-rosette-deploy",
-      "caption": "A NOAA CTD rosette measures temperature and salinity with depth, which together set seawater density."
+      "caption": "This NOAA instrument records temperature, conductivity and pressure as it descends. Scientists use those readings to work out salinity and density."
     },
     {
       "id": "aquarius-salinity-2011",
@@ -381,7 +381,7 @@
   "carbon-cycle": [
     {
       "id": "white-beech-litter",
-      "caption": "Leaf litter in New South Wales. Decomposers respire, returning carbon from the litter to the air: part of the fast carbon cycle."
+      "caption": "Fallen leaves cover the ground in New South Wales. As organisms break them down, respiration returns some of the carbon to the air."
     },
     {
       "id": "bedford-coal-seam",
@@ -395,7 +395,7 @@
   "enso": [
     {
       "id": "sentinel-la-nina-2025",
-      "caption": "Sentinel-6 satellite map of sea-surface height in January 2025: lower sea levels in the cool central and eastern Pacific during La Niña."
+      "caption": "Sentinel-6 measured sea level in January 2025. Look for the lower surface across the central and eastern equatorial Pacific during La Niña."
     },
     {
       "id": "amsre-warm-pool-anomaly",
@@ -405,7 +405,7 @@
   "landform-types": [
     {
       "id": "himalaya-iss",
-      "caption": "The Himalaya from the ISS: mountains with very high elevation and relief."
+      "caption": "From the International Space Station, the Himalaya look deeply furrowed. Pick a peak and a nearby valley to estimate local relief."
     },
     {
       "id": "ahuriri-river-plain",
@@ -419,7 +419,7 @@
   "river-erosion": [
     {
       "id": "cwmorthin-plunge-pool",
-      "caption": "Cwmorthin, Wales: a waterfall over a nick point with a plunge pool eroded below it."
+      "caption": "At Cwmorthin in Wales, the falling water hits a pool below the ledge. Look for the hollow where the water and stones scour the rock."
     },
     {
       "id": "wutach-gorge",
@@ -433,7 +433,7 @@
   "river-deposition": [
     {
       "id": "ucayali-meanders",
-      "caption": "The Ucayali River, Peru, from the ISS. Meanders build slip-off slopes on inner bends while cut banks erode the outer bends."
+      "caption": "The Ucayali winds through Peru. Follow its bends in this space station view and look for strips of sediment on the inside banks."
     },
     {
       "id": "hannibal-mississippi-levee",
@@ -447,7 +447,7 @@
   "river-capture": [
     {
       "id": "aitrach-valley",
-      "caption": "The Aitrach valley, Germany: a beheaded stream now far too small for the valley left after the Wutach captured its headwaters."
+      "caption": "The Aitrach in Germany looks small beside its valley. A larger river once flowed here before the Wutach diverted part of the drainage."
     },
     {
       "id": "wind-gap-karu"
@@ -459,7 +459,7 @@
   "coasts": [
     {
       "id": "hvitserkur-stack",
-      "caption": "Hvítserkur, Iceland: a sea stack with arches eroded through its base."
+      "caption": "At Hvítserkur in Iceland, waves have opened arches through the foot of a sea stack. Trace the rock still supporting the roof."
     },
     {
       "id": "purbeck-coastal-stumps",
@@ -473,7 +473,7 @@
   "glaciers": [
     {
       "id": "yosemite-tunnel-view",
-      "caption": "Yosemite Valley: a U-shaped trough, with Bridalveil Fall dropping from a hanging valley on the right."
+      "caption": "Bridalveil Fall drops into Yosemite Valley from a higher side valley. Compare the height of the two valley floors."
     },
     {
       "id": "little-matterhorn-montana",
@@ -487,7 +487,7 @@
   "karst": [
     {
       "id": "bimmah-sinkhole",
-      "caption": "Bimmah sinkhole, Oman: a doline formed by dissolution and collapse."
+      "caption": "At Bimmah in Oman, water fills part of a sinkhole. Dissolution weakened the rock before the roof collapsed."
     },
     {
       "id": "white-scar-straws"
@@ -500,7 +500,7 @@
   "folds-faults": [
     {
       "id": "moine-thrust-knockan",
-      "caption": "The Moine Thrust at Knockan Crag, Scotland: a low-angle reverse fault (a thrust). The hanging wall above the fault plane carries older rocks over the younger footwall rocks below, recording compression."
+      "caption": "At Knockan Crag in Scotland, older rocks slid over younger ones along the gently inclined Moine Thrust."
     },
     {
       "id": "wallace-creek-offset",
@@ -514,7 +514,7 @@
   "aeolian": [
     {
       "id": "dunhuang-yardangs",
-      "caption": "Yardangs at Dunhuang, China: streamlined ridges carved by wind abrasion."
+      "caption": "These ridges near Dunhuang in China are yardangs. Blowing sand wore away the rock between them, leaving long parallel grooves."
     },
     {
       "id": "mojave-mesquite-dune",
@@ -528,7 +528,7 @@
   "rock-cycle": [
     {
       "id": "galapagos-pillow-lava",
-      "caption": "Pillow lava at the Galápagos Rift: igneous rock formed as lava cools in seawater."
+      "caption": "At the Galápagos Rift, seawater chilled the outside of each lobe of lava. The rounded shapes give pillow lava its name."
     },
     {
       "id": "grand-canyon-hopi-point",
@@ -542,7 +542,7 @@
   "soil-profile": [
     {
       "id": "karelian-podzolic-soil",
-      "caption": "A podzolic soil in Karelia. A thin pale gray E horizon lies just below the dark topsoil, above a rusty-brown B horizon. The paler sand near the bottom is the parent material."
+      "caption": "In this soil from Karelia, a pale band lies below the dark topsoil. Look for the rusty layer underneath it."
     },
     {
       "id": "nipe-oxisol",
@@ -556,7 +556,7 @@
   "soil-texture": [
     {
       "id": "ixtassou-kaolinite",
-      "caption": "Kaolinite, a clay mineral. Clay as a texture class means particles smaller than 0.002 mm, whatever the mineral."
+      "caption": "Kaolinite is a mineral. In the soil triangle, clay refers to any particles smaller than 0.002 mm, regardless of mineral type."
     },
     {
       "id": "iowa-loess-hills",
@@ -566,7 +566,7 @@
   "weathering": [
     {
       "id": "foel-fras-blockfield",
-      "caption": "Angular blocks on Foel Fras, Wales: mechanical weathering, such as frost shattering, breaks rock without changing its minerals."
+      "caption": "The blocks on Foel Fras in Wales have sharp edges. Frost can split rock along cracks without changing its minerals."
     },
     {
       "id": "ash-grike-tree"
@@ -579,7 +579,7 @@
   "soil-erosion": [
     {
       "id": "nrcs-raindrop-soil-splash",
-      "caption": "A raindrop hitting bare soil (USDA NRCS): rain splash detaches particles before runoff moves them."
+      "caption": "A single drop strikes bare soil in this USDA photograph. Look for particles already in the air before runoff carries them downhill."
     },
     {
       "id": "shanxi-loess-hills",
@@ -593,7 +593,7 @@
   "earthquakes": [
     {
       "id": "usgs-haiti-intensity",
-      "caption": "USGS ShakeMap of the 2021 Haiti earthquake. The star marks the epicenter and the colored rings show intensity falling with distance."
+      "caption": "The star marks the epicenter of Haiti’s 2021 earthquake on this USGS map. The colors show how strongly different places shook."
     },
     {
       "id": "seismograph-drum",
@@ -603,7 +603,7 @@
   "volcanoes": [
     {
       "id": "fuji-kawaguchiko",
-      "caption": "Mount Fuji, Japan: a steep-sided stratovolcano built from layers of lava and fragmental deposits."
+      "caption": "Mount Fuji rises above Lake Kawaguchi in Japan. Successive eruptions built its cone from lava and fragments of volcanic rock."
     },
     {
       "id": "pinatubo-pyroclastic-deposits",
@@ -617,7 +617,7 @@
   "tsunami": [
     {
       "id": "kamchatka-displacement",
-      "caption": "NASA ARIA satellite map of ground displacement after the 2025 Kamchatka megathrust earthquake. This kind of sudden seabed movement can trigger a tsunami."
+      "caption": "NASA’s ARIA map shows how the ground moved during the 2025 Kamchatka earthquake. The colors measure ground displacement. Wave height requires different observations."
     },
     {
       "id": "sendai-airport-flood-mark"
@@ -626,7 +626,7 @@
   "tropical-cyclone": [
     {
       "id": "mangkhut-2018-modis",
-      "caption": "Satellite image of Typhoon Mangkhut, 2018, with a compact eye and spiral rainbands."
+      "caption": "Typhoon Mangkhut in 2018 had a small eye. In this MODIS image, follow the spiral cloud bands toward the bright wall around it."
     },
     {
       "id": "evan-2012-modis",
@@ -640,7 +640,7 @@
   "graticule": [
     {
       "id": "mollweide-blue-marble",
-      "caption": "A Mollweide world map with the graticule drawn: meridians converge at the poles, while parallels never meet."
+      "caption": "On this Mollweide map, follow two meridians toward either pole. They meet there, while the parallels stay apart."
     },
     {
       "id": "diomede-landsat",
@@ -654,7 +654,7 @@
   "map-projections": [
     {
       "id": "mercator-blue-marble",
-      "caption": "The Mercator projection keeps local angles but greatly enlarges high latitudes."
+      "caption": "Mercator preserves local angles. Look at how much space Greenland takes up near the top of the map compared with Africa."
     },
     {
       "id": "mollweide-blue-marble",
@@ -668,7 +668,7 @@
   "grid-references": [
     {
       "id": "usgs-us-topo-utm-grid",
-      "caption": "A USGS US Topo map with its 1 km UTM grid. Read the principal digits along the edges: eastings along the top and bottom first, then northings up the sides."
+      "caption": "Each UTM square on this USGS map is one kilometer wide. Read across the bottom first, then up the side."
     },
     {
       "id": "yosemite-topographic-sheet",
@@ -686,7 +686,7 @@
   "mass-movement": [
     {
       "id": "redcliff-coastal-slump",
-      "caption": "Rotational slumping above Redcliff Point, Dorset: blocks slide and tilt on a curved shear surface."
+      "caption": "At Redcliff Point in Dorset, blocks of ground tilted as they slid down a curved surface. Compare their slopes with the ground above."
     },
     {
       "id": "redhill-landslide-scar-2023"
@@ -705,7 +705,7 @@
   "groundwater": [
     {
       "id": "okee-fenokee-observation-well",
-      "caption": "A USGS observation well in Georgia that records changes in the water table."
+      "caption": "The USGS uses this observation well in Georgia to track groundwater levels. Repeated readings show how the level changes over time."
     },
     {
       "id": "perambalur-handpump",
@@ -729,7 +729,7 @@
   "wilson-cycle": [
     {
       "id": "moine-thrust-knockan",
-      "caption": "The Moine Thrust at Knockan Crag, Scotland: a record of Caledonian collision when the Iapetus Ocean closed."
+      "caption": "Scotland’s Moine Thrust records compression during the closure of the Iapetus Ocean. Look for the surface where one mass of rock slid over another."
     },
     {
       "id": "appalachians-modis",
@@ -743,7 +743,7 @@
   "soil-catena": [
     {
       "id": "gley-redox-samples",
-      "caption": "Gley clay compared with oxidized clay. Waterlogged soils at the foot of a slope often become gray gleys."
+      "caption": "Both samples contain clay. The gray sample reflects prolonged wet conditions, while more oxygen gives the other sample a rusty color."
     },
     {
       "id": "berder-ranker",
@@ -757,7 +757,7 @@
   "periglacial": [
     {
       "id": "foel-fras-blockfield",
-      "caption": "A blockfield on Foel Fras, Wales, broken up by frost shattering in past periglacial conditions."
+      "caption": "Frost helped break up the rock on Foel Fras in Wales. These blocks preserve evidence of colder conditions in the past."
     },
     {
       "id": "nivation-zastler"
@@ -766,7 +766,7 @@
   "storm-surge": [
     {
       "id": "katrina-new-orleans-2005",
-      "caption": "New Orleans after Hurricane Katrina, 2005: low-lying neighborhoods flooded after the surge and the failure of flood defenses."
+      "caption": "Low neighborhoods of New Orleans flooded during Hurricane Katrina in 2005. The storm surge and failures in the flood defenses both shaped the extent of flooding."
     },
     {
       "id": "thames-barrier-evans",

@@ -128,7 +128,7 @@
     "reasoning": "El terreno muy frío se contrae y se agrieta en invierno. El agua de deshielo se cuela en la grieta y se congela porque el permafrost de abajo se mantiene a 0 °C o menos. Cada año añade una delgada vena de hielo, así que la cuña se ensancha y las grietas se unen en un patrón de polígonos."
   },
   "teacher": {
-    "script": "Define el permafrost y explica en qué se diferencia el hielo del suelo de un glaciar. Reproduce un año y observa cómo la capa activa se descongela hasta la línea discontinua.\n\nAumenta Desarrollo de la cuña y sigue la cuña de hielo que se adelgaza hacia abajo. Explica cómo la hacen crecer el agrietamiento invernal, el agua de deshielo y la recongelación, y luego pon Vista en Red de polígonos.",
+    "script": "Observen un año completo antes de nombrar las capas. ¿Qué parte se descongela en verano? Marquen hasta dónde llega el deshielo y comprueben qué queda congelado debajo.",
     "pitfalls": [
       "Distingue los procesos del suelo frío de la erosión y el depósito causados por el hielo de un glaciar en movimiento.",
       "Explica las cuñas de hielo con el agrietamiento y el congelamiento repetidos, en lugar de describirlas como cauces de río.",

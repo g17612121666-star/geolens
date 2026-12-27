@@ -128,7 +128,7 @@
     "reasoning": "Bajo 0 °C, la precipitación se almacena como nieve en lugar de escurrir, así que solo llega al río cuando suben las temperaturas. Un embalse almacena parte del pico del deshielo y lo libera en los meses siguientes."
   },
   "teacher": {
-    "script": "Lee las curvas de caudal dorada (pluvial) y azul (nival). Arrastra el control Año por el invierno y encuentra dónde se almacena el agua como nieve.\n\nSigue el deshielo de primavera y compara su pico de caudal con el pico de invierno del río pluvial. Activa Presa en el río nival y compara el pico y la descarga retrasada.",
+    "script": "Sigan el río de régimen nival durante el invierno. ¿Dónde se guarda el agua? Avancen hasta la primavera y comparen su crecida con la del río alimentado por lluvia.",
     "pitfalls": [
       "Compara regímenes de distintos climas en lugar de aplicar un mismo patrón anual a todos los ríos.",
       "Distingue un régimen fluvial mensual de la respuesta a corto plazo que muestra un hidrograma de tormenta.",

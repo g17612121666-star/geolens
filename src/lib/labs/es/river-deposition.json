@@ -128,7 +128,7 @@
     "reasoning": "El agua más lenta tiene menos energía para llevar sedimento, así que deja primero los granos más pesados. La velocidad de sedimentación aumenta con el tamaño del grano, así que los granos gruesos se depositan cerca de donde se frena el flujo y los finos viajan más lejos."
   },
   "teacher": {
-    "script": "Encuentra la barra de meandro en el lado interior de la curva y la orilla de erosión (orilla cóncava) en el exterior.\n\nCompara Llanura de inundación desbordada (activa o desactiva Agua desbordada) con Desembocadura en delta y luego cambia el Diámetro del grano en el tubo de sedimentación.",
+    "script": "Elijan una curva y anticipen dónde crecerá un banco de arena. Miren la orilla interior. En la curva siguiente, ¿queda el banco del mismo lado de la pantalla?",
     "pitfalls": [
       "Distingue la acumulación de sedimento en un delta de los procesos que actúan en un estuario con mareas.",
       "Ubica correctamente el depósito en la orilla interior y la erosión en la orilla exterior al interpretar un meandro.",

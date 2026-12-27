@@ -128,7 +128,7 @@
     "reasoning": "La densidad depende de la temperatura y la salinidad. El agua más densa que la que la rodea se hunde. En latitudes altas, el agua dulce del hielo que se derrite, de la lluvia y de los ríos puede superar el efecto del enfriamiento, lo que reduce el hundimiento y frena la circulación de vuelco."
   },
   "teacher": {
-    "script": "En la sección de la cuenca, sigue la rama superior cálida desde la costa tropical hasta la costa polar helada, el hundimiento allí, el retorno profundo y el afloramiento. Nombra los vientos y la mezcla como motores, además de la densidad.\n\nElige Experimento de densidad y compara la densidad de la parcela con la del agua de referencia. Con Proceso en 0, la parcela está a media profundidad; con 4 °C y 35 g/kg, pulsa Reproducir y observa cómo se hunde.",
+    "script": "Sigan la corriente cálida hasta las aguas frías. Paren donde se hunde. ¿Qué dos mediciones ayudarían a explicar por qué esta agua es más densa que la de alrededor?",
     "pitfalls": [
       "Trata la imagen de la cinta transportadora como una representación simplificada de una circulación interconectada, no como un único tubo cerrado.",
       "Relaciona la formación de aguas profundas con la densidad del agua de mar y las condiciones en latitudes altas.",

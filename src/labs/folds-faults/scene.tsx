@@ -619,7 +619,7 @@ export default function FoldsFaults() {
                   { amp: (foldAmount * 1000).toFixed(0), pct: (foldAmount * 25).toFixed(0) },
                 )
               : kind === 4
-                ? tr("The blocks slip {slip} m. The vertical offset is {throw} m.", {
+                ? tr("Relative slip {slip} m.", {
                     slip: (amount * 0.7 * 1000).toFixed(0),
                   })
                 : tr("The blocks slip {slip} m. The vertical offset is {throw} m.", {

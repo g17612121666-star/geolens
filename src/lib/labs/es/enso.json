@@ -128,7 +128,7 @@
     "reasoning": "Normalmente, los alisios empujan el agua superficial cálida hacia el oeste y permiten que aflore agua fría en el este. El aire que asciende y la lluvia siguen al agua más cálida, así que cuando los vientos se debilitan y el agua cálida se extiende, la lluvia se desplaza hacia el Pacífico central y oriental."
   },
   "teacher": {
-    "script": "Empieza en ENOS 0 (neutral) y encuentra el oeste, el este y la termoclina. Sigue el aire que asciende en el oeste y los alisios de superficie que soplan hacia allí.\n\nMueve ENOS hacia +1 (El Niño) y compara la temperatura del este y la profundidad de la termoclina. Luego prueba −1 (La Niña) y explica el mayor contraste entre oeste y este.",
+    "script": "Marquen la profundidad de la termoclina en el Pacífico oriental en condiciones neutras. Pasen a El Niño y luego a La Niña. ¿Cuándo llega con más facilidad el agua fría a la superficie?",
     "pitfalls": [
       "Ubica los cambios en los vientos alisios, el agua cálida y el aire ascendente en el Pacífico tropical antes de hablar de los efectos en otras regiones.",
       "Describe el ENOS como un patrón que cambia la probabilidad de ciertas condiciones regionales, no como un pronóstico para un día concreto.",

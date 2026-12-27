@@ -132,7 +132,7 @@
     "reasoning": "Cuando la lava se enfría en la dorsal, los minerales magnéticos registran la dirección del campo magnético de la Tierra. Cuando el campo se invierte, la corteza recién formada registra la nueva dirección, así que cada franja es una banda de tiempo que se aleja hacia ambos lados."
   },
   "teacher": {
-    "script": "Encuentra el eje de la dorsal y las etiquetas de edad en cada extremo del corte. Pon la Velocidad de expansión total en 25 mm/año y calcula la media velocidad de cada flanco.\n\nPulsa Reproducir para pasar la secuencia de inversiones y sigue los marcadores emparejados. Compara las franjas anchas y las estrechas; las inversiones no ocurren a intervalos regulares.",
+    "script": "Señalen la dorsal y elijan una franja. Pidan a otra persona que encuentre su pareja al otro lado. Aumenten la velocidad de expansión. ¿Qué anchura tienen ahora las franjas formadas en el mismo tiempo?",
     "pitfalls": [
       "Explica las bandas magnéticas como registros que quedan en la corteza al enfriarse, no como ondas que se desplazan por el fondo marino.",
       "Compara la edad de la corteza a ambos lados de la dorsal y distingue la expansión del movimiento a lo largo del sistema transformante de San Andrés.",

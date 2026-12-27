@@ -122,7 +122,7 @@
     "reasoning": "Las ondas S son ondas de cizalla, y los líquidos no resisten el cizallamiento, así que las ondas S no pueden viajar por un líquido. Que no lleguen al lado opuesto significa que la capa bajo el manto es líquida. Las ondas P son ondas de compresión, que sí cruzan los líquidos, así que siguen llegando, aunque refractadas."
   },
   "teacher": {
-    "script": "Gira el corte y luego cambia Corte y Separar capas. Identifica las cuatro capas y lee su estado físico.\n\nVuelve a poner Separar capas en 0 %, luego activa Ondas P/S y pulsa Reproducir. Compara cómo viajan las ondas por el manto sólido y por el núcleo externo líquido.",
+    "script": "Pregunten hasta dónde llegó la perforación de Kola. Abran el corte y localicen esa capa. Sigan una onda hacia el núcleo. ¿Qué nos revela la onda que no podemos averiguar con un taladro?",
     "pitfalls": [
       "Describe el manto como roca mayormente sólida que puede deformarse lentamente, no como un océano global de magma.",
       "Usa la ilustración de las ondas para hablar de cómo se transmiten a través de los materiales; no calcula las zonas de sombra sísmica.",

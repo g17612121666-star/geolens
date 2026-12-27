@@ -123,7 +123,7 @@
     "reasoning": "La separación permite que la roca del manto ascienda y se funda en parte, lo que forma corteza nueva. La subducción lleva agua al manto, lo que ayuda a fundir la roca y alimenta los volcanes. Las placas que se deslizan crean o destruyen poca corteza, así que producen fallas y terremotos, pero poco magma."
   },
   "teacher": {
-    "script": "Gira el globo actual. El verde azulado marca los límites divergentes; el coral, los convergentes, y el color arena, los transformantes. Activa Corte del límite y cambia Tipo de límite para comparar sus movimientos.\n\nAumenta Tiempo antes del presente para retroceder hacia Pangea en instantáneas de 10 Ma. Vuelve a 0 Ma y activa Punto caliente de Hawái para encontrar Hawái.",
+    "script": "Empiecen por la falla de San Andrés. Pidan a dos estudiantes que deslicen una mano junto a la otra. ¿En qué límite del globo tendrían que separar las manos?",
     "pitfalls": [
       "Distingue los países de las placas tectónicas; el Reino Unido está sobre la placa euroasiática.",
       "Comprueba que las flechas muestren el movimiento relativo de las placas, incluido el movimiento paralelo a un límite transformante.",

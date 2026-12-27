@@ -128,7 +128,7 @@
     "reasoning": "El viento empuja la arena por la ladera de barlovento; en la cresta, los granos caen sobre el lado protegido de sotavento hasta que alcanza el ángulo de reposo y se desliza. Los bordes más delgados de la duna avanzan más rápido que su centro, así que se adelantan y forman los cuernos."
   },
   "teacher": {
-    "script": "Encuentra la flecha del viento y los cuernos de la duna que apuntan a favor del viento.\n\nCambia Posición de la duna y luego compara Duna barjana con Crestas de yardang. Reproducir muestra granos agrandados que se mueven a favor del viento.",
+    "script": "Observen los granos en la arena descubierta. Añadan una barrera y sigan una trayectoria detrás del centro y otra junto al extremo. ¿Dónde empezará a acumularse la arena?",
     "pitfalls": [
       "Explica que los desiertos pueden tener superficies rocosas o de grava, además de zonas cubiertas de dunas.",
       "Comprueba que los cuernos de una duna barjana apunten a favor del viento cuando los estudiantes describan su forma.",

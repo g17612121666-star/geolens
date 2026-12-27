@@ -132,7 +132,7 @@
     "reasoning": "Una reserva solo se mantiene cuando sus entradas son iguales a sus salidas. El carbono fósil añade una entrada nueva al aire desde una reserva que no se rellena en escalas de tiempo humanas. La absorción por las plantas y el océano se acelera, pero no alcanza a compensarlo, así que la reserva de la atmósfera crece."
   },
   "teacher": {
-    "script": "Identifica las cinco reservas de carbono y lee sus cantidades iniciales. Cierra la Llave de combustibles fósiles y presiona Reproducir: las reservas se mantienen estables porque los intercambios se equilibran, no porque nada se mueva.\n\nEn Sigue una transferencia, elige Fotosíntesis y luego Respiración / descomposición. Abre la Llave de combustibles fósiles, arrastra el control Proceso hacia el año 100 del modelo y compara la disminución de la reserva de combustibles fósiles con el total de carbono quemado.",
+    "script": "Empiecen con el carbono de una hoja caída. Tracen su regreso al aire. Cambien el flujo de combustibles fósiles y vean qué reservas ganan o pierden carbono.",
     "pitfalls": [
       "Mantén visibles las reservas de carbono mientras explicas cómo cambia cada transferencia su contenido.",
       "Explica que la combustión mueve carbono que ya existe entre reservas; no crea átomos de carbono nuevos.",

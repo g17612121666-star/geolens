@@ -132,7 +132,7 @@
     "reasoning": "El agua que cae y las piedras que giran erosionan la poza y la roca más débil bajo la capa más rápido que la propia capa. Sin apoyo, la capa en voladizo se rompe, así que la posición de la caída se mueve río arriba paso a paso."
   },
   "teacher": {
-    "script": "Sigue el agua río abajo y luego encuentra el borde, la capa resistente y la poza.\n\nCambia Retroceso para mover el borde río arriba y luego pon Elemento en Primer plano de una marmita o en Valle en V.",
+    "script": "Localicen la poza bajo la cascada. ¿Dónde quedará el borde tras el próximo derrumbe? Aumenten el retroceso y sigan la garganta entre las dos posiciones.",
     "pitfalls": [
       "Compara las formas de los valles y las condiciones de la roca en lugar de describir cada valle fluvial como un cañón.",
       "Los estudiantes suelen pensar que una cascada se desplaza río abajo con el agua. Muestra que la socavación y el derrumbe mueven el borde río arriba, mientras el agua sigue fluyendo río abajo.",

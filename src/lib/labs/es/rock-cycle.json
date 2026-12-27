@@ -123,7 +123,7 @@
     "reasoning": "Cada cambio depende de las condiciones que encuentra la roca. El enterramiento y el calentamiento pueden transformar una roca en estado sólido o fundirla; el levantamiento expone cualquier roca a la meteorización. Por eso el ciclo es una red de rutas posibles, no un único circuito."
   },
   "teacher": {
-    "script": "Pide a los estudiantes que identifiquen los tres grupos de rocas, el sedimento suelto y el magma, y que sigan la flecha de cada arco para ver en qué sentido ocurre cada cambio.\n\nCompara una ruta de metamorfismo con una ruta de fusión y luego ajusta la temperatura y la presión de cada una. Los estudiantes deberían descubrir que el metamorfismo necesita calor y presión por debajo del punto de fusión, mientras que las rutas de fusión necesitan unos 650 °C o más, según la roca y su contenido de agua.",
+    "script": "Empiecen con lava que se enfría bajo el agua. Un grupo trazará una ruta al sedimento y otro a la roca metamórfica. ¿Qué recorridos pueden evitar la fusión?",
     "pitfalls": [
       "Distingue el material fundido de la roca ígnea, que se forma cuando ese material se enfría y se solidifica.",
       "Explica que algunas rocas metamórficas son foliadas y otras no.",
