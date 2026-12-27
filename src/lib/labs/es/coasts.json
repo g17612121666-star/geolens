@@ -1,16 +1,16 @@
 {
   "title": "Costas",
-  "hook": "Las olas erosionan la roca, transportan sedimento y lo depositan a lo largo de la costa.",
+  "hook": "Un pilar de roca se alza en el mar. Busca la parte que antes lo unía al acantilado.",
   "objective": "Explica cómo la erosión costera forma cuevas, arcos y farallones, y cómo la deriva litoral y los espigones cambian el movimiento del sedimento de la playa.",
   "modelDescription": "Un promontorio de creta con bandas de pedernal se levanta sobre una plataforma de abrasión plana, con olas que rompen contra sus acantilados. El promontorio puede mostrar una cueva marina, un arco, un farallón o un tocón. Otras vistas muestran arena que se mueve a lo largo de una playa, retenida por un espigón, y una flecha que crece a través de una bahía.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Pon Etapa del promontorio en Cueva, mira dentro de la cueva marina y encuentra su pared del fondo. Luego cambia Etapa del promontorio para comparar el arco, el farallón y el tocón sobre la plataforma de abrasión."
+      "body": "Busca la pared del fondo de la cueva. Cambia al arco y mira por la misma abertura. ¿Qué desaparece cuando el arco se convierte en farallón?"
     },
     {
       "title": "Experimentar",
-      "body": "Pon Ambiente en Transporte en la playa y activa Espigón; luego elige Flecha y bahía y cambia Extensión de la flecha."
+      "body": "Pasa a la playa. Añade un espigón y observa en qué lado se acumula arena. Después alarga la flecha litoral sobre la bahía."
     },
     {
       "title": "Explicar",

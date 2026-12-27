@@ -21,7 +21,11 @@ test("each guide has local images, source links and distinct model settings", ()
     const settings = new Set();
     for (const stop of plate.stops) {
       assert.ok(stop.x > 0 && stop.x < 100 && stop.y > 0 && stop.y < 100);
-      settings.add(JSON.stringify(stop.params));
+      const { params, time, slice, explode } = stop;
+      for (const value of [time, slice, explode]) {
+        if (value !== undefined) assert.ok(value >= 0 && value <= 1);
+      }
+      settings.add(JSON.stringify([params, time, slice, explode]));
     }
     assert.equal(settings.size, plate.stops.length);
   }
@@ -29,5 +33,36 @@ test("each guide has local images, source links and distinct model settings", ()
     assert.ok(credits.includes(file));
     const data = readFileSync(new URL(file, root));
     assert.equal(data[0], file.endsWith(".png") ? 137 : 255);
+  }
+});
+
+test("diagram stops use controls available in the corresponding model", () => {
+  const { labs } = JSON.parse(
+    readFileSync(new URL("../src/lib/labs/content.json", import.meta.url), "utf8"),
+  );
+  // These scene-specific switches are driven by the diagram itself.
+  const local = {
+    rivers: { bendStep: [0, 1, 2] },
+    "folds-faults": { erosionStep: [0, 1, 2] },
+    aeolian: { shelter: [0, 1, 2] },
+    "three-cell": { transect: [-1], focusCell: [0, 1, 2] },
+  };
+  for (const [slug, plate] of Object.entries(plates)) {
+    const { controls } = labs.find((lab) => lab.slug === slug);
+    for (const { params } of plate.stops) {
+      for (const [key, value] of Object.entries(params)) {
+        const label = slug + " " + key + " = " + value;
+        const extra = controls.extra?.find((item) => item.key === key);
+        if (extra?.options)
+          assert.ok(
+            extra.options.some((o) => o.value === value),
+            label,
+          );
+        else if (extra) assert.ok(value >= extra.min && value <= extra.max, label);
+        else if (controls.toggles?.some((item) => item.key === key))
+          assert.ok([0, 1].includes(value), label);
+        else assert.ok(local[slug]?.[key]?.includes(value), label);
+      }
+    }
   }
 });

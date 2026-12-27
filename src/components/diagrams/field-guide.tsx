@@ -41,7 +41,13 @@ function Tracer({ path, active }: { path: string; active: boolean }) {
   );
 }
 
-export default function FieldGuide({ slug }: { slug: string }) {
+export default function FieldGuide({
+  slug,
+  onShowModel,
+}: {
+  slug: string;
+  onShowModel?: () => void;
+}) {
   const tr = useT(),
     plate = plates[slug],
     stops = plate.stops;
@@ -92,8 +98,12 @@ export default function FieldGuide({ slug }: { slug: string }) {
     const state = useLabControls.getState();
     play(false);
     if (fold) state.setT(0.9);
+    if (step.time !== undefined) state.setT(step.time);
+    if (step.slice !== undefined) state.setSlice(step.slice);
+    if (step.explode !== undefined) state.setExplode(step.explode);
     for (const [key, value] of Object.entries(step.params)) state.setParam(key, value);
     dialog.current?.close();
+    onShowModel?.();
   }
   if (quiz)
     return (

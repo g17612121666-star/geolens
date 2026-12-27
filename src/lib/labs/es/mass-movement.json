@@ -1,16 +1,16 @@
 {
   "title": "Los movimientos en masa",
-  "hook": "La gravedad empuja una ladera cuesta abajo, mientras que la fricción y la cohesión se resisten al movimiento.",
+  "hook": "Una ladera puede mantenerse estable durante años y ceder tras una lluvia intensa. ¿Qué cambia entre los granos del suelo?",
   "objective": "Identifica las partes principales de un deslizamiento rotacional y explica cómo la lluvia puede reducir la estabilidad de una ladera.",
   "modelDescription": "Una ladera con hierba está cortada para mostrar sus capas y una superficie curva bajo la pendiente por donde puede fallar. Al subir la presión del agua en el suelo, la ladera se debilita, y cuando falla, el bloque de suelo que está sobre la superficie curva gira y se desliza cuesta abajo, dejando un escarpe en la corona y un pie abultado.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra la corona, la superficie de cizalla curva y el pie. Lee el factor de seguridad inicial y luego abre Cómo leer estos resultados para ver los valores de resistencia del suelo."
+      "body": "Sigue la superficie curva desde la cima hasta el pie de la ladera. Comprueba el factor de seguridad antes de añadir agua."
     },
     {
       "title": "Experimentar",
-      "body": "Aumenta la Presión de poros y explica por qué baja la resistencia al disminuir el esfuerzo efectivo. Cuando el factor de seguridad baje de 1, pulsa Reproducir para ver girar el deslizamiento."
+      "body": "Aumenta la presión del agua en los poros hasta que el factor baje de 1. Pulsa Reproducir y observa la parte alta del bloque. ¿Hacia dónde se inclina?"
     },
     {
       "title": "Explicar",

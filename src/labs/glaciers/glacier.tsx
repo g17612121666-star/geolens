@@ -123,6 +123,17 @@ function ModelGlaciers() {
     showIce = params.ice > 0.5,
     cirques = params.view > 0.5;
   const elaX = ICE_HEAD + ELA_SHARE * length;
+  // Ground distance along the valley axis, independent of vertical exaggeration.
+  const retreat = LONGEST - length;
+  const reference = useMemo(() => {
+    const axis = Array.from({ length: 65 }, (_, i) =>
+      onGround(snout + retreat * (i / 64), 0, 0.04),
+    );
+    const end = Array.from({ length: 21 }, (_, i) =>
+      onGround(ICE_HEAD + LONGEST, (i - 10) * 0.026, 0.04),
+    );
+    return { axis, end };
+  }, [retreat, snout]);
   const elaLine = useMemo(() => {
     const [lo, hi] = iceMargins(elaX, length);
     return Array.from({ length: 33 }, (_, j) => {
@@ -213,6 +224,19 @@ function ModelGlaciers() {
               />
               {showIce && <Ice length={length} />}
               {showIce && <FlowMarkers length={length} />}
+              {showIce && retreat >= 0.05 && (
+                <>
+                  <Line
+                    points={reference.axis}
+                    color="#ffcb70"
+                    lineWidth={2.5}
+                    dashed
+                    dashSize={0.055}
+                    gapSize={0.03}
+                  />
+                  <Line points={reference.end} color="#ffcb70" lineWidth={2.5} />
+                </>
+              )}
               <WaterRibbon path={streams.main} width={0.035} color="#7fb3bd" />
               {streams.braid && <WaterRibbon path={streams.braid} width={0.022} color="#7fb3bd" />}
               <WaterRibbon path={waterfall} width={0.03} color="#8cc0c9" />
@@ -321,9 +345,14 @@ function ModelGlaciers() {
               length: length.toFixed(2),
             })}{" "}
             <br />
-            {tr(
-              "Ice extent compares margin positions; it does not reverse the flow or model mass balance. Switch off Ice to see the trough and debris.",
-            )}
+            {showIce && retreat >= 0.05
+              ? tr(
+                  "The dashed line runs {meters} m from the ice front to its farthest position along the valley. Watch which way the orange markers move.",
+                  { meters: Math.round(retreat * 1000) },
+                )
+              : tr(
+                  "Shorten the glacier to measure how far its front retreats. Turn off Ice to see the valley floor.",
+                )}
           </>
         )}
       </ScienceReadout>

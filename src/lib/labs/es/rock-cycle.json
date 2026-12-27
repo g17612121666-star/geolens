@@ -1,16 +1,16 @@
 {
   "title": "El ciclo de las rocas",
-  "hook": "Las rocas pueden cambiar por fusión, cristalización, meteorización, depósito, enterramiento y metamorfismo.",
+  "hook": "La arenisca puede convertirse en cuarcita sin pasar por el magma. ¿Qué cambia dentro de la roca?",
   "objective": "Sigue varias rutas posibles por el ciclo de las rocas y explica cómo la fusión, el enfriamiento, la presión y la meteorización transforman las rocas.",
   "modelDescription": "Muestras de roca ígnea, sedimentaria y metamórfica, de sedimento suelto y de magma presentan las formas que adopta el material rocoso. Una vista del paisaje las sitúa donde se forman: el sedimento en el fondo del mar, la roca metamórfica en lo profundo de las montañas y el magma bajo un volcán. Al elegir una ruta, como la fusión o el metamorfismo, se ve dónde ocurre ese cambio.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Identifica los tres grupos de rocas, el sedimento suelto y el magma. En el paisaje, fíjate en dónde se forma cada uno: en el fondo del mar, en lo profundo de las montañas o bajo el volcán."
+      "body": "Empieza en el volcán. Busca el magma y sigue un camino desde la roca sólida hasta los sedimentos del fondo marino."
     },
     {
       "title": "Experimentar",
-      "body": "Usa Ruta del material para probar varias rutas, entre ellas una de metamorfismo (sin fusión) y una de fusión, y observa dónde ocurre cada una. Luego mueve Temperatura elegida y Presión elegida: donde la línea naranja de temperatura cruza la línea blanca de profundidad, esas condiciones se dan en la corteza. Cambia la Vista a Muestras de roca para comparar las rocas de cerca."
+      "body": "Prueba primero el metamorfismo y después la fusión. ¿Dónde termina cada recorrido? Cambia a las muestras de roca para comparar las texturas de cerca."
     },
     {
       "title": "Explicar",

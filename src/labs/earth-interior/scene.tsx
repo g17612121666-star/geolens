@@ -431,6 +431,9 @@ function WavePaths({ opening }: { opening: number }) {
     r * Math.sin(theta) * Math.sin(phi),
   ];
   const p = [point(0.98, 0.85), point(0.03, 0.85)];
+  // Offset the pulse along the shear trace. Hold it at the core boundary
+  // so the two paths remain easy to compare with the model paused.
+  const shearIndex = Math.min(64, Math.round((t * 64) / 0.75));
   const shear: [number, number, number][] = Array.from({ length: 65 }, (_, i) =>
     point(
       0.98 - (i / 64) * (0.98 - 0.548),
@@ -455,6 +458,10 @@ function WavePaths({ opening }: { opening: number }) {
         depthWrite={false}
         renderOrder={10}
       />
+      <mesh position={shear[shearIndex]} renderOrder={10}>
+        <sphereGeometry args={[0.023, 16, 16]} />
+        <meshBasicMaterial color="#ffcd82" depthTest={false} />
+      </mesh>
       <mesh position={point(0.98 - t * 0.95, 0.85)} renderOrder={10}>
         <sphereGeometry args={[0.023, 16, 16]} />
         <meshBasicMaterial color="#bdeaff" depthTest={false} />

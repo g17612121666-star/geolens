@@ -1,16 +1,16 @@
 {
   "title": "El interior de la Tierra",
-  "hook": "Las ondas sísmicas revelan una Tierra con capas que difieren en composición y en estado físico.",
+  "hook": "Un terremoto lejano envía ondas a través de la Tierra. Algunas llegan al otro lado. ¿Qué detiene a las demás?",
   "objective": "Identifica las capas principales de la Tierra y explica cómo las ondas sísmicas aportan evidencia de que el núcleo externo es líquido.",
   "modelDescription": "A un globo terrestre se le ha quitado una cuña para mostrar sus capas, una dentro de otra: una corteza delgada, el manto sólido y grueso, el núcleo externo líquido y el núcleo interno sólido en el centro. Las capas se pueden separar. Con las ondas P y S activadas, los frentes de onda se extienden desde un foco a través del interior, así que puedes comparar cómo cruza cada tipo el manto sólido y el núcleo externo líquido.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Gira el corte y luego cambia Corte y Separar capas. Identifica las cuatro capas y lee su estado físico."
+      "body": "Abre el corte y separa poco a poco las capas. ¿Cuáles están formadas sobre todo por hierro? Comprueba el estado de cada una."
     },
     {
       "title": "Experimentar",
-      "body": "Vuelve a poner Separar capas en 0 %, luego activa Ondas P/S y pulsa Reproducir. Compara cómo viajan las ondas por el manto sólido y por el núcleo externo líquido."
+      "body": "Vuelve a juntar las capas. Activa las ondas sísmicas y pulsa Reproducir. Sigue el pulso azul más allá del final de la línea ámbar."
     },
     {
       "title": "Explicar",

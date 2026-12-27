@@ -27,7 +27,7 @@ const LiveDiagram = lazy(() => import("../diagrams/live-diagram"));
 
 const WHY_LABELS = ["Why it happens", "Try a comparison", "Reading the result"] as const;
 
-export function WhyPanel({ lab }: { lab: LabMeta }) {
+export function WhyPanel({ lab, onShowModel }: { lab: LabMeta; onShowModel?: () => void }) {
   const tab = useLabControls((s) => s.panelTab);
   const setTab = useLabControls((s) => s.setPanelTab);
   const projector = useLabControls((s) => s.layout === "projector");
@@ -80,7 +80,7 @@ export function WhyPanel({ lab }: { lab: LabMeta }) {
             {diagramLabs.has(lab.slug) && (
               <Suspense fallback={null}>
                 {fieldLabs.has(lab.slug) ? (
-                  <FieldGuide key={lab.slug} slug={lab.slug} />
+                  <FieldGuide key={lab.slug} slug={lab.slug} onShowModel={onShowModel} />
                 ) : (
                   <LiveDiagram key={lab.slug} slug={lab.slug} lang={lang} />
                 )}

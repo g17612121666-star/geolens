@@ -1,16 +1,16 @@
 {
   "title": "Los límites de placas",
-  "hook": "En los límites divergentes las placas se separan, en los convergentes se acercan y en los transformantes se deslizan una junto a otra.",
+  "hook": "El Atlántico se ensancha, mientras que frente a la costa del Pacífico de Sudamérica el fondo se hunde bajo el continente. Sigue las placas para entender por qué.",
   "objective": "Compara el movimiento en tres tipos de límite de placas y explica cómo cada uno produce formas del relieve características.",
   "modelDescription": "Un globo terrestre muestra los límites de placas actuales como líneas de colores: verde azulado para los límites divergentes, donde las placas se separan; coral para los convergentes, donde se acercan; y color arena para los transformantes, donde se deslizan una junto a otra. Las flechas muestran el movimiento de las placas. El globo puede retroceder hacia Pangea en instantáneas de 10 millones de años, marcar el punto caliente de Hawái y mostrar un corte a través de un tipo de límite.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Gira el globo actual. El verde azulado marca los límites divergentes; el coral, los convergentes, y el color arena, los transformantes. Activa Corte del límite y cambia Tipo de límite para comparar sus movimientos."
+      "body": "Busca la línea turquesa del Atlántico y luego la línea coral al oeste de los Andes. Abre el corte y compara las flechas de cada tipo de límite."
     },
     {
       "title": "Experimentar",
-      "body": "Aumenta Tiempo antes del presente para retroceder hacia Pangea en instantáneas de 10 Ma. Vuelve a 0 Ma y activa Punto caliente de Hawái para encontrar Hawái."
+      "body": "Retrocede en el tiempo hasta que se estreche el Atlántico. Vuelve al presente y localiza el punto caliente de Hawái. ¿A qué distancia está del límite de placa más cercano?"
     },
     {
       "title": "Explicar",

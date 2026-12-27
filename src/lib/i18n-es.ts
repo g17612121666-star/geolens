@@ -3,6 +3,132 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Can a rock change without melting?": "¿Puede cambiar una roca sin fundirse?",
+  Cooling: "Enfriamiento",
+  "Follow the blue arrow out of the magma. Crystals grow as the melt cools. Where would lava cool faster, at the surface or deep underground?":
+    "Sigue la flecha azul que sale del magma. Al enfriarse el material fundido, crecen cristales. ¿Dónde se enfriaría más rápido la lava, en la superficie o a gran profundidad?",
+  Burial: "Enterramiento",
+  "Now start with loose sediment on the right. Burial packs the grains together. Minerals can then cement them into rock.":
+    "Ahora busca los sedimentos sueltos a la derecha. El enterramiento compacta los granos. Los minerales pueden cementarlos y formar roca.",
+  "The lower arrow ends one step short of magma. Heat and pressure can change minerals while the rock stays solid.":
+    "La flecha inferior se detiene antes de llegar al magma. El calor y la presión pueden cambiar los minerales mientras la roca sigue sólida.",
+  "Follow the last arrow to the left. Once part of the rock melts, there is magma again. Which other arrows lead back to the surface?":
+    "Sigue la última flecha hacia la izquierda. Cuando se funde parte de la roca, vuelve a haber magma. ¿Qué otras flechas llevan a la superficie?",
+  "What blocks an S wave?": "¿Qué detiene una onda S?",
+  "Mantle paths": "Trayectorias en el manto",
+  "Start at the star. Both types of wave travel through the solid mantle. The model uses straight paths so you can see which layers they enter.":
+    "Empieza en la estrella. Ambos tipos de onda atraviesan el manto sólido. Las líneas rectas del modelo permiten ver en qué capas entran.",
+  "S wave shadow": "Sombra de ondas S",
+  "On the left, no direct S waves reach the red arc. Find the end of the amber line in the model. It stops where the liquid outer core begins.":
+    "A la izquierda, ninguna onda S directa llega al arco rojo. Busca el extremo de la línea ámbar en el modelo. Allí empieza el núcleo externo líquido.",
+  "P wave paths": "Trayectorias de ondas P",
+  "The blue pulse can cross the liquid. In the drawing on the right, the rays bend at the core boundary. That leaves a gap on either side of the far pole.":
+    "El pulso azul atraviesa el líquido. En el dibujo de la derecha, los rayos se desvían al entrar en el núcleo. Por eso queda una franja de sombra a cada lado del punto opuesto.",
+  "Why does the ground spring back?": "¿Por qué rebota el terreno?",
+  "Before strain": "Antes de la deformación",
+  "Look down on the two sides of a fault. The edge is straight here. The model clock starts later, at the instant the fault slips.":
+    "Mira ambos lados de una falla desde arriba. El borde aún está recto. El reloj del modelo comienza más tarde, en el instante del deslizamiento.",
+  "Locked fault": "Falla bloqueada",
+  "In the middle panel the fault sticks while the edges keep moving. The rock bends and stores energy. In 3D, look for the first waves after release.":
+    "En el centro, la falla sigue bloqueada mientras los extremos avanzan. La roca se curva y almacena energía. En 3D, busca las primeras ondas tras la ruptura.",
+  "After slip": "Tras el deslizamiento",
+  "The edges straighten but no longer line up. The blocks have shifted permanently. Watch the waves spread beyond the fault in the model.":
+    "Los bordes se enderezan, pero ya no coinciden. El desplazamiento es permanente. Observa cómo se alejan las ondas de la falla en el modelo.",
+  "How does a fault move the sea?": "¿Cómo mueve el mar una falla?",
+  "Locked zone": "Zona bloqueada",
+  "Find the dark seam below the seabed in A. The plates stick here. The model starts just as that contact breaks free.":
+    "Busca la franja oscura bajo el fondo marino en A. Aquí se traban las placas. El modelo empieza cuando se libera ese contacto.",
+  "Bent plate": "Placa deformada",
+  "In B the edge of the upper plate bends as the lower plate drags it down. Compare that dip with the first upward motion in the model.":
+    "En B, la placa inferior arrastra hacia abajo el borde de la superior y lo deforma. Compara esa depresión con el primer ascenso del fondo en el modelo.",
+  Rebound: "Rebote",
+  "In C one part of the seabed rises and another drops. The water above moves with it. Press Play to follow the wave toward shore.":
+    "En C, una parte del fondo sube y otra baja. El agua se mueve con el fondo. Pulsa Reproducir para seguir la onda hasta la costa.",
+  "Where does ice push the rock apart?": "¿Dónde separa el hielo la roca?",
+  "Water enters": "Entra el agua",
+  "Find the blue seam beside the loose block. In the model the crack starts full of water.":
+    "Busca la línea azul junto al bloque suelto. En el modelo la grieta empieza llena de agua.",
+  "Ice grows": "Crece el hielo",
+  "Follow the crack down the slope. As the water freezes, the ice takes up more space. Watch the gap between the walls.":
+    "Sigue la grieta cuesta abajo. Al congelarse el agua, el hielo ocupa más espacio. Observa la separación entre las paredes.",
+  "Wider joint": "Grieta más ancha",
+  "Compare the final gap with the first one. A block may take many freezes and thaws to come loose. Here you see just one freeze.":
+    "Compara la abertura final con la inicial. Pueden hacer falta muchos ciclos de hielo y deshielo para soltar un bloque. Aquí solo ves una congelación.",
+  "Why does a slump leave a step?": "¿Por qué queda un escalón en la ladera?",
+  "Before the slide": "Antes del deslizamiento",
+  "Start with the intact slope in 3D. Compare its crest with the sharp drop at the top left of the drawing.":
+    "Empieza con la ladera intacta en 3D. Compara la cima con el corte abrupto de la izquierda del dibujo.",
+  Rotation: "Giro del bloque",
+  "Water raises the pressure in the pores. As the slope fails, the block rotates along a curved surface. Which way does its top tilt?":
+    "El agua aumenta la presión en los poros. Al ceder la ladera, el bloque gira sobre una superficie curva. ¿Hacia dónde se inclina su parte superior?",
+  "Look for the bulge at the foot of the slope. Match it to the hollow left uphill.":
+    "Busca el abultamiento al pie de la ladera. Compáralo con el hueco que queda arriba.",
+  "Can ice flow downhill while the glacier retreats?":
+    "¿Puede bajar el hielo mientras retrocede el glaciar?",
+  "High basin": "Cuenca alta",
+  "Snow builds up on the right. Follow the arrows from the upper basin toward the glacier tongue. Start with the longest glacier in 3D.":
+    "La nieve se acumula a la derecha. Sigue las flechas desde la cuenca alta hasta la lengua. Empieza con el glaciar más largo en 3D.",
+  "Balance line": "Línea de equilibrio",
+  "At the red line, annual gains and losses balance. Now shorten the glacier. Which way do the moving specks still travel?":
+    "En la línea roja se equilibran las ganancias y pérdidas anuales. Acorta el glaciar. ¿Hacia dónde siguen viajando los puntos?",
+  "Ice front": "Frente del glaciar",
+  "Ice still moves downhill. The front retreats when ice melts faster than flow replaces it. Compare the shorter tongue with the ridge of debris beyond it.":
+    "El hielo sigue bajando. El frente retrocede cuando se derrite más hielo del que llega. Compara la lengua corta con la cresta de derrubios que queda delante.",
+  "Which streams feed Cawston Creek?": "¿Qué arroyos alimentan a Cawston Creek?",
+  "Tributary basin": "Subcuenca",
+  "Start inside the red dashed line. Trace the small stream to the edge of its basin. The model shows a similar network in relief.":
+    "Empieza dentro de la línea roja discontinua. Sigue el arroyo hasta el borde de su cuenca. El modelo muestra una red parecida en relieve.",
+  "Streams meet": "Unión de los arroyos",
+  "At the tip of the red outline, two channels meet. How many channels carry the water away from that point?":
+    "En la punta del contorno rojo se unen dos cauces. ¿Cuántos se llevan el agua desde allí?",
+  "Basin outlet": "Salida de la cuenca",
+  "Follow the creek west to the Similkameen River. Water from every branch inside the blue line can leave here.":
+    "Sigue el arroyo hacia el oeste hasta el río Similkameen. El agua de todas las ramas dentro de la línea azul puede salir por aquí.",
+  "What survives when a headland wears away?": "¿Qué queda cuando se erosiona un cabo?",
+  Headland: "Cabo",
+  "In A the rocky points reach far into the sea. Look at the foot of the cliff in 3D. A cave cuts into one side.":
+    "En A, las puntas rocosas se adentran en el mar. Mira la base del acantilado en 3D. En un lado se abre una cueva.",
+  "In B the headlands are narrower. Turn the model until you can see water through the opening. What holds up the roof?":
+    "En B los cabos son más estrechos. Gira el modelo hasta ver el agua a través de la abertura. ¿Qué sostiene el techo?",
+  Stack: "Farallón",
+  "Once the roof collapses, a pillar stands offshore. Find the strip of water between it and the cliff.":
+    "Al caer el techo, queda un pilar aislado. Busca la franja de agua que lo separa del acantilado.",
+  "In D the coast is straighter. Look just below the waterline in the model for the low remnant of the pillar.":
+    "En D la costa es más recta. Busca justo bajo el agua lo que queda del pilar.",
+  "How far can new crust travel?": "¿Hasta dónde llega la corteza nueva?",
+  "Ridge axis": "Eje de la dorsal",
+  "Start at the central peak in this historical sketch by Hess, redrawn by Earle. Find the youngest band in the model.":
+    "Empieza en la cima central del modelo histórico de Hess ilustrado por Earle. Busca la franja más joven en 3D.",
+  "One flank": "Un flanco",
+  "Follow one side for a million years. With a total spreading rate of 20 mm per year, each side moves 10 km from the axis.":
+    "Sigue un lado durante un millón de años. Con una apertura total de 20 mm al año, cada lado se aleja 10 km del eje.",
+  "Faster spreading": "Expansión más rápida",
+  "Now triple the rate. Compare bands of the same age on both sides. How has their width changed?":
+    "Ahora triplica la velocidad. Compara las franjas de la misma edad a ambos lados. ¿Cómo ha cambiado su anchura?",
+  "Where do volcanoes form?": "¿Dónde se forman los volcanes?",
+  "Ocean ridge": "Dorsal oceánica",
+  "Find the narrow rise in the middle of the ocean. The plates pull apart here. Follow the new crust on either side in 3D.":
+    "Busca la elevación estrecha en medio del océano. Aquí se separan las placas. Sigue la corteza nueva a ambos lados en 3D.",
+  "Continental arc": "Arco continental",
+  "On the right a slab dives beneath the continent. Look inland from the trench to find the chain of volcanoes.":
+    "A la derecha una placa se hunde bajo el continente. Busca la cadena de volcanes tierra adentro desde la fosa.",
+  "Ocean island": "Isla oceánica",
+  "The broad volcano left of the ridge sits within a plate. Turn on the hot spot and compare its position with the plate edge.":
+    "El volcán ancho a la izquierda de la dorsal está dentro de una placa. Activa el punto caliente y compara su posición con el borde.",
+  "How can an ocean start to close?": "¿Cómo puede empezar a cerrarse un océano?",
+  "In A the coast and the ocean floor belong to the same plate. Follow the green layer across the margin.":
+    "En A la costa y el fondo oceánico forman parte de la misma placa. Sigue la capa verde a través del margen.",
+  "First bend": "Primera flexión",
+  "Compare the yellow sediment wedge in B with the break in C. The model picks up at C, when a slab starts to sink.":
+    "Compara la cuña amarilla de sedimentos en B con la fractura en C. El modelo retoma la historia en C, cuando la placa empieza a hundirse.",
+  "Closing ocean": "Cierre del océano",
+  "The arrows in C now point toward each other. Continue in 3D. What happens to the width of the ocean as more seafloor sinks?":
+    "Las flechas de C ahora se acercan. Sigue en 3D. ¿Qué pasa con la anchura del océano a medida que se hunde más fondo marino?",
+
+  "The dashed line runs {meters} m from the ice front to its farthest position along the valley. Watch which way the orange markers move.":
+    "La línea discontinua recorre {meters} m desde el frente hasta su posición más avanzada en el valle. Observa hacia dónde se mueven los puntos naranjas.",
+  "Shorten the glacier to measure how far its front retreats. Turn off Ice to see the valley floor.":
+    "Acorta el glaciar para medir cuánto retrocede el frente. Desactiva Hielo para ver el fondo del valle.",
   "2D view": "Vista en 2D",
   "WebGL unavailable": "WebGL no disponible",
   "How high will the water rise?": "¿Hasta dónde subirá el agua?",

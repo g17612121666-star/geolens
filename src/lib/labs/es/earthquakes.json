@@ -1,6 +1,6 @@
 {
   "title": "Los terremotos",
-  "hook": "Un terremoto libera energía cuando la roca se desliza a lo largo de una falla.",
+  "hook": "Un terremoto deja dos llegadas en el sismograma. ¿Por qué pasa un tiempo entre ellas?",
   "objective": "Localiza el foco y el epicentro de un terremoto y compara cómo viajan por la Tierra los distintos tipos de ondas sísmicas.",
   "modelDescription": "Un bloque de terreno muestra el hipocentro, donde la falla se desliza bajo tierra, el epicentro en la superficie justo encima y un escarpe de falla. Los frentes de las ondas P y S se extienden como anillos desde el hipocentro hacia un sismómetro, que dibuja las llegadas en su registro. Hacer el foco más profundo alarga el camino de las ondas hasta el sismómetro.",
   "steps": [
