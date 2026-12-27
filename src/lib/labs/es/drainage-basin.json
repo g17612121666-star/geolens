@@ -1,16 +1,16 @@
 {
   "title": "Cuenca hidrográfica",
-  "hook": "Una cuenca hidrográfica recoge el agua que fluye hacia una salida común.",
+  "hook": "Dos gotas caen a pocos pasos de distancia en una cresta. ¿Llegarán al mismo río?",
   "objective": "Sigue el recorrido del agua por una cuenca hidrográfica y explica cómo la divisoria de aguas conecta los afluentes con una salida compartida.",
   "modelDescription": "Un paisaje boscoso en forma de cuenco drena por un río principal y sus afluentes hacia una sola salida. El contorno de la cuenca sigue la divisoria de aguas por las cumbres que la rodean, y las etiquetas marcan el nacimiento, una confluencia y la salida. El relieve está exagerado para que la forma de la cuenca se vea con facilidad.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Usa Contorno de la cuenca para mostrar la divisoria de aguas y sigue el borde de la cuenca. Identifica qué laderas drenan hacia la misma salida."
+      "body": "Activa la capa de la cuenca. Sigue la divisoria por las crestas y elige una ladera a cada lado. ¿Hacia dónde correría el agua?"
     },
     {
       "title": "Experimentar",
-      "body": "Pon Elemento en Afluente y pulsa Reproducir para seguir el agua por un afluente hasta su confluencia con el río principal. Luego oculta las etiquetas y pídele a un compañero que encuentre el nacimiento, la confluencia y la salida."
+      "body": "Sigue un afluente aguas abajo. ¿Dónde se une al río principal? Oculta los nombres y sigue el recorrido hasta la salida."
     },
     {
       "title": "Explicar",

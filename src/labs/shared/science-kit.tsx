@@ -153,7 +153,7 @@ export function ScienceReadout({ children }: { children: ReactNode }) {
     <div
       ref={ref}
       style={compact ? undefined : { bottom: "calc(var(--lab-controls-height, 130px) + 1.5rem)" }}
-      className={`pointer-events-auto absolute ${compact || layout === "projector" ? "inset-x-3 mx-auto max-w-3xl" : panelOpen ? "left-6 right-[calc(var(--guide-width,22rem)+3rem)]" : "left-6 right-6"} rounded-xl border border-white/15 bg-basalt/95 px-4 py-3 text-chalk ${layout === "projector" ? "text-base" : "text-sm"} ${compact ? "bottom-3" : ""}`}
+      className={`pointer-events-auto absolute ${compact || layout === "projector" ? "inset-x-3 mx-auto max-w-3xl" : panelOpen ? "left-6 right-[calc(var(--guide-width,22rem)+3rem)]" : "left-6 right-6"} rounded-xl border border-white/15 bg-basalt/95 px-4 py-3 text-chalk ${layout === "projector" ? "text-base" : "text-sm"} ${compact ? "bottom-3 max-h-[clamp(5rem,15svh,9rem)] overflow-y-auto" : ""}`}
     >
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
         <div

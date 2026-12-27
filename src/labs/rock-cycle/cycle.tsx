@@ -177,7 +177,7 @@ export default function RockCycle() {
               key={i}
               pos={l.pos}
               text={mobile ? String(i + 1) : names[l.name]}
-              title={mobile ? `${i + 1} · ${names[l.name]}` : undefined}
+              title={mobile ? `${i + 1} ${names[l.name]}` : undefined}
               tone={l.name === route.from || l.name === route.to ? "sandstone" : undefined}
               note={l.note}
               occlude={false}
@@ -187,7 +187,7 @@ export default function RockCycle() {
         <ScienceReadout>
           {mobile && (
             <div className="mb-2 text-chalk">
-              {landmarks.map((l, i) => `${i + 1} · ${names[l.name]}`).join(" · ")}
+              {landmarks.map((l, i) => `${i + 1} ${names[l.name]}`).join(", ")}
             </div>
           )}
           {conditions} <br />

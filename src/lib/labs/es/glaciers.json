@@ -1,16 +1,16 @@
 {
   "title": "Relieve glaciar",
-  "hook": "El hielo de un glaciar fluye pendiente abajo por la gravedad, incluso cuando su borde retrocede.",
+  "hook": "El frente del glaciar ha retrocedido cuesta arriba. Una piedra sobre el hielo sigue bajando. ¿Cómo se explica?",
   "objective": "Explica cómo el hielo en movimiento da forma a un valle, y distingue la dirección del flujo del hielo del avance o el retroceso de su borde.",
   "modelDescription": "Un glaciar de valle fluye por un valle en U desde los campos de nieve de su cabecera, pasando por la línea de equilibrio, hasta su frente, con marcadores naranjas que se mueven valle abajo dentro del hielo. Al bajar la extensión del hielo, el frente retrocede valle arriba mientras los marcadores siguen bajando. Otras vistas muestran circos, aristas y un pico piramidal, y el valle de Yosemite real, en California. El relieve se agranda 1.5 veces, salvo que cambies a la escala real.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Pulsa Reproducir y sigue los marcadores naranjas mientras el hielo fluye valle abajo desde la zona de acumulación, pasando por la línea de equilibrio, hasta el frente."
+      "body": "Alarga el glaciar hasta su posición más avanzada. Pulsa Reproducir y sigue un punto naranja hasta que pase la línea de equilibrio."
     },
     {
       "title": "Experimentar",
-      "body": "Baja Extensión del hielo y observa cómo el frente retrocede valle arriba. Pulsa Reproducir: los marcadores siguen moviéndose valle abajo aunque el borde haya retrocedido."
+      "body": "Acorta la lengua. Mide el retroceso con la línea discontinua y vuelve a observar los puntos. ¿Cambiaron de dirección?"
     },
     {
       "title": "Explicar",

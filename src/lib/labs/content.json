@@ -580,7 +580,7 @@
     {
       "slug": "earth-interior",
       "title": "Earth’s interior",
-      "hook": "Seismic waves reveal an Earth with layers that differ in composition and physical state.",
+      "hook": "A distant earthquake sends waves through Earth. Some reach the far side. What stops the others?",
       "objective": "Identify Earth’s main layers and explain how seismic waves provide evidence for a liquid outer core.",
       "realm": "interior",
       "ages": [
@@ -605,12 +605,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Rotate the cutaway, then change Cutaway and Separate layers. Identify the four layers and read their material states."
+          "body": "Open the cutaway and ease the layers apart. Which two layers are made mostly of iron? Check the state of each one."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Separate layers back to 0%, then turn on P/S waves and press Play. Compare how the waves travel through the solid mantle and the liquid outer core."
+          "body": "Bring the layers back together. Turn on the seismic waves and press Play. Follow the blue pulse past the end of the amber line."
         },
         {
           "id": "explain",
@@ -784,7 +784,7 @@
     {
       "slug": "plate-boundaries",
       "title": "Plate boundaries",
-      "hook": "At divergent boundaries plates separate, at convergent boundaries they approach, and at transform boundaries they slide past.",
+      "hook": "The Atlantic is getting wider, yet the ocean floor off South America sinks beneath land. Follow the plates to see why.",
       "objective": "Compare the motion at three types of plate boundary and explain how each produces characteristic landforms.",
       "realm": "interior",
       "ages": [
@@ -813,12 +813,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Rotate the present-day globe. Teal marks divergent boundaries, coral convergent and sand transform. Turn on Boundary section and change Boundary type to compare their motion."
+          "body": "Find the teal line down the Atlantic. Now look for the coral line west of the Andes. Open the boundary section and compare the arrows for each type."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Increase Time before present to step back toward Pangaea in 10 Ma snapshots. Return to 0 Ma and turn on Hawaiʻi hotspot to find Hawaiʻi."
+          "body": "Step back in time until the Atlantic narrows. Then return to the present and locate the Hawaiʻi hotspot. How close is it to a plate boundary?"
         },
         {
           "id": "explain",
@@ -3670,7 +3670,7 @@
     {
       "slug": "seafloor-spreading",
       "title": "Seafloor spreading",
-      "hook": "New oceanic crust forms at a spreading ridge and moves away on both sides.",
+      "hook": "A magnetic stripe on one side of a ridge often has a twin on the other. How did they get there?",
       "objective": "Explain how new oceanic crust forms at a ridge and how magnetic stripes record spreading on either side.",
       "realm": "interior",
       "ages": [
@@ -3695,12 +3695,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the ridge axis and the age labels at each end of the section. Set Full spreading rate to 25 mm/year and work out the half rate for each flank."
+          "body": "Find the youngest crust. Set the full spreading rate to 20 mm per year. How far should each side move in a million years?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Press Play to run the reversal sequence and follow the paired markers. Compare wide and narrow stripes; reversals do not happen at regular intervals."
+          "body": "Press Play and follow the paired markers. Then triple the rate and replay the same reversals. Compare the widths of matching stripes."
         },
         {
           "id": "explain",
@@ -5467,7 +5467,7 @@
     {
       "slug": "drainage-basin",
       "title": "Drainage basin",
-      "hook": "A drainage basin collects water that flows toward a common outlet.",
+      "hook": "Two drops fall a few steps apart on a ridge. Will they reach the same river?",
       "objective": "Trace water through a drainage basin and explain how the watershed connects the tributaries to a shared outlet.",
       "realm": "water",
       "ages": [
@@ -5491,12 +5491,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Use Basin overlay to show the drainage divide and trace the edge of the basin. Identify which slopes drain toward the same outlet."
+          "body": "Turn on the basin overlay. Trace the divide along the ridges, then choose a slope on either side. Which way would rain run?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Feature to Tributary and press Play to follow water down a tributary to its confluence with the main river. Then hide the labels and ask a partner to find the source, confluence and outlet."
+          "body": "Follow a tributary downstream. Where does it join the main river? Hide the labels and trace the rest of the route to the outlet."
         },
         {
           "id": "explain",
@@ -7935,7 +7935,7 @@
     {
       "slug": "coasts",
       "title": "Coasts",
-      "hook": "Waves erode rock, transport sediment and deposit it along the coast.",
+      "hook": "A rocky pillar stands offshore. Look for the missing piece that once connected it to the cliff.",
       "objective": "Explain how coastal erosion forms caves, arches and stacks, and how longshore drift and groynes change the movement of beach sediment.",
       "realm": "landforms",
       "ages": [
@@ -7959,12 +7959,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Set Headland stage to Cave, look into the sea cave and find its back wall. Then change Headland stage to compare the arch, stack and stump on the wave-cut platform."
+          "body": "Look into the cave and find its back wall. Switch to the arch and look through the same opening. What disappears when the arch becomes a stack?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Set Environment to Beach transport and switch on Groyne, then choose Spit and bay and change Spit extent."
+          "body": "Now switch to the beach. Add a groyne and watch which side gains sand. Then try extending a spit across the bay."
         },
         {
           "id": "explain",
@@ -8204,7 +8204,7 @@
     {
       "slug": "glaciers",
       "title": "Glacial landforms",
-      "hook": "Glacier ice flows downslope under gravity, even when its margin is retreating.",
+      "hook": "The glacier front has moved uphill. A stone on the ice is still moving downhill. How can both be true?",
       "objective": "Explain how moving ice shapes a valley, and distinguish the direction of ice flow from the advance or retreat of its margin.",
       "realm": "landforms",
       "ages": [
@@ -8224,12 +8224,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Press Play and follow the orange markers as ice flows down-valley from the accumulation area, past the equilibrium line, to the snout."
+          "body": "Extend the ice to its farthest position. Press Play and follow one orange marker past the equilibrium line."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Lower Ice extent and watch the snout move up-valley. Press Play: the markers still move down-valley while the margin has retreated."
+          "body": "Shorten the tongue. Use the dashed line to measure the retreat, then watch the markers again. Did they change direction?"
         },
         {
           "id": "explain",
@@ -9102,7 +9102,7 @@
     {
       "slug": "rock-cycle",
       "title": "Rock cycle",
-      "hook": "Rocks can change through melting, crystallization, weathering, deposition, burial and metamorphism.",
+      "hook": "A sandstone can turn into quartzite without ever becoming magma. What changes inside the rock?",
       "objective": "Trace several possible routes through the rock cycle and explain how melting, cooling, pressure and weathering transform rock.",
       "realm": "soils",
       "ages": [
@@ -9119,12 +9119,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Identify three rock groups, loose sediment and magma. In the landscape, notice where each one forms: on the sea floor, deep in the mountains or under the volcano."
+          "body": "Start at the volcano. Find the magma, then trace a route from solid rock to loose sediment on the seafloor."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Use Material pathway to try several routes, including a metamorphism path (no melting) and a melting path, and watch where each one happens. Then move Selected temperature and Selected pressure: where the orange temperature line crosses the white depth line, those conditions occur in the crust. Switch View to Rock specimens to compare the rocks up close."
+          "body": "Try metamorphism first, then melting. Where does each route end? Switch to Rock specimens to compare the textures up close."
         },
         {
           "id": "explain",
@@ -9780,7 +9780,7 @@
     {
       "slug": "weathering",
       "title": "Weathering",
-      "hook": "Weathering changes rock in place.",
+      "hook": "Water fits neatly into a crack. Once it freezes, it needs more room.",
       "objective": "Compare how freezing water, weakly acidic water and growing roots break down rock in place.",
       "realm": "soils",
       "ages": [
@@ -9798,12 +9798,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Choose Freezing in a joint and compare the volume before and after freezing. Use Compare physical scale to separate the real widening from the ×10 exaggeration."
+          "body": "Freeze the water in the joint. Compare the volumes, then switch to physical scale. Can you still see the crack widen?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Choose Carbonate dissolution and read the reaction and the mass totals. Then choose Root growth and name its mechanical and chemical effects."
+          "body": "Now dissolve some limestone. Where does the missing mass go? Switch to root growth and look for two ways a plant can weaken rock."
         },
         {
           "id": "explain",
@@ -10193,7 +10193,7 @@
     {
       "slug": "earthquakes",
       "title": "Earthquakes",
-      "hook": "An earthquake releases energy when rock slips along a fault.",
+      "hook": "One earthquake leaves two arrivals on a seismogram. Why is there a gap between them?",
       "objective": "Locate the focus and epicenter of an earthquake and compare how different seismic waves travel through Earth.",
       "realm": "hazards",
       "ages": [
@@ -10653,7 +10653,7 @@
     {
       "slug": "tsunami",
       "title": "Tsunami",
-      "hook": "A tsunami has a long wavelength and travels faster in deeper water.",
+      "hook": "A wave barely visible at sea can grow as it approaches land. What changes beneath it?",
       "objective": "Explain how seafloor displacement generates a tsunami and why its speed and height change as it enters shallow water.",
       "realm": "hazards",
       "ages": [
@@ -10675,12 +10675,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Drag Process through the first stage, where the seafloor rises and lifts the water above it. How does this differ from a wind-driven storm surge? Then follow the wave in the second stage as it travels toward the shelf."
+          "body": "Move slowly through the first stage. Watch the patch of seabed that rises. How much does the water surface above it rise?"
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Read the wave’s speed in deep water and again in shallow water. Use the chart, drawn in meters, to compare wave heights."
+          "body": "Follow the crest toward the shelf. Compare its speed offshore and near the coast. Then read both heights in meters on the chart."
         },
         {
           "id": "explain",
@@ -11737,7 +11737,7 @@
     {
       "slug": "mass-movement",
       "title": "Mass movement",
-      "hook": "Gravity drives a slope downhill while friction and cohesion resist movement.",
+      "hook": "A hillside can stand for years and slip after heavy rain. What changes between the grains of soil?",
       "objective": "Identify the main parts of a rotational slump and explain how rainfall can reduce the stability of a slope.",
       "realm": "landforms",
       "ages": [
@@ -11763,12 +11763,12 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the crown, the curved shear surface and the toe. Read the starting factor of safety, then open How to read these results for the soil strength values."
+          "body": "Trace the curved surface from the top of the slope to its foot. Check the factor of safety before you add water."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Increase Pore pressure and explain why resistance falls as effective stress drops. Once the factor of safety is below 1, press Play to watch the slump rotate."
+          "body": "Raise the pore pressure until the factor drops below 1. Press Play and watch the top of the block. Which way does it tilt?"
         },
         {
           "id": "explain",
@@ -12565,7 +12565,7 @@
     {
       "slug": "wilson-cycle",
       "title": "Wilson cycle",
-      "hook": "Continental rifting can open an ocean basin, while subduction can later consume oceanic lithosphere and bring continents together.",
+      "hook": "Two continents meet where an ocean once lay. What happened to the seafloor between them?",
       "objective": "Follow the opening and closing of an ocean basin and relate continental collision to the formation of mountain belts.",
       "realm": "interior",
       "ages": [

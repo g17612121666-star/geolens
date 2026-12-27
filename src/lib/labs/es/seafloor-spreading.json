@@ -1,16 +1,16 @@
 {
   "title": "La expansión del fondo oceánico",
-  "hook": "La nueva corteza oceánica se forma en una dorsal de expansión y se aleja hacia ambos lados.",
+  "hook": "Una franja magnética a un lado de la dorsal suele tener una gemela al otro lado. ¿Cómo llegaron allí?",
   "objective": "Explica cómo se forma la nueva corteza oceánica en una dorsal y cómo las franjas magnéticas registran la expansión a cada lado.",
   "modelDescription": "Un bloque de fondo oceánico está partido por una dorsal oceánica, con magma que sube por debajo y corteza nueva que se aleja hacia ambos lados, como muestran las flechas. Unas franjas sobre el fondo marino registran épocas de polaridad magnética normal e invertida y se reflejan entre sí a los dos lados de la dorsal. Unas etiquetas de edad marcan la corteza más antigua en cada extremo.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra el eje de la dorsal y las etiquetas de edad en cada extremo del corte. Pon la Velocidad de expansión total en 25 mm/año y calcula la media velocidad de cada flanco."
+      "body": "Busca la corteza más joven. Fija la apertura total en 20 mm al año. ¿Cuánto avanzará cada lado en un millón de años?"
     },
     {
       "title": "Experimentar",
-      "body": "Pulsa Reproducir para pasar la secuencia de inversiones y sigue los marcadores emparejados. Compara las franjas anchas y las estrechas; las inversiones no ocurren a intervalos regulares."
+      "body": "Pulsa Reproducir y sigue los dos marcadores. Triplica la velocidad y repite las mismas inversiones. Compara la anchura de las franjas correspondientes."
     },
     {
       "title": "Explicar",

@@ -1,16 +1,16 @@
 {
   "title": "La meteorización",
-  "hook": "La meteorización cambia la roca en su lugar.",
+  "hook": "El agua cabe en una grieta. Al congelarse necesita más espacio.",
   "objective": "Compara cómo el agua que se congela, el agua débilmente ácida y las raíces que crecen descomponen la roca en su lugar.",
   "modelDescription": "Un bloque de roca en capas descansa sobre una base de hierba, con una grieta, una diaclasa, que lo recorre hacia abajo. En una vista, el agua de la diaclasa se congela y el hielo ensancha la grieta, que se muestra diez veces más grande que el cambio real, salvo que cambies a la escala real. Otras vistas muestran la caliza disolviéndose en agua ligeramente ácida y raíces que crecen dentro de la roca.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Elige Congelación en una diaclasa y compara el volumen antes y después de congelarse. Usa Comparar con la escala real para separar el ensanchamiento real de la exageración ×10."
+      "body": "Congela el agua de la grieta. Compara los volúmenes y cambia a la escala física. ¿Aún se nota cómo se ensancha la grieta?"
     },
     {
       "title": "Experimentar",
-      "body": "Elige Disolución de carbonatos y lee la reacción y las masas totales. Luego elige Crecimiento de raíces y nombra sus efectos mecánicos y químicos."
+      "body": "Ahora disuelve un poco de caliza. ¿Adónde va la masa que falta? Observa el crecimiento de las raíces y busca dos formas en que la planta debilita la roca."
     },
     {
       "title": "Explicar",

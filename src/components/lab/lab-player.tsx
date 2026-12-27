@@ -595,7 +595,7 @@ function LabPlayerView({
           )}
           {mobileTab === "why" && (
             <div className="p-3">
-              <WhyPanel lab={lab} />
+              <WhyPanel lab={lab} onShowModel={() => setMobileModelVisible(true)} />
             </div>
           )}
         </div>

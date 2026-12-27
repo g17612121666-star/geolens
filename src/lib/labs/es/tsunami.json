@@ -1,16 +1,16 @@
 {
   "title": "Los tsunamis",
-  "hook": "Un tsunami tiene una longitud de onda muy larga y viaja más rápido en aguas más profundas.",
+  "hook": "Una ola apenas visible en alta mar puede crecer al acercarse a la costa. ¿Qué cambia bajo el agua?",
   "objective": "Explica cómo un movimiento del fondo marino genera un tsunami y por qué cambian su velocidad y su altura al entrar en aguas poco profundas.",
   "modelDescription": "Un largo corte del océano va desde aguas profundas hasta una plataforma poco profunda y una costa con un pueblo. Primero el fondo marino sube y eleva el agua de encima; después la ola viaja hacia la costa, se frena y crece en altura a medida que el agua es menos profunda. El levantamiento del fondo marino está ampliado para que se pueda ver.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Arrastra el control Proceso por la primera etapa, en la que el fondo marino sube y eleva el agua de encima. ¿En qué se diferencia de una marejada ciclónica causada por el viento? Luego sigue la ola en la segunda etapa mientras viaja hacia la plataforma."
+      "body": "Avanza despacio por la primera etapa. Observa la zona del fondo que se eleva. ¿Cuánto sube la superficie del agua justo encima?"
     },
     {
       "title": "Experimentar",
-      "body": "Lee la velocidad de la ola en aguas profundas y otra vez en aguas poco profundas. Usa el gráfico, en metros, para comparar la altura de la ola."
+      "body": "Sigue la cresta hasta la plataforma continental. Compara la velocidad en alta mar y cerca de la costa. Luego lee ambas alturas en metros en la gráfica."
     },
     {
       "title": "Explicar",
