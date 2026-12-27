@@ -2,10 +2,11 @@ import { useMemo } from "react";
 import { useT } from "@/lib/i18n";
 import { StudyButton } from "../shared/study-button";
 import { Tag } from "../shared/kit";
-import { GeomorphicTerrain } from "../shared/geomorphic-terrain";
+import { GeomorphicTerrain, GrassPatch } from "../shared/geomorphic-terrain";
 import { PlantStand } from "../shared/natural-world";
 import { Buildings } from "../shared/hazard-parts";
 import { settlement } from "../shared/hazard-utils";
+import { GuideLine } from "../shared/guide-line";
 import { bend } from "./bend";
 
 const homes = settlement(2.3, -0.85, 10, 0.39, 0.11, 7);
@@ -27,7 +28,23 @@ export function BendModel({
   t: number;
 }) {
   const tr = useT();
-  const { height, stream } = useMemo(() => bend(stage, q), [stage, q]);
+  const { height, stream, loop } = useMemo(() => bend(stage, q), [stage, q]);
+  // Trace the former channel only once the main current has left it.
+  const oldCourse = useMemo(() => loop.getSpacedPoints(96).map((p) => p.setY(0.014)), [loop]);
+  // Shallow margins of the isolated loop support reeds. Re-sample the
+  // waterline when discharge changes so plants never cross the channel.
+  const reeds = useMemo(() => {
+    if (stage !== 2) return [];
+    const points: [number, number, number][] = [];
+    for (let i = 0; i < 1350; i++) {
+      const x = 2.68 * ((i * 0.618034) % 1) - 1.34,
+        z = 2.34 * ((i * 0.41421356) % 1) - 1.59;
+      const y = height(x, z);
+      if (y > 0 && y < 0.045 && (z > 0.26 || Math.sin(9 * x + 6 * z) > 0.1))
+        points.push([x, y - 0.006, z]);
+    }
+    return points;
+  }, [stage, height]);
   const trees = useMemo(
     () =>
       Array.from({ length: 470 }, (_, i) => {
@@ -51,6 +68,17 @@ export function BendModel({
         <planeGeometry args={[6, 4]} />
         <meshStandardMaterial color="#3189a0" roughness={0.28} />
       </mesh>
+      {stage === 2 && (
+        <GuideLine
+          points={oldCourse}
+          color="#ffe6a0"
+          dashed
+          dashSize={0.095}
+          gapSize={0.064}
+          lineWidth={2.2}
+        />
+      )}
+      {reeds.length > 0 && <GrassPatch positions={reeds} height={0.085} color="#8a9744" />}
       <PlantStand positions={trees} kind="broadleaf" scale={0.14} />
       <Buildings items={homes} ground={height} />
       {[0, 0.13, 0.26].map((z) => (
@@ -117,7 +145,9 @@ export function BendStudy({
         </div>
       </div>
       {stage === 2
-        ? tr("Sediment seals both ends of the old bend. The current takes a shortcut.")
+        ? tr(
+            "Follow the dashed line around the old bend. Sediment blocks both ends, so the current takes the shorter route.",
+          )
         : stage === 1
           ? tr(
               "A flood could cut through the narrow strip of land. Which site would lose river access?",

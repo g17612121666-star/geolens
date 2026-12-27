@@ -45,6 +45,10 @@ const stops = [
     ),
   },
 ];
+// Map symbols show the same rainfall totals as the bars below the globe.
+const rainfallBars = stops.map((s) =>
+  Array.from({ length: 13 }, (_, j) => latLonToXYZ(45 + (j * s.rain) / 2200, s.lon, 1.533)),
+);
 const route = Array.from({ length: 105 }, (_, i) => latLonToXYZ(45, -124 + i * 0.5, 1.52));
 export function Route({ index }: { index: number }) {
   const tr = useT(),
@@ -52,6 +56,14 @@ export function Route({ index }: { index: number }) {
   return (
     <>
       <GuideLine points={route} color="#ffe19a" lineWidth={3} />
+      {rainfallBars.map((points, i) => (
+        <GuideLine
+          key={i}
+          points={points}
+          color={i === index ? "#63ffe0" : "#9ddfff"}
+          lineWidth={i === index ? 5 : 3}
+        />
+      ))}
       {stops.map((s, i) => (
         <mesh key={s.lon} position={latLonToXYZ(45, s.lon, 1.53)}>
           <sphereGeometry args={[index === i ? 0.033 : 0.016, 20, 12]} />
@@ -59,9 +71,9 @@ export function Route({ index }: { index: number }) {
         </mesh>
       ))}
       <Tag
-        pos={latLonToXYZ(51, stop.lon, 1.56)}
-        text={tr(stop.name)}
-        note={tr("All four stops lie on the same parallel.")}
+        pos={latLonToXYZ(62, stop.lon, 1.56)}
+        text={tr(stop.name) + " (" + stop.rain + " mm)"}
+        note={tr("Longer bars mean more rain. All four sites lie at 45° N.")}
         occlude={false}
       />
     </>

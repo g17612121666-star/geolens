@@ -37,7 +37,7 @@ export default function RealGreatSandDunes() {
           at: { u: 0.18, v: 0.82 },
           lift: 0.15,
           note: tr(
-            "Sand and silt washed from the mountains collected on this valley floor; the wind sorts out the sand and carries it toward the dunes.",
+            "Streams carried sand and silt down from the mountains. Wind picked up the sand on the valley floor and carried it toward the dunes.",
           ),
         },
       ]}

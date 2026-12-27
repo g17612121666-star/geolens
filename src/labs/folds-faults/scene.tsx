@@ -347,37 +347,44 @@ export default function FoldsFaults() {
       <ScienceStudio
         slug="folds-faults"
         camera={[3.2, 2.6, 7]}
-        scale={tr(
-          "Equal geometric scales · five lithologies mark relative ages · trees and road not to scale",
-        )}
-        trueScale={tr("1 scene unit = 1 km · any exploded gaps are for inspection only")}
+        scale={tr("Five rock types show relative age. Trees and roads are enlarged.")}
+        trueScale={tr("Each unit represents 1 km. Gaps let you inspect the beds.")}
       >
         {fold && (
           <FoldBlock surface={foldTop} amplitude={foldAmount} sign={sign} separation={separation} />
         )}
-        {compare && (
-          <group position={[routeX + separation, 0, 1.14]}>
-            <Line
-              points={[
-                [0, crown, 0],
-                [0, foldTop(routeX), 0],
-              ]}
-              color="#ffe3a0"
-              lineWidth={2}
-              dashed
-              dashSize={0.04}
-              gapSize={0.02}
-            />
-            <mesh position={[0, crown - 0.06, 0]}>
-              <circleGeometry args={[0.06, 32]} />
-              <meshBasicMaterial color="#14232e" />
-            </mesh>
-            <mesh position={[0, crown - 0.06, 0.002]}>
-              <ringGeometry args={[0.06, 0.076, 32]} />
-              <meshBasicMaterial color="#ffe3a0" />
-            </mesh>
-          </group>
-        )}
+        {compare &&
+          [0.1 * shortening, flankX].map((x, i) => {
+            const active = flank === (i === 1);
+            const ink = active ? "#ffe3a0" : "#a5dded";
+            return (
+              <group key={i} position={[x + separation, 0, 1.14]}>
+                <Line
+                  points={[
+                    [0, crown, 0],
+                    [0, foldTop(x), 0],
+                  ]}
+                  color={ink}
+                  lineWidth={active ? 2.6 : 1.5}
+                  dashed
+                  dashSize={0.04}
+                  gapSize={0.02}
+                />
+                <mesh position={[0, crown - 0.06, 0]}>
+                  <circleGeometry args={[0.06, 32]} />
+                  <meshBasicMaterial color="#14232e" />
+                </mesh>
+                <mesh position={[0, crown - 0.06, 0.004]} rotation={[Math.PI / 2, 0, 0]}>
+                  <cylinderGeometry args={[0.076, 0.076, 0.018, 32, 1, true]} />
+                  <meshStandardMaterial color="#927f65" />
+                </mesh>
+                <mesh position={[0, crown - 0.06, 0.013]}>
+                  <ringGeometry args={[0.06, 0.076, 32]} />
+                  <meshBasicMaterial color={ink} />
+                </mesh>
+              </group>
+            );
+          })}
         {beds.map((g, i) => {
           const right = i >= 5,
             index = i % 5,
@@ -466,7 +473,7 @@ export default function FoldsFaults() {
                   : tr("Syncline with younger beds at the core")
               }
               note={tr(
-                "These beds are the right way up, so the oldest (conglomerate) is at the bottom. The age of the beds in the core decides anticline or syncline; an overturned fold cannot be named from its shape alone. The dashed line marks the axial plane.",
+                "The oldest bed here is conglomerate. Find it at the bottom, then follow it toward the dashed line marking the axial plane. In an overturned fold, use the ages of the beds to identify the core.",
               )}
               occlude={false}
             />
@@ -500,7 +507,7 @@ export default function FoldsFaults() {
             {kind === 4 ? (
               <Tag
                 pos={[0, 1.5, 0]}
-                text={tr("Strike-slip · lateral offset")}
+                text={tr("Sideways slip")}
                 note={tr(
                   "The road was straight before faulting. The right block moves along a vertical fault, so the road is offset sideways with no vertical step.",
                 )}
@@ -518,7 +525,7 @@ export default function FoldsFaults() {
                 />
                 <Tag
                   pos={[2.2 + separation + slipX, 1.15 + slipY, 0]}
-                  text={kind === 2 ? tr("Hanging wall · down") : tr("Hanging wall · up")}
+                  text={kind === 2 ? tr("Hanging wall moves down") : tr("Hanging wall moves up")}
                   note={tr(
                     "The hanging wall lies above the 60° dipping fault. Motion is parallel to that plane: down for normal faulting, up for reverse faulting. Match the beds across the fault to measure the throw.",
                   )}
@@ -600,20 +607,22 @@ export default function FoldsFaults() {
               [
                 tr("Upright anticline"),
                 tr("Upright syncline"),
-                tr("Normal fault · extension"),
-                tr("Reverse fault · shortening"),
+                tr("Extension on a normal fault"),
+                tr("Shortening on a reverse fault"),
                 tr("Strike-slip fault"),
               ][kind]
             }
             .{" "}
             {fold
               ? tr(
-                  "Fold amplitude {amp} m; shortening {pct}%, with bed volume preserved. Erosion keeps pace with folding, so the land surface cuts across the beds.",
+                  "The fold has an amplitude of {amp} m. The beds shorten by {pct}% and keep their volume. Erosion exposes the layers as they bend.",
                   { amp: (foldAmount * 1000).toFixed(0), pct: (foldAmount * 25).toFixed(0) },
                 )
               : kind === 4
-                ? tr("Relative slip {slip} m.", { slip: (amount * 0.7 * 1000).toFixed(0) })
-                : tr("Relative slip {slip} m; vertical throw {throw} m.", {
+                ? tr("The blocks slip {slip} m. The vertical offset is {throw} m.", {
+                    slip: (amount * 0.7 * 1000).toFixed(0),
+                  })
+                : tr("The blocks slip {slip} m. The vertical offset is {throw} m.", {
                     slip: (amount * 0.7 * 1000).toFixed(0),
                     throw: Math.abs(slip[1] * 1000).toFixed(0),
                   })}{" "}
@@ -622,10 +631,10 @@ export default function FoldsFaults() {
         <br />
         {compare
           ? tr(
-              "The dashed gold line measures cover. A real route also needs surveys of fractures, groundwater and rock strength.",
+              "Gold marks the selected route. The blue line shows how much rock covers the other tunnel.",
             )
           : tr(
-              "Press Play or drag Process to deform the section. Explode splits a fold at its axial plane, or pulls fault blocks apart, for inspection; the gap is not a real canyon. The model shows structure, not stress or earthquake timing.",
+              "Press Play or drag Process to deform the section. Use Explode to look inside. The gap opens only so you can inspect the beds.",
             )}
       </ScienceReadout>
     </>

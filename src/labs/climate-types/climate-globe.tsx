@@ -3,6 +3,7 @@ import { StudyButton } from "../shared/study-button";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { useTexture } from "@react-three/drei";
+import { GuideLine } from "../shared/guide-line";
 import { EarthMesh, Graticule } from "@/components/globe/earth";
 import { latLonToXYZ } from "@/lib/geo";
 import { useLabControls } from "@/lib/store/lab-controls";
@@ -180,6 +181,10 @@ export default function ClimateTypes() {
     selected = FAMILIES[family],
     d = Math.PI / 180;
   const revealed = !quiz || answer === family;
+  const parallel = useMemo(
+    () => Array.from({ length: 181 }, (_, i) => latLonToXYZ(sample.lat, i * 2 - 180, 1.227)),
+    [sample.lat],
+  );
   const point = latLonToXYZ(sample.lat, sample.lon, 1.23);
   // The tag sits a few degrees north so it does not hide the city marker or its color.
   const tagPoint = latLonToXYZ(sample.lat + 7, sample.lon, 1.23);
@@ -199,6 +204,16 @@ export default function ClimateTypes() {
           <EarthMesh radius={1.2} lighting="viewer" />
           {revealed && <Classification family={family} />}
           <Graticule radius={1.222} />
+          {revealed && (
+            <GuideLine
+              points={parallel}
+              color="#ffe295"
+              lineWidth={2}
+              dashed
+              dashSize={0.047}
+              gapSize={0.023}
+            />
+          )}
           {/* Dark rim keeps the white marker visible on the near-white polar class. */}
           <mesh position={point}>
             <sphereGeometry args={[0.034, 24, 20]} />
@@ -215,7 +230,7 @@ export default function ClimateTypes() {
               !revealed
                 ? tr(clues[family])
                 : tr(
-                    "{place} is a reference point for {climate}. The code describes long-term temperature and rainfall at this location; nearby highlands and coasts may differ.",
+                    "The dashed line follows the latitude of {place}. Look for other regions with the same climate family ({climate}).",
                     { place: tr(sample.name), climate: tr(selected.title).toLowerCase() },
                   )
             }

@@ -60,3 +60,21 @@ test("map exercises hide unrelated controls and restore them on exit", () => {
   assert.equal(controlShown(climate, { climateRound: 0 }, {}), false);
   assert.equal(controlShown(climate, {}, {}), true);
 });
+
+test("the sand drift tapers toward both ends and extends farther downwind", () => {
+  const crest = fenceX + 0.15;
+  assert.ok(drift(1, crest + 0.2, 0) > drift(1, crest - 0.2, 0));
+  for (const side of [-1, 1]) {
+    assert.ok(drift(1, crest, 1.4 * side) < drift(1, crest, 0));
+    assert.equal(drift(1, crest, 1.6 * side), 0);
+  }
+  assert.equal(drift(0, crest, 0), 0);
+  assert.equal(drift(2, crest, 0), 0);
+});
+
+test("the old channel trace follows the water after cutoff at each discharge", () => {
+  for (const q of [0.2, 0.7, 1.6]) {
+    const { height, loop } = bend(2, q);
+    for (const p of loop.getSpacedPoints(96)) assert.ok(height(p.x, p.z) < 0);
+  }
+});

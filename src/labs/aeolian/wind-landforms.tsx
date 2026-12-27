@@ -116,9 +116,11 @@ function ModelAeolian() {
             ? // Grain flows streak the slip face downslope.
               mix("#d9a865", "#e7bd80", 0.3 + 0.5 * noise((z - x * 0.3) * 11, x * 0.6))
             : mix("#d8a35f", "#ecc68b", 0.25 + 0.65 * dune.u + 0.15 * (n - 0.5));
-      return mix(floor, sand, THREE.MathUtils.smoothstep(dune.h, 0, 0.025));
+      const surface = mix(floor, sand, THREE.MathUtils.smoothstep(dune.h, 0, 0.025));
+      if (treatment !== 1) return surface;
+      return mix(surface, "#ffe4a8", THREE.MathUtils.smoothstep(drift(treatment, x, z), 0, 0.08));
     },
-    [mode, shift],
+    [mode, shift, treatment],
   );
   const crest = useMemo(
     () =>
@@ -132,6 +134,14 @@ function ModelAeolian() {
     FLOOR + duneField(x + shift, z, shift).h + lift,
     z,
   ];
+  // Keep two sample trajectories visible when the animation is paused.
+  const trails = useMemo(
+    () =>
+      [2, 11].map((i) =>
+        Array.from({ length: 181 }, (_, n) => grainPosition(n / 360, i, treatment, height)),
+      ),
+    [height, treatment],
+  );
   const main = YARDANGS[0];
   return (
     <>
@@ -139,10 +149,8 @@ function ModelAeolian() {
         horizon
         slug="aeolian"
         camera={mode === 0 ? [0.9, 5.6, 5.4] : [-1.6, 4, 7]}
-        scale={tr(
-          "60 × 40 m example · relief ×2 · ripples and grains enlarged · wind follows the arrow",
-        )}
-        trueScale={tr("1 scene unit = 10 m · equal distances · ripples and sand grains enlarged")}
+        scale={tr("The plot measures 60 by 40 m. Relief is doubled and grains are enlarged.")}
+        trueScale={tr("Each unit represents 10 m. Ripples and grains are enlarged.")}
       >
         <group scale={[1, v, 1]}>
           <GeomorphicTerrain
@@ -154,7 +162,7 @@ function ModelAeolian() {
             mottle={0.04}
             section={
               mode === 0
-                ? { rock: "sand", soil: 0, regolith: 0, beds: 6 }
+                ? { rock: "sand", soil: 0, regolith: 0, beds: 1 }
                 : { rock: "sandstone", soil: 0, regolith: 0.015, beds: 9, soilTone: "sandy" }
             }
           />
@@ -183,6 +191,10 @@ function ModelAeolian() {
           {/* The brink: where the windward slope ends and the slip face begins. */}
           {mode === 0 && <Line points={crest} color="#f4dfb6" lineWidth={1.4} />}
           <Saltation treatment={treatment} height={height} />
+          {mode === 0 &&
+            trails.map((points, i) => (
+              <Line key={i} points={points} color="#75411c" lineWidth={1.65} />
+            ))}
           {treatment === 1 &&
             Array.from({ length: 14 }, (_, i) => {
               const z = -1.3 + i * 0.2;
@@ -240,10 +252,10 @@ function ModelAeolian() {
             note={
               mode === 0
                 ? tr(
-                    "Wind carries sand up the gentle windward (stoss) slope by saltation and surface creep; the finest grains travel in suspension. The ripples and grains shown are enlarged so they show.",
+                    "Grains bounce and roll up the gentle slope. Fine dust stays aloft. The grains and ripples are enlarged here.",
                   )
                 : tr(
-                    "Yardangs are streamlined ridges carved by the wind, usually aligned with the strongest winds. Sand-laden wind abrades the blunt upwind heads and cuts grooves along the ridges; deflation removes the loosened grains. They are eroded rock, not piles of dune sand.",
+                    "Sand wears away the blunt end of each ridge. Wind carries the loose grains away, leaving long grooves aligned with the prevailing wind.",
                   )
             }
             occlude={false}
@@ -273,7 +285,7 @@ function ModelAeolian() {
             note={
               mode === 0
                 ? tr(
-                    "The crescent tips lie downwind of the central crest. The slip face is 32° at true scale; doubled relief makes it look steeper. Real angles of repose vary.",
+                    "Both horns point downwind. Switch to true scale to see the 32° slip face. Doubling the height makes it look steeper.",
                   )
                 : tr(
                     "Each ridge has a blunt, steep head facing the wind and a long tail tapering downwind, like an upturned boat hull. These illustrative ridges do not give a wind speed or erosion rate.",
@@ -299,7 +311,7 @@ function ModelAeolian() {
                   "Press Play and watch how high the grains bounce. Which treatment would shelter a wider strip?",
                 ),
                 tr(
-                  "Look just behind the slats. Shorter hops leave a drift by the fence. Compare the grains that slip past its ends.",
+                  "Compare the two brown paths. Grains barely hop behind the fence, but they bounce past its ends.",
                 ),
                 tr(
                   "Stems slow the wind across the whole patch. Roots help hold the sand, provided the plants can survive here.",
@@ -326,6 +338,19 @@ const GRAINS = 72;
  * Saltating grains, hugely enlarged: each hops downwind in a steep rise and a long, low descent,
  * following the ground. Moved every frame without re-rendering the landscape.
  */
+function grainPosition(
+  u: number,
+  i: number,
+  treatment: number,
+  height: (x: number, z: number) => number,
+): [number, number, number] {
+  const x = -2.85 + 5.7 * u,
+    z = -1.75 + ((i * 7) % 12) * 0.3 + 0.08 * Math.sin(i * 2.3);
+  const g = ((u * 19 + random(i + 11)) % 1) ** 0.6;
+  const hop = 0.045 * (1 + random(i + 3)) * 4 * g * (1 - g);
+  return [x, height(x, z) + 0.014 + hop * (1 - 0.92 * shelter(treatment, x, z)), z];
+}
+
 function Saltation({
   height,
   treatment,
@@ -341,15 +366,9 @@ function Saltation({
     const m = mesh.current;
     if (!m) return;
     for (let i = 0; i < GRAINS; i++) {
-      const u = (t + i / GRAINS) % 1,
-        x = -2.85 + 5.7 * u,
-        z = -1.75 + ((i * 7) % 12) * 0.3 + 0.08 * Math.sin(i * 2.3),
-        f = (u * 19 + random(i + 11)) % 1,
-        g = f ** 0.6,
-        hop = 0.045 * (1 + random(i + 3)) * 4 * g * (1 - g);
-      const shield = shelter(treatment, x, z);
-      dummy.scale.setScalar(1 - 0.55 * shield);
-      dummy.position.set(x, height(x, z) + 0.014 + hop * (1 - 0.92 * shield), z);
+      const [x, y, z] = grainPosition((t + i / GRAINS) % 1, i, treatment, height);
+      dummy.scale.setScalar(1 - 0.55 * shelter(treatment, x, z));
+      dummy.position.set(x, y, z);
       dummy.updateMatrix();
       m.setMatrixAt(i, dummy.matrix);
     }

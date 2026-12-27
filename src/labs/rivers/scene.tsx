@@ -129,12 +129,12 @@ export default function Rivers() {
         scale={
           stage >= 0
             ? tr("Schematic floodplain")
-            : tr("Long-profile relief ×12 · channel breadth enlarged")
+            : tr("The profile is 12 times taller. The channel is widened for visibility.")
         }
         trueScale={
           stage >= 0
             ? tr("Schematic floodplain")
-            : tr("Long-profile relief ×1 · channel breadth and vegetation still enlarged")
+            : tr("The profile is at true height. The channel and plants are enlarged.")
         }
         camera={[4.7, 5.8, 6.7]}
       >
@@ -197,29 +197,29 @@ export default function Rivers() {
             })}
             <Tag
               pos={[-2.5, riverBed(-2.5) * f + 0.35, riverZ(-2.5)]}
-              text={compact ? "1" : tr("Upper course · steeper")}
-              title={tr("1 · Upper course")}
+              text={compact ? "1" : tr("Steeper upper course")}
+              title={tr("1  Upper course")}
               occlude={false}
               note={tr(
-                "A steep long profile often favors incision; channel shape, sediment and discharge also matter.",
+                "A steep slope often helps a river cut into its bed. The flow, sediment and channel shape matter too.",
               )}
             />
             <Tag
               pos={[0.5, riverBed(0.5) * f + 0.35, riverZ(0.5)]}
               text={compact ? "2" : tr("Meanders")}
-              title={tr("2 · Meanders")}
+              title={tr("2  Meanders")}
               occlude={false}
               note={tr(
-                "Outside bends tend to erode; slower flow along inside bends favors deposition.",
+                "Watch the outer bank for erosion. On the inside, slower water often leaves a bar of sand.",
               )}
             />
             <Tag
               pos={[2.7, riverBed(2.7) * f + 0.4, riverZ(2.7)]}
-              text={compact ? "3" : tr("Lower course · gentler")}
-              title={tr("3 · Lower course")}
+              text={compact ? "3" : tr("Gentler lower course")}
+              title={tr("3  Lower course")}
               occlude={false}
               note={tr(
-                "Low gradient and a wider channel. Increased discharge raises water level and flow capacity; it does not automatically cause deposition.",
+                "The channel widens as the slope eases. More flow raises the water level. Whether sand settles depends on how fast the water moves.",
               )}
             />
           </group>
@@ -237,12 +237,12 @@ export default function Rivers() {
           <>
             {compact && (
               <div className="mb-2 text-chalk">
-                {tr("1 · Steeper upper course")} <br />
-                {tr("2 · Meanders · 3 · Gentler lower course")}
+                {tr("1  Steeper upper course")} <br />
+                {tr("2  Meanders    3  Gentler lower course")}
               </div>
             )}
             {tr(
-              "Relative discharge {q}× at the source. Tributaries add water downstream, so the channel is wider and deeper there and the water is deeper. Increasing discharge raises the water level; at the highest setting the lower river nearly fills its channel. Play to follow the downstream flow.",
+              "Discharge at the source is {q}× the reference flow. Tributaries add water downstream. Try the highest setting and see how close the water comes to the banks.",
               { q: q.toFixed(2) },
             )}
           </>
