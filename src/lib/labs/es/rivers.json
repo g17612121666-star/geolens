@@ -1,24 +1,24 @@
 {
   "title": "Perfil longitudinal de un río",
-  "hook": "El perfil longitudinal de un río suele hacerse más suave río abajo.",
-  "objective": "Sigue un río desde su nacimiento hasta su desembocadura y explica cómo cambian su pendiente, la forma de su cauce y su flujo río abajo.",
+  "hook": "¿Qué pasa con el puerto si el río toma un atajo?",
+  "objective": "Sigue el río aguas abajo. Después observa cómo cambia la corriente en un meandro hasta que se forma un lago en herradura.",
   "modelDescription": "Un río serpentea por un bloque de paisaje desde un tramo alto empinado y estrecho, pasando por curvas entre bosques, hasta un tramo bajo más suave con tierras de cultivo y un pueblo pequeño. Los lados cortados del bloque muestran capas de roca y de suelo bajo el valle. Al subir el caudal, el agua se vuelve más profunda y ancha en el cauce.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Sigue el lecho desde el tramo alto, más empinado, por las curvas, hasta el tramo bajo, más suave. Son partes de un mismo río."
+      "body": "Empieza en el nacimiento. ¿Dónde desciende el lecho con mayor rapidez? Sigue el cauce hasta la llanura."
     },
     {
       "title": "Experimentar",
-      "body": "Sube Caudal y compara el nivel del agua y el ancho del cauce mojado. Reproducir sigue el agua río abajo; el cauce en sí no se erosiona."
+      "body": "Aumenta el caudal y observa las orillas. Después abre la vista del meandro y elige el puerto. Sigue los puntos claros mientras el cuello se estrecha y el río se abre paso."
     },
     {
       "title": "Explicar",
-      "body": "¿Por qué al subir el caudal cambia el nivel del agua aunque la forma del cauce siga igual?"
+      "body": "Tras el corte, el meandro aún tiene agua. ¿Por qué una embarcación ya no puede salir de allí al cauce principal?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Antes de responder, sigue la ruta que podría tomar una embarcación en cada etapa."
     }
   ],
   "questions": [
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "El perfil longitudinal de un río suele hacerse más suave río abajo. La forma del cauce, el aporte de agua y los sedimentos cambian a lo largo de su curso, lo que ayuda a explicar por qué los valles empinados y las llanuras de inundación amplias aparecen en tramos distintos.",
-    "El caudal es el volumen de agua que pasa cada segundo. En un cauce de forma fija, más agua solo puede pasar si fluye más profunda y un poco más rápido, así que el nivel del agua sube y, con caudales altos, se extiende hacia las orillas. A lo largo del curso, los afluentes siguen añadiendo agua, así que el cauce se vuelve más ancho y profundo río abajo. Un cauce más grande y liso pierde menos energía por fricción, así que el curso bajo sigue fluyendo con una pendiente más suave, mientras que el río pequeño y empinado del curso alto gasta su energía en excavar su lecho.",
-    "La forma del cauce se mantiene fija mientras cambia el nivel del agua; los bordes mojados que se ven son una ilustración, no la extensión cartografiada de una inundación. Como en los ríos reales, el cauce del modelo se vuelve más ancho y profundo río abajo y lleva allí agua más profunda, porque los afluentes añaden caudal por el camino."
+    "Cerca del nacimiento, el río pierde mucha altura en un tramo corto. Más abajo, el valle se ensancha y el río serpentea por la llanura de inundación.",
+    "Los afluentes aportan agua al río. En una misma sección, un mayor caudal puede implicar más profundidad, mayor velocidad o ambas cosas. En una curva, la corriente suele erosionar la orilla exterior y depositar arena en la interior.",
+    "Al crecer los meandros, a veces solo queda una franja estrecha de tierra entre dos tramos. Una crecida puede atravesarla. Luego los sedimentos cierran los extremos del meandro y queda un lago en herradura. Las tres vistas muestran esas etapas. En el modelo, aumentar el caudal por sí solo no cambia el trazado."
   ],
   "misconceptions": [
     {

@@ -1,24 +1,24 @@
 {
   "title": "Tipos de clima",
-  "hook": "Compara las familias climáticas del mundo a partir de los patrones de temperatura y lluvia a largo plazo.",
-  "objective": "Explora las cinco grandes familias climáticas y explica cómo los patrones de temperatura y lluvia a largo plazo determinan su distribución en el mundo.",
+  "hook": "En Singapur y en El Cairo hace calor. ¿Por qué sus climas son tan distintos?",
+  "objective": "Compara la temperatura y la precipitación de cinco ciudades. Luego busca en el globo otros lugares con climas parecidos.",
   "modelDescription": "Un globo terrestre está coloreado por familia climática: A tropical, B seco, C templado, D continental frío y E polar. La familia elegida aparece resaltada, y en el globo se marcan ciudades de referencia.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Lee la leyenda de la A a la E e identifica la familia resaltada en el globo."
+      "body": "Busca Singapur cerca del ecuador. Sigue su paralelo alrededor del globo y fíjate dónde se interrumpe la franja tropical."
     },
     {
       "title": "Experimentar",
-      "body": "Elige Tropical y luego Seco. Compara su distribución y explica por qué la temperatura por sí sola no basta para distinguirlas."
+      "body": "Elige los climas secos y localiza El Cairo. Después intenta identificar el clima de una ciudad a partir de las pistas antes de revelar el mapa."
     },
     {
       "title": "Explicar",
-      "body": "¿Por qué hay que tener en cuenta la lluvia junto con la temperatura al comparar los climas tropicales y los secos?"
+      "body": "¿Qué te dice la lluvia sobre estas ciudades que no puedes deducir de una tarde calurosa?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Para cada ciudad, elige la pista que mejor la distingue de las otras cuatro."
     }
   ],
   "questions": [
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "Köppen–Geiger agrupa los climas según la temperatura y la lluvia mensuales a largo plazo. Las familias tropical, seca, templada, continental y polar describen distintas combinaciones de calor, estacionalidad y humedad.",
-    "Las familias forman un patrón porque el calor y la humedad no llegan de forma pareja. Los climas tropicales están cerca del ecuador, donde hace calor todo el año. Los climas secos se concentran bajo el aire que desciende en los subtrópicos, en el interior de los continentes y en las sombras pluviométricas. Los climas templados, continentales fríos y polares siguen a medida que los inviernos se vuelven más fríos hacia los polos; los continentales fríos casi no existen en el hemisferio sur porque hay poca tierra en esas latitudes. Las montañas altas pueden tener clima polar incluso en los trópicos.",
-    "Los colores resumen el periodo de referencia 1991–2020; la clase climática de un lugar no determina su tiempo actual ni su vegetación exacta."
+    "Un día de calor dice poco sobre el resto del año. El mapa de Köppen–Geiger usa los patrones mensuales de temperatura y precipitación de muchos años.",
+    "En Singapur hace calor y llueve durante todo el año. En El Cairo llueve muy poco en relación con el agua que podría evaporarse. También hay climas secos con inviernos fríos, por lo que la temperatura por sí sola puede llevar a engaño.",
+    "Los colores resumen el período de 1991 a 2020. Al seguir un paralelo a través de un continente, puedes pasar por varios colores. Las montañas, la cercanía del mar y los vientos dominantes ayudan a explicar esos cambios."
   ],
   "misconceptions": [
     {

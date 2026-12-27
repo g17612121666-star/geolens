@@ -1,24 +1,24 @@
 {
   "title": "La circulación de tres celdas",
-  "hook": "El calentamiento solar desigual y la rotación de la Tierra organizan la circulación general de la atmósfera.",
-  "objective": "Localiza las celdas de Hadley, de Ferrel y polar, y relaciona su circulación con los patrones generales de vientos y lluvias.",
+  "hook": "¿Por qué llueve tanto más en la costa del Pacífico que al este de la cordillera de las Cascadas?",
+  "objective": "Sigue los cinturones de viento en el globo. Después recorre el paralelo 45° N para ver cómo las montañas cambian la distribución de la lluvia.",
   "modelDescription": "Un globo terrestre muestra tres circuitos de aire en cada hemisferio, las celdas de Hadley, de Ferrel y polar, con flechas para los vientos en superficie: los alisios del este cerca del ecuador, los vientos del oeste en las latitudes medias y los vientos polares del este. Al reproducir un año, la franja de aire que sube cerca del ecuador, la ZCIT, se mueve al norte y al sur. La profundidad de las celdas está exagerada, salvo que cambies a la escala real.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra en el globo las celdas de Hadley, de Ferrel y polar. Sigue los vientos del este y del oeste en superficie."
+      "body": "Busca el ecuador y sigue el aire que asciende. ¿Dónde vuelve a bajar? Ahora localiza los vientos que soplan del oeste cerca de los 45° N."
     },
     {
       "title": "Experimentar",
-      "body": "Desactiva Tres celdas para ver un solo circuito movido por el calor y luego vuelve a activarlo. Compara la celda de Ferrel, mantenida por los sistemas meteorológicos, con las celdas de Hadley y polar, movidas por el calor. Pulsa Reproducir para mover la ZCIT a lo largo de un año y luego explica por qué la ZCIT real se mueve de forma menos ordenada."
+      "body": "Compara la circulación de una célula con la de tres. Luego cruza América del Norte por los 45° N. Compara las dos primeras barras de precipitación antes de seguir hacia el este."
     },
     {
       "title": "Explicar",
-      "body": "¿Cómo ayudan el aire que sube y el que baja a explicar los patrones generales de lluvia, y por qué la celda de Ferrel necesita otra explicación?"
+      "body": "Ambos lugares están a la misma latitud. ¿Qué le ocurre al aire al cruzar las montañas?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Fíjate en la dirección del viento para decidir en qué ladera llueve primero."
     }
   ],
   "questions": [
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "El calentamiento solar desigual y la rotación de la Tierra organizan la circulación general de la atmósfera. Las regiones donde el aire sube y baja ayudan a explicar los alisios, los vientos del oeste y los grandes cinturones de presión.",
-    "El aire que sube en la ZCIT se enfría y se condensa, y produce intensas lluvias tropicales; el aire que baja cerca de los 30° se calienta y se seca, y da lugar a las altas subtropicales y a los desiertos. El aire que sube cerca de los 60° trae lluvias frecuentes en las latitudes medias. Como la Tierra gira, el aire que cruza latitudes se desvía, así que el flujo de superficie hacia el ecuador se convierte en los alisios y los vientos polares del este, mientras que el flujo hacia el polo se convierte en los vientos del oeste.",
-    "El patrón de tres celdas es un esquema medio; la circulación real cambia con las estaciones, los continentes y el tiempo atmosférico."
+    "Cerca del ecuador, el aire húmedo asciende y se enfría. El vapor de agua se condensa en gotas que forman nubes. Buena parte de ese aire vuelve a bajar cerca de los 30° y se calienta al descender.",
+    "La rotación terrestre desvía el aire en movimiento. En las latitudes medias, el viento suele soplar de oeste a este. Los sistemas meteorológicos que se desplazan por esas latitudes ayudan a mantener la célula de Ferrel entre las células de Hadley y polar.",
+    "Esos vientos llevan humedad del Pacífico al continente. Al subir por las Cascadas, el aire pierde agua en forma de lluvia o nieve. Cuando baja por la ladera oriental, ya le queda mucha menos humedad. Las cuatro estaciones ilustran este patrón a lo largo del mismo paralelo."
   ],
   "misconceptions": [
     {

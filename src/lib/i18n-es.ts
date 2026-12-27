@@ -3,6 +3,78 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Sand wears away the blunt end of each ridge. Wind carries the loose grains away, leaving long grooves aligned with the prevailing wind.":
+    "La arena desgasta el extremo romo de cada cresta. El viento se lleva los granos sueltos y deja surcos en la dirección del viento dominante.",
+  "Grains bounce and roll up the gentle slope. Fine dust stays aloft. The grains and ripples are enlarged here.":
+    "Los granos rebotan y ruedan por la pendiente suave. El polvo fino queda en suspensión. Aquí se amplían los granos y las ondulaciones.",
+  "Both horns point downwind. Switch to true scale to see the 32° slip face. Doubling the height makes it look steeper.":
+    "Los dos cuernos apuntan a favor del viento. A escala real, la cara de deslizamiento tiene 32°. Al duplicar la altura parece más empinada.",
+  "Streams carried sand and silt down from the mountains. Wind picked up the sand on the valley floor and carried it toward the dunes.":
+    "Los arroyos arrastraron arena y limo desde las montañas. El viento recogió la arena del fondo del valle y la llevó hacia las dunas.",
+  "The blocks slip {slip} m. The vertical offset is {throw} m.":
+    "Los bloques se deslizan {slip} m. El desnivel vertical es de {throw} m.",
+  "The oldest bed here is conglomerate. Find it at the bottom, then follow it toward the dashed line marking the axial plane. In an overturned fold, use the ages of the beds to identify the core.":
+    "El conglomerado es el estrato más antiguo. Síguelo desde la base hacia la línea discontinua que marca el plano axial. Si el pliegue está volcado, usa la edad de los estratos para identificar el núcleo.",
+  "Press Play or drag Process to deform the section. Use Explode to look inside. The gap opens only so you can inspect the beds.":
+    "Pulsa Reproducir o arrastra el control de proceso para deformar el corte. Separa los bloques para ver los estratos por dentro.",
+  "The fold has an amplitude of {amp} m. The beds shorten by {pct}% and keep their volume. Erosion exposes the layers as they bend.":
+    "La amplitud del pliegue es de {amp} m. Los estratos se acortan un {pct}% y conservan su volumen. La erosión los deja al descubierto mientras se pliegan.",
+  "The clouds mark the model’s tropical convergence zone. Switch to physical scale to hide them.":
+    "Las nubes indican la zona de convergencia intertropical del modelo. Cambia a la escala física para ocultarlas.",
+  "Here the rain belt moves 10° north and south of the equator. In reality it travels farther over some continents than over the ocean.":
+    "Aquí la franja de lluvias se desplaza 10° a cada lado del ecuador. En la realidad recorre más distancia sobre algunos continentes que sobre el océano.",
+  "Watch the outer bank for erosion. On the inside, slower water often leaves a bar of sand.":
+    "Busca señales de erosión en la orilla exterior. En la interior, el agua más lenta suele dejar un banco de arena.",
+  "The channel widens as the slope eases. More flow raises the water level. Whether sand settles depends on how fast the water moves.":
+    "El cauce se ensancha al disminuir la pendiente. Un mayor caudal eleva el nivel del agua. La velocidad de la corriente influye en el depósito de arena.",
+  "Discharge at the source is {q}× the reference flow. Tributaries add water downstream. Try the highest setting and see how close the water comes to the banks.":
+    "El caudal en el nacimiento es {q} veces el caudal de referencia. Los afluentes aportan agua río abajo. Prueba el valor máximo y observa hasta dónde sube el agua.",
+  "A steep slope often helps a river cut into its bed. The flow, sediment and channel shape matter too.":
+    "Una pendiente pronunciada suele favorecer la incisión del río. También influyen el caudal, los sedimentos y la forma del cauce.",
+  "Each unit represents 10 m. Ripples and grains are enlarged.":
+    "Cada unidad representa 10 m. Las ondulaciones y los granos se ven ampliados.",
+  "The plot measures 60 by 40 m. Relief is doubled and grains are enlarged.":
+    "El terreno mide 60 por 40 m. La altura se duplica y los granos se ven ampliados.",
+  "Compare the two brown paths. Grains barely hop behind the fence, but they bounce past its ends.":
+    "Compara las dos trayectorias marrones. Los granos apenas saltan detrás de la barrera, pero siguen rebotando por los extremos.",
+  "Gold marks the selected route. The blue line shows how much rock covers the other tunnel.":
+    "El dorado marca la ruta elegida. La línea azul indica el espesor de roca sobre el otro túnel.",
+  "Hanging wall moves down": "El bloque de techo baja",
+  "Each unit represents 1 km. Gaps let you inspect the beds.":
+    "Cada unidad representa 1 km. Los espacios permiten examinar los estratos.",
+  "Five rock types show relative age. Trees and roads are enlarged.":
+    "Cinco tipos de roca indican la edad relativa. Los árboles y las carreteras se ven ampliados.",
+  "Extension on a normal fault": "Extensión en una falla normal",
+  "Hanging wall moves up": "El bloque de techo sube",
+  "Sideways slip": "Desplazamiento lateral",
+  "Shortening on a reverse fault": "Acortamiento en una falla inversa",
+  "The dashed line follows the latitude of {place}. Look for other regions with the same climate family ({climate}).":
+    "La línea discontinua sigue el paralelo de {place}. Busca otras regiones del mismo grupo climático ({climate}).",
+  "Longer bars mean more rain. All four sites lie at 45° N.":
+    "Las barras más largas indican más lluvia. Los cuatro lugares están a 45° N.",
+  "The cells are 12 km deep. Wind arrows are enlarged.":
+    "Las células tienen 12 km de profundidad. Las flechas del viento se ven ampliadas.",
+  "Low pressure at 60°": "Baja presión a 60°",
+  "Warm air rises and cold air sinks in the Hadley and polar cells. Passing weather systems keep the Ferrel cell moving.":
+    "En las células de Hadley y polar, el aire cálido asciende y el frío baja. El paso de sistemas meteorológicos mantiene en movimiento la célula de Ferrel.",
+  "High pressure at 30°": "Alta presión a 30°",
+  "Follow the blue westerlies across the middle latitudes. The gold arrows show trade winds and polar easterlies.":
+    "Sigue las flechas azules de los vientos del oeste en las latitudes medias. Las doradas indican los alisios y los vientos polares del este.",
+  "The cells show average circulation. Their depth is exaggerated.":
+    "Las células muestran la circulación media. Su profundidad está exagerada.",
+  "1  Steeper upper course": "1  Curso alto con mayor pendiente",
+  "Steeper upper course": "Curso alto con mayor pendiente",
+  "3  Lower course": "3  Curso bajo",
+  "1  Upper course": "1  Curso alto",
+  "The profile is at true height. The channel and plants are enlarged.":
+    "El perfil conserva su altura real. El cauce y las plantas se ven ampliados.",
+  "2  Meanders    3  Gentler lower course": "2  Meandros    3  Curso bajo con menor pendiente",
+  "Gentler lower course": "Curso bajo con menor pendiente",
+  "2  Meanders": "2  Meandros",
+  "The profile is 12 times taller. The channel is widened for visibility.":
+    "El perfil se amplía 12 veces en altura. El cauce se ensancha para verlo mejor.",
+  "Follow the dashed line around the old bend. Sediment blocks both ends, so the current takes the shorter route.":
+    "Sigue la línea discontinua por el antiguo meandro. Los sedimentos cierran ambos extremos y la corriente toma el camino más corto.",
   "Close lines": "Curvas juntas",
   "Look for the narrow strip of tightly packed contours on this Yosemite map. In the model, rotate the hill until its steep side faces you.":
     "Busca la franja de curvas muy juntas en el mapa de Yosemite. Gira la colina del modelo hasta ver de frente su ladera más empinada.",

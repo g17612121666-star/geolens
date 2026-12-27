@@ -8,6 +8,10 @@ export function shelter(mode: number, x: number, z: number) {
 }
 export function drift(mode: number, x: number, z: number) {
   const edge = Math.max(0, Math.min(1, (1.48 - Math.abs(z)) * 6));
+  // A low upwind lip and a longer downwind apron. The deposit tapers
+  // toward both open ends of the fence.
   const d = x - fenceX - 0.15;
-  return mode === 1 ? 0.085 * edge * Math.exp((-d * d) / 0.075) : 0;
+  const width = d < 0 ? 0.13 : 0.36;
+  const ripple = 0.94 + 0.06 * Math.cos(z * 10);
+  return mode === 1 ? 0.085 * edge * ripple * Math.exp(-(d * d) / (width * width)) : 0;
 }

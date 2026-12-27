@@ -1,24 +1,24 @@
 {
   "title": "Relieve eólico",
-  "hook": "El viento transporta partículas por suspensión, saltación y reptación superficial.",
-  "objective": "Explica cómo el viento erosiona la roca y transporta la arena, e identifica la dirección del viento a partir de la forma de una duna barjana.",
+  "hook": "¿En qué parte de una barrera te colocarías para protegerte de la arena que arrastra el viento?",
+  "objective": "Sigue un grano por la duna. Después compara cómo cambian su recorrido una barrera y las plantas.",
   "modelDescription": "Una llanura arenosa y plana tiene una duna barjana en forma de media luna cuyos cuernos apuntan a favor del viento, con una flecha que muestra la dirección del viento. Otras vistas muestran yardangs, crestas aerodinámicas talladas en la roca por el viento, y las Great Sand Dunes reales, en Colorado. Al reproducir el modelo, granos de arena agrandados se mueven a favor del viento.",
   "steps": [
     {
       "title": "Observar",
-      "body": "Encuentra la flecha del viento y los cuernos de la duna que apuntan a favor del viento."
+      "body": "Busca la pendiente suave de la duna en forma de media luna. Síguela hasta la cresta y observa hacia dónde apuntan los dos cuernos."
     },
     {
       "title": "Experimentar",
-      "body": "Cambia Posición de la duna y luego compara Duna barjana con Crestas de yardang. Reproducir muestra granos agrandados que se mueven a favor del viento."
+      "body": "Inicia la animación en la arena descubierta. Añade la barrera alta y compara el centro con los extremos. Luego elige la vegetación y busca los saltos más cortos."
     },
     {
       "title": "Explicar",
-      "body": "¿Cómo producen la erosión y el depósito formas del relieve distintas por la acción del viento?"
+      "body": "¿Por qué se acumula arena detrás de la barrera mientras otros granos siguen avanzando por los extremos?"
     },
     {
       "title": "Comprobar",
-      "body": "Elige una respuesta y explica tu razonamiento. Cada pregunta incluye una retroalimentación."
+      "body": "Compara la duna con los yardangs. ¿Qué forma creció al acumularse la arena y cuál se talló en la roca?"
     }
   ],
   "questions": [
@@ -74,9 +74,9 @@
     }
   ],
   "why": [
-    "El viento transporta partículas por suspensión, saltación y reptación superficial. Donde el aporte de arena y las condiciones del viento permiten que se acumule, el depósito forma dunas cuyas formas reflejan el transporte y los obstáculos locales.",
-    "La erosión y el depósito forman relieves distintos. Donde la arena suelta es abundante pero limitada, los granos que saltan suben por la suave ladera de barlovento, cruzan la cresta y caen en avalancha por la empinada cara de sotavento, así que toda la duna avanza a favor del viento y sus cuernos, más delgados, se mueven más rápido. Donde el terreno es roca, el viento cargado de arena la desgasta y la deflación se lleva los fragmentos sueltos, lo que talla crestas de yardang aerodinámicas alineadas con el viento.",
-    "Los ejemplos muestran formas y direcciones de transporte elegidas; la velocidad a la que migra una duna requiere más datos sobre el viento y los sedimentos."
+    "Algunos granos rebotan en el suelo y empujan a otros al chocar. Estos pequeños saltos se llaman saltación. El polvo más fino puede permanecer en el aire mucho más tiempo.",
+    "El viento pierde velocidad detrás de la barrera. Los granos dan saltos más cortos y algunos se depositan allí. Por los extremos, la arena puede rodear el obstáculo. En el modelo, las plantas protegen una franja más ancha.",
+    "En la duna, los granos suben por la pendiente suave y caen por la cara empinada. Con el tiempo, la duna avanza a favor del viento. Los yardangs se forman donde el viento retira material suelto y la arena desgasta la roca."
   ],
   "misconceptions": [
     {

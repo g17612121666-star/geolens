@@ -125,7 +125,7 @@ const PRESSURE_BELTS = [
   {
     lat: 30,
     lon: 0,
-    text: msg("High · 30°"),
+    text: msg("High pressure at 30°"),
     title: msg("Subtropical high"),
     short: msg("H"),
     tone: "glacier",
@@ -136,7 +136,7 @@ const PRESSURE_BELTS = [
   {
     lat: 60,
     lon: -35,
-    text: msg("Low · 60°"),
+    text: msg("Low pressure at 60°"),
     title: msg("Subpolar low"),
     short: msg("L"),
     tone: "magma",
@@ -168,8 +168,8 @@ export default function ThreeCell() {
         slug="three-cell"
         camera={[0, 1, 5.5]}
         lights={false}
-        scale={tr("Cell depth enlarged · average circulation, not individual weather systems")}
-        trueScale={tr("Cell depth 12 km, Earth radius 6371 km · wind arrows enlarged")}
+        scale={tr("The cells show average circulation. Their depth is exaggerated.")}
+        trueScale={tr("The cells are 12 km deep. Wind arrows are enlarged.")}
       >
         <group rotation={index >= 0 ? [0.59, Math.PI + 1.73, 0] : [0, Math.PI, 0]}>
           <EarthMesh radius={radius} lighting="viewer" />
@@ -298,7 +298,7 @@ export default function ThreeCell() {
             })}
             priority={2}
             note={tr(
-              "The model moves the ITCZ 10° either side of the equator each year. The real ITCZ varies with longitude, land, ocean and season; it does not simply follow the overhead Sun.",
+              "Here the rain belt moves 10° north and south of the equator. In reality it travels farther over some continents than over the ocean.",
             )}
             occlude={false}
           />
@@ -314,7 +314,7 @@ export default function ThreeCell() {
           <>
             {three
               ? tr(
-                  "Hadley and Polar cells are driven by rising warm air and sinking cold air; the Ferrel cell is sustained by heat and momentum transferred by weather systems.",
+                  "Warm air rises and cold air sinks in the Hadley and polar cells. Passing weather systems keep the Ferrel cell moving.",
                 )
               : tr(
                   "Without rotation, this model shows one large circulation cell in each hemisphere, with rising tropical air and sinking polar air.",
@@ -328,12 +328,12 @@ export default function ThreeCell() {
             )
           : three
             ? tr(
-                "Gold: trade winds and polar easterlies · blue: midlatitude westerlies. Sinking air near 30° builds the subtropical highs, where many deserts lie, from the Sonoran to the Sahara; rising air at the ITCZ and near 60° brings frequent rain.",
+                "Follow the blue westerlies across the middle latitudes. The gold arrows show trade winds and polar easterlies.",
               ) + " "
             : ""}
         {index < 0 &&
           tr(
-            "The enlarged cloud belt marks the model ITCZ; it is not observed cloud. It is hidden at Physical scale.",
+            "The clouds mark the model’s tropical convergence zone. Switch to physical scale to hide them.",
           )}
       </ScienceReadout>
     </>

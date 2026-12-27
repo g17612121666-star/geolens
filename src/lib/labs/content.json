@@ -1258,8 +1258,8 @@
     {
       "slug": "rivers",
       "title": "River long profile",
-      "hook": "A river’s long profile usually becomes gentler downstream.",
-      "objective": "Follow a river from source to mouth and explain how its gradient, channel shape and flow change downstream.",
+      "hook": "What happens to a riverside harbor when the river takes a shortcut?",
+      "objective": "Follow the river downstream. Then trace the current through a bend to see how an oxbow lake forms.",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -1282,22 +1282,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Follow the bed from the steeper upper reach through bends to the gentler lower reach. These are parts of one river."
+          "body": "Start at the source. Where does the bed drop fastest? Follow the channel until it reaches flatter land."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Raise Discharge and compare the water level and the width of the wet channel. Play follows the water downstream; the channel itself does not erode."
+          "body": "Raise the discharge and watch the banks. Then open the oxbow lake and select the harbor. Follow the pale dots as the neck narrows and the river breaks through."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Why does raising discharge change the water level even when the channel shape stays fixed?"
+          "body": "After the cutoff, water still fills the old bend. Why can a boat there no longer reach the main channel?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Before you answer, trace the route a boat could take at each stage."
         }
       ],
       "questions": [
@@ -1358,9 +1358,9 @@
         }
       ],
       "why": [
-        "A river’s long profile usually becomes gentler downstream. Channel shape, water supply and sediment change along its course, helping explain why steep valleys and broad floodplains occur in different reaches.",
-        "Discharge is the volume of water passing each second. In a channel of fixed shape, more water can only get through by flowing deeper and a little faster, so the water level rises and, at high flow, spreads toward the banks. Along the course, tributaries keep adding water, so the channel grows wider and deeper downstream. A larger, smoother channel loses less energy to friction, so the lower river keeps flowing on a gentler gradient, while the small, steep upper river spends its energy cutting down into its bed.",
-        "The channel shape stays fixed while the water level changes; the displayed wet margins are an illustration rather than a mapped flood extent. As in real rivers, the model channel becomes wider and deeper downstream and carries deeper water there, because tributaries add discharge along the way."
+        "Near the source, the river drops quickly over a short distance. Farther downstream, the valley widens and the river winds across its floodplain.",
+        "Tributaries add water along the way. At a fixed cross section, a larger discharge can mean deeper water, faster flow or both. On a bend, erosion often eats into the outer bank while sand builds up on the inner bank.",
+        "As the bends grow, a narrow strip of land may be all that separates two reaches. A flood can cut through it. Sediment then blocks the ends of the old loop, leaving an oxbow lake. The three views show stages of this process. Raising discharge alone won’t redraw the channel."
       ],
       "glossary": [
         {
@@ -4685,8 +4685,8 @@
     {
       "slug": "three-cell",
       "title": "Three-cell circulation",
-      "hook": "Unequal solar heating and Earth’s rotation organize broad atmospheric circulation.",
-      "objective": "Locate the Hadley, Ferrel and polar cells and relate their circulation to broad patterns of winds and rainfall.",
+      "hook": "Why does the Pacific coast get so much more rain than the land just east of the Cascades?",
+      "objective": "Trace the wind belts on the globe. Then follow 45° N to see how mountains change the rainfall pattern.",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -4710,22 +4710,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the Hadley, Ferrel and Polar cells on the globe. Follow the surface easterlies and westerlies."
+          "body": "Find the equator and follow the rising air. Where does it sink again? Now look for the winds that blow from the west around 45° N."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Turn Three cells off to see a single heat-driven loop, then on again. Compare the Ferrel cell, kept going by weather systems, with the heat-driven Hadley and Polar cells. Press Play to move the ITCZ through a year, then explain why the real ITCZ moves less neatly."
+          "body": "Switch between one cell and three cells. Then cross North America at 45° N. Compare the first two rainfall bars before you move east."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "How do rising and sinking air help explain broad rainfall patterns, and why does the Ferrel cell need a different explanation?"
+          "body": "The two places lie at the same latitude. What happens to the air as it crosses the mountains?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Use the direction of the wind to decide which slope gets rain first."
         }
       ],
       "questions": [
@@ -4786,9 +4786,9 @@
         }
       ],
       "why": [
-        "Unequal solar heating and Earth’s rotation organize broad atmospheric circulation. Rising and sinking regions help explain the trade winds, westerlies and major pressure belts.",
-        "Air rising at the ITCZ cools and condenses, giving heavy tropical rain; air sinking near 30° warms and dries, giving subtropical highs and deserts. Rising air near 60° brings frequent midlatitude rain. As Earth rotates, air moving across latitudes is turned, so equatorward surface flow becomes the easterly trades and polar easterlies, while poleward flow becomes the westerlies.",
-        "The three-cell pattern is an average framework; actual circulation shifts with seasons, continents and changing weather."
+        "Near the equator, moist air rises and cools. Water vapor condenses into cloud droplets. Much of that air sinks again near 30°, warming as it descends.",
+        "Earth’s rotation bends the paths of moving air. In the middle latitudes, winds generally blow from west to east. Traveling weather systems help sustain the Ferrel cell between the Hadley and polar cells.",
+        "On the Pacific coast, those winds bring moisture inland. Air rises over the Cascades and loses water as rain or snow. By the time it descends on the eastern side, it has much less moisture left. The four stations illustrate this pattern along one latitude."
       ],
       "glossary": [
         {
@@ -5253,8 +5253,8 @@
     {
       "slug": "climate-types",
       "title": "Climate types",
-      "hook": "Compare the world’s climate families through long-term temperature and rainfall patterns.",
-      "objective": "Explore the five major climate families and explain how long-term temperature and rainfall patterns shape their global distribution.",
+      "hook": "Singapore and Cairo both get hot. Why do they have such different climates?",
+      "objective": "Compare temperature and rainfall in five cities, then use the globe to find other places with similar climates.",
       "realm": "atmosphere",
       "ages": [
         "NGSS MS",
@@ -5272,22 +5272,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Read the A–E legend and identify the highlighted family on the globe."
+          "body": "Find Singapore near the equator. Follow its latitude around the globe and look for gaps in the tropical belt."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Choose Tropical, then Dry. Compare their distribution and explain why temperature alone cannot separate them."
+          "body": "Switch to the dry climate family and find Cairo. Then try identifying a city’s climate from its clues before you reveal the map."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Why must rainfall be considered alongside temperature when comparing tropical and dry climates?"
+          "body": "What does rainfall tell you about these cities that a hot afternoon cannot?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "For each city, pick the clue that best separates it from the other four."
         }
       ],
       "questions": [
@@ -5348,9 +5348,9 @@
         }
       ],
       "why": [
-        "Köppen–Geiger groups climates using long-term monthly temperature and rainfall. Tropical, dry, temperate, continental and polar families describe different combinations of warmth, seasonality and moisture.",
-        "The families form a pattern because heat and moisture are delivered unevenly. Tropical climates sit near the equator, where it is warm all year. Dry climates cluster under the sinking air of the subtropics, in continental interiors and in rain shadows. Temperate, cold continental and polar climates follow as winters become colder toward the poles; cold continental climates are almost absent from the Southern Hemisphere because little land lies at those latitudes. High mountains can be polar even in the tropics.",
-        "The colors summarize the 1991–2020 reference period; a location’s climate class does not determine its current weather or exact vegetation."
+        "A single hot day tells you little about the rest of the year. The Köppen–Geiger map uses monthly patterns of temperature and precipitation over many years.",
+        "Singapore stays warm and gets rain throughout the year. Cairo gets very little rain relative to the water that could evaporate. Dry climates can also have cold winters, so temperature alone can be misleading.",
+        "These colors summarize 1991–2020. Trace a latitude across a continent and you may cross several colors. Mountains, nearby oceans and prevailing winds all help explain the changes."
       ],
       "glossary": [
         {
@@ -8661,8 +8661,8 @@
     {
       "slug": "folds-faults",
       "title": "Folds and faults",
-      "hook": "Rock layers may bend into folds or break and move along faults.",
-      "objective": "Compare the rock deformation caused by compression, tension and sideways motion, using folds and faults as evidence.",
+      "hook": "Can the crest of a fold end up at the bottom of a valley?",
+      "objective": "Read the ages of the beds to identify a fold. Then compare how much rock lies above two tunnels at the same elevation.",
       "realm": "interior",
       "ages": [
         "NGSS MS",
@@ -8680,22 +8680,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Choose Anticline and find the oldest bed. Then choose Syncline and explain why bed age, not shape alone, defines each fold."
+          "body": "Find the oldest layer in an anticline. Switch to a syncline and check which layer occupies the core."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Choose Normal fault and name the hanging wall before pressing Play. Choose Reverse fault to see the opposite slip, then Strike-slip fault to see sideways movement."
+          "body": "Return to the anticline and explore relief inversion. Compare the two tunnel routes before erosion and again after the valley forms."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "Use the movement of the hanging wall to distinguish a normal fault from a reverse fault."
+          "body": "The surface has changed shape. Which beds still tell you that the fold is an anticline?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Now switch to the faults. Track one bed across the break and decide which way the blocks moved."
         }
       ],
       "questions": [
@@ -8756,9 +8756,9 @@
         }
       ],
       "why": [
-        "Rock layers may bend into folds or break and move along faults. Layer age, orientation and relative movement help distinguish structures that can look similar from one viewing angle.",
-        "The type of stress decides the structure. Compression shortens the crust: rock that deforms slowly, often when warm and deeply buried, bends into folds, while colder, brittle rock breaks along reverse faults where the hanging wall moves up. Tension stretches the crust, so the hanging wall slides down a normal fault. Where blocks are pushed past each other sideways, a strike-slip fault forms with mostly horizontal movement.",
-        "The deformation is set in advance to show the structure; the model does not calculate stresses or when rocks break."
+        "An anticline has older beds in its core. A syncline has younger beds there. Erosion can change the outline of a hill while leaving that sequence intact.",
+        "If the core wears away faster than the flanks, a valley can replace a ridge. Both tunnels stay at the same elevation in this model. The amount of rock above each one changes as the surface wears down.",
+        "Across a fault, follow the offset in a single bed. The block above the inclined fault slides down on a normal fault and up on a reverse fault. On a strike-slip fault, look from above to see the sideways shift."
       ],
       "glossary": [
         {
@@ -8879,8 +8879,8 @@
     {
       "slug": "aeolian",
       "title": "Wind landforms",
-      "hook": "Wind transports particles by suspension, saltation and surface creep.",
-      "objective": "Explain how wind erodes rock and transports sand, then identify the wind direction from the shape of a barchan dune.",
+      "hook": "Where would you stand behind a sand fence to avoid the blowing sand?",
+      "objective": "Follow a grain over the dune. Then compare how a fence and plants change the path of the sand.",
       "realm": "landforms",
       "ages": [
         "NGSS MS",
@@ -8896,22 +8896,22 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Find the wind arrow and the dune horns pointing downwind."
+          "body": "Find the gentle slope of the crescent dune. Follow it to the crest and see which way the two horns point."
         },
         {
           "id": "tinker",
           "title": "Tinker",
-          "body": "Change Dune position, then compare Barchan dune with Yardang ridges. Play shows enlarged grains moving downwind."
+          "body": "Press Play on open sand. Add the tall fence and compare the middle with the ends. Then switch to plants and look for shorter hops."
         },
         {
           "id": "explain",
           "title": "Explain",
-          "body": "How do erosion and deposition produce different landforms under the action of wind?"
+          "body": "Why does sand pile up just behind the fence even as grains keep moving around its ends?"
         },
         {
           "id": "check",
           "title": "Check",
-          "body": "Choose an answer and explain your reasoning. Each question includes feedback."
+          "body": "Compare the dune with the yardangs. Which shape grew as sand collected, and which was carved out of rock?"
         }
       ],
       "questions": [
@@ -8972,9 +8972,9 @@
         }
       ],
       "why": [
-        "Wind transports particles by suspension, saltation and surface creep. Where sand supply and wind conditions allow accumulation, deposition builds dunes whose shapes reflect transport and local obstacles.",
-        "Erosion and deposition make different landforms. Where loose sand is plentiful but limited, saltating grains climb the gentle windward slope, cross the crest and avalanche down the steep slip face, so the whole dune creeps downwind and its thinner horns move fastest. Where the ground is rock, sand-laden wind abrades it and deflation removes the loosened debris, carving streamlined yardang ridges aligned with the wind.",
-        "The examples show selected forms and transport directions; dune migration speed requires additional wind and sediment evidence."
+        "Some grains bounce along the ground and knock others forward. These little jumps are called saltation. Finer dust can stay in the air much longer.",
+        "A fence slows the wind just behind it. Grains make shorter hops and some settle there. Near the ends, sand can travel around the barrier. Plants spread that shelter over a wider patch in the model.",
+        "On a dune, grains climb the gentle slope and tumble down the steep side. Over time the dune moves downwind. Yardangs form where the wind removes loose material and blowing sand wears away the rock."
       ],
       "glossary": [
         {

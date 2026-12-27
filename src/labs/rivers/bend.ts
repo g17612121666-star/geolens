@@ -50,5 +50,5 @@ export function bend(stage: number, q: number) {
       Math.max(-0.09, bank * 0.82),
     );
   }
-  return { height, stream };
+  return { height, stream, loop };
 }
