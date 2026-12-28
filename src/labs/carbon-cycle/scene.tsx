@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useMemo } from "react";
 import { useIsCompact } from "@/hooks/use-media";
 import * as THREE from "three";
@@ -223,6 +224,15 @@ export default function CarbonCycle() {
         <Diorama biosphere={budget.stores[1]} atmosphere={budget.stores[0]} tap={tap} t={t} />
         {positions.map((pos, i) => (
           <group key={i} position={pos}>
+            {(i === flux.from || i === flux.to) && (
+              <mesh rotation={[-Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[radii[i] * 0.6 + 0.03, radii[i] * 0.6 + 0.055, 64]} />
+                <meshBasicMaterial
+                  color={i === flux.from ? "#f6b46c" : "#78e7c0"}
+                  side={THREE.DoubleSide}
+                />
+              </mesh>
+            )}
             <StoreGauge radius={radii[i] * 0.6} color={COLOURS[i]} />
             <Tag
               pos={[0, radii[i] * 0.6 + 0.3, 0]}
@@ -303,11 +313,29 @@ export default function CarbonCycle() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Plant uptake"), tr("Return to air"), tr("Ocean uptake"), tr("Burn fuel")].map(
+            (n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={selected === [0, 1, 2, 7][i]}
+                onClick={() => {
+                  setParam("flux", [0, 1, 2, 7][i]);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ),
+          )}
+          <strong>
+            {tr(CARBON_STORES[flux.from])} → {tr(CARBON_STORES[flux.to])}
+          </strong>
+        </div>
         {tr(
           "Model year {year} · {flux}: {rate} Pg C/year. Burned {burned} Pg C; total {total} Pg C stays fixed.",
           {
             year: (t * 100).toFixed(1),
-            flux: tr(flux.name),
+            flux: tr(flux.name).replace(" / ", ", "),
             rate: flux.rate.toFixed(2),
             burned: budget.emitted.toFixed(1),
             total: budget.total.toFixed(1),

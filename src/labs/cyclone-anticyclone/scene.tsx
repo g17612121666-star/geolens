@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useMemo } from "react";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
@@ -47,7 +48,7 @@ function VerticalMotion({ high, color }: { high: boolean; color: string }) {
 
 export default function PressureCentres() {
   const tr = useT();
-  const { params } = useLabState("params");
+  const { params, setParam, setT } = useLabState("params", "setParam", "setT");
   useLabTick(1 / 30);
   const high = params.anti > 0.5,
     south = params.sh > 0.5,
@@ -172,6 +173,24 @@ export default function PressureCentres() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Northern low"), tr("Southern low"), tr("Northern high"), tr("Southern high")].map(
+            (n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={high === i >= 2 && south === (i % 2 === 1)}
+                onClick={() => {
+                  setParam("anti", i >= 2 ? 1 : 0);
+                  setParam("sh", i % 2);
+                  setT(0.25);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ),
+          )}
+          {tr("Follow the white parcel from the same starting point in each hemisphere.")}
+        </div>
         {tr("{hemisphere} · {system}. Spin is read from above.", {
           hemisphere: south ? tr("Southern hemisphere") : tr("Northern hemisphere"),
           system: high

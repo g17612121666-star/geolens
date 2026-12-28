@@ -1,3 +1,5 @@
+import { StudyButton } from "../shared/study-button";
+import { GuideLine as Line } from "../shared/guide-line";
 import { useDeferredValue, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
@@ -63,7 +65,19 @@ function LocalClipping() {
 }
 
 function ModelVolcanoes() {
-  const { params, slice, t, trueScale } = useLabState("params", "slice", "t", "trueScale");
+  const { params, slice, t, trueScale, setParam } = useLabState(
+    "params",
+    "slice",
+    "t",
+    "trueScale",
+    "setParam",
+  );
+  const recipes = [
+    [0.15, 0.1],
+    [0.15, 0.65],
+    [0.8, 0.25],
+    [0.8, 0.85],
+  ];
   const tr = useT();
   useLabTick(1 / 9);
   const q = useQuality(),
@@ -491,8 +505,35 @@ function ModelVolcanoes() {
             occlude={false}
           />
         ))}
+        {!fissure && sliced && (
+          <Line
+            points={Array.from({ length: 81 }, (_, i): V3 => {
+              const [x, , z] = rightFace((i / 80) * Math.min(e.radius, SX / 2, SZ / 2), 0);
+              return [x, L.h(x, z) + 0.02, z];
+            })}
+            color="#ffd897"
+            lineWidth={2}
+          />
+        )}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Fluid lava"), tr("Lava fountains"), tr("Dome growth"), tr("Ash plume")].map(
+            (n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={!fissure && v === recipes[i][0] && gas === recipes[i][1]}
+                onClick={() => {
+                  setParam("fissure", 0);
+                  setParam("visc", recipes[i][0]);
+                  setParam("gas", recipes[i][1]);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ),
+          )}
+        </div>
         {compact && labels.length > 0 && (
           <div className="mb-2 text-chalk">
             {labels.map((l, i) => `${i + 1} · ${l.text.split(" · ")[0]}`).join(" · ")}

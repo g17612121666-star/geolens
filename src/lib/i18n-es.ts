@@ -3,6 +3,21 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Choose the share reflected. Gold shows absorbed sunlight and white shows reflection.":
+    "Elige la fracción reflejada. El dorado indica la luz absorbida y el blanco la reflejada.",
+  "Northern low": "Baja del norte",
+  "Southern low": "Baja del sur",
+  "Northern high": "Alta del norte",
+  "Southern high": "Alta del sur",
+  "Follow the white parcel from the same starting point in each hemisphere.":
+    "Sigue la partícula blanca desde el mismo punto de partida en cada hemisferio.",
+  "Plant uptake": "Absorción vegetal",
+  "Return to air": "Retorno al aire",
+  "Burn fuel": "Quemar combustible",
+  "Fluid lava": "Lava fluida",
+  "Lava fountains": "Fuentes de lava",
+  "Dome growth": "Crecimiento del domo",
+  "Ash plume": "Columna de ceniza",
   "The gold arc spans 30° of longitude, about {n} km.":
     "El arco dorado abarca 30° de longitud, unos {n} km.",
   "Clear start": "Borrar inicio",

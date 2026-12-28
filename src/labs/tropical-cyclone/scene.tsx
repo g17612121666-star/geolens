@@ -1,3 +1,5 @@
+import { StudyButton } from "../shared/study-button";
+import { useState } from "react";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
@@ -17,6 +19,7 @@ export default function TropicalCyclone() {
   const tr = useT();
   const { params, t, trueScale, slice } = useLabState("params", "t", "trueScale", "slice");
   useLabTick(1 / 50);
+  const [distance, setDistance] = useState(30);
   const strength = params.intensity ?? 0.7,
     maximum = 20 + 60 * strength,
     spin = params.sh > 0.5 ? 1 : -1,
@@ -39,6 +42,7 @@ export default function TropicalCyclone() {
   };
   const warmSea = oceanTemperature(4, 0, strength),
     coolSea = oceanTemperature(0.7, 0, strength);
+  const reading = tropicalVortex(distance * 1000, maximum);
   const trace = Array.from(
     { length: 101 },
     (_, i) =>
@@ -209,8 +213,43 @@ export default function TropicalCyclone() {
             />
           </>
         )}
+        {distance > 0 && (
+          <Line
+            points={Array.from({ length: 129 }, (_, i): V3 => [
+              (distance / 50) * Math.cos((i * Math.PI) / 64),
+              0.04,
+              (distance / 50) * Math.sin((i * Math.PI) / 64),
+            ])}
+            color="#ffd681"
+            transparent
+            depthTest={false}
+            opacity={0.8}
+            renderOrder={10}
+            lineWidth={1.8}
+          />
+        )}
+        <mesh position={[0, 0.04, distance / 50]} renderOrder={11}>
+          <sphereGeometry args={[0.06, 20, 16]} />
+          <meshBasicMaterial color="#ffd681" transparent depthTest={false} />
+        </mesh>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {["0 km", "30 km", "75 km", "150 km"].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={distance === [0, 30, 75, 150][i]}
+              onClick={() => {
+                setDistance([0, 30, 75, 150][i]);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+          <strong>
+            {reading.wind.toFixed(1)} m/s {(reading.pressure / 100).toFixed(1)} hPa
+          </strong>
+        </div>
         <svg
           viewBox="0 0 390 108"
           className="mx-auto h-24 w-full max-w-lg"
@@ -220,6 +259,20 @@ export default function TropicalCyclone() {
           )}
         >
           <line x1="25" x2="365" y1="80" y2="80" stroke="#8b9f9c" />
+          <line
+            x1={25 + (distance / 150) * 340}
+            x2={25 + (distance / 150) * 340}
+            y1={80 - (reading.wind / 80) * 65}
+            y2={80}
+            stroke="#ffdc85"
+            strokeDasharray="3 3"
+          />
+          <circle
+            cx={25 + (distance / 150) * 340}
+            cy={80 - (reading.wind / 80) * 65}
+            r={4}
+            fill="#ffdc85"
+          />
           <polyline points={trace} stroke="var(--color-sandstone)" fill="none" strokeWidth="2" />
           <text x="2" y="16" fill="var(--color-mist)" fontSize="12">
             {"80 m/s"}
