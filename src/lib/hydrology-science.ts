@@ -22,3 +22,29 @@ export function wellHead(radius:number,pump:number,boundaryHead:number,confined:
   const logarithm=Math.log(R/r);
   return confined?boundaryHead-Q/(2*Math.PI*K*b)*logarithm:Math.sqrt(Math.max(0,boundaryHead**2-Q/(Math.PI*K)*logarithm));
 }
+
+// Partition the existing loss term for a conceptual, delayed water-table response.
+// Volumes in m³. Half enters a soil store, the rest stays intercepted or retained.
+// A 3 h percolation time, 18 h recession and 20% specific yield are teaching choices.
+// Deep drainage leaves this view, so the original constant river baseflow is unchanged.
+export function stormSection(storm: ReturnType<typeof stormHydrograph>) {
+  let soil = 0, aquifer = 0, drainage = 0, previousLoss = 0;
+  return storm.rows.map((row) => {
+    const dt = 0.05;
+    soil += (row.loss - previousLoss) * 0.5;
+    previousLoss = row.loss;
+    const recharge = soil * -Math.expm1(-dt / 3);
+    soil -= recharge;
+    aquifer += recharge;
+    const drained = aquifer * -Math.expm1(-dt / 18);
+    aquifer -= drained;
+    drainage += drained;
+    // Excess rain still travelling to the channel, normalized for the visual footprint.
+    const transit = Math.max(0, row.precipitation - row.loss - row.storage - row.outflow);
+    return {
+      soil, aquifer, drainage, transit,
+      riseCm: aquifer / (1e6 * 0.2) * 100,
+      spread: Math.min(1, Math.sqrt(transit / 18000)),
+    };
+  });
+}

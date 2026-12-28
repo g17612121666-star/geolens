@@ -35,10 +35,16 @@ function noise(x: number, y: number, z: number) {
 export function cliffPoint(x: number, y: number, z: number): [number, number, number] {
   const broad = noise(x * 2.3, y * 3.1, z * 2.1),
     chip = noise(x * 9.3, y * 8.1, z * 8.7);
+  // Erosion along softer beds produces a recessed band just above the platform.
+  const notch = Math.exp(-(((y - 0.19) / 0.15) ** 2)) * (0.065 + 0.04 * broad);
   return [
     x + 0.12 * broad + 0.045 * chip,
     y + 0.055 * noise(x * 4.2, y * 1.7, z * 3.8),
-    z + 0.19 * broad + 0.065 * chip + 0.04 * noise(x * 4.7, y * 12.3, z * 3.2),
+    z -
+      Math.tanh(5 * z) * notch +
+      0.19 * broad +
+      0.065 * chip +
+      0.04 * noise(x * 4.7, y * 12.3, z * 3.2),
   ];
 }
 

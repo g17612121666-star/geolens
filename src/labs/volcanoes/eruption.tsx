@@ -408,7 +408,7 @@ export function LavaFlow({
   clip: THREE.Plane[];
 }) {
   const { geometry, length } = useMemo(() => {
-    const across = [-1, -0.5, 0, 0.5, 1],
+    const across = [-1, -0.86, -0.65, -0.38, 0, 0.38, 0.65, 0.86, 1],
       pos: number[] = [],
       flow: number[] = [],
       index: number[] = [];
@@ -419,7 +419,10 @@ export function LavaFlow({
         tl = Math.hypot(bx - ax, bz - az) || 1,
         nx = -(bz - az) / tl,
         nz = (bx - ax) / tl,
-        w = width * (0.75 + 0.5 * (j / points.length));
+        w =
+          width *
+          (0.75 + 0.5 * (j / points.length)) *
+          (1 + 0.085 * Math.sin(17 * s) + 0.045 * Math.sin(31 * s));
       if (j) s += Math.hypot(x - points[j - 1][0], z - points[j - 1][1]);
       for (const c of across) {
         const px = x + nx * c * w,
@@ -467,17 +470,22 @@ float lfN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
     `float fs=vFlow.x,fc=vFlow.y;
   float tip=uFront-uWidth*.9*(1.-sqrt(max(0.,1.-fc*fc)));
   if(fs>tip)discard;
-  float down=fs/max(uFront,.05);
+  float down=fs/max(uLength,.05);
+  float margin=smoothstep(.36,1.,abs(fc));
   // Crust plates ride downstream; their joints glow where the crust has torn.
-  vec2 cq=vec2((fs-uTime*.08*(1.-.7*uVisc))/uWidth*1.6,fc*1.7);
+  float travel=uTime*.092*(1.-.7*uVisc)*(1.-.68*margin);
+  vec2 cq=vec2((fs-travel)/uWidth*1.6,fc*1.7);
   float plates=lfN(cq*2.)*.6+lfN(cq*5.3)*.4;
   float joint=1.-smoothstep(.03,.12,abs(plates-.5));
   float channel=(1.-smoothstep(.2,.9,abs(fc)))*(1.-smoothstep(.1,.8,down))*(1.-uVisc*.8);
   float front=smoothstep(.0,uWidth*1.5,uFront-fs);
   float heat=clamp(max(channel,joint*(.55-.35*down))*(1.-uVisc*.45),0.,1.)*front;
-  float blocks=lfN(vec2(fs,fc*uWidth)*55.);
-  lvColor=mix(vec3(.11,.095,.09)*(.8+.4*blocks),vec3(.85,.28,.06),heat);
-  lvGlow=mix(vec3(.95,.32,.06),vec3(1.,.66,.25),channel)*heat;`,
+  // Rafts travel with the core while cooler levees remain nearly fixed.
+  float blocks=lfN(vec2(fs-travel*(1.-margin),fc*uWidth)*55.);
+  float fissure=joint*(1.-margin)*(.65+.35*blocks);
+  heat=clamp((heat+.39*fissure*front)*(1.-.81*margin),0.,1.);
+  lvColor=mix(vec3(.15,.125,.12)*(.65+.7*blocks),vec3(.85,.28,.06),heat);
+  lvGlow=mix(vec3(1.,.24,.025),vec3(1.,.72,.24),channel)*heat;`,
     "attribute vec2 aFlow; varying vec2 vFlow;",
     "vFlow=aFlow;",
   );

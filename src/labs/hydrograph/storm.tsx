@@ -1,25 +1,32 @@
 import { StudyButton } from "../shared/study-button";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
 import { Tag } from "../shared/kit";
 import { CatchmentLandscape } from "../shared/catchment-landscape";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
-import { stormHydrograph } from "@/lib/hydrology-science";
-import { useT } from "@/lib/i18n";
+import { stormHydrograph, stormSection } from "@/lib/hydrology-science";
+import { useT, useLang } from "@/lib/i18n";
 export default function Hydrograph() {
   const tr = useT();
+  const es = useLang() === "es";
+  const [zoom, setZoom] = useState(false);
   const { params, t, setT } = useLabState("params", "t", "setT");
   useLabTick(1 / 40);
   const urban = params.urban ?? 0.2,
     rain = params.rain ?? 1,
     data = useMemo(() => stormHydrograph(urban, rain), [urban, rain]);
+  const section = useMemo(() => stormSection(data), [data]);
   const hour = t * 24,
-    row = data.rows[Math.max(0, Math.round(hour / 0.05) - 1)],
-    display = data.rows.filter((_, i) => i % 4 === 0 && i < 480),
-    max = Math.max(1, data.peak.q * 1.15),
+    index = Math.max(0, Math.round(hour / 0.05) - 1),
+    row = data.rows[index],
+    display = useMemo(
+      () => data.rows.filter((r, i) => (i % 4 === 0 || r === data.peak || i === 479) && i < 480),
+      [data],
+    ),
+    max = zoom ? Math.min(5, Math.ceil(data.peak.q * 5 + 0.2) / 5) : 5,
     // The 3D river and gauge use one fixed reference (just above the largest possible peak,
-    // 4.86 m³/s), so a bigger flood looks bigger. Channel width grows roughly with √Q.
+    // 4.92 m³/s), so a bigger flood looks bigger. Channel width grows roughly with √Q.
     flow = Math.min(1, row.q / 5),
     gauge = 0.72 * flow;
   const events = [2, data.peak.hour, 4, 12];
@@ -36,13 +43,13 @@ export default function Hydrograph() {
           "1 km² idealized catchment · relief, river width and vegetation enlarged · 24-hour storm view",
         )}
         trueScale={tr("Storm model uses SI volumes and time · land geometry is conceptual")}
-        camera={[3, 2.8, 5]}
+        camera={[2.4, 5.4, 4.4]}
       >
         <CatchmentLandscape
           urban={urban}
           rain={data.rainAt(hour) / 32}
           flow={Math.sqrt(flow)}
-          divide
+          runoff={hour === 0 ? 0 : section[index].spread}
         />
         <group position={[2.25, 0.08, 0]}>
           <mesh position={[0, 0.36, 0]}>
@@ -82,6 +89,9 @@ export default function Hydrograph() {
               </StudyButton>
             ),
           )}
+          <StudyButton aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
+            {es ? "Ampliar curva" : "Zoom curve"}
+          </StudyButton>
         </div>
         <div className="pointer-events-auto">
           <svg
@@ -142,6 +152,8 @@ export default function Hydrograph() {
                 opacity=".8"
               />
             ))}
+            <path d={path + " L680 92 L40 92 Z"} fill="var(--color-ice)" opacity=".12" />
+            <circle cx={x(hour)} cy={y(row.q)} r="4" fill="var(--color-chalk)" />
             <circle cx={x(data.peak.hour)} cy={y(data.peak.q)} r="3.5" fill="var(--color-ice)" />
             <path d={path} fill="none" stroke="var(--color-ice)" strokeWidth="2.5" />
             <line x1={x(hour)} x2={x(hour)} y1="4" y2="94" stroke="var(--color-chalk)" />

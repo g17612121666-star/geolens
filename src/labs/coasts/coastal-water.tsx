@@ -53,8 +53,9 @@ export function CoastalWater({
         "#include <begin_vertex>",
         `#include <begin_vertex>
    shorePoint=position.xz;waterDepth=coastDepth;
-   float a=position.z*9.+position.x*1.25+coastClock;
-   float b=position.z*15.-position.x*2.1+coastClock*1.3;
+   // Crests bend toward the shoreline as the shelf shoals.
+   float a=position.z*9.+position.x*1.25+coastClock+2.4*smoothstep(.0,.32,coastDepth);
+   float b=position.z*15.-position.x*2.1+coastClock*1.25;
    transformed.y+=(sin(a)*.018+sin(b)*.006)*smoothstep(0.,.2,max(coastDepth,0.));
   `,
       );
@@ -65,13 +66,18 @@ export function CoastalWater({
         "#include <color_fragment>",
         `#include <color_fragment>
    if(waterDepth<0.)discard;
-   float phase=shorePoint.y*9.+shorePoint.x*1.25+coastClock;
+   float phase=shorePoint.y*9.+shorePoint.x*1.25+coastClock+2.4*smoothstep(.0,.32,waterDepth);
    float broken=sin(shorePoint.x*18.+sin(shorePoint.y*13.))*sin(shorePoint.y*25.-shorePoint.x*8.);
-   float crest=smoothstep(.74,.98,sin(phase)+broken*.12);
+   float crossSwell=sin(shorePoint.y*15.-shorePoint.x*2.1+coastClock*1.25);
+   float crest=smoothstep(.72,1.05,sin(phase)+broken*.19+crossSwell*.2);
    float breaker=crest*smoothstep(.025,.09,waterDepth)*(1.-smoothstep(.15,.35,waterDepth));
    float lace=(1.-smoothstep(.005,.07,waterDepth))*(.35+.3*sin(phase))*(.55+.45*broken);
-   vec3 sea=mix(vec3(.085,.23,.20),vec3(.014,.065,.09),smoothstep(0.,.6,waterDepth));
-   diffuseColor.rgb=mix(sea,vec3(.55,.67,.61),clamp(breaker*.7+lace,0.,.8));
+   float shelf=smoothstep(.015,.39,waterDepth);
+   vec3 sea=mix(vec3(.12,.39,.31),vec3(.008,.081,.132),shelf);
+   sea*=.92+.08*sin(phase)+.045*crossSwell;
+   float wash=(1.-smoothstep(.02,.135,waterDepth))*
+     smoothstep(.55,.95,cos(phase+1.2)+broken*.28);
+   diffuseColor.rgb=mix(sea,vec3(.78,.88,.84),clamp(breaker*.82+lace+wash*.6,0.,.93));
    diffuseColor.a*=smoothstep(0.,.022,waterDepth)*mix(.58,.97,smoothstep(0.,.45,waterDepth));
   `,
       );
@@ -99,7 +105,7 @@ export function CoastalWater({
         depthWrite={false}
         side={THREE.DoubleSide}
         onBeforeCompile={shader}
-        customProgramCacheKey={() => "coastal-water-v1"}
+        customProgramCacheKey={() => "coastal-water-v2"}
       />
     </mesh>
   );
