@@ -22,6 +22,7 @@ import { labThumbSrc } from "@/lib/lab-thumbs";
 
 import { fieldLabs, diagramLabs } from "./diagram-labs";
 
+const ProcessGuide = lazy(() => import("../diagrams/process-guide"));
 const StormSection = lazy(() => import("../diagrams/storm-section"));
 const FieldGuide = lazy(() => import("../diagrams/field-guide"));
 const LiveDiagram = lazy(() => import("../diagrams/live-diagram"));
@@ -78,6 +79,13 @@ export function WhyPanel({ lab, onShowModel }: { lab: LabMeta; onShowModel?: () 
       <div className="p-4 text-sm leading-6" role="tabpanel">
         {tab === "why" && (
           <div className="space-y-4">
+            {["groundwater", "earthquakes", "water-cycle", "volcanoes", "coasts"].includes(
+              lab.slug,
+            ) && (
+              <Suspense fallback={null}>
+                <ProcessGuide slug={lab.slug} />
+              </Suspense>
+            )}
             {lab.slug === "hydrograph" && (
               <Suspense fallback={null}>
                 <StormSection />

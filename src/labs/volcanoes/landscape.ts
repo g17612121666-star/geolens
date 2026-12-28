@@ -58,7 +58,6 @@ const countryCache = new Map<number, Float32Array>();
 export type Face = { origin: [number, number]; dir: [number, number]; length: number };
 
 /** Eruption styles, in the order the shader expects them. */
-export const STYLE = { effusive: 0, fountain: 1, dome: 2, explosive: 3 } as const;
 
 /** Wedge faces for a central vent: half-angle `opening` either side of +z, out to the block. */
 export function wedgeFaces(opening: number): Face[] {

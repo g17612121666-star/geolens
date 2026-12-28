@@ -48,7 +48,7 @@ float plume(vec3 w){
   float n2=cloudNoise(vec3(p.x*2.1-uTime*.25,y*2.6,p.z*2.1)+7.);
   float umb=(1.-length(vec3(u.x/spanX,u.y/thick,u.z/spanZ)))*1.5+(n2-.5)*1.2;
   // Faint curtains of falling ash under the downwind half of the umbrella.
-  float under=smoothstep(.02,-.06,u.y)*smoothstep(-.55,-.1,u.y)
+  float under=(1.-smoothstep(-.06,.02,u.y))*smoothstep(-.55,-.1,u.y)
     *smoothstep(.0,.35,u.x/spanX)*(1.-smoothstep(.5,.95,length(vec2(u.x/spanX-.45,u.z/spanZ*1.4))));
   float streaks=smoothstep(.45,.75,cloudNoise(vec3(p.x*4.,y*.5-uTime*.4,p.z*4.)));
   float fall=under*streaks*.2;

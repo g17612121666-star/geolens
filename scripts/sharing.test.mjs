@@ -73,8 +73,15 @@ test("every lab's worksheet and slip preview photo exists", async () => {
 
 test("robots, catalogue and canonical URLs agree on the public host", () => {
   const sitemap = readFileSync("public/sitemap.xml", "utf8");
-  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]));
-  assert.ok(urls.every(url => url.origin === PUBLIC_SITE_URL));
-  assert.equal(new Set(urls.filter(u => u.pathname.startsWith("/lab/")).map(u => u.pathname)).size, 62);
-  assert.ok(readFileSync("public/robots.txt", "utf8").includes("Sitemap: " + PUBLIC_SITE_URL + "/sitemap.xml"));
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]));
+  assert.ok(urls.every((url) => url.origin === PUBLIC_SITE_URL));
+  assert.equal(
+    new Set(urls.filter((u) => u.pathname.startsWith("/lab/")).map((u) => u.pathname)).size,
+    62,
+  );
+  assert.ok(
+    readFileSync("public/robots.txt", "utf8").includes(
+      "Sitemap: " + PUBLIC_SITE_URL + "/sitemap.xml",
+    ),
+  );
 });

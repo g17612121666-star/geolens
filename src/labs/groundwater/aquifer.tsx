@@ -1,5 +1,5 @@
 import { StudyButton } from "../shared/study-button";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
@@ -52,7 +52,7 @@ export default function Groundwater() {
     [pump, H, confined, f],
   );
   useEffect(() => () => surface.dispose(), [surface]);
-  const [radius, setRadius] = useState(10);
+  const radius = params.probeRadius ?? 10;
   const reading = wellHead(radius, pump, H, confined);
   const atWell = wellHead(0.2, pump, H, confined),
     radii = [5, 15, 40, 80, 120];
@@ -337,7 +337,7 @@ export default function Groundwater() {
               key={n}
               aria-pressed={radius === [1, 10, 50, 100][i]}
               onClick={() => {
-                setRadius([1, 10, 50, 100][i]);
+                setParam("probeRadius", [1, 10, 50, 100][i]);
               }}
             >
               {n}

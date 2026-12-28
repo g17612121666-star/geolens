@@ -15,7 +15,7 @@ import * as THREE from "three";
 import { pageScrollUnlessCtrl } from "@/lib/embedded-wheel";
 import { usePreferences } from "@/lib/preferences";
 import { useT } from "@/lib/i18n";
-import { useWebGL } from "./use-webgl";
+import { useWebGL, usesSoftwareRenderer } from "./use-webgl";
 
 export function ClientCanvas({
   children,
@@ -119,7 +119,7 @@ export function ClientCanvas({
           frameloop={frameloop}
           shadows={shadows ? "percentage" : false}
           gl={{
-            antialias: true,
+            antialias: !usesSoftwareRenderer(),
             alpha: !!transparent,
             powerPreference: "high-performance",
             localClippingEnabled: true,

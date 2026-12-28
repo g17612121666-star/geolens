@@ -1,3 +1,4 @@
+import { STYLE, recipes, eruptionMode } from "@/lib/eruption-model";
 import { StudyButton } from "../shared/study-button";
 import { GuideLine as Line } from "../shared/guide-line";
 import { useDeferredValue, useEffect, useMemo } from "react";
@@ -12,6 +13,7 @@ import { Tag } from "../shared/kit";
 import { TerrainMaterial, PlantStand } from "../shared/natural-world";
 import { terrainBlockGeometry } from "../shared/science-geometry";
 import { fbm } from "../shared/hazard-utils";
+import { usesSoftwareRenderer } from "@/components/globe/use-webgl";
 import { useQuality } from "../shared/perf";
 import { useIsCompact } from "@/hooks/use-media";
 import { meanSlope } from "./geometry";
@@ -25,7 +27,6 @@ import {
   TRUE_RELIEF,
   makeLandscape,
   meshSurface,
-  STYLE,
   wedgeFaces,
   type Face,
   paintLandscape,
@@ -72,12 +73,6 @@ function ModelVolcanoes() {
     "trueScale",
     "setParam",
   );
-  const recipes = [
-    [0.15, 0.1],
-    [0.15, 0.65],
-    [0.8, 0.25],
-    [0.8, 0.85],
-  ];
   const tr = useT();
   useLabTick(1 / 9);
   const q = useQuality(),
@@ -94,15 +89,7 @@ function ModelVolcanoes() {
     composite = v >= 0.5;
 
   // Gas drives fragmentation; sticky magma traps gas, so less of it is needed to explode.
-  const energetic = gas * (0.5 + 0.5 * v),
-    style =
-      energetic > 0.48
-        ? STYLE.explosive
-        : composite
-          ? STYLE.dome
-          : gas > 0.25
-            ? STYLE.fountain
-            : STYLE.effusive,
+  const { energetic, style } = eruptionMode(v, gas),
     power = smooth(energetic, 0.48, 1),
     collapse = style === STYLE.explosive && composite && energetic > 0.58 && !fissure;
 
@@ -460,7 +447,7 @@ function ModelVolcanoes() {
               power={power}
               wind={-0.55}
               time={time}
-              steps={q.shadows ? 44 : 30}
+              steps={usesSoftwareRenderer() ? 14 : q.shadows ? 44 : 30}
             />
           ) : (
             <EruptionColumn
@@ -471,7 +458,7 @@ function ModelVolcanoes() {
               time={time}
               gas
               opacity={style === STYLE.effusive ? 0.32 : 0.22}
-              steps={q.shadows ? 32 : 24}
+              steps={usesSoftwareRenderer() ? 14 : q.shadows ? 32 : 24}
             />
           )}
           {collapse && (

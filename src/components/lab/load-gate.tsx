@@ -73,6 +73,14 @@ export function LabEntry({
   children: ReactNode;
 }) {
   const [ready, setReady] = useState(false);
+  // Keep the canvas progress indicator, but unblock the guide on slow GPUs.
+  const [showGuide, setShowGuide] = useState(false);
+  useEffect(() => {
+    if (ready) return;
+    const timer = window.setTimeout(() => setShowGuide(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [ready]);
+  const visible = ready || showGuide;
   const markReady = useCallback((value: boolean) => {
     if (value) setReady(true);
   }, []);
@@ -81,13 +89,13 @@ export function LabEntry({
       <EntryBoundary>
         <div className="relative min-h-[70vh]" data-lab-entry={ready ? "ready" : "loading"}>
           <div
-            inert={!ready}
-            aria-hidden={!ready}
-            style={{ visibility: ready ? "visible" : "hidden" }}
+            inert={!visible}
+            aria-hidden={!visible}
+            style={{ visibility: visible ? "visible" : "hidden" }}
           >
             {children}
           </div>
-          {!ready && (
+          {!visible && (
             <div className="absolute inset-0 z-40 overflow-auto bg-void">
               <LabLoadFallback slug={slug} title={title} />
             </div>

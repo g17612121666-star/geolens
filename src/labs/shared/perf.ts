@@ -1,3 +1,4 @@
+import { usesSoftwareRenderer, useWebGL } from "@/components/globe/use-webgl";
 import { useClientMediaQuery } from "@/hooks/use-media";
 
 export type Quality = {
@@ -21,6 +22,18 @@ function capableDevice(): boolean {
 export function useQuality(): Quality {
   // Quality only shapes canvas content, which is never server-rendered.
   const compact = useClientMediaQuery("(max-width: 1099px)");
+  const supported = useWebGL();
+  if (supported && usesSoftwareRenderer()) {
+    return {
+      sphere: 48,
+      terrain: 96,
+      lathe: 48,
+      particles: 8,
+      shadows: false,
+      dpr: [0.75, 0.75],
+      stars: 600,
+    };
+  }
   if (compact) {
     return {
       sphere: 64,
