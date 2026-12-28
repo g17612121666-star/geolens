@@ -1,4 +1,5 @@
-import { useMemo, useEffect } from "react";
+import { StudyButton } from "../shared/study-button";
+import { useState, useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { Html, Line } from "@react-three/drei";
 import { SOIL_PROFILES } from "@/lib/soil-profile-science";
@@ -126,6 +127,9 @@ export default function SoilProfile() {
     index = Math.round(params.profile ?? 0),
     profile = SOIL_PROFILES[index],
     labels = useLabControls((s) => s.labels);
+  const [depth, setDepth] = useState(0.2);
+  const sample =
+    profile.horizons.find((h) => depth < h.bottom) ?? profile.horizons[profile.horizons.length - 1];
   const geometry = useMemo(() => {
     const g = new THREE.BoxGeometry(1.6, 2, 1, 2, 2, 2);
     g.translate(0, -1, 0);
@@ -144,6 +148,18 @@ export default function SoilProfile() {
         )}
         trueScale={tr("1 scene unit = 1 m · grains and roots enlarged for visibility")}
       >
+        <Line
+          points={[
+            [-0.96, -depth, 0.54],
+            [-0.38, -depth, 0.54],
+          ]}
+          color="#ffe1a1"
+          lineWidth={2}
+        />
+        <mesh position={[-0.38, -depth, 0.54]}>
+          <sphereGeometry args={[0.034, 18, 12]} />
+          <meshBasicMaterial color="#ffe1a1" />
+        </mesh>
         <mesh geometry={geometry}>
           <SectionMaterial
             glsl={glsl}
@@ -233,6 +249,20 @@ export default function SoilProfile() {
         ))}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {["5 cm", "20 cm", "50 cm", "90 cm", "150 cm"].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={depth === [0.05, 0.2, 0.5, 0.9, 1.5][i]}
+              onClick={() => {
+                setDepth([0.05, 0.2, 0.5, 0.9, 1.5][i]);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+          <strong>{sample.code}</strong> {tr(sample.description)}
+        </div>
         {tr(profile.name)}. {tr(profile.context)} <br />
         {tr(
           "Depths are teaching examples, not field measurements. These examples have no E (leached) or R (bedrock) horizon, though other soils do. Select a horizon label to read what it means.",

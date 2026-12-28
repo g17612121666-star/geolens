@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { GrassPatch, GeomorphicTerrain } from "../shared/geomorphic-terrain";
@@ -129,7 +130,8 @@ function sectionSurface(x: number, z: number, growth: number) {
 
 export default function Periglacial() {
   const tr = useT();
-  const { params, t } = useLabState("params", "t");
+  const { params, t, setT } = useLabState("params", "t", "setT");
+  const phases = [0.1, 0.4, 0.475, 0.85];
   useLabTick(1 / 50);
   const growth = params.cycles ?? 0.45,
     view = Math.round(params.view ?? 0),
@@ -268,6 +270,26 @@ export default function Periglacial() {
               height={0.09}
               color={winter ? "#c9c2a8" : "#858b56"}
             />
+            {!winter && thaw > freeze && (
+              <>
+                <Line
+                  points={thawLine.map(
+                    ([x, y, z]) =>
+                      [x, y + 0.7 - (freeze || thaw), z + 0.01] as [number, number, number],
+                  )}
+                  lineWidth={2}
+                  color={freeze ? "#98e5ff" : "#f5c679"}
+                />
+                <Line
+                  points={[
+                    [-3, sectionGround(-3, 1.8) - freeze, 1.84],
+                    [-3, sectionGround(-3, 1.8) - thaw, 1.84],
+                  ]}
+                  lineWidth={4}
+                  color="#ffd684"
+                />
+              </>
+            )}
             <Line points={thawLine} color="#e8dcc0" dashed dashSize={0.1} gapSize={0.08} />
             <Tag
               pos={[-2.7, 0.65, 0]}
@@ -347,6 +369,24 @@ export default function Periglacial() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        {view === 0 && (
+          <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {[tr("Early thaw"), tr("Deepest thaw"), tr("Freeze-back"), tr("Frozen ground")].map(
+              (n, i) => (
+                <StudyButton
+                  key={n}
+                  aria-pressed={Math.abs(t - phases[i]) < 1e-6}
+                  onClick={() => {
+                    setT(phases[i]);
+                  }}
+                >
+                  {n}
+                </StudyButton>
+              ),
+            )}
+            <strong>{tr("Thawed layer {m} m", { m: (thaw - freeze).toFixed(2) })}</strong>
+          </div>
+        )}
         {winter
           ? tr(
               "Winter: the active layer is frozen; intense cold makes the ground contract and crack.",

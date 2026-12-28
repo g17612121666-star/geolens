@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { Line } from "@react-three/drei";
@@ -207,7 +208,7 @@ const PRE_FAILURE = Array.from({ length: 81 }, (_, i): [number, number, number] 
 
 export default function MassMovement() {
   const tr = useT();
-  const { params } = useLabState("params");
+  const { params, setT, setParam } = useLabState("params", "setT", "setParam");
   useLabTick(1 / 45);
   const rain = params.rain ?? 0.15,
     result = useMemo(() => slumpStability(rain), [rain]),
@@ -281,6 +282,25 @@ export default function MassMovement() {
           </group>
         </group>
         {angle > 0.02 && <DebrisField points={debris} size={0.03} color="#9a8b78" />}
+        {angle > 0 && (
+          <Line
+            points={Array.from(
+              { length: 25 },
+              (_, i) =>
+                [...rotate(crown[0], crown[1], (angle * i) / 24), 0.042] as [
+                  number,
+                  number,
+                  number,
+                ],
+            )}
+            color="#ffd884"
+            lineWidth={2.5}
+          />
+        )}
+        <mesh position={[back[0], back[1], 0.042]}>
+          <sphereGeometry args={[0.052, 24, 16]} />
+          <meshBasicMaterial color="#ffe4a2" />
+        </mesh>
         <Line points={ARC} color="#e0ad80" lineWidth={2} />
         {angle > 0.005 && (
           <Line
@@ -343,6 +363,27 @@ export default function MassMovement() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Low pressure"), tr("Before slip"), tr("Mid-slide"), tr("After slip")].map(
+            (n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={
+                  i === 0
+                    ? rain === 0
+                    : rain === 1 && angle === Math.round([0, 0, 0.5, 1][i] * reach * 400) / 400
+                }
+                onClick={() => {
+                  setParam("rain", i === 0 ? 0 : 1);
+                  setT([0, 0, 0.5, 1][i]);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ),
+          )}
+          {tr("Crown drop {m} m", { m: ((crown[1] - back[1]) * 10).toFixed(2) })}
+        </div>
         <div className="mx-auto mb-2 max-w-md" aria-hidden="true">
           <p className="mb-1 text-[11px] text-mist">
             {tr("Factor of safety (resisting ÷ driving forces): below 1 the slope fails")}

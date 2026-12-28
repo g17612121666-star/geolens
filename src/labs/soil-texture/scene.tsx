@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useMemo, useEffect } from "react";
 import { Html, Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -14,7 +15,13 @@ const xyz = (sand: number, clay: number): [number, number, number] => [
 ];
 export default function SoilTexture() {
   const tr = useT();
-  const { params } = useLabState("params"),
+  const mixes = [
+    [85, 5],
+    [40, 20],
+    [10, 10],
+    [20, 60],
+  ];
+  const { params, setParam } = useLabState("params", "setParam"),
     { sand, clay, silt } = soilFractions(params.sand ?? 40, params.clay ?? 20),
     name = tr(soilTexture(sand, clay));
   const g = useMemo(() => {
@@ -150,6 +157,20 @@ export default function SoilTexture() {
         <AxisNumber pos={xyz(50, 0)} offset={[0, 0.36]} text={tr("← sand %")} />
         <AxisNumber pos={xyz(50, 50)} offset={[-0.62, -0.3]} text={tr("clay % ↑")} />
         <AxisNumber pos={xyz(0, 50)} offset={[0.62, -0.3]} text={tr("silt % ↓")} />
+        {[xyz(sand, 0), xyz(100 - clay, clay), xyz(0, 100 - silt)].map((end, i) => {
+          const start = xyz(sand, clay);
+          return Math.hypot(end[0] - start[0], end[2] - start[2]) < 1e-6 ? null : (
+            <Line
+              key={i}
+              points={[
+                [start[0], 0.035, start[2]],
+                [end[0], 0.035, end[2]],
+              ]}
+              lineWidth={2.4}
+              color="#173c47"
+            />
+          );
+        })}
         <mesh position={xyz(sand, clay)}>
           <sphereGeometry args={[0.055, 24, 16]} />
           <meshStandardMaterial color="#fff2d2" metalness={0.2} roughness={0.3} />
@@ -231,6 +252,21 @@ export default function SoilTexture() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Sandy mix"), tr("Loam mix"), tr("Silty mix"), tr("Clay-rich mix")].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={sand === mixes[i][0] && clay === mixes[i][1]}
+              onClick={() => {
+                setParam("clay", 0);
+                setParam("sand", mixes[i][0]);
+                setParam("clay", mixes[i][1]);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+        </div>
         <span className="formula">
           {tr("{sand}% sand + {silt}% silt + {clay}% clay = 100%", {
             sand: sand.toFixed(0),
@@ -238,7 +274,7 @@ export default function SoilTexture() {
             clay: clay.toFixed(0),
           })}
         </span>{" "}
-        · {name}.{" "}
+        {name}.{" "}
         {tr(
           "USDA size limits: sand 0.05–2 mm, silt 0.002–0.05 mm, clay <0.002 mm. The jar shows how the same mix settles in water. Class colors are a key, not soil photographs.",
         )}
