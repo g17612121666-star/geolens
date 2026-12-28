@@ -24,7 +24,7 @@ const M_PER_UNIT = 50;
 
 export default function Groundwater() {
   const tr = useT();
-  const { params, trueScale, t } = useLabState("params", "trueScale", "t");
+  const { params, trueScale, t, setParam } = useLabState("params", "trueScale", "t", "setParam");
   useLabTick(1 / 24);
   const confined = params.confined > 0.5,
     pump = (params.pump ?? 0) / 800,
@@ -326,6 +326,12 @@ export default function Groundwater() {
       </ScienceStudio>
       <ScienceReadout>
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          <StudyButton
+            aria-pressed={pump === 0.5}
+            onClick={() => setParam("pump", pump === 0.5 ? 0 : 400)}
+          >
+            {tr("Pump 400 m³ a day")}
+          </StudyButton>
           {["1 m", "10 m", "50 m", "100 m"].map((n, i) => (
             <StudyButton
               key={n}
@@ -337,10 +343,12 @@ export default function Groundwater() {
               {n}
             </StudyButton>
           ))}
-          {tr("At {r} m from the well the head has fallen by {d} m.", {
-            r: radius,
-            d: (H - reading).toFixed(2),
-          })}
+          {pump === 0
+            ? tr("Start the pump, then compare the water level near the well and farther away.")
+            : tr("At {r} m from the well the head has fallen by {d} m.", {
+                r: radius,
+                d: (H - reading).toFixed(2),
+              })}
         </div>
         <span className="formula">
           {tr(

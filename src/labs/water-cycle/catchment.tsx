@@ -620,20 +620,18 @@ export default function WaterCycle() {
       </ScienceStudio>
       <ScienceReadout>
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
-          {[tr("Full reservoir"), tr("Withdraw 3,000 m\u00b3"), tr("Withdraw 6,000 m\u00b3")].map(
-            (n, i) => (
-              <StudyButton
-                key={n}
-                aria-pressed={basin && abstraction === i * 0.5}
-                onClick={() => {
-                  setParam("basin", 1);
-                  setParam("abstraction", i * 0.5);
-                }}
-              >
-                {n}
-              </StudyButton>
-            ),
-          )}
+          {[tr("Full reservoir"), tr("Withdraw 3,000 m³"), tr("Withdraw 6,000 m³")].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={basin && abstraction === i * 0.5}
+              onClick={() => {
+                setParam("basin", 1);
+                setParam("abstraction", i * 0.5);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
         </div>
         <strong className="text-chalk">{tr(path.name)}.</strong> {tr(path.note)}{" "}
         <span className="formula">

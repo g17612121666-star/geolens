@@ -3,6 +3,9 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Pump 400 m³ a day": "Bombear 400 m³ al día",
+  "Start the pump, then compare the water level near the well and farther away.":
+    "Activa la bomba y compara el nivel del agua cerca del pozo y a mayor distancia.",
   "Cool magma": "Enfriar magma",
   "Erode rock": "Erosionar roca",
   "Bury sediment": "Enterrar sedimentos",
