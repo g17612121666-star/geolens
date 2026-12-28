@@ -1,3 +1,4 @@
+import { StudyButton } from "@/labs/shared/study-button";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -31,7 +32,13 @@ function Orbit({ index, scale }: { index: number; scale: number }) {
 }
 export default function SolarSystem() {
   const tr = useT();
-  const { params, t, trueScale, setParam } = useLabState("params", "t", "trueScale", "setParam");
+  const { params, t, trueScale, setParam, setT } = useLabState(
+    "params",
+    "t",
+    "trueScale",
+    "setParam",
+    "setT",
+  );
   useLabTick(1 / 60);
   const mode = Math.round(params.view ?? 0),
     all = params.outer > 0.5,
@@ -43,6 +50,26 @@ export default function SolarSystem() {
     scale = all ? 0.16 : 2.5,
     mobile = useIsCompact(),
     selectedPosition = planetPosition(selected, years);
+  const arc = useMemo(
+    () =>
+      Array.from(
+        { length: 49 },
+        (_, j) =>
+          planetPosition(selected, years - ((1 - j / 48) * p.period) / 8).map((v) => v * scale) as [
+            number,
+            number,
+            number,
+          ],
+      ),
+    [years, selected, scale, p.period],
+  );
+  const length =
+    arc
+      .slice(1)
+      .reduce(
+        (sum, b, i) => sum + Math.hypot(b[0] - arc[i][0], b[1] - arc[i][1], b[2] - arc[i][2]),
+        0,
+      ) / scale;
   // Keep the selected planet in the scene: picking an outer planet turns on All eight orbits,
   // and turning All eight orbits off while an outer planet is selected returns to Earth.
   const previous = useRef({ all, selected });
@@ -103,6 +130,14 @@ export default function SolarSystem() {
             <pointLight position={[0, 0, 0]} intensity={3.2} decay={0} />
             <StarMesh radius={trueScale ? (695700 / AU_KM) * scale : all ? 0.04 : 0.3} />
             {all && <AsteroidBelt scale={scale} />}
+            <Line points={arc} color="#fac775" lineWidth={3} />
+            <Line
+              points={[arc[0], [0, 0, 0], arc[48]]}
+              color="#fac775"
+              transparent
+              opacity={0.55}
+              lineWidth={1.2}
+            />
             {indices.map((i) => {
               const pos = planetPosition(i, years).map((v) => v * scale) as [
                   number,
@@ -223,6 +258,22 @@ export default function SolarSystem() {
             </button>
           ))}
         </div>
+        {mode === 0 && (
+          <div className="flex flex-wrap gap-2 items-center justify-center">
+            <StudyButton aria-pressed={t === 0} onClick={() => setT(0)}>
+              {tr("Perihelion")}
+            </StudyButton>
+            {span >= p.period / 2 && (
+              <StudyButton
+                aria-pressed={Math.abs(years - p.period / 2) < 1e-6}
+                onClick={() => setT(p.period / 2 / span)}
+              >
+                {tr("Aphelion")}
+              </StudyButton>
+            )}
+            {tr("Gold arc over the previous eighth of an orbit: {d} AU.", { d: length.toFixed(3) })}
+          </div>
+        )}
         {tr("{planet}: mean radius {radius} km · a = {a} AU · period {period} years.", {
           planet: tr(p.name),
           radius: p.radius.toLocaleString("en-US"),

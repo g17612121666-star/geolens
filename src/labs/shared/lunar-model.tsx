@@ -1,3 +1,4 @@
+import { StudyButton } from "@/labs/shared/study-button";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Billboard, useTexture } from "@react-three/drei";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -10,6 +11,7 @@ import {
   lunarPosition,
   illuminatedFraction,
   lunarEclipse,
+  umbralPass,
   phaseName as phaseNameOf,
   shadowRadii,
   equilibriumTide,
@@ -207,6 +209,10 @@ function LunarShadow({
     lunar = local(p),
     // The cross-sections hang just beyond the Moon, so the Moon passes in front of them.
     screen = -1.25 * moon;
+  const contacts = useMemo(
+    () => umbralPass(node, aligned, distance, SHADOW_WINDOW),
+    [node, aligned, distance],
+  );
   const { track, ticks } = useMemo(() => {
     const at = (h: number) => local(lunarPosition(0.5 + h * HOUR, node, aligned, distance)),
       hours = (SHADOW_WINDOW / HOUR) * 0.5;
@@ -243,6 +249,19 @@ function LunarShadow({
         dashSize={0.08}
         gapSize={0.04}
       />
+      {contacts?.map((time, i) =>
+        time === null || i === 1 ? null : (
+          <mesh
+            key={i}
+            position={local(
+              lunarPosition(0.5 + (time - 0.5) * SHADOW_WINDOW, node, aligned, distance),
+            )}
+          >
+            <sphereGeometry args={[0.038, 20, 16]} />
+            <meshBasicMaterial color="#ffb390" />
+          </mesh>
+        ),
+      )}
       <Line points={track} color="#e4d3ac" lineWidth={1.3} />
       {ticks.map(({ h, p: q }) => (
         <mesh key={h} position={q}>
@@ -619,7 +638,7 @@ function PhaseIcon({ fraction, waxing }: { fraction: number; waxing: boolean }) 
 export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides" }) {
   const [near, setNear] = useState(false);
   const tr = useT();
-  const { t, params, trueScale } = useLabState("t", "params", "trueScale");
+  const { t, params, trueScale, setT } = useLabState("t", "params", "trueScale", "setT");
   useLabTick(1 / 32);
   const node = params.node ?? 60,
     aligned = params.align > 0.5,
@@ -668,6 +687,10 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
       solar ? solarEclipse(q).kind !== "none" : !/misses|Outside/.test(lunarEclipse(q)),
     timingMiss =
       !hitAt(shadowPoint) && hitAt(lunarPosition(solar ? 0 : 0.5, node, aligned, distance));
+  const pass = useMemo(
+    () => (focus && !solar ? umbralPass(node, aligned, distance, SHADOW_WINDOW) : null),
+    [focus, solar, node, aligned, distance],
+  );
   const phaseName = tr(phaseNameOf(t, fraction));
   const disc = slug === "moon-phases" && near,
     cosine = -p[0] / Math.hypot(...p),
@@ -830,6 +853,23 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
         )}
       </ScienceStudio>
       <ScienceReadout>
+        {focus && !solar && (
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-1">
+            {pass
+              ? pass.map((time, i) =>
+                  time === null ? null : (
+                    <StudyButton
+                      key={i}
+                      aria-pressed={Math.abs(t - time) < 1e-7}
+                      onClick={() => setT(time)}
+                    >
+                      {[tr("Enter umbra"), tr("Closest approach"), tr("Leave umbra")][i]}
+                    </StudyButton>
+                  ),
+                )
+              : tr("The Moon misses the dark core. Set the node to 0° to see it cross.")}
+          </div>
+        )}
         {slug === "moon-phases" && !disc && (
           <div className="mb-2 flex items-center justify-center gap-3">
             <PhaseIcon fraction={fraction} waxing={params.southUp === 1 ? t >= 0.5 : t < 0.5} />

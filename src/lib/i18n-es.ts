@@ -3,6 +3,18 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Enter umbra": "Entrada en la umbra",
+  "Closest approach": "Máxima aproximación",
+  "Leave umbra": "Salida de la umbra",
+  "The Moon misses the dark core. Set the node to 0° to see it cross.":
+    "La Luna pasa fuera de la umbra. Ajusta el nodo a 0° para verla cruzar.",
+  "Time left {value}": "Faltan {value}",
+  "Watch the two gold markers move against the fixed circle as the Moon travels around Earth.":
+    "Mientras la Luna gira alrededor de la Tierra, fíjate en cómo se mueven las dos marcas doradas con respecto al círculo fijo.",
+  Perihelion: "Perihelio",
+  Aphelion: "Afelio",
+  "Gold arc over the previous eighth of an orbit: {d} AU.":
+    "El arco dorado muestra cuánto recorrió en el último octavo del período orbital ({d} UA).",
   "The reconstruction moves today’s coastlines back in time. Past sea levels would have shifted the actual shoreline.":
     "La reconstrucción lleva las costas actuales al pasado. Los cambios del nivel del mar habrían desplazado la línea de costa real.",
   "White arrows show direction relative to hotspots. Their length is fixed. Compare the arrows on both sides of a boundary before opening its section.":

@@ -5,6 +5,7 @@ import {
   lunarPosition,
   illuminatedFraction,
   lunarEclipse,
+  umbralPass,
   shadowRadii,
   equilibriumTide,
   solarEclipse,
@@ -69,4 +70,19 @@ test("solar eclipse: total when the Moon is near, annular when far, partial or a
 test("phase names follow the month: waxing before full Moon, waning after, quarters at half lit", () => {
   const named = (phase) => phaseName(phase, illuminatedFraction(lunarPosition(phase, 0, true)));
   assert.deepEqual([0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9].map(named), [...PHASE_NAMES]);
+});
+
+test("umbral contacts bracket the transit and disappear on a miss", () => {
+  assert.equal(umbralPass(60, false, LUNAR.distance, 0.012), null);
+  for (const node of [0, 5, 10, 175]) {
+    const pass = umbralPass(node, false, LUNAR.distance, 0.012);
+    assert.ok(pass && pass[0] !== null && pass[2] !== null);
+    const [a, b, c] = pass;
+    assert.ok(a < b && b < c);
+    const stage = (t) => lunarEclipse(lunarPosition(0.5 + (t - 0.5) * 0.012, node, false));
+    assert.match(stage(a - 0.0001), /Penumbral/);
+    assert.match(stage(c + 0.0001), /Penumbral/);
+    assert.match(stage(a + 0.0001), /Partial/);
+    assert.match(stage(c - 0.0001), /Partial/);
+  }
 });
