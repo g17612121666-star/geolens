@@ -760,6 +760,19 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
             <directionalLight position={[10, 0, 0]} intensity={3} />
             <ambientLight intensity={0.025} />
             <Line points={orbit} color="#8aa3aa" lineWidth={1.3} />
+            {slug === "moon-phases" && (
+              <Line
+                points={Array.from(
+                  { length: 25 },
+                  (_, i) =>
+                    lunarPosition(t - (24 - i) / 192, node, aligned, distance).map(
+                      (c) => (c * 2.2) / distance,
+                    ) as [number, number, number],
+                )}
+                color="#7fe3cb"
+                lineWidth={3}
+              />
+            )}
             <EarthMesh radius={radius} sunDirection={new THREE.Vector3(1, 0, 0)} />
             {!physical && <Atmosphere radius={radius * 1.035} />}
             {slug === "moon-phases" && (
@@ -853,6 +866,23 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
         )}
       </ScienceStudio>
       <ScienceReadout>
+        {slug === "moon-phases" && (
+          <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {[tr("New Moon"), tr("First quarter"), tr("Full Moon"), tr("Last quarter")].map(
+              (n, i) => (
+                <StudyButton
+                  key={n}
+                  aria-pressed={Math.abs((t % 1) - i / 4) < 1e-6}
+                  onClick={() => {
+                    setT(i / 4);
+                  }}
+                >
+                  {n}
+                </StudyButton>
+              ),
+            )}
+          </div>
+        )}
         {focus && !solar && (
           <div className="flex flex-wrap items-center justify-center gap-2 mb-1">
             {pass

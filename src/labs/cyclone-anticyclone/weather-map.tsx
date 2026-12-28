@@ -408,6 +408,7 @@ export function WindPaths({
     });
     return out;
   }, [paths, lengths]);
+  const tracked = useRef<THREE.Mesh>(null);
   const parcels = useRef<THREE.InstancedMesh>(null),
     PER_PATH = 2;
   const scratch = useMemo(() => ({ v: new THREE.Vector3(), m: new THREE.Matrix4() }), []);
@@ -419,6 +420,8 @@ export function WindPaths({
       for (let j = 0; j < PER_PATH; j++) {
         const s = (((t * 0.9 + j / PER_PATH + k * 0.137) % 1) + 1) % 1;
         pointAlong(paths[k], lengths[k], s * total, scratch.v);
+        if (k === 0 && j === 0 && tracked.current)
+          tracked.current.position.copy(scratch.v).y += 0.02;
         scratch.m.makeTranslation(scratch.v.x, scratch.v.y + 0.02, scratch.v.z);
         mesh.setMatrixAt(k * PER_PATH + j, scratch.m);
       }
@@ -427,8 +430,19 @@ export function WindPaths({
   });
   return (
     <group>
+      <mesh ref={tracked}>
+        <sphereGeometry args={[0.087, 20, 12]} />
+        <meshBasicMaterial color="#ffffff" />
+      </mesh>
       {paths.map((p, k) => (
-        <Line key={k} points={p} color={color} lineWidth={1.5} transparent opacity={0.85} />
+        <Line
+          key={k}
+          points={p}
+          color={k === 0 ? "#ffffff" : color}
+          lineWidth={k === 0 ? 2.5 : 1.5}
+          transparent
+          opacity={0.85}
+        />
       ))}
       {heads.map((h, i) => (
         <mesh key={i} position={h.position} quaternion={h.quaternion}>

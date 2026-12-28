@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { StarMesh } from "@/components/globe/star";
@@ -68,7 +69,7 @@ function reflectedPath(absorbedWidth: number, reflectedWidth: number): [number, 
 
 export default function EnergyBudget() {
   const tr = useT();
-  const { params } = useLabState("params");
+  const { params, setParam } = useLabState("params", "setParam");
   useLabTick(1 / 12);
   const albedo = params.albedo ?? 0.3,
     greenhouse = (params.greenhouse ?? 1) > 0.5,
@@ -160,6 +161,27 @@ export default function EnergyBudget() {
         <Sky />
         <Clouds albedo={albedo} />
         {greenhouse && <InfraredLayer />}
+        <group position={[-1.7, 0.16, 1.14]}>
+          <mesh position={[1 - albedo, 0, 0]}>
+            <boxGeometry args={[2 * (1 - albedo), 0.085, 0.045]} />
+            <meshBasicMaterial color="#f4b84a" />
+          </mesh>
+          <mesh position={[2 - albedo, 0, 0]}>
+            <boxGeometry args={[2 * albedo, 0.085, 0.045]} />
+            <meshBasicMaterial color="#e7f2ff" />
+          </mesh>
+          {Array.from({ length: 11 }, (_, i) => (
+            <Line
+              key={i}
+              points={[
+                [i * 0.2, -0.07, 0.03],
+                [i * 0.2, 0.07, 0.03],
+              ]}
+              lineWidth={1}
+              color="#30434a"
+            />
+          ))}
+        </group>
         <group position={SUN}>
           <StarMesh radius={0.36} />
         </group>
@@ -219,7 +241,7 @@ export default function EnergyBudget() {
             key={l.n}
             pos={l.pos}
             text={compact ? String(l.n) : l.text}
-            title={compact ? `${l.n} · ${l.text}` : undefined}
+            title={compact ? `${l.n} ${l.text}` : undefined}
             tone={l.tone}
             note={l.note}
             occlude={false}
@@ -227,6 +249,22 @@ export default function EnergyBudget() {
         ))}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {["10%", "30%", "60%", "90%"].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={albedo === [0.1, 0.3, 0.6, 0.9][i]}
+              onClick={() => {
+                setParam("albedo", [0.1, 0.3, 0.6, 0.9][i]);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+          {tr(
+            "Choose the share reflected. Gold shows absorbed sunlight and white shows reflection.",
+          )}
+        </div>
         {compact && (
           <ol className="mb-2 grid grid-cols-2 gap-x-3 gap-y-0.5">
             {labels.map((l) => (
@@ -239,11 +277,9 @@ export default function EnergyBudget() {
         <span className="text-sandstone">
           {tr("Sunlight absorbed {flux}", { flux: b.absorbed.toFixed(1) })}
         </span>{" "}
-        ·{" "}
         <span className="text-magma">
           {tr("Surface emits {flux}", { flux: b.surfaceUp.toFixed(1) })}
         </span>{" "}
-        ·{" "}
         <span className="text-glacier">
           {tr("Back radiation {flux}", { flux: b.backRadiation.toFixed(1) })}
         </span>{" "}
