@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -44,7 +45,7 @@ const hemi = (v: number, pos: string, neg: string) =>
 
 export default function GraticuleScene() {
   const tr = useT();
-  const { params } = useLabState("params"),
+  const { params, setParam } = useLabState("params", "setParam"),
     lat = params.lat ?? 40.7,
     lon = params.lon ?? -74;
   const parallel = useMemo(() => ring(lat, 1.265), [lat]);
@@ -52,11 +53,11 @@ export default function GraticuleScene() {
   const equator = useMemo(() => ring(0, 1.262), []);
   const prime = useMemo(() => meridian(0, 1.262), []);
   const special = useMemo(() => [23.44, -23.44, 66.56, -66.56].map((l) => ring(l, 1.262)), []);
-  // One degree of longitude spans 111.32 km × cos(latitude) on a sphere of Earth's mean radius.
+  // One degree of longitude spans 111.19 km × cos(latitude) on a sphere of Earth's mean radius.
   const labelLat = lat >= 0 ? lat - 9 : lat + 9;
   // Hide a tropic or polar-circle label when the coordinate label would sit on top of it.
   const clear = (l: number) => Math.abs(labelLat - l) >= 10;
-  const kmPerDegree = 111.32 * Math.cos((lat * Math.PI) / 180);
+  const kmPerDegree = ((Math.PI * 6371) / 180) * Math.cos((lat * Math.PI) / 180);
   return (
     <>
       <ScienceStudio
@@ -147,6 +148,19 @@ export default function GraticuleScene() {
               color="#92dce8"
               lineWidth={3.5}
             />
+            <Line
+              points={Array.from({ length: 33 }, (_, i) =>
+                latLonToXYZ(lat, lon + (30 * i) / 32, 1.295),
+              )}
+              lineWidth={4}
+              color="#ffcb72"
+            />
+            {[10, 20, 30].map((offset) => (
+              <mesh key={offset} position={latLonToXYZ(lat, lon + offset, 1.295)}>
+                <sphereGeometry args={[0.017, 16, 10]} />
+                <meshBasicMaterial color="#ffe4ab" />
+              </mesh>
+            ))}
             <mesh position={latLonToXYZ(lat, lon, 1.29)}>
               <sphereGeometry args={[0.035, 16, 12]} />
               <meshBasicMaterial color="#ff6b5a" />
@@ -164,6 +178,22 @@ export default function GraticuleScene() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {["0°", "30° N", "60° N", "75° N"].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={lat === [0, 30, 60, 75][i]}
+              onClick={() => {
+                setParam("lat", [0, 30, 60, 75][i]);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+          {tr("The gold arc spans 30° of longitude, about {n} km.", {
+            n: (kmPerDegree * 30).toFixed(0),
+          })}
+        </div>
         {tr(
           "Latitude {lat} · longitude {lon} · 1° of longitude here ≈ {km} km (111 km at the equator) · local mean solar time {time} h from Greenwich.",
           {

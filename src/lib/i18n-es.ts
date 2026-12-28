@@ -3,6 +3,24 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "The gold arc spans 30° of longitude, about {n} km.":
+    "El arco dorado abarca 30° de longitud, unos {n} km.",
+  "Clear start": "Borrar inicio",
+  "Mark start": "Marcar inicio",
+  "Step 10 km across": "Mover 10 km en horizontal",
+  "Step 10 km north or south": "Mover 10 km en vertical",
+  "Round Earth": "Globo terrestre",
+  "Straight line {d} km": "Distancia en línea recta de {d} km",
+  "On the finished map, the local area scale at 60° is {factor} times the value at the equator.":
+    "En el mapa plano, la escala local de áreas a 60° es {factor} veces la del ecuador.",
+  "Mountain and hill": "Montaña y colina",
+  "Plateau and plain": "Meseta y llanura",
+  "Plateau and basin": "Meseta y cuenca",
+  "Both gold lines cross 4 km of ground from west to east.":
+    "Las dos líneas doradas recorren 4 km de oeste a este.",
+  "Compare Mesosaurus sites": "Comparar yacimientos de Mesosaurus",
+  "Brazil to Namibia, about {km} km between sites.":
+    "Entre los yacimientos de Brasil y Namibia hay unos {km} km.",
   "Heaviest rain": "Lluvia más intensa",
   "Peak discharge": "Caudal máximo",
   "Rain stops": "Fin de la lluvia",

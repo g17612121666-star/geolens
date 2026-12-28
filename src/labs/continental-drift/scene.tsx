@@ -1,3 +1,6 @@
+import { StudyButton } from "../shared/study-button";
+import { useState } from "react";
+import { Line } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
@@ -129,8 +132,19 @@ function ContinentLabels({ age }: { age: number }) {
 
 export default function ContinentalDrift() {
   const tr = useT();
+  const [pair, setPair] = useState(false);
   const { params, setParam } = useLabState("params", "setParam"),
     age = params.ageMa ?? 200;
+  const sites = FOSSILS.taxa.find((t) => t.key === "mesosaurus")!.sites;
+  const [a, b] = [0, 2].map(
+    (i) =>
+      new THREE.Vector3(
+        ...latLonToXYZ(...(sites[i].positions[siteIndex(age)] as [number, number])),
+      ),
+  );
+  const distance = a.angleTo(b) * 6371;
+  const showPair = pair && params.fossils > 0.5;
+
   return (
     <>
       <ScienceStudio
@@ -146,9 +160,43 @@ export default function ContinentalDrift() {
           <Graticule radius={1.255} />
           <ContinentLabels age={age} />
           {params.fossils > 0.5 && <FossilSites age={age} />}
+          {showPair && (
+            <>
+              <Line
+                points={Array.from({ length: 65 }, (_, i) =>
+                  a
+                    .clone()
+                    .lerp(b, i / 64)
+                    .setLength(1.282)
+                    .toArray(),
+                )}
+                color="#ffda84"
+                lineWidth={2.6}
+              />
+              {[a, b].map((p, i) => (
+                <mesh key={i} position={p.clone().setLength(1.282)}>
+                  <sphereGeometry args={[0.038, 18, 12]} />
+                  <meshBasicMaterial color="#ffda84" />
+                </mesh>
+              ))}
+            </>
+          )}
         </FacingGlobe>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex items-center justify-center gap-2 flex-wrap">
+          <StudyButton
+            aria-pressed={showPair}
+            onClick={() => {
+              if (!showPair) setParam("fossils", 1);
+              setPair(!showPair);
+            }}
+          >
+            {tr("Compare Mesosaurus sites")}
+          </StudyButton>
+          {showPair &&
+            tr("Brazil to Namibia, about {km} km between sites.", { km: Math.round(distance) })}
+        </div>
         <div className="pointer-events-auto mb-2 flex flex-wrap justify-center gap-1">
           {[
             { ma: 0, label: tr("Today") },
@@ -186,7 +234,7 @@ export default function ContinentalDrift() {
                     style={{ background: TAXON_COLOUR[taxon.key] }}
                   />
                   <span className="text-chalk">{taxon.name}</span>
-                  <span className="hidden text-mist sm:inline">· {tr(taxon.kind)}</span>
+                  <span className="hidden text-mist sm:inline">{tr(taxon.kind)}</span>
                 </li>
               ))}
             </ul>

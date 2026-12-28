@@ -1,3 +1,5 @@
+import { StudyButton } from "../shared/study-button";
+import { Line } from "@react-three/drei";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { useLabState } from "@/lib/store/lab-controls";
@@ -285,7 +287,12 @@ function Tile({ kind, x, vertical }: { kind: number; x: number; vertical: number
 }
 export default function LandformTypes() {
   const tr = useT();
-  const { params, trueScale } = useLabState("params", "trueScale"),
+  const pairs = [
+    [0, 1],
+    [2, 3],
+    [2, 4],
+  ];
+  const { params, trueScale, setParam } = useLabState("params", "trueScale", "setParam"),
     a = Math.round(params.left ?? 0),
     b = Math.round(params.right ?? 3),
     f = trueScale ? 1 : 2;
@@ -302,10 +309,38 @@ export default function LandformTypes() {
           "Both samples: 1 scene unit = 1 km · common horizontal and vertical scale · trees, buildings and boulders enlarged",
         )}
       >
+        {[a, b].map((kind, i) => (
+          <Line
+            key={i}
+            points={Array.from({ length: 161 }, (_, j): [number, number, number] => {
+              const x = -2 + j / 40;
+              return [x + (i ? 2.5 : -2.5), height(kind, x, 0) * f + 0.025, 0];
+            })}
+            color="#ffd382"
+            lineWidth={2.6}
+          />
+        ))}
         <Tile kind={a} x={-2.5} vertical={f} />
         <Tile kind={b} x={2.5} vertical={f} />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Mountain and hill"), tr("Plateau and plain"), tr("Plateau and basin")].map(
+            (n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={a === pairs[i][0] && b === pairs[i][1]}
+                onClick={() => {
+                  setParam("left", pairs[i][0]);
+                  setParam("right", pairs[i][1]);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ),
+          )}
+          {tr("Both gold lines cross 4 km of ground from west to east.")}
+        </div>
         {tr(
           "{a} and {b} at the same scale. Compare elevation, local relief, slope and the shape of the surface separately.",
           { a: tr(NAMES[a]), b: tr(NAMES[b]) },
