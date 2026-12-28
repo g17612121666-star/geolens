@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -20,7 +21,7 @@ import {
 import { useT } from "@/lib/i18n";
 export default function Thermohaline() {
   const tr = useT();
-  const { params, t, trueScale } = useLabState("params", "t", "trueScale");
+  const { params, t, trueScale, setT } = useLabState("params", "t", "trueScale", "setT");
   useLabTick(1 / 45);
   const temperature = params.temperature ?? 4,
     salinity = params.salinity ?? 35,
@@ -35,6 +36,9 @@ export default function Thermohaline() {
     const [x, py] = loop.at(s);
     return [x, py, z];
   };
+  const stations = [0.25, 0.5, 0.75, 0],
+    probe = path(t),
+    depthM = (-probe[1] * 1500000) / f;
   const pelletY = densityParcelHeight(t, difference);
   return (
     <>
@@ -85,6 +89,15 @@ export default function Thermohaline() {
               )}
               t={t}
               color="#95cbd5"
+            />
+            <mesh position={probe}>
+              <sphereGeometry args={[0.071, 20, 16]} />
+              <meshBasicMaterial color="#ffe299" />
+            </mesh>
+            <Line
+              points={Array.from({ length: 17 }, (_, i) => path(t - (16 - i) / 200, 0.88))}
+              color="#f9da85"
+              lineWidth={3}
             />
             {[loop.upper, loop.lower].map((half, i) => (
               <Line
@@ -207,6 +220,26 @@ export default function Thermohaline() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        {view === 0 && (
+          <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {[tr("Upper flow"), tr("Sinking water"), tr("Deep return"), tr("Rising water")].map(
+              (n, i) => (
+                <StudyButton
+                  key={n}
+                  aria-pressed={Math.abs((t % 1) - stations[i]) < 1e-6}
+                  onClick={() => {
+                    setT(stations[i]);
+                  }}
+                >
+                  {n}
+                </StudyButton>
+              ),
+            )}
+            <strong>
+              {depthM.toFixed(0)} m　{waterTemperature(probe[0], depthM).toFixed(1)} °C
+            </strong>
+          </div>
+        )}
         {view === 0
           ? tr(
               "Colors show a schematic temperature section: a warm surface layer (orange) over a sharp thermocline and cold deep water (dark blue). The dashed isotherms rise toward the icy polar coast (right), where cold, dense water reaches the surface and sinks; it returns at depth (blue route) and rises again toward the tropics (left). Choose Density experiment to vary the parcel.",
