@@ -130,18 +130,25 @@ function ContinentLabels({ age }: { age: number }) {
   );
 }
 
+const sites = FOSSILS.taxa.find((t) => t.key === "mesosaurus")!.sites;
+function pairAt(ma: number) {
+  return [0, 2].map(
+    (i) =>
+      new THREE.Vector3(...latLonToXYZ(...(sites[i].positions[siteIndex(ma)] as [number, number]))),
+  );
+}
+
+function separationKm(ma: number) {
+  const [from, to] = pairAt(ma);
+  return Math.round(from.angleTo(to) * 6371);
+}
+
 export default function ContinentalDrift() {
   const tr = useT();
   const [pair, setPair] = useState(false);
   const { params, setParam } = useLabState("params", "setParam"),
     age = params.ageMa ?? 200;
-  const sites = FOSSILS.taxa.find((t) => t.key === "mesosaurus")!.sites;
-  const [a, b] = [0, 2].map(
-    (i) =>
-      new THREE.Vector3(
-        ...latLonToXYZ(...(sites[i].positions[siteIndex(age)] as [number, number])),
-      ),
-  );
+  const [a, b] = pairAt(age);
   const distance = a.angleTo(b) * 6371;
   const showPair = pair && params.fossils > 0.5;
 
@@ -213,6 +220,9 @@ export default function ContinentalDrift() {
               className={`min-h-11 rounded-lg border px-2 text-xs ${Math.round(age / 10) * 10 === step.ma ? "border-glacier text-chalk" : "border-white/10 text-mist"}`}
             >
               {step.label}
+              {showPair && (
+                <span className="block font-mono text-glacier">{separationKm(step.ma)} km</span>
+              )}
             </button>
           ))}
         </div>

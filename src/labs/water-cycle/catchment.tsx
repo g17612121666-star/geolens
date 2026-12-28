@@ -1,5 +1,5 @@
 import { StudyButton } from "../shared/study-button";
-import { useEffect, useLayoutEffect, useMemo, useRef, type ComponentRef } from "react";
+import { useState, useEffect, useLayoutEffect, useMemo, useRef, type ComponentRef } from "react";
 import { GuideLine as Line } from "../shared/guide-line";
 import * as THREE from "three";
 import { useLabControls, useLabState } from "@/lib/store/lab-controls";
@@ -380,7 +380,13 @@ function WaterTower({ position }: { position: Point }) {
   );
 }
 
+// Indices match the transfer selector and the 3D paths below the clouds.
+const returns = [
+  [0, 1, 2, 3],
+  [0, 1, 2, 4, 5],
+];
 export default function WaterCycle() {
+  const [underground, setUnderground] = useState(false);
   const { params, setParam } = useLabState("params", "setParam");
   const tr = useT();
   useLabTick(1 / 20);
@@ -388,6 +394,13 @@ export default function WaterCycle() {
     basin = params.basin > 0.5,
     focus = Math.round(params.transfer ?? 3),
     path = paths[focus];
+  const viaGround = focus === 4 || focus === 5 || (focus < 3 && underground);
+  const route = returns[viaGround ? 1 : 0];
+  const step = route.indexOf(focus);
+  function trace(index: number) {
+    setParam("transfer", index);
+    setParam("singlePath", 1);
+  }
   // Land and seabed from the head of the valley (x = -2.7) out to sea (x = 2.9).
   const terrain = useMemo(() => {
     const g = withSurfaceY(
@@ -632,6 +645,49 @@ export default function WaterCycle() {
               {n}
             </StudyButton>
           ))}
+        </div>
+        <div className="mb-2 flex flex-wrap items-center justify-center gap-1">
+          {[tr("Surface route"), tr("Underground route")].map((label, i) => (
+            <StudyButton
+              key={label}
+              aria-pressed={params.singlePath > 0.5 && step >= 0 && Number(viaGround) === i}
+              onClick={() => {
+                setUnderground(i === 1);
+                trace(0);
+              }}
+            >
+              {label}
+            </StudyButton>
+          ))}
+          {params.singlePath > 0.5 && step >= 0 && (
+            <>
+              <StudyButton
+                disabled={step === 0}
+                onClick={() => {
+                  setUnderground(viaGround);
+                  trace(route[step - 1]);
+                }}
+              >
+                {tr("Previous step")}
+              </StudyButton>
+              <span className="font-mono">
+                {step + 1}/{route.length}
+              </span>
+              <StudyButton
+                onClick={() => {
+                  setUnderground(viaGround);
+                  trace(route[(step + 1) % route.length]);
+                }}
+              >
+                {step === route.length - 1 ? tr("Restart route") : tr("Next step")}
+              </StudyButton>
+            </>
+          )}
+          {params.singlePath > 0.5 && (
+            <StudyButton onClick={() => setParam("singlePath", 0)}>
+              {tr("Show all paths")}
+            </StudyButton>
+          )}
         </div>
         <strong className="text-chalk">{tr(path.name)}.</strong> {tr(path.note)}{" "}
         <span className="formula">

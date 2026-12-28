@@ -259,6 +259,7 @@ function Basin({ index, g }: { index: number; g: Gyre }) {
   });
   const [start, setStart] = useState<Point | null>(null);
   const [name, setName] = useState("");
+  const [temperature, setTemperature] = useState<Sketch["temperature"]>();
   const [mode, setMode] = useState<"view" | "draw" | "check">("view");
   const [failed, setFailed] = useState(false);
   function update(next: Sketch[]) {
@@ -277,7 +278,7 @@ function Basin({ index, g }: { index: number; g: Gyre }) {
       return;
     }
     if (!canJoin(start, p)) return;
-    update([...lines, { start, end: p, name: name.trim() }]);
+    update([...lines, { start, end: p, temperature, name: name.trim() }]);
     setStart(null);
     setName("");
   }
@@ -315,6 +316,18 @@ function Basin({ index, g }: { index: number; g: Gyre }) {
           )}
           {drawing && (
             <>
+              {([undefined, "warm", "cool"] as const).map((kind, i) => (
+                <StudyButton
+                  key={i}
+                  aria-pressed={temperature === kind}
+                  onClick={() => setTemperature(kind)}
+                >
+                  <span aria-hidden style={{ color: sketchColor(kind) }}>
+                    ●{" "}
+                  </span>
+                  {[tr("Unclassified"), tr("Warm current"), tr("Cool current")][i]}
+                </StudyButton>
+              ))}
               <input
                 aria-label={tr("Current name")}
                 placeholder={tr("Current name")}
@@ -366,7 +379,9 @@ function Basin({ index, g }: { index: number; g: Gyre }) {
           <>
             {mode === "check" && (
               <strong className="text-glacier">
-                {tr("Compare your yellow arrows with the moving currents.")}{" "}
+                {tr(
+                  "Compare the direction and temperature of your arrows with the moving currents.",
+                )}{" "}
               </strong>
             )}
             {tr(
@@ -488,6 +503,10 @@ function DrivingWinds({ index }: { index: number }) {
   );
 }
 
+function sketchColor(kind: Sketch["temperature"]) {
+  return kind === "warm" ? "#ff895f" : kind === "cool" ? "#65cbff" : "#ffec80";
+}
+
 function SketchLine({ line }: { line: Sketch }) {
   const points = useMemo(() => {
     const a = new THREE.Vector3(...line.start),
@@ -510,13 +529,13 @@ function SketchLine({ line }: { line: Sketch }) {
   const size = Math.min(0.12, tip.distanceTo(new THREE.Vector3(...points[0])) * 0.4);
   return (
     <>
-      <Line points={points} color="#ffec80" lineWidth={3} />
+      <Line points={points} color={sketchColor(line.temperature)} lineWidth={3} />
       <mesh
         position={tip.addScaledVector(tangent, -size / 2)}
         quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent)}
       >
         <coneGeometry args={[size * 0.44, size, 18]} />
-        <meshBasicMaterial color="#ffec80" />
+        <meshBasicMaterial color={sketchColor(line.temperature)} />
       </mesh>
       {line.name && <Tag pos={points[20]} priority={3} text={line.name} />}
     </>

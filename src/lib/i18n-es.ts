@@ -3,6 +3,17 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Surface route": "Ruta superficial",
+  "Underground route": "Ruta subterránea",
+  "Previous step": "Paso anterior",
+  "Restart route": "Reiniciar ruta",
+  "Show all paths": "Mostrar todas las rutas",
+  "Hide layers": "Ocultar capas",
+  "Restore layers": "Restaurar capas",
+  "Warm current": "Corriente cálida",
+  "Cool current": "Corriente fría",
+  "Coordinate grid": "Red de coordenadas",
+  "Motion arrows": "Flechas de movimiento",
   "Pump 400 m³ a day": "Bombear 400 m³ al día",
   "Start the pump, then compare the water level near the well and farther away.":
     "Activa la bomba y compara el nivel del agua cerca del pozo y a mayor distancia.",
@@ -987,8 +998,8 @@ export const ES: Record<string, string> = {
     "Elige otro punto en el sentido del flujo. Arrastra para girar el globo.",
   "Tap where the current starts. You can name each arrow. Each basin keeps its own sketch on this device.":
     "Toca el inicio de la corriente. Puedes nombrar cada flecha. Cada cuenca guarda su dibujo en este dispositivo.",
-  "Compare your yellow arrows with the moving currents.":
-    "Compara tus flechas amarillas con las corrientes en movimiento.",
+  "Compare the direction and temperature of your arrows with the moving currents.":
+    "Compara la dirección y la temperatura de tus flechas con las corrientes en movimiento.",
 
   // Site navigation
   Labs: "Laboratorios",

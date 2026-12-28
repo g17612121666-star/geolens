@@ -108,6 +108,8 @@ function MapStudio() {
   const local = useLocalAtlas();
   const [baseMap, setBaseMap] = useState<BaseMap>("vector");
   const [layers, setLayers] = useState<Layers>(LAYER_OFF);
+  const [savedLayers, saveLayers] = useState<Layers | null>(null);
+  const activeCount = Object.values(layers).filter(Boolean).length;
   const [center, setCenter] = useState<[number, number]>([10, 20]);
   const [zoom, setZoom] = useState(2);
   const [centerB, setCenterB] = useState<[number, number]>([100, 20]);
@@ -187,6 +189,7 @@ function MapStudio() {
     return () => window.removeEventListener("keydown", key);
   }, []);
   function preset(kind: "tectonics" | "water" | "climate" | "blank") {
+    saveLayers(null);
     setLayers({
       ...(Object.fromEntries(Object.keys(LAYER_OFF).map((k) => [k, false])) as Layers),
       ...(kind === "tectonics"
@@ -588,7 +591,28 @@ function MapStudio() {
           ))}
         </div>
 
-        <p className="section-label mt-6 mb-3">{t("Layers")}</p>
+        <div className="mt-6 mb-3 flex flex-wrap items-center gap-3">
+          <p className="section-label">
+            {t("Layers")} · {activeCount}
+          </p>
+          <button
+            type="button"
+            className="min-h-11 text-sm text-glacier underline disabled:opacity-50"
+            disabled={!activeCount && !savedLayers}
+            onClick={() => {
+              if (activeCount) {
+                saveLayers(layers);
+                setLayers({ ...LAYER_OFF, plates: false });
+              } else if (savedLayers) {
+                setLayers(savedLayers);
+                saveLayers(null);
+              }
+              setHit(null);
+            }}
+          >
+            {activeCount || !savedLayers ? t("Hide layers") : t("Restore layers")}
+          </button>
+        </div>
         <div className="flex flex-wrap gap-2">
           <Toggle on={layers.rivers} set={(v) => setLayer("rivers", v)} label={t("Rivers")} />
           <Toggle
@@ -700,6 +724,7 @@ function MapStudio() {
             setHit(null);
             setLand(null);
             setPath([]);
+            saveLayers(null);
             setLayers(LAYER_OFF);
             setBaseMap("vector");
             setMeasuring("off");

@@ -8,7 +8,7 @@ import { Graticule, CityMarker } from "@/components/globe/earth";
 import { Tag } from "../shared/kit";
 import { latLonToXYZ } from "@/lib/geo";
 import * as THREE from "three";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useState, useLayoutEffect, useRef, type ReactNode } from "react";
 import { useThree } from "@react-three/fiber";
 import { msg, useT } from "@/lib/i18n";
 
@@ -39,6 +39,9 @@ function GlobeSpin({ faceHawaii, children }: { faceHawaii: boolean; children: Re
 }
 
 export default function Plates() {
+  const [grid, setGrid] = useState(true);
+  const [motions, setMotions] = useState(true);
+  const [boundaries, setBoundaries] = useState(true);
   const { params, setParam } = useLabState("params", "setParam");
   const tr = useT();
   useLabTick(1 / 16);
@@ -69,9 +72,9 @@ export default function Plates() {
         ) : (
           <GlobeSpin faceHawaii={hotspot && age < 5}>
             <ReconstructionGlobe age={age} />
-            <Graticule radius={1.255} />
-            {age < 5 && <PlateLines />}
-            {age < 5 && <PlateMotion />}
+            {grid && <Graticule radius={1.255} />}
+            {age < 5 && boundaries && <PlateLines />}
+            {age < 5 && motions && <PlateMotion />}
             {age < 5 &&
               EXAMPLES.map((e) => (
                 <Tag
@@ -100,6 +103,23 @@ export default function Plates() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        {!section && (
+          <div className="mb-2 flex flex-wrap gap-1">
+            <StudyButton aria-pressed={grid} onClick={() => setGrid(!grid)}>
+              {tr("Coordinate grid")}
+            </StudyButton>
+            {age < 5 && (
+              <>
+                <StudyButton aria-pressed={boundaries} onClick={() => setBoundaries(!boundaries)}>
+                  {tr("Plate boundaries")}
+                </StudyButton>
+                <StudyButton aria-pressed={motions} onClick={() => setMotions(!motions)}>
+                  {tr("Motion arrows")}
+                </StudyButton>
+              </>
+            )}
+          </div>
+        )}
         {age < 5 && (
           <div className="flex flex-wrap gap-1 mb-2">
             {section && (

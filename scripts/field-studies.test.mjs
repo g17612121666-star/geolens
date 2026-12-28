@@ -32,6 +32,11 @@ test("Gyre sketches preserve named arrows and skip corrupt, coincident or antipo
     ),
     [line],
   );
+  const arrows = ["warm", "cool"].map((temperature) => ({ ...line, temperature }));
+  assert.deepEqual(
+    parseSketch(JSON.stringify([...arrows, { ...line, temperature: "unknown" }])),
+    arrows,
+  );
   assert.deepEqual(parseSketch("not JSON"), []);
   assert.equal(parseSketch(JSON.stringify(Array(100).fill(line))).length, limit);
 });

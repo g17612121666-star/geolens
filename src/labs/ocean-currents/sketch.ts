@@ -1,5 +1,5 @@
 export type Point = [number, number, number];
-export type Sketch = { start: Point; end: Point; name: string };
+export type Sketch = { start: Point; end: Point; name: string; temperature?: "warm" | "cool" };
 export const limit = 16;
 function validPoint(p: unknown): p is Point {
   return (
@@ -25,6 +25,7 @@ export function parseSketch(raw: string | null): Sketch[] {
           validPoint(s?.start) &&
           validPoint(s?.end) &&
           canJoin(s.start, s.end) &&
+          (s.temperature === undefined || s.temperature === "warm" || s.temperature === "cool") &&
           typeof s.name === "string" &&
           s.name.length <= 32,
       );
