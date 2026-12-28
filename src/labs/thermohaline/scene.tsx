@@ -236,7 +236,7 @@ export default function Thermohaline() {
               ),
             )}
             <strong>
-              {depthM.toFixed(0)} m　{waterTemperature(probe[0], depthM).toFixed(1)} °C
+              {depthM.toFixed(0)} m {waterTemperature(probe[0], depthM).toFixed(1)} °C
             </strong>
           </div>
         )}
