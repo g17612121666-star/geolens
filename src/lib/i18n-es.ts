@@ -3,6 +3,21 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Swallow hole": "Sumidero",
+  "Cave roof": "Techo de la cueva",
+  "Underground river": "Río subterráneo",
+  "Spring outlet": "Salida del manantial",
+  "The waterfall has moved {retreat} m upstream. The dashed line marks its starting position once it moves. Each tick spans another 5 m.":
+    "La cascada ha retrocedido {retreat} m río arriba. Al moverse deja una línea discontinua en el punto de partida. Las marcas están separadas por 5 m.",
+  Midstream: "Centro del cauce",
+  "Inner bank": "Orilla interior",
+  "Water depth {m} m": "Profundidad del agua {m} m",
+  "Move the gold probe across the bend. Where does the river run deepest? The sandbar stays fixed as the water flows past.":
+    "Mueve la sonda dorada de una orilla a otra. ¿Dónde es más profundo el río? El banco de arena permanece fijo mientras pasa el agua.",
+  Cave: "Cueva",
+  "Overlay former arch": "Superponer el arco anterior",
+  "The gold mark follows the lower edge of the ice.":
+    "La marca dorada sigue el borde inferior del hielo.",
   "Enter umbra": "Entrada en la umbra",
   "Closest approach": "Máxima aproximación",
   "Leave umbra": "Salida de la umbra",

@@ -1,3 +1,5 @@
+import { StudyButton } from "../shared/study-button";
+import { waterfallLip } from "@/lib/fluvial-science";
 import { useMemo, useEffect, useRef } from "react";
 import RealGrandCanyon from "./real-grand-canyon";
 import * as THREE from "three";
@@ -347,7 +349,7 @@ export default function RiverErosion() {
 
 function ModelRiverErosion() {
   const tr = useT();
-  const { params, trueScale } = useLabState("params", "trueScale");
+  const { params, trueScale, setParam } = useLabState("params", "trueScale", "setParam");
   useLabTick(1 / 45);
   const mode = Math.round(params.feature ?? 0),
     progress = params.retreat ?? 0.35,
@@ -377,6 +379,40 @@ function ModelRiverErosion() {
           <>
             <group scale={[1, vertical, 1]}>
               <Waterfall progress={progress} />
+              {progress > 0 && (
+                <>
+                  <Line
+                    points={[
+                      [waterfallLip(0), 1.64, -0.55],
+                      [waterfallLip(0), 1.64, 0.55],
+                    ]}
+                    color="#ffdb91"
+                    dashed
+                    dashSize={0.065}
+                    gapSize={0.035}
+                    lineWidth={2}
+                  />
+                  <Line
+                    points={[
+                      [waterfallLip(progress), 1.85, 0.55],
+                      [waterfallLip(0), 1.85, 0.55],
+                    ]}
+                    color="#ffc871"
+                    lineWidth={1.7}
+                  />
+                  {Array.from({ length: 1 + Math.floor(progress * 5) }, (_, i) => (
+                    <Line
+                      key={i}
+                      points={[
+                        [waterfallLip(i / 5), 1.8, 0.55],
+                        [waterfallLip(i / 5), 1.9, 0.55],
+                      ]}
+                      color="#ffe9bd"
+                      lineWidth={2}
+                    />
+                  ))}
+                </>
+              )}
             </group>
             <WaterfallTrees progress={progress} vertical={vertical} />
           </>
@@ -385,9 +421,24 @@ function ModelRiverErosion() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        {mode === 0 && (
+          <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {["0 m", "10 m", "20 m", "25 m"].map((n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={progress === [0, 0.4, 0.8, 1][i]}
+                onClick={() => {
+                  setParam("retreat", [0, 0.4, 0.8, 1][i]);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ))}
+          </div>
+        )}
         {mode === 0
           ? tr(
-              "Water flows downstream; the waterfall retreats upstream by {retreat} m in this chosen sequence. Change Retreat to expose a longer gorge.",
+              "The waterfall has moved {retreat} m upstream. The dashed line marks its starting position once it moves. Each tick spans another 5 m.",
               { retreat: (25 * progress).toFixed(1) },
             )
           : mode === 1
