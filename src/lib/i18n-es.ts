@@ -3,6 +3,25 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Pump 400 m³ a day": "Bombear 400 m³ al día",
+  "Start the pump, then compare the water level near the well and farther away.":
+    "Activa la bomba y compara el nivel del agua cerca del pozo y a mayor distancia.",
+  "Cool magma": "Enfriar magma",
+  "Erode rock": "Erosionar roca",
+  "Bury sediment": "Enterrar sedimentos",
+  Recrystallize: "Recristalizar",
+  "Melt rock": "Fundir roca",
+  "Through mantle": "Por el manto",
+  "P reaches core": "La onda P llega al núcleo",
+  "S wave stops": "Se detiene la onda S",
+  "P crosses core": "La onda P atraviesa el núcleo",
+  "These are positions along the paths. The animation does not measure travel time.":
+    "Estas posiciones indican el recorrido. La animación no mide el tiempo de viaje.",
+  "At {r} m from the well the head has fallen by {d} m.":
+    "A {r} m del pozo, la carga hidráulica ha bajado {d} m.",
+  "Full reservoir": "Embalse lleno",
+  "Withdraw 3,000 m³": "Extraer 3000 m³",
+  "Withdraw 6,000 m³": "Extraer 6000 m³",
   "Choose the share reflected. Gold shows absorbed sunlight and white shows reflection.":
     "Elige la fracción reflejada. El dorado indica la luz absorbida y el blanco la reflejada.",
   "Northern low": "Baja del norte",

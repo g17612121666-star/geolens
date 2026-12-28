@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useLayoutEffect, useMemo, useRef, type ComponentRef } from "react";
 import { GuideLine as Line } from "../shared/guide-line";
 import * as THREE from "three";
@@ -380,7 +381,7 @@ function WaterTower({ position }: { position: Point }) {
 }
 
 export default function WaterCycle() {
-  const { params } = useLabState("params");
+  const { params, setParam } = useLabState("params", "setParam");
   const tr = useT();
   useLabTick(1 / 20);
   const abstraction = params.abstraction ?? 0,
@@ -578,6 +579,28 @@ export default function WaterCycle() {
               "Water abstracted for homes, farms and industry. It has moved to another store; it has not left the cycle.",
             )}
           />
+          <group position={[lakeCentre[0], level, lakeCentre[2]]}>
+            <mesh>
+              <sphereGeometry args={[0.034, 18, 12]} />
+              <meshBasicMaterial color="#ffdc8a" />
+            </mesh>
+            <Line
+              points={[
+                [0, 0, 0],
+                [0, 0.23, 0],
+              ]}
+              color="#ffdc8a"
+              lineWidth={2}
+            />
+            <Line
+              points={[
+                [-0.09, lakeCentre[1] - level, 0],
+                [0.09, lakeCentre[1] - level, 0],
+              ]}
+              color="#ffe5af"
+              lineWidth={2}
+            />
+          </group>
           {paths.map((p, i) =>
             params.singlePath > 0.5 && i !== focus ? null : (
               <Transfer key={p.name} path={p} index={i} selected={i === focus} />
@@ -596,6 +619,20 @@ export default function WaterCycle() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Full reservoir"), tr("Withdraw 3,000 m³"), tr("Withdraw 6,000 m³")].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={basin && abstraction === i * 0.5}
+              onClick={() => {
+                setParam("basin", 1);
+                setParam("abstraction", i * 0.5);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+        </div>
         <strong className="text-chalk">{tr(path.name)}.</strong> {tr(path.note)}{" "}
         <span className="formula">
           {tr("Reservoir {left} + human use {used} = 10,000 m³", {

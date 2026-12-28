@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useMemo, useState } from "react";
 import { Line, useTexture } from "@react-three/drei";
 import * as THREE from "three";
@@ -436,7 +437,7 @@ function WavePaths({ opening }: { opening: number }) {
   const shearIndex = Math.min(64, Math.round((t * 64) / 0.75));
   const shear: [number, number, number][] = Array.from({ length: 65 }, (_, i) =>
     point(
-      0.98 - (i / 64) * (0.98 - 0.548),
+      0.98 - (i / 64) * (0.98 - 3480 / 6371),
       1.45 + 0.025 * Math.sin((i / 64) * Math.PI * 8 - t * Math.PI * 8),
     ),
   );
@@ -458,6 +459,15 @@ function WavePaths({ opening }: { opening: number }) {
         depthWrite={false}
         renderOrder={10}
       />
+      {t >= 0.75 && (
+        <Line
+          points={Array.from({ length: 29 }, (_, i) => point(3480 / 6371, 1.35 + (0.2 * i) / 28))}
+          color="#ffce86"
+          lineWidth={4}
+          depthTest={false}
+          renderOrder={11}
+        />
+      )}
       <mesh position={shear[shearIndex]} renderOrder={10}>
         <sphereGeometry args={[0.023, 16, 16]} />
         <meshBasicMaterial color="#ffcd82" depthTest={false} />
@@ -480,6 +490,14 @@ function SectionClock({ uniforms }: { uniforms: Record<string, { value: unknown 
 export default function EarthInterior() {
   const compact = useIsCompact();
   const tr = useT();
+  const times = [0.2, (0.98 - 3480 / 6371) / 0.95, 0.75, 0.95];
+  const { setT, t, setParam, setSlice, setExplode } = useLabState(
+    "setT",
+    "t",
+    "setParam",
+    "setSlice",
+    "setExplode",
+  );
   const { trueScale, explode, slice, params } = useLabState(
     "trueScale",
     "explode",
@@ -525,6 +543,30 @@ export default function EarthInterior() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[
+            tr("Through mantle"),
+            tr("P reaches core"),
+            tr("S wave stops"),
+            tr("P crosses core"),
+          ].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={
+                waves && slice > 0.05 && explode <= 0.01 && Math.abs(t - times[i]) < 1e-6
+              }
+              onClick={() => {
+                setParam("waves", 1);
+                if (slice <= 0.05) setSlice(0.65);
+                setExplode(0);
+                setT(times[i]);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+          {tr("These are positions along the paths. The animation does not measure travel time.")}
+        </div>
         <div className="pointer-events-auto mb-2 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"

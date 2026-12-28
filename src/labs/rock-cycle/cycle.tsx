@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import * as THREE from "three";
 import { Line } from "@react-three/drei";
 import { useLabState } from "@/lib/store/lab-controls";
@@ -56,7 +57,14 @@ function regimeFor(temp: number, pressure: number) {
 /** Condition bands in which each route in ROCK_ROUTES normally happens. */
 const ROUTE_REGIMES = [[3, 4], [0], [0], [0], [0, 1], [2], [2], [3, 4], [3, 4], [3, 4]];
 export default function RockCycle() {
-  const { params, t, setParam } = useLabState("params", "t", "setParam");
+  const { params, t, setParam, setT } = useLabState("params", "t", "setParam", "setT");
+  const steps = [
+    [0, 1120, 0.05],
+    [1, 20, 0],
+    [4, 100, 0.15],
+    [6, 500, 0.6],
+    [9, 1120, 1],
+  ];
   const tr = useT();
   const names = NAMES.map((name) => tr(name));
   useLabTick(1 / 40);
@@ -103,7 +111,7 @@ export default function RockCycle() {
     tr(
       "{route}: {from} → {to}. At {temp} °C and {pressure} GPa (about {depth} km deep): {regime}.",
       {
-        route: tr(route.name),
+        route: tr(route.name).replace(" / ", ", "),
         from: names[route.from],
         to: names[route.to],
         temp: temp.toFixed(0),
@@ -185,6 +193,31 @@ export default function RockCycle() {
           ))}
         </ScienceStudio>
         <ScienceReadout>
+          <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {[
+              tr("Cool magma"),
+              tr("Erode rock"),
+              tr("Bury sediment"),
+              tr("Recrystallize"),
+              tr("Melt rock"),
+            ].map((n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={
+                  selectedRoute === steps[i][0] && temp === steps[i][1] && pressure === steps[i][2]
+                }
+                onClick={() => {
+                  const [process, temp, pressure] = steps[i];
+                  setParam("process", process);
+                  setParam("temp", temp);
+                  setParam("pressure", pressure);
+                  setT(0.6);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ))}
+          </div>
           {mobile && (
             <div className="mb-2 text-chalk">
               {landmarks.map((l, i) => `${i + 1} ${names[l.name]}`).join(", ")}
