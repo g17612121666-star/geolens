@@ -1,3 +1,5 @@
+import { StudyButton } from "../shared/study-button";
+import { useState } from "react";
 import { useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { Line } from "@react-three/drei";
@@ -71,7 +73,7 @@ const SEABED_ROCK = new THREE.Color("#8f8c7a"),
   BEACH = new THREE.Color("#dccb9f");
 import { Tag } from "../shared/kit";
 import { useT } from "@/lib/i18n";
-function Headland({ stage }: { stage: number }) {
+function Headland({ stage, compare }: { stage: number; compare: boolean }) {
   const tr = useT();
   const geometry = useMemo(() => createHeadlandFront(stage === 0), [stage]);
   const bed = useMemo(() => seabed(stage), [stage]);
@@ -130,6 +132,11 @@ function Headland({ stage }: { stage: number }) {
         section={{ rock: "chalk", soil: 0, regolith: 0.02, beds: 3.2, bedOffset: 0.3 }}
       />
       <WaterSides land={bed} level={() => 0.02} width={7} depth={5} color="#164a5a" />
+      {compare && stage >= 2 && (
+        <mesh geometry={geometry} renderOrder={3}>
+          <meshBasicMaterial color="#bbe5ff" transparent opacity={0.28} depthWrite={false} />
+        </mesh>
+      )}
       {stage < 2 ? (
         <>
           <mesh geometry={geometry} castShadow receiveShadow>
@@ -240,8 +247,9 @@ function CliffFootDebris({ stage }: { stage: number }) {
 }
 export default function Coasts() {
   const tr = useT();
-  const { params, t, trueScale } = useLabState("params", "t", "trueScale");
+  const { params, t, trueScale, setParam } = useLabState("params", "t", "trueScale", "setParam");
   useLabTick(1 / 40);
+  const [compare, setCompare] = useState(false);
   const mode = Math.round(params.view ?? 0),
     stage = Math.round(params.stage ?? 1),
     constructive = params.constructive > 0.5,
@@ -316,7 +324,7 @@ export default function Coasts() {
         }
       >
         {mode === 0 ? (
-          <Headland stage={stage} />
+          <Headland stage={stage} compare={compare} />
         ) : (
           <group scale={[1, v, 1]}>
             <GeomorphicTerrain
@@ -477,6 +485,26 @@ export default function Coasts() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        {mode === 0 && (
+          <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {[tr("Cave"), tr("Arch"), tr("Stack"), tr("Stump")].map((n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={stage === i}
+                onClick={() => {
+                  setParam("stage", i);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ))}
+            {stage >= 2 && (
+              <StudyButton aria-pressed={compare} onClick={() => setCompare(!compare)}>
+                {tr("Overlay former arch")}
+              </StudyButton>
+            )}
+          </div>
+        )}
         {mode === 0
           ? tr(
               "Look into the cave from the sea, then compare the arch, stack and stump. The chalk headland, banded with dark flint, stands on a wave-cut platform; the cave has a back wall.",

@@ -1,3 +1,5 @@
+import { StudyButton } from "../shared/study-button";
+import { GuideLine as Line } from "../shared/guide-line";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useIsCompact } from "@/hooks/use-media";
 import { useLabTick } from "@/labs/tick";
@@ -49,7 +51,7 @@ const GROUND_SECTION = {
 
 export default function Weathering() {
   const tr = useT();
-  const { params, t, trueScale } = useLabState("params", "t", "trueScale");
+  const { params, t, trueScale, setT } = useLabState("params", "t", "trueScale", "setT");
   useLabTick(1 / 45);
   const mode = Math.round(params.method ?? 0),
     ice = freezingJoint(t),
@@ -181,6 +183,40 @@ export default function Weathering() {
             ))}
             {mode === 0 ? (
               <>
+                <Line
+                  points={[
+                    [0.49, 0, 0.56],
+                    [0.49, 1.4, 0.56],
+                  ]}
+                  color="#afced9"
+                  lineWidth={1.5}
+                />
+                {[0, 0.35, 0.7, 1.05, 1.4].map((y) => (
+                  <Line
+                    key={y}
+                    points={[
+                      [0.46, y, 0.56],
+                      [0.52, y, 0.56],
+                    ]}
+                    color="#afced9"
+                    lineWidth={1.5}
+                  />
+                ))}
+                <Line
+                  points={[
+                    [0, liquidHeight, 0.56],
+                    [0.54, liquidHeight, 0.56],
+                  ]}
+                  color="#ffe2a1"
+                  lineWidth={1.5}
+                  dashed
+                  dashSize={0.035}
+                  gapSize={0.024}
+                />
+                <mesh position={[0.49, liquidHeight, 0.56]}>
+                  <sphereGeometry args={[0.03, 20, 16]} />
+                  <meshBasicMaterial color="#ffcf79" />
+                </mesh>
                 {t < 1 && <JointFill kind="water" width={gap * 0.97} from={0} to={liquidHeight} />}
                 {t > 0 && (
                   <JointFill kind="ice" width={gap * 0.97} from={liquidHeight} to={1.395} />
@@ -250,9 +286,29 @@ export default function Weathering() {
         ))}
       </ScienceStudio>
       <ScienceReadout>
+        {mode === 0 && (
+          <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {["0%", "25%", "50%", "75%", "100%"].map((n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={t === i / 4}
+                onClick={() => {
+                  setT(i / 4);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ))}
+            {tr("The gold mark follows the lower edge of the ice.")}
+          </div>
+        )}
         {compact && callouts.length > 0 && (
           <div className="mb-2 text-chalk">
-            {callouts.map((c) => `${c.n} · ${c.text}`).join(" · ")}
+            {callouts.map((c) => (
+              <span key={c.n} className="mr-3">
+                {c.n} {c.text}
+              </span>
+            ))}
           </div>
         )}
         {tr(MODES[mode])}.{" "}

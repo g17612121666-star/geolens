@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { Line } from "@react-three/drei";
@@ -140,7 +141,13 @@ const SPELEOTHEMS = Array.from({ length: 11 }, (_, i) => {
 
 export default function Karst() {
   const tr = useT();
-  const { params, t, trueScale } = useLabState("params", "t", "trueScale");
+  const { params, t, trueScale, setParam, setT } = useLabState(
+    "params",
+    "t",
+    "trueScale",
+    "setParam",
+    "setT",
+  );
   useLabTick(1 / 45);
   const cut = params.cutaway > 0.5,
     opening = params.joint ?? 0.06,
@@ -174,6 +181,10 @@ export default function Karst() {
   const enter = flow.findIndex(([x, y, z]) => y < caveCeiling(x, z) - 0.02);
   const inRock = flow.slice(0, enter + 1),
     inCave = flow.slice(enter);
+  const stops = [0, enter / (flow.length - 1), 0.55, 1];
+  const cursor = t * (flow.length - 1),
+    j = Math.min(flow.length - 2, Math.floor(cursor));
+  const drop = new THREE.Vector3(...flow[j]).lerp(new THREE.Vector3(...flow[j + 1]), cursor - j);
   const river = useMemo(
     () => Array.from({ length: 101 }, (_, i) => alongPassage(-2.45 + (i / 100) * 5.45, 0.016)),
     [],
@@ -224,6 +235,26 @@ export default function Karst() {
                 dashSize={0.08}
                 gapSize={0.07}
               />
+              <mesh position={drop} scale={[1, 1 / v, 1]} renderOrder={8}>
+                <sphereGeometry args={[0.068, 24, 16]} />
+                <meshBasicMaterial
+                  color="#ffcb72"
+                  depthTest={false}
+                  transparent
+                  depthWrite={false}
+                />
+              </mesh>
+              {j > 0 && (
+                <Line
+                  points={[...flow.slice(Math.max(0, j - 17), j + 1), drop.toArray()]}
+                  color="#f6b957"
+                  lineWidth={3}
+                  depthTest={false}
+                  transparent
+                  depthWrite={false}
+                  renderOrder={7}
+                />
+              )}
               {Array.from({ length: 16 }, (_, i) => {
                 const a = flow[Math.floor(((t + i / 16) % 1) * (flow.length - 1))];
                 return (
@@ -339,6 +370,22 @@ export default function Karst() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Swallow hole"), tr("Cave roof"), tr("Underground river"), tr("Spring outlet")].map(
+            (n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={cut && Math.abs(t - stops[i]) < 0.0001}
+                onClick={() => {
+                  setParam("cutaway", 1);
+                  setT(stops[i]);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ),
+          )}
+        </div>
         <span className="formula">{"CaCO₃ + CO₂ + H₂O → Ca²⁺ + 2HCO₃⁻."}</span>{" "}
         {tr("Water containing dissolved CO₂ can dissolve calcite and enlarge connected openings.")}{" "}
         <br />

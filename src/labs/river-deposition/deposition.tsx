@@ -1,3 +1,6 @@
+import { StudyButton } from "../shared/study-button";
+import { useState } from "react";
+import { GuideLine as Line } from "../shared/guide-line";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { useLabState } from "@/lib/store/lab-controls";
@@ -168,6 +171,10 @@ export default function RiverDeposition() {
   const tr = useT();
   const { params, t, trueScale } = useLabState("params", "t", "trueScale");
   useLabTick(1 / 40);
+  const [station, setStation] = useState(0);
+  const zProbe = bend(0) + [-0.18, 0, 0.18][station],
+    bed = pointBarHeight(0, zProbe),
+    surface = pointBarLevel(0);
   const mode = Math.round(params.feature ?? 0),
     flood = params.flood > 0.5,
     grain = params.grain ?? 40,
@@ -346,6 +353,31 @@ export default function RiverDeposition() {
           )}
           {mode === 0 ? (
             <>
+              <Line
+                points={[
+                  [0, surface + 0.008, bend(0) - HALF],
+                  [0, surface + 0.008, bend(0) + HALF],
+                ]}
+                color="#c7f1ff"
+                dashed
+                dashSize={0.036}
+                gapSize={0.02}
+              />
+              <Line
+                points={[
+                  [0, bed, zProbe],
+                  [0, surface + 0.046, zProbe],
+                ]}
+                depthTest={false}
+                transparent
+                renderOrder={7}
+                color="#ffd274"
+                lineWidth={3}
+              />
+              <mesh position={[0, surface + 0.046, zProbe]} scale={[1, 1 / v, 1]}>
+                <sphereGeometry args={[0.036, 20, 12]} />
+                <meshBasicMaterial color="#ffda88" />
+              </mesh>
               <Tag
                 pos={[-0.2, 0.15, bend(-0.2) + HALF + 0.35]}
                 text={tr("Point bar")}
@@ -461,9 +493,25 @@ export default function RiverDeposition() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
+        {mode === 0 && (
+          <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {[tr("Outer bank"), tr("Midstream"), tr("Inner bank")].map((n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={station === i}
+                onClick={() => {
+                  setStation(i);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ))}
+            <strong>{tr("Water depth {m} m", { m: ((surface - bed) * 100).toFixed(2) })}</strong>
+          </div>
+        )}
         {mode === 0
           ? tr(
-              "Inner-bank point bar opposite an undercut river cliff. Flow tracers move downstream; the bar does not grow in this model.",
+              "Move the gold probe across the bend. Where does the river run deepest? The sandbar stays fixed as the water flows past.",
             )
           : mode === 1
             ? flood
