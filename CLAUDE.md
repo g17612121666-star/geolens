@@ -1,6 +1,6 @@
 # Geolens
 
-Free geography and Earth-science teaching site, mainly for US students: 62 interactive 3D labs, case studies, teacher notes, a glossary, an atlas and weather tools. Deployed on Vercel at https://terralens-kohl.vercel.app. No accounts, no database, no API keys.
+Free geography and Earth-science teaching site, mainly for US students: 62 interactive 3D labs, case studies, teacher notes, a glossary, an atlas and weather tools. Deployed on Vercel at https://geolens-three.vercel.app. No accounts, no database, no API keys.
 
 ## Commands
 

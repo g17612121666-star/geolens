@@ -2,7 +2,7 @@
 
 A free, English-language geography and Earth science website for students, teachers and school geography clubs. Explore 62 interactive 3D labs alongside case studies, teaching notes, a glossary, an atlas and live weather tools.
 
-**Website:** [terralens-kohl.vercel.app](https://terralens-kohl.vercel.app/)
+**Website:** [geolens-three.vercel.app](https://geolens-three.vercel.app/)
 
 This repository contains the complete Geolens redesign, including the source code, photographs, textures, 3D models, map datasets, content, dependency lockfile and verification scripts. It continues the original TerraLens project; the existing website retains its original deployment address.
 
@@ -81,7 +81,7 @@ Source datasets that are only needed to regenerate site files are not committed.
 
 Sources include NASA, USGS, BGS, NOAA, the Met Office, Natural Earth, Open-Meteo and OpenStreetMap/OpenFreeMap. Individual assets have their own source and licence information; free access to the website does not replace those terms.
 
-- [Image credits on the website](https://terralens-kohl.vercel.app/image-credits)
+- [Image credits on the website](https://geolens-three.vercel.app/image-credits)
 - [Geographic dataset sources](public/geo/SOURCES.md)
 - [Texture sources](public/textures/pbr/SOURCES.md)
 - [Media review](reports/geolens-media-review.md)

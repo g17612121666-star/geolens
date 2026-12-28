@@ -1,6 +1,6 @@
-# Geolens. Allow crawling of the public catalogue at terralens-kohl.vercel.app.
+# Geolens. Allow crawling of the public catalogue at geolens-three.vercel.app.
 # Preview hosts (localhost, unique Vercel deployment URLs) still send X-Robots-Tag: noindex.
 User-agent: *
 Allow: /
 
-Sitemap: https://terralens-kohl.vercel.app/sitemap.xml
+Sitemap: https://geolens-three.vercel.app/sitemap.xml
