@@ -2,7 +2,7 @@
   "title": "Perfil longitudinal de un río",
   "hook": "¿Qué pasa con el puerto si el río toma un atajo?",
   "objective": "Sigue el río aguas abajo. Después observa cómo cambia la corriente en un meandro hasta que se forma un lago en herradura.",
-  "modelDescription": "Un río serpentea por un bloque de paisaje desde un tramo alto empinado y estrecho, pasando por curvas entre bosques, hasta un tramo bajo más suave con tierras de cultivo y un pueblo pequeño. Los lados cortados del bloque muestran capas de roca y de suelo bajo el valle. Al subir el caudal, el agua se vuelve más profunda y ancha en el cauce.",
+  "modelDescription": "En su curso alto, el río recorre un valle estrecho de gran pendiente. Luego serpentea entre árboles y llega a campos de cultivo y a un pueblo en terreno más llano. Los cortes laterales dejan ver el suelo y la roca. Al aumentar el caudal, el agua gana profundidad y ocupa más del cauce.",
   "steps": [
     {
       "title": "Observar",

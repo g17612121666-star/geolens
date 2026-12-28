@@ -2,7 +2,7 @@
   "title": "Agua subterránea",
   "hook": "Un vecino empieza a bombear agua. ¿Por qué puede bajar también el nivel de tu pozo?",
   "objective": "Observa el agua del pozo al bombear. ¿Hasta dónde llega el cambio en el terreno?",
-  "modelDescription": "Un bloque de terreno está cortado para mostrar suelo y arena sobre roca llena de agua, con el nivel freático marcando el límite superior de la capa saturada. Un pozo extrae agua, y el nivel freático baja formando un cono a su alrededor. Al activar el acuífero confinado se añade una capa de arcilla y una línea dorada, la superficie potenciométrica, que muestra hasta dónde subiría el agua en un pozo.",
+  "modelDescription": "Bajo el suelo y la arena, el agua llena los poros de la roca. El nivel freático marca el techo de esa zona saturada. Al bombear, el nivel baja y forma un cono alrededor del pozo. En la vista del acuífero confinado, una capa de arcilla lo cubre. Una línea dorada indica hasta dónde subiría el agua en un pozo.",
   "steps": [
     {
       "title": "Observar",

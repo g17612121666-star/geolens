@@ -2,7 +2,7 @@
   "title": "Hidrograma de tormenta",
   "hook": "Ha dejado de llover. ¿Por qué sigue subiendo el río?",
   "objective": "Mide el tiempo entre la lluvia más intensa y el caudal máximo. ¿Qué cambia al pavimentar más superficie?",
-  "modelDescription": "Un valle boscoso muestra el agua que drena hacia el río durante una tormenta. La lluvia de la tormenta y el caudal del río se grafican juntos a lo largo del tiempo, así que puedes seguir la rama ascendente y la descendente y el desfase entre los dos picos. Al añadir cobertura urbana, parte del terreno se cambia por superficies duras que mandan el agua al río más rápido.",
+  "modelDescription": "Llueve sobre un valle boscoso y el agua llega al río. La gráfica muestra la lluvia y el caudal en el mismo eje de tiempo. Primero llega el máximo de lluvia. El caudal sube, alcanza su máximo más tarde y luego baja. Al pavimentar más terreno, el agua llega antes al cauce.",
   "steps": [
     {
       "title": "Observar",

@@ -2,7 +2,7 @@
   "title": "Tipos de relieve",
   "hook": "Una meseta alta puede ser casi plana. ¿Cómo puede tener más desnivel una colina más baja?",
   "objective": "Compara los cinco paisajes a la misma escala. ¿Cuáles están muy altos sobre el mar pero tienen poco desnivel local?",
-  "modelDescription": "Dos bloques de terreno están uno al lado del otro para comparar sus formas a la misma escala. Cada uno puede ser una montaña, una colina, una meseta, una llanura o una cuenca. El panel de resultados da la altitud y el relieve local de cada uno.",
+  "modelDescription": "Dos paisajes comparten la misma escala. Elige una montaña, una colina, una meseta, una llanura o una cuenca para cada lado. Los resultados muestran la altitud sobre el nivel del mar y el desnivel entre los puntos altos y bajos del entorno.",
   "steps": [
     {
       "title": "Observar",

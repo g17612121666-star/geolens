@@ -2,7 +2,7 @@
   "title": "Los límites de placas",
   "hook": "El Atlántico se ensancha, mientras que frente a la costa del Pacífico de Sudamérica el fondo se hunde bajo el continente. Sigue las placas para entender por qué.",
   "objective": "Compara el movimiento a ambos lados de una dorsal, una fosa y una falla transformante. ¿Dónde se forma fondo oceánico nuevo?",
-  "modelDescription": "Un globo terrestre muestra los límites de placas actuales como líneas de colores: verde azulado para los límites divergentes, donde las placas se separan; coral para los convergentes, donde se acercan; y color arena para los transformantes, donde se deslizan una junto a otra. Las flechas muestran el movimiento de las placas. El globo puede retroceder hacia Pangea en instantáneas de 10 millones de años, marcar el punto caliente de Hawái y mostrar un corte a través de un tipo de límite.",
+  "modelDescription": "En el globo, las placas se separan en las líneas turquesa, convergen en las de color coral y se deslizan una junto a otra en las de color arena. Las flechas indican hacia dónde se mueve cada placa. Abre un corte para ver qué ocurre bajo el límite. También puedes localizar el punto caliente de Hawái o retroceder hasta Pangea en pasos de diez millones de años.",
   "steps": [
     {
       "title": "Observar",

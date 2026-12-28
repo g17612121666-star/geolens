@@ -2,7 +2,7 @@
   "title": "El sistema solar",
   "hook": "Júpiter es enorme junto a la Tierra, pero la distancia entre ambos es mucho mayor. ¿Cómo mostrar tamaños y distancias en una pantalla?",
   "objective": "Compara el tamaño de los planetas y mide una vuelta alrededor del Sol. ¿Por qué dura tanto un año en Neptuno?",
-  "modelDescription": "El Sol está en el centro y los planetas se mueven por sus órbitas elípticas, empezando por los cuatro planetas interiores; se pueden mostrar las ocho órbitas. Otras vistas alinean los planetas para comparar su tamaño o muestran un planeta de cerca. Los tamaños y las distancias están ampliados para enseñar, salvo que cambies a la escala real.",
+  "modelDescription": "Cuatro planetas siguen órbitas elípticas alrededor del Sol. Puedes añadir los cuatro exteriores. Un arco dorado señala el camino que recorrió el planeta elegido en el último octavo de su período orbital. Al activar la escala real, los planetas se ven más pequeños. Otras vistas permiten comparar tamaños o acercarte a un planeta.",
   "steps": [
     {
       "title": "Observar",

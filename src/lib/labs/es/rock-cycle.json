@@ -2,7 +2,7 @@
   "title": "El ciclo de las rocas",
   "hook": "La arenisca puede convertirse en cuarcita sin pasar por el magma. ¿Qué cambia dentro de la roca?",
   "objective": "Busca dos rutas desde una roca ígnea hasta otro tipo de roca. ¿En alguna tiene que fundirse la roca?",
-  "modelDescription": "Muestras de roca ígnea, sedimentaria y metamórfica, de sedimento suelto y de magma presentan las formas que adopta el material rocoso. Una vista del paisaje las sitúa donde se forman: el sedimento en el fondo del mar, la roca metamórfica en lo profundo de las montañas y el magma bajo un volcán. Al elegir una ruta, como la fusión o el metamorfismo, se ve dónde ocurre ese cambio.",
+  "modelDescription": "Las muestras incluyen tres tipos de roca, sedimento suelto y magma. En el paisaje, el sedimento reposa en el fondo del mar. La roca metamórfica está en el interior de las montañas y el magma se acumula bajo un volcán. Elige un proceso como la fusión para ver dónde ocurre.",
   "steps": [
     {
       "title": "Observar",

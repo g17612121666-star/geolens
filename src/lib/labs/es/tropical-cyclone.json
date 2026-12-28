@@ -2,7 +2,7 @@
   "title": "Ciclón tropical",
   "hook": "En el ojo de un huracán puede verse el cielo despejado mientras a poca distancia soplan los vientos más fuertes.",
   "objective": "Localiza el ojo, su pared y las bandas de lluvia. Sigue el aire desde el mar cálido hasta las nubes más altas.",
-  "modelDescription": "Se muestra un ciclón tropical cortado por la mitad: el ojo despejado en el centro, el alto anillo de nubes de la pared del ojo y las bandas de lluvia en espiral. Las flechas muestran el aire cálido y húmedo que entra cerca del mar, sube por la pared del ojo, sale por la parte alta y desciende en el ojo. Al cambiar la intensidad cambian los vientos y la presión del centro. Las nubes se dibujan cinco veces más altas de lo real, salvo que cambies a la escala real.",
+  "modelDescription": "Bandas de lluvia en espiral rodean una alta pared de nubes y un ojo despejado. Cerca del mar, las flechas llevan aire cálido y húmedo hacia dentro. El aire sube por la pared del ojo y se abre hacia fuera en lo alto. En el ojo desciende. La intensidad cambia el viento y la presión central. Las nubes se ven cinco veces más altas salvo a escala real.",
   "steps": [
     {
       "title": "Observar",

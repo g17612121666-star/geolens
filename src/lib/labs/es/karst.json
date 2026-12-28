@@ -2,7 +2,7 @@
   "title": "Karst",
   "hook": "Un arroyo desaparece en una grieta de la caliza. ¿Dónde volverás a verlo?",
   "objective": "Sigue la lluvia desde un surco en la caliza hasta una cueva. ¿Cómo se ensancha la abertura?",
-  "modelDescription": "Un bloque de caliza clara está cortado por diaclasas verticales, con la superficie dividida en bloques separados por grietas profundas (un lapiaz) y una depresión en la superficie, una dolina. Con el corte activado, una galería de cueva dentro de la roca muestra estalactitas que cuelgan del techo y estalagmitas que suben desde el suelo, y una línea discontinua sigue el agua desde la dolina hasta un manantial. El relieve está exagerado 1.3 veces.",
+  "modelDescription": "Grietas profundas separan los bloques de caliza. Una línea discontinua parte de una depresión llamada dolina y sigue el agua bajo tierra hasta un manantial. Abre el corte para ver las estalactitas que cuelgan del techo de la cueva y las estalagmitas que crecen desde el suelo. La altura se amplía 1,3 veces.",
   "steps": [
     {
       "title": "Observar",

@@ -2,7 +2,7 @@
   "title": "Los movimientos en masa",
   "hook": "Una ladera puede mantenerse estable durante años y ceder tras una lluvia intensa. ¿Qué cambia entre los granos del suelo?",
   "objective": "Sigue la cabecera y el pie del deslizamiento. ¿Cómo influye el agua de los poros en la estabilidad de la ladera?",
-  "modelDescription": "Una ladera con hierba está cortada para mostrar sus capas y una superficie curva bajo la pendiente por donde puede fallar. Al subir la presión del agua en el suelo, la ladera se debilita, y cuando falla, el bloque de suelo que está sobre la superficie curva gira y se desliza cuesta abajo, dejando un escarpe en la corona y un pie abultado.",
+  "modelDescription": "Un corte de una ladera cubierta de hierba revela una superficie curva bajo el suelo. El aumento de la presión del agua debilita la ladera. Cuando cede, el suelo sobre la curva gira cuesta abajo. Arriba queda un escarpe y al pie sobresale una masa de suelo.",
   "steps": [
     {
       "title": "Observar",

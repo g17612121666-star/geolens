@@ -2,7 +2,7 @@
   "title": "Cuenca hidrográfica",
   "hook": "Dos gotas caen a pocos pasos de distancia en una cresta. ¿Llegarán al mismo río?",
   "objective": "Sigue dos afluentes hasta la salida de la cuenca. ¿Dónde tendría que caer la lluvia para llegar a otro río?",
-  "modelDescription": "Un paisaje boscoso en forma de cuenco drena por un río principal y sus afluentes hacia una sola salida. El contorno de la cuenca sigue la divisoria de aguas por las cumbres que la rodean, y las etiquetas marcan el nacimiento, una confluencia y la salida. El relieve está exagerado para que la forma de la cuenca se vea con facilidad.",
+  "modelDescription": "Una línea sigue las crestas que rodean una cuenca boscosa. Dentro de ella, los afluentes se unen al río principal y el agua sale por un solo punto. Las etiquetas marcan el nacimiento, una confluencia y la salida. Las crestas parecen más altas de lo que serían a escala real.",
   "steps": [
     {
       "title": "Observar",

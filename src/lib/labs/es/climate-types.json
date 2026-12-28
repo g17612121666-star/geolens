@@ -2,7 +2,7 @@
   "title": "Tipos de clima",
   "hook": "En Singapur y en El Cairo hace calor. ¿Por qué sus climas son tan distintos?",
   "objective": "Compara la temperatura y la precipitación de cinco ciudades. Luego busca en el globo otros lugares con climas parecidos.",
-  "modelDescription": "Un globo terrestre está coloreado por familia climática: A tropical, B seco, C templado, D continental frío y E polar. La familia elegida aparece resaltada, y en el globo se marcan ciudades de referencia.",
+  "modelDescription": "Cinco colores distinguen los climas del planeta. La A indica clima tropical, la B seco, la C templado, la D continental y la E polar. El grupo que elijas queda resaltado. El paralelo de la ciudad elegida permite comparar lugares a la misma distancia del ecuador.",
   "steps": [
     {
       "title": "Observar",

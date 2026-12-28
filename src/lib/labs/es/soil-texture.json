@@ -2,7 +2,7 @@
   "title": "Triángulo de texturas del suelo",
   "hook": "Dos suelos contienen la misma cantidad de arena. ¿Puede ser uno mucho más pegajoso que el otro?",
   "objective": "Marca una mezcla en el triángulo. Si sustituyes arena por arcilla, ¿cómo podría moverse el agua por el suelo?",
-  "modelDescription": "Un triángulo divide los suelos en clases de textura según sus porcentajes de arena, limo y arcilla, con un punto que marca la mezcla elegida. Un frasco muestra el suelo asentado en capas, y tres platos comparan el tamaño de las partículas de arena, limo y arcilla.",
+  "modelDescription": "Un punto dentro de un triángulo indica las proporciones de arena, limo y arcilla de la muestra. Cada región del triángulo lleva el nombre de una clase de textura. El frasco muestra cómo se deposita la mezcla en capas. Tres platos permiten comparar el tamaño de los granos.",
   "steps": [
     {
       "title": "Observar",

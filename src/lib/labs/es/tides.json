@@ -2,7 +2,7 @@
   "title": "Las mareas",
   "hook": "En luna llena, el Sol y la Luna están a lados opuestos de la Tierra. ¿Por qué sigue siendo grande la amplitud de la marea?",
   "objective": "Compara la amplitud de las mareas en luna llena y cuarto creciente. ¿Dónde está el Sol en cada vista?",
-  "modelDescription": "La Tierra está cubierta por una capa de océano azul estirada en dos abultamientos, uno hacia la Luna y otro en el lado opuesto, mientras la Luna gira alrededor de la Tierra durante un mes y el Sol queda a un lado. Los abultamientos son mayores en la luna nueva y la llena, cuando el Sol y la Luna se alinean, que en los cuartos. Los abultamientos están muy exagerados.",
+  "modelDescription": "Una superficie azul alrededor de la Tierra muestra el efecto conjunto de la Luna y el Sol sobre las mareas. Dos marcas doradas siguen los abultamientos opuestos respecto a un círculo fijo. Sobresalen más en luna nueva y llena que en los cuartos. El modelo exagera el efecto. El nivel real del agua depende de la costa y de la cuenca oceánica.",
   "steps": [
     {
       "title": "Observar",

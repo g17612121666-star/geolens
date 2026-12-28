@@ -2,7 +2,7 @@
   "title": "La escala del universo",
   "hook": "Una señal de luz llega a la Luna en poco más de un segundo. ¿Cuánto tardaría en llegar a la estrella más cercana después del Sol?",
   "objective": "Mide el viaje de una señal luminosa a la Luna. Luego compáralo con el viaje a otra estrella.",
-  "modelDescription": "La Tierra y la Luna están en los dos extremos de una línea recta marcada con una escala de distancias, y un pulso de luz viaja por ella desde la Tierra hacia la Luna. La vista puede saltar a la distancia del Sol a la Tierra y a la estrella más cercana después del Sol. Las distancias están comprimidas para enseñar, salvo que cambies a la escala real.",
+  "modelDescription": "Un pulso de luz viaja de la Tierra a la Luna. Debajo, un indicador dorado recorre una regla dividida en cuartos. Haz una pausa en una marca para saber cuánto tiempo falta. Los otros recorridos van del Sol a la Tierra y del Sol a Próxima Centauri. A escala real, los astros dejan de verse ampliados.",
   "steps": [
     {
       "title": "Observar",

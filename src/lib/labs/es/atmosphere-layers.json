@@ -2,7 +2,7 @@
   "title": "La atmósfera, una capa delgada",
   "hook": "Al principio, el termómetro de un globo que asciende marca temperaturas cada vez más bajas. ¿Dónde vuelve a subir la temperatura?",
   "objective": "Sigue la curva de temperatura desde el suelo. ¿Dónde empieza la siguiente capa atmosférica?",
-  "modelDescription": "Un globo terrestre está envuelto en capas delgadas de colores que representan las capas de la atmósfera, numeradas del 1 al 4 desde la troposfera hasta la termosfera. Las capas se pueden separar, y la escala real muestra lo delgadas que son comparadas con el radio de la Tierra. La vista del perfil de temperatura representa la temperatura del aire frente a la altura.",
+  "modelDescription": "Cuatro capas de colores rodean la Tierra, numeradas desde la troposfera hasta la termosfera. Puedes separarlas o ver lo delgadas que son a escala real. En la gráfica, la altura aumenta hacia arriba y la temperatura hacia la derecha. Elige una altura para marcar su temperatura en dorado.",
   "steps": [
     {
       "title": "Observar",

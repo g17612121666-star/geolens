@@ -2,7 +2,7 @@
   "title": "La expansión del fondo oceánico",
   "hook": "Una franja magnética a un lado de la dorsal suele tener una gemela al otro lado. ¿Cómo llegaron allí?",
   "objective": "Usa dos franjas correspondientes para averiguar a qué velocidad se aleja de la dorsal el fondo oceánico nuevo.",
-  "modelDescription": "Un bloque de fondo oceánico está partido por una dorsal oceánica, con magma que sube por debajo y corteza nueva que se aleja hacia ambos lados, como muestran las flechas. Unas franjas sobre el fondo marino registran épocas de polaridad magnética normal e invertida y se reflejan entre sí a los dos lados de la dorsal. Unas etiquetas de edad marcan la corteza más antigua en cada extremo.",
+  "modelDescription": "El magma asciende bajo la dorsal en el centro del fondo oceánico. A ambos lados, las flechas se alejan de ella. Las franjas de polaridad magnética normal e inversa se repiten en espejo. Dos marcas se separan al expandirse el fondo. La corteza más antigua queda en los extremos.",
   "steps": [
     {
       "title": "Observar",

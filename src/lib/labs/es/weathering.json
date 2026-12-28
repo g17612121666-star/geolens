@@ -2,7 +2,7 @@
   "title": "La meteorización",
   "hook": "El agua cabe en una grieta. Al congelarse necesita más espacio.",
   "objective": "Compara el hielo, las raíces y el agua ácida en una grieta. ¿Qué procesos alteran los propios minerales?",
-  "modelDescription": "Un bloque de roca en capas descansa sobre una base de hierba, con una grieta, una diaclasa, que lo recorre hacia abajo. En una vista, el agua de la diaclasa se congela y el hielo ensancha la grieta, que se muestra diez veces más grande que el cambio real, salvo que cambies a la escala real. Otras vistas muestran la caliza disolviéndose en agua ligeramente ácida y raíces que crecen dentro de la roca.",
+  "modelDescription": "El agua llena una grieta en una roca estratificada. Al congelarse, el hielo separa las paredes. La grieta se ensancha diez veces más de lo que se vería a escala real. Otras vistas muestran cómo el agua ligeramente ácida disuelve la caliza y cómo las raíces penetran en las fracturas.",
   "steps": [
     {
       "title": "Observar",

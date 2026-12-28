@@ -2,7 +2,7 @@
   "title": "El ciclo de Wilson",
   "hook": "Dos continentes se encuentran donde antes había un océano. ¿Qué pasó con el fondo marino que los separaba?",
   "objective": "Sigue un océano desde la primera fractura continental hasta la colisión que lo cierra. ¿Qué huellas del océano quedan?",
-  "modelDescription": "Un corte a través de la corteza y el manto muestra una etapa cada vez de la vida de un océano: un continente que se estira y se parte, un océano joven con una dorsal oceánica, un océano ancho, el comienzo de la subducción, el cierre del océano y, por último, dos continentes que chocan y forman montañas con una raíz profunda. Las alturas están exageradas el doble, salvo que cambies a la escala real.",
+  "modelDescription": "Un continente se estira y se parte. En el océano joven que separa ambos lados aparece una dorsal. La cuenca se ensancha hasta que la subducción empieza a consumir fondo oceánico. Al cerrarse el océano, los continentes chocan y se elevan montañas sobre una raíz profunda de corteza. La altura se duplica salvo a escala real.",
   "steps": [
     {
       "title": "Observar",

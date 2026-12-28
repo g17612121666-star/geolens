@@ -2,7 +2,7 @@
   "title": "Reservas y flujos del ciclo del agua",
   "hook": "Una nube deja caer lluvia en una ladera. ¿Qué gotas llegan primero al mar?",
   "objective": "Sigue dos rutas desde las colinas hasta el mar. ¿Qué le pasa al embalse cuando una ciudad extrae agua?",
-  "modelDescription": "Un bloque de paisaje va desde crestas nevadas, pasando por el suelo y un embalse, hasta el mar, con nubes encima y agua subterránea en la roca de abajo. Al elegir una transferencia, como la evaporación, la precipitación, la infiltración o el deshielo, se resalta su ruta entre estas reservas. En el modo de cuenca hidrográfica, extraer agua del embalse baja su nivel.",
+  "modelDescription": "La nieve cubre las cumbres sobre el embalse. Más abajo se extiende el mar. Por encima pasan las nubes y bajo el suelo el agua llena los huecos de la roca. Elige un proceso como el deshielo o la infiltración para seguir el recorrido del agua. En la vista de cuenca, el nivel del embalse baja al extraer agua.",
   "steps": [
     {
       "title": "Observar",

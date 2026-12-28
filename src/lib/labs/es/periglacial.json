@@ -2,7 +2,7 @@
   "title": "Relieve periglaciar",
   "hook": "El terreno se descongela cada verano, pero debajo queda hielo. ¿Hasta dónde llega el deshielo?",
   "objective": "Sigue una grieta de invierno durante varias estaciones. ¿Cómo puede convertirse en una cuña de hielo?",
-  "modelDescription": "Una sección de terreno congelado muestra el permafrost bajo una delgada capa activa que se descongela cada verano, con una línea discontinua que marca la profundidad del deshielo. Una cuña de hielo se adelgaza hacia abajo desde una grieta en la superficie y crece a medida que el agrietamiento y la recongelación se repiten cada año. Otra vista muestra el patrón de polígonos que forman las cuñas de hielo en la superficie de la tundra.",
+  "modelDescription": "Cada verano se descongela una capa fina sobre el terreno que sigue helado. Una línea discontinua marca hasta dónde llega el deshielo. Una cuña de hielo se estrecha hacia abajo desde una grieta superficial. Cada año, la grieta vuelve a abrirse y se congela más agua en su interior. Vistas desde arriba, las cuñas dibujan polígonos en la tundra.",
   "steps": [
     {
       "title": "Observar",

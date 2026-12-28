@@ -2,7 +2,7 @@
   "title": "Los terremotos",
   "hook": "Un terremoto deja dos llegadas en el sismograma. ¿Por qué pasa un tiempo entre ellas?",
   "objective": "¿Qué llega antes a la estación, la onda P o la S? Usa los tiempos de llegada para explicar qué cambia si el sismo comienza a mayor profundidad.",
-  "modelDescription": "Un bloque de terreno muestra el hipocentro, donde la falla se desliza bajo tierra, el epicentro en la superficie justo encima y un escarpe de falla. Los frentes de las ondas P y S se extienden como anillos desde el hipocentro hacia un sismómetro, que dibuja las llegadas en su registro. Hacer el foco más profundo alarga el camino de las ondas hasta el sismómetro.",
+  "modelDescription": "La falla se desplaza bajo tierra en el foco. El epicentro queda justo encima, junto a un escalón del terreno. Las ondas P y S se alejan del foco. El sismómetro registra primero la onda P, que viaja más rápido. Al aumentar la profundidad del foco, ambas ondas recorren más distancia.",
   "steps": [
     {
       "title": "Observar",

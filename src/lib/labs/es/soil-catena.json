@@ -2,7 +2,7 @@
   "title": "Catena de suelos",
   "hook": "Los suelos de la cima y del pie de la ladera se formaron sobre la misma roca. ¿Por qué son distintos?",
   "objective": "Compara los suelos formados sobre el mismo material en la cima y al pie de una ladera. ¿Dónde se acumulan el agua y las partículas finas?",
-  "modelDescription": "Una ladera está cortada para mostrar el suelo a lo largo de ella, desde la cima, bajando por la ladera media empinada, hasta el pie, todo formado a partir de la misma roca parental. El suelo es delgado donde la pendiente es fuerte y más grueso en el pie, donde se acumula el material. Al aumentar la pendiente, el suelo de la ladera media se adelgaza y el del pie se engrosa.",
+  "modelDescription": "La misma roca se extiende bajo toda la ladera. Un corte desde la cima hasta el pie muestra un suelo delgado en el tramo empinado y más grueso donde se acumula material al fondo. Al aumentar la pendiente, la diferencia se acentúa.",
   "steps": [
     {
       "title": "Observar",
