@@ -1,3 +1,5 @@
+import { StudyButton } from "../shared/study-button";
+import { useState } from "react";
 import { useMemo, useEffect } from "react";
 import { useTexture } from "@react-three/drei";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -139,7 +141,8 @@ function drape(a: [number, number], b: [number, number], lift = 0.012, n = 48) {
 
 export function GridReferenceScene() {
   const tr = useT();
-  const { params } = useLabState("params"),
+  const [origin, setOrigin] = useState<[number, number] | null>(null);
+  const { params, setParam } = useLabState("params", "setParam"),
     e = Math.round(params.easting ?? 246),
     n = Math.round(params.northing ?? 513),
     // US National Grid (UTM) by default, as printed on USGS US Topo maps; the toggle shows Britain's.
@@ -237,6 +240,30 @@ export function GridReferenceScene() {
           color="#e8613a"
           lineWidth={3}
         />
+        {origin && (
+          <>
+            <mesh
+              position={[
+                -2 + origin[0] * 0.004,
+                mapHeight(-2 + origin[0] * 0.004, 2 - origin[1] * 0.004) + 0.07,
+                2 - origin[1] * 0.004,
+              ]}
+            >
+              <sphereGeometry args={[0.052, 18, 12]} />
+              <meshBasicMaterial color="#186784" />
+            </mesh>
+            {(origin[0] !== e || origin[1] !== n) && (
+              <Line
+                points={drape([-2 + origin[0] * 0.004, 2 - origin[1] * 0.004], [x, z], 0.065, 120)}
+                color="#186784"
+                lineWidth={3}
+                dashed
+                dashSize={0.065}
+                gapSize={0.028}
+              />
+            )}
+          </>
+        )}
         {/* A map pin at the south-west corner of the selected 100 m square. */}
         <group position={[x, y, z]}>
           <mesh position={[0, 0.16, 0]} castShadow>
@@ -290,6 +317,26 @@ export function GridReferenceScene() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          <StudyButton aria-pressed={!!origin} onClick={() => setOrigin(origin ? null : [e, n])}>
+            {origin ? tr("Clear start") : tr("Mark start")}
+          </StudyButton>
+          {origin && (
+            <>
+              <StudyButton onClick={() => setParam("easting", e + (e > 899 ? -100 : 100))}>
+                {tr("Step 10 km across")}
+              </StudyButton>
+              <StudyButton onClick={() => setParam("northing", n + (n > 899 ? -100 : 100))}>
+                {tr("Step 10 km north or south")}
+              </StudyButton>
+              <strong>
+                {tr("Straight line {d} km", {
+                  d: (0.1 * Math.hypot(e - origin[0], n - origin[1])).toFixed(2),
+                })}
+              </strong>
+            </>
+          )}
+        </div>
         {tr(
           "Along first: {east} km east. Then up: {north} km north. Each slider step is 100 m; grid lines are 10 km apart. Brown contours, woodland, river, road and villages are fictional landmarks; the relief is exaggerated so the contours read as hills.",
           { east: (e * 0.1).toFixed(1), north: (n * 0.1).toFixed(1) },
@@ -427,7 +474,7 @@ const LANDMASSES = [
 
 export function ProjectionScene() {
   const tr = useT();
-  const { params } = useLabState("params"),
+  const { params, setParam } = useLabState("params", "setParam"),
     morph = params.morph ?? 0,
     kind = Math.round(params.projection ?? 0),
     names = [tr("Mercator"), tr("Lambert cylindrical equal-area"), tr("Winkel I compromise")];
@@ -504,6 +551,17 @@ export function ProjectionScene() {
             />
           );
         })}
+        {[0, 60].map((lat) => (
+          <Line
+            key={lat}
+            points={Array.from({ length: 33 }, (_, i) => {
+              const v = projectedPosition(lat - 4 + i / 4, 0, morph, kind);
+              return [v[0], v[1] * 1.009, v[2] * 1.009 + 0.01 * morph] as [number, number, number];
+            })}
+            color="#c2f6ef"
+            lineWidth={2}
+          />
+        ))}
         {[-60, 0, 60].flatMap((lat) =>
           [-120, 0, 120].map((lon) => (
             <Line
@@ -523,6 +581,20 @@ export function ProjectionScene() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Round Earth"), ...names].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={i === 0 ? morph === 0 : morph === 1 && kind === i - 1}
+              onClick={() => {
+                if (i > 0) setParam("projection", i - 1);
+                setParam("morph", i === 0 ? 0 : 1);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+        </div>
         {tr("{projection} · {percent}% flattened.", {
           projection: names[kind],
           percent: Math.round(morph * 100),
@@ -537,9 +609,12 @@ export function ProjectionScene() {
         {tr(
           "The gold circles are the same size on the globe; compare their shape and area on the flat map.",
         )}{" "}
-        {tr("At 60° a circle's map area is ×{factor} its area at the equator.", {
-          factor: areaScale(60, kind).toFixed(2),
-        })}{" "}
+        {tr(
+          "On the finished map, the local area scale at 60° is {factor} times the value at the equator.",
+          {
+            factor: areaScale(60, kind).toFixed(2),
+          },
+        )}{" "}
         {tr("In-between stages are a visual transition, not a projection.")}
       </ScienceReadout>
     </>
