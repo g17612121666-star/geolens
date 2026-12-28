@@ -1,4 +1,3 @@
-import { StudyButton } from "../shared/study-button";
 import { StudyButton } from "@/labs/shared/study-button";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Billboard, useTexture } from "@react-three/drei";
