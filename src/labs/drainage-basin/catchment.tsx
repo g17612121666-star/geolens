@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { CatchmentLandscape } from "../shared/catchment-landscape";
@@ -16,10 +17,9 @@ const divide: [number, number, number][] = [
 ].map(([x, z]) => [x, catchmentHeight(x, z) + 0.06, z]);
 export default function DrainageBasin() {
   const tr = useT();
-  const { params, t } = useLabState("params", "t");
+  const { params, t, setParam, setT } = useLabState("params", "t", "setParam", "setT");
   useLabTick(1 / 20);
-  const x = -2 + t * 4,
-    focus = Math.round(params.feature ?? 0),
+  const focus = Math.round(params.feature ?? 0),
     parts = [
       {
         p: [-1.8, catchmentHeight(-1.8, 0) + 0.25, 0] as [number, number, number],
@@ -46,6 +46,12 @@ export default function DrainageBasin() {
         ),
       },
     ];
+  const route = (time: number, side: number): [number, number, number] => {
+    const x = time < 0.5 ? (side ? -1.7 : -1.8) * (1 - time * 2) : 4 * (time - 0.5);
+    const z = side * 1.2 * Math.max(0, 1 - 2 * time);
+    return [x, catchmentHeight(x, z) + 0.052, z];
+  };
+  const stops = [0, 0.2, 0.5, 1];
   return (
     <>
       <ScienceStudio
@@ -81,26 +87,41 @@ export default function DrainageBasin() {
         {focus !== 3 && (
           <Tag pos={parts[3].p} text={parts[3].name} note={parts[3].note} occlude={false} />
         )}
-        <mesh
-          position={
-            focus === 1 && t < 0.5
-              ? [
-                  -1.7 + t * 3.4,
-                  catchmentHeight(-1.7 + t * 3.4, 1.2 * (1 - t * 2)) + 0.045,
-                  1.2 * (1 - t * 2),
-                ]
-              : [
-                  focus === 1 ? (t - 0.5) * 4 : x,
-                  catchmentHeight(focus === 1 ? (t - 0.5) * 4 : x, 0) + 0.045,
-                  0,
-                ]
-          }
-        >
-          <sphereGeometry args={[0.035, 16, 16]} />
-          <meshBasicMaterial color="#dbf4f8" />
+        {(focus === 1 || focus === 2) && t < 0.5 && (
+          <mesh position={route(t, focus === 1 ? 0 : 1)}>
+            <sphereGeometry args={[0.051, 18, 12]} />
+            <meshBasicMaterial color="#98deff" />
+          </mesh>
+        )}
+        {t > 0.001 && (
+          <Line
+            points={Array.from({ length: 32 }, (_, i) => route((t * i) / 31, focus === 1 ? 1 : 0))}
+            color="#ffe2a5"
+            lineWidth={2}
+          />
+        )}
+        <mesh position={route(t, focus === 1 ? 1 : 0)}>
+          <sphereGeometry args={[0.053, 16, 16]} />
+          <meshBasicMaterial color="#ffcf74" />
         </mesh>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {parts
+            .map((p) => p.name)
+            .map((n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={focus === i}
+                onClick={() => {
+                  setParam("feature", i);
+                  setT(stops[i]);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ))}
+        </div>
         <strong>{parts[focus].name}.</strong> {parts[focus].note}{" "}
         {params.overlay > 0.5
           ? tr(

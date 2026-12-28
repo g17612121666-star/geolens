@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { useLabState } from "@/lib/store/lab-controls";
@@ -130,7 +131,7 @@ function Basin({
 export default function RiverHydrology() {
   const tr = useT(),
     locale = useLang() === "es" ? "es-US" : "en-US";
-  const { params, t, trueScale } = useLabState("params", "t", "trueScale");
+  const { params, t, trueScale, setT } = useLabState("params", "t", "trueScale", "setT");
   useLabTick(1 / 65);
   const dam = params.dam > 0.5,
     a = useMemo(() => annualRiverRegime(false, false), []),
@@ -152,6 +153,12 @@ export default function RiverHydrology() {
       series.reduce((p, s) => (s.flow > p.flow ? s : p), series[0]),
     pa = peak(a.series),
     pb = peak(b.series);
+  const days = [
+    pa.day,
+    pb.day,
+    peak(free.series).day,
+    free.series.reduce((p, s) => (s.snow > p.snow ? s : p)).day,
+  ];
   const poly = (series: typeof a.series) =>
     series
       .map(
@@ -168,6 +175,22 @@ export default function RiverHydrology() {
           "Terrain uses 1 scene unit = 3.125 km · river width, dam and vegetation remain enlarged symbols",
         )}
       >
+        {[av, bv].map((sample, i) => (
+          <group key={i} position={[i ? 3.58 : -0.72, 0, 1.6]}>
+            <mesh position={[0, 0.48, 0]}>
+              <boxGeometry args={[0.085, 0.96, 0.085]} />
+              <meshStandardMaterial color="#48555c" />
+            </mesh>
+            <mesh position={[0, (0.48 * sample.flow) / max, 0.055]}>
+              <boxGeometry args={[0.094, Math.max(0.002, (0.96 * sample.flow) / max), 0.028]} />
+              <meshBasicMaterial color={i ? "#87dfff" : "#ffcf82"} />
+            </mesh>
+            <mesh position={[0, (0.96 * (i ? pb : pa).flow) / max, 0.08]}>
+              <boxGeometry args={[0.16, 0.015, 0.02]} />
+              <meshBasicMaterial color="#f9f4dc" />
+            </mesh>
+          </group>
+        ))}
         <Basin x={-2.15} snow={0} flow={av.flow} dam={false} vertical={f} />
         <Basin x={2.15} snow={bv.snow} flow={bv.flow} dam={dam} vertical={f} />
         <Tag
@@ -188,6 +211,22 @@ export default function RiverHydrology() {
         />
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Rain-fed peak"), tr("Snow-fed peak"), tr("Undammed peak"), tr("Most stored snow")]
+            .filter((_, i) => dam || i !== 2)
+            .map((n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={day === days[!dam && i === 2 ? 3 : i]}
+                onClick={() => {
+                  const d = days[!dam && i === 2 ? 3 : i];
+                  setT((d + 0.5) / 365);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ))}
+        </div>
         <svg
           viewBox="0 0 600 106"
           className="mx-auto h-28 w-full"

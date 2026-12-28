@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
@@ -28,12 +29,14 @@ import { useT } from "@/lib/i18n";
 
 export default function StormSurge() {
   const tr = useT();
-  const { params, trueScale } = useLabState("params", "trueScale"),
+  const { params, trueScale, setParam } = useLabState("params", "trueScale", "setParam"),
     wind = params.wind ?? 30,
     depth = params.depth ?? 20,
     pressure = params.pressure ?? 3000,
     f = trueScale ? 1 : 1000,
     s = f / 20000;
+  const levels = [5, 20, 50, 100];
+  const reference = useMemo(() => shelfSetup(wind, 20, pressure), [wind, pressure]);
   const result = useMemo(() => shelfSetup(wind, depth, pressure), [wind, depth, pressure]);
   const eta = (x: number) => {
     const i = THREE.MathUtils.clamp(
@@ -294,6 +297,23 @@ export default function StormSurge() {
           />
         </mesh>
         {/* Surf at the waterline, wherever the water stops on the beach, dunes or plain. */}
+        {depth !== 20 && wind > 0 && (
+          <Line
+            points={reference.points.map(
+              (p, i) =>
+                [
+                  X0 + ((COAST - X0) * i) / (reference.points.length - 1),
+                  p.eta * s,
+                  HALF + 0.025,
+                ] as [number, number, number],
+            )}
+            color="#ffc778"
+            dashed
+            dashSize={0.064}
+            gapSize={0.04}
+            lineWidth={2}
+          />
+        )}
         <Line points={flood.line} color="#f4f8f7" lineWidth={2.4} transparent opacity={0.9} />
         <Line
           points={Array.from({ length: NX + 1 }, (_, i) => {
@@ -447,6 +467,22 @@ export default function StormSurge() {
         )}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {levels
+            .map((d) => d + " m")
+            .map((n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={depth === levels[i]}
+                onClick={() => {
+                  setParam("depth", levels[i]);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ))}
+          {tr("At 20 m shelf depth the rise is {m} m.", { m: reference.coastalSetup.toFixed(2) })}
+        </div>
         {tr(
           "Combined steady setup at the coast {setup} m · wind stress {stress} Pa · pressure drop {drop} Pa ({hpa} hPa), pressure-only rise {rise} m.",
           {

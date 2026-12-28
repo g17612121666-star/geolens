@@ -14,3 +14,12 @@ test('radial well has fixed boundary head, logarithmic confined drawdown and a s
   assert.ok(wellHead(.2,1,23,true)>12);
   assert.ok(Math.abs((31-wellHead(10,1,31,true))-2*(31-wellHead(10,.5,31,true)))<1e-10);
 });
+
+test("the rain gauge can read the exact peak and end between integration samples", () => {
+  for (const factor of [0.2, 1, 1.6]) {
+    const storm = stormHydrograph(0.2, factor);
+    assert.equal(storm.rainAt(2), 20 * factor);
+    assert.equal(storm.rainAt(4), 0);
+    assert.equal(storm.rows[Math.round(storm.peak.hour / 0.05) - 1].q, storm.peak.q);
+  }
+});

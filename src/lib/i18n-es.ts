@@ -3,6 +3,19 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Heaviest rain": "Lluvia más intensa",
+  "Peak discharge": "Caudal máximo",
+  "Rain stops": "Fin de la lluvia",
+  "Hour 12": "Hora 12",
+  "Rain-fed peak": "Máximo pluvial",
+  "Snow-fed peak": "Máximo nival",
+  "Undammed peak": "Máximo sin presa",
+  "Most stored snow": "Máxima acumulación de nieve",
+  "Upper flow": "Corriente superior",
+  "Sinking water": "Descenso del agua",
+  "Rising water": "Ascenso del agua",
+  "At 20 m shelf depth the rise is {m} m.":
+    "Con una plataforma de 20 m de profundidad, el nivel sube {m} m.",
   "Sandy mix": "Mezcla arenosa",
   "Loam mix": "Mezcla franca",
   "Silty mix": "Mezcla limosa",

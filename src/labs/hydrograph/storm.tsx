@@ -1,3 +1,4 @@
+import { StudyButton } from "../shared/study-button";
 import { useMemo } from "react";
 import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
 import { Tag } from "../shared/kit";
@@ -14,13 +15,14 @@ export default function Hydrograph() {
     rain = params.rain ?? 1,
     data = useMemo(() => stormHydrograph(urban, rain), [urban, rain]);
   const hour = t * 24,
-    row = data.rows[Math.min(959, Math.floor(hour / 0.05))],
+    row = data.rows[Math.max(0, Math.round(hour / 0.05) - 1)],
     display = data.rows.filter((_, i) => i % 4 === 0 && i < 480),
     max = Math.max(1, data.peak.q * 1.15),
     // The 3D river and gauge use one fixed reference (just above the largest possible peak,
     // 4.86 m³/s), so a bigger flood looks bigger. Channel width grows roughly with √Q.
     flow = Math.min(1, row.q / 5),
     gauge = 0.72 * flow;
+  const events = [2, data.peak.hour, 4, 12];
   const x = (h: number) => 40 + (h / 24) * 640,
     y = (q: number) => 92 - (q / max) * 76,
     path = display
@@ -36,7 +38,12 @@ export default function Hydrograph() {
         trueScale={tr("Storm model uses SI volumes and time · land geometry is conceptual")}
         camera={[3, 2.8, 5]}
       >
-        <CatchmentLandscape urban={urban} rain={row.rain / 32} flow={Math.sqrt(flow)} divide />
+        <CatchmentLandscape
+          urban={urban}
+          rain={data.rainAt(hour) / 32}
+          flow={Math.sqrt(flow)}
+          divide
+        />
         <group position={[2.25, 0.08, 0]}>
           <mesh position={[0, 0.36, 0]}>
             <boxGeometry args={[0.1, 0.72, 0.1]} />
@@ -45,6 +52,10 @@ export default function Hydrograph() {
           <mesh position={[0, gauge / 2, 0.065]}>
             <boxGeometry args={[0.11, Math.max(0.004, gauge), 0.025]} />
             <meshStandardMaterial color="#85c7d8" roughness={0.35} />
+          </mesh>
+          <mesh position={[0, (0.72 * data.peak.q) / 5, 0.087]}>
+            <boxGeometry args={[0.21, 0.019, 0.024]} />
+            <meshBasicMaterial color="#facc80" />
           </mesh>
           <Tag
             pos={[0.12, 0.98, 0]}
@@ -57,6 +68,21 @@ export default function Hydrograph() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[tr("Heaviest rain"), tr("Peak discharge"), tr("Rain stops"), tr("Hour 12")].map(
+            (n, i) => (
+              <StudyButton
+                key={n}
+                aria-pressed={Math.abs(hour - events[i]) < 0.0001}
+                onClick={() => {
+                  setT(events[i] / 24);
+                }}
+              >
+                {n}
+              </StudyButton>
+            ),
+          )}
+        </div>
         <div className="pointer-events-auto">
           <svg
             viewBox="0 0 700 116"
@@ -150,8 +176,8 @@ export default function Hydrograph() {
           />
         </div>
         {tr("{hour} h · rain {rain} mm/h · Q {q} m³/s · peak {peak} m³/s · lag {lag} h.", {
-          hour: hour.toFixed(1),
-          rain: row.rain.toFixed(1),
+          hour: hour.toFixed(2),
+          rain: data.rainAt(hour).toFixed(1),
           q: row.q.toFixed(2),
           peak: data.peak.q.toFixed(2),
           lag: data.lag.toFixed(2),

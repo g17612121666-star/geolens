@@ -13,7 +13,7 @@ export function stormHydrograph(urban:number,rainMultiplier:number){
     rows.push({hour:(i+1)*dt,rain:rain(h),q:BASEFLOW+volume/(dt*3600),stormflow:volume/(dt*3600),storage,outflow,precipitation,loss});
   }
   const peak=rows.reduce((a,b)=>a.q>b.q?a:b),queued=precipitation*c-translated;
-  return {rows,peak,lag:peak.hour-2,tau,delay,coefficient:c,precipitation,loss,outflow,storage,queued};
+  return {rainAt:rain,rows,peak,lag:peak.hour-2,tau,delay,coefficient:c,precipitation,loss,outflow,storage,queued};
 }
 
 /** Steady radial well: homogeneous aquifer, fixed head at R, fully penetrating well. */
