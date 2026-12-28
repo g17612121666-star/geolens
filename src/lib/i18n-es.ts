@@ -3,6 +3,19 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Sandy mix": "Mezcla arenosa",
+  "Loam mix": "Mezcla franca",
+  "Silty mix": "Mezcla limosa",
+  "Clay-rich mix": "Mezcla arcillosa",
+  "Slope toe": "Pie de ladera",
+  "Early thaw": "Inicio del deshielo",
+  "Deepest thaw": "Deshielo máximo",
+  "Freeze-back": "Recongelación",
+  "Frozen ground": "Suelo congelado",
+  "Thawed layer {m} m": "Capa descongelada de {m} m",
+  "Before slip": "Antes del deslizamiento",
+  "Mid-slide": "A mitad del deslizamiento",
+  "Crown drop {m} m": "Descenso de la cabecera de {m} m",
   "Swallow hole": "Sumidero",
   "Cave roof": "Techo de la cueva",
   "Underground river": "Río subterráneo",

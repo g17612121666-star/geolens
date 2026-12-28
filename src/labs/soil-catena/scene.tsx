@@ -1,4 +1,6 @@
-import { useMemo } from "react";
+import { StudyButton } from "../shared/study-button";
+import { Line } from "@react-three/drei";
+import { useState, useMemo } from "react";
 import * as THREE from "three";
 import { useLabState } from "@/lib/store/lab-controls";
 import { catenaProfile } from "@/lib/soil-profile-science";
@@ -114,8 +116,13 @@ export default function SoilCatena() {
       }),
     [height],
   );
-  const names = [tr("Crest"), tr("Backslope"), tr("Footslope / toe")],
+  const [site, setSite] = useState(1);
+  const names = [tr("Crest"), tr("Backslope"), tr("Slope toe")],
     positions = [-2.5, -0.7, 2.4];
+  const xProbe = positions[site],
+    topProbe = height(xProbe, 1),
+    actual = catenaProfile(xProbe, slope).thicknessM,
+    baseProbe = topProbe - actual * thicknessScale;
   return (
     <>
       <ScienceStudio
@@ -139,6 +146,25 @@ export default function SoilCatena() {
           sideGlsl={CATENA_GLSL}
           sideUniforms={uniforms}
         />
+        <Line
+          points={[
+            [xProbe, topProbe, 1.015],
+            [xProbe, baseProbe, 1.015],
+          ]}
+          lineWidth={3}
+          color="#fdd783"
+        />
+        {[topProbe, baseProbe].map((y) => (
+          <Line
+            key={y}
+            points={[
+              [xProbe - 0.11, y, 1.015],
+              [xProbe + 0.11, y, 1.015],
+            ]}
+            color="#ffecc1"
+            lineWidth={2}
+          />
+        ))}
         <GrassPatch positions={plants.grass} height={0.1} color="#7f9150" />
         <GrassPatch positions={plants.rushes} height={0.16} color="#4f6a3a" />
         <PlantStand kind="broadleaf" positions={plants.trees} scale={0.16} seed={5} />
@@ -191,13 +217,27 @@ export default function SoilCatena() {
         ))}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {names.map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={site === i}
+              onClick={() => {
+                setSite(i);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+          <strong>{actual.toFixed(2)} m</strong>
+        </div>
         {tr("Soil thickness: {list}.", {
           list: positions
             .map(
               (x, i) =>
                 `${names[i].toLowerCase()} ${catenaProfile(x, slope).thicknessM.toFixed(2)} m`,
             )
-            .join(" · "),
+            .join(", "),
         })}{" "}
         {tr(
           "Soils share the same parent material, but their position on the slope changes drainage and sediment movement: the crest and backslope lose material, while the toe receives water and sediment.",
