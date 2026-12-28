@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from "react";
+import { StudyButton } from "../shared/study-button";
+import { useEffect, useState, useMemo } from "react";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
@@ -51,6 +52,8 @@ export default function Groundwater() {
     [pump, H, confined, f],
   );
   useEffect(() => () => surface.dispose(), [surface]);
+  const [radius, setRadius] = useState(10);
+  const reading = wellHead(radius, pump, H, confined);
   const atWell = wellHead(0.2, pump, H, confined),
     radii = [5, 15, 40, 80, 120];
   return (
@@ -114,6 +117,18 @@ export default function Groundwater() {
               lineWidth={1}
             />
           ))}
+          <Line
+            points={[
+              [radius / M_PER_UNIT, (reading / 10) * f, 0.023],
+              [radius / M_PER_UNIT, (H / 10 + 0.12) * f, 0.023],
+            ]}
+            color="#ffce7d"
+            lineWidth={2.5}
+          />
+          <mesh position={[radius / M_PER_UNIT, (reading / 10) * f, 0.023]}>
+            <sphereGeometry args={[0.046, 20, 12]} />
+            <meshBasicMaterial color="#ffcf80" />
+          </mesh>
           {/* Head profile drawn on both cut faces so the cone of depression reads in section. */}
           {[0, 1].map((face) => (
             <Line
@@ -310,6 +325,23 @@ export default function Groundwater() {
         </group>
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {["1 m", "10 m", "50 m", "100 m"].map((n, i) => (
+            <StudyButton
+              key={n}
+              aria-pressed={radius === [1, 10, 50, 100][i]}
+              onClick={() => {
+                setRadius([1, 10, 50, 100][i]);
+              }}
+            >
+              {n}
+            </StudyButton>
+          ))}
+          {tr("At {r} m from the well the head has fallen by {d} m.", {
+            r: radius,
+            d: (H - reading).toFixed(2),
+          })}
+        </div>
         <span className="formula">
           {tr(
             "Q = {q} m³/day · boundary head {head} m · well head {well} m · drawdown {drawdown} m.",

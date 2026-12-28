@@ -345,6 +345,11 @@ export function RockLandscape({
         <meshStandardMaterial color="#b8461d" emissive="#ff6a1f" emissiveIntensity={1.2} />
       </mesh>
       <Line points={points} color="#ffe2a8" lineWidth={3.2} dashed dashSize={0.07} gapSize={0.04} />
+      <Line
+        points={Array.from({ length: 40 }, (_, i) => curve.getPoint((k * i) / 39))}
+        color="#ffbc61"
+        lineWidth={3.5}
+      />
       <mesh position={token}>
         <sphereGeometry args={[0.07, 24, 16]} />
         <meshBasicMaterial color="#ffe9b8" transparent opacity={0.35} depthWrite={false} />
