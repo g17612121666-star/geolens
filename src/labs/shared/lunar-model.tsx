@@ -901,7 +901,7 @@ export function LunarModel({ slug }: { slug: "moon-phases" | "eclipses" | "tides
         )}
         {focus
           ? tr("{h} h from {moment}: {state}.", {
-              h: ((t - 0.5) * 0.012 * 29.53059 * 24).toFixed(2),
+              h: ((t - 0.5) * SHADOW_WINDOW * 29.53059 * 24).toFixed(2).replace("-0.00", "0.00"),
               moment: solar ? tr("new Moon") : tr("full Moon"),
               state: solar
                 ? solarEclipseText(shadowPoint, tr)

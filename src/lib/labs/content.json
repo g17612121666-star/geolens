@@ -5677,7 +5677,7 @@
         "Orbit the model: the catchment is a 3D landscape, not a flat colored area.",
         "Without the 3D view, sketch a rim (the divide), a source, tributaries joining at a confluence, and an outlet."
       ],
-      "modelDescription": "A line follows the ridges around a wooded basin. Inside it, tributaries join the main river and water leaves through a single outlet. Labels mark the source, a meeting of two streams and the outlet. The ridges look taller than they would at true scale.",
+      "modelDescription": "A line follows the ridges around a wooded basin. Inside it, tributaries join the main river and water leaves through a single outlet. Labels mark the source, a meeting of two streams and the outlet. The model exaggerates the height of the ridges.",
       "predict": {
         "prompt": "Rain falls on two sides of a hilltop ridge. Will the water from both sides end up in the same river? Why or why not?"
       },
@@ -10639,7 +10639,7 @@
         "Eruption styles follow simple rules rather than a simulation: gas drives fragmentation, and sticky magma traps its gas, so less gas is needed for an explosive eruption. Lava lakes, fountains, domes, eruption columns and pyroclastic flows are drawn to show the processes, not to scale.",
         "Turn on Real volcanoes to compare Mauna Loa and Mount St. Helens from USGS elevation data at the same scale (heights from sea level, exaggerated ×3 unless Compare physical scale is on)."
       ],
-      "modelDescription": "A cut through the volcano reveals a passage from the magma chamber to the vent. More viscous magma builds a steeper cone. Gas can drive ash high above the vent. Other views show fissures, Mauna Loa and Mount St. Helens. Eruption heights are illustrative.",
+      "modelDescription": "A cut through the volcano reveals a passage from the magma chamber to the vent. More viscous magma builds a steeper cone. Gas can drive ash high above the vent. Other views show fissures, Mauna Loa and Mount St. Helens. Eruption heights are not to scale.",
       "predict": {
         "prompt": "Do you think runny lava or thick, sticky lava builds a steeper volcano? Which is more likely to explode?"
       },
