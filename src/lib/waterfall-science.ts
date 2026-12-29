@@ -1,5 +1,5 @@
 import { landscapeNoise as noise } from "../labs/shared/landscape-noise.ts";
-import { waterfallBed, waterfallLip } from "./fluvial-science.ts";
+import { waterfallLip } from "./fluvial-science.ts";
 
 /**
  * The ground around a waterfall that is retreating through a resistant sandstone cap over weaker
@@ -27,7 +27,7 @@ export const plateauHeight = (x: number, z: number) =>
 /** Half-width of the gorge at its rim: older reaches downstream have had longer to widen. */
 export function gorgeHalfWidth(x: number, progress: number) {
   const lip = waterfallLip(progress);
-  return 1.0 + 0.14 * smooth(lip, lip + 3.5, x) + 0.14 * (noise(x * 1.1, 7.3) - 0.5);
+  return 1.09 + 0.18 * smooth(lip, lip + 3.5, x) + 0.14 * (noise(x * 1.1, 7.3) - 0.5);
 }
 
 /**
@@ -35,12 +35,16 @@ export function gorgeHalfWidth(x: number, progress: number) {
  * horseshoe-shaped head whose upstream edge is the lip.
  */
 export function gorgeDistance(x: number, z: number, progress: number) {
-  const lip = waterfallLip(progress),
-    head = gorgeHalfWidth(lip, progress),
-    center = lip + head,
-    wobble = 0.05 * (noise(x * 2.6 + 1, z * 2.6) - 0.5) + 0.06 * (noise(x * 6 + 4, z * 6) - 0.5);
-  if (x >= center) return Math.abs(z) - gorgeHalfWidth(x, progress) + wobble;
-  return Math.hypot(x - center, z) - head + wobble;
+  const d = x - waterfallLip(progress);
+  const radius = 0.63,
+    away = Math.max(0, Math.abs(z) - 0.43);
+  const head = radius - Math.hypot(Math.min(0, d - radius), away);
+  const wall =
+    gorgeHalfWidth(x, progress) +
+    0.17 * (noise(x * 3, z * 3) - 0.5) +
+    0.066 * (noise(x * 10 + 2, z * 10) - 0.5) -
+    Math.abs(z);
+  return -(head + (wall - head) * smooth(0.14, 0.89, d));
 }
 
 /**
@@ -74,16 +78,80 @@ export function channelZ(x: number, progress: number) {
   return x < lip ? 0.12 * Math.sin(1.4 * (x - lip)) : 0;
 }
 
-/** Ground height of the waterfall scene. */
+/** Positions are in model units (10 m). A single cross section defines both
+ * banks and the water mesh, including the broad scour basin below the fall. */
+export function riverSection(x: number, p: number, upper: boolean) {
+  const d = x - waterfallLip(p);
+  if (upper)
+    return {
+      center: channelZ(Math.min(x, waterfallLip(p)), p),
+      width: 0.42 + 0.065 * Math.sin(3 * Math.min(0, d)) + 0.035 * Math.sin(6 * Math.min(0, d)),
+      surface: 1.661 - 0.015 * (Math.min(x, waterfallLip(p)) + 3),
+    };
+  const downstream = smooth(0.65, 1.8, d);
+  return {
+    center: downstream * (0.105 * Math.sin(d * 3.5) + 0.045 * Math.sin(6 * d)),
+    width:
+      (0.268 + 0.405 * Math.exp(-(((d - 0.79) / 0.65) ** 2)) + 0.04 * Math.sin(d * 6)) *
+      smooth(0.04, 0.44, d),
+    surface: 0.435 - 0.014 * d,
+  };
+}
+
+/** The sheet falls under constant acceleration. Its lower edge lands in the
+ * deepest part of the plunge pool. The small lip irregularities fade downstream. */
+export function cascadePoint(p: number, u: number, t: number): [number, number, number] {
+  const lip = waterfallLip(p),
+    d = 0.065 + 0.555 * t;
+  const top = riverSection(lip, p, true),
+    bottom = riverSection(lip + 0.62, p, false);
+  const rib = Math.sin(15 * u) * 0.022 + Math.sin(29 * u) * 0.01;
+  return [
+    lip + d + rib * Math.sin(t * Math.PI),
+    top.surface - (top.surface - bottom.surface) * t * t,
+    u * top.width * (1 - 0.12 * Math.sin(Math.PI * t) + 0.08 * t * t),
+  ];
+}
+
+/** Rounded margins beyond the cut, so the viewer sees hillsides rather than a
+ * rectangular cross-section. The two open ends carry the inlet and outlet. */
+export function margin(x: number, z: number) {
+  const n = noise(x * 2 + 7, z * 2);
+  const side = 1 - smooth(1.3 + 0.19 * n, 1.88 + 0.12 * n, Math.abs(z));
+  const end = smooth(-3, -2.47, x) * (1 - smooth(2.42, 3, x));
+  return side * (end + (1 - end) * (1 - smooth(0.48, 1.43, Math.abs(z))));
+}
+
 export function waterfallTerrain(x: number, z: number, progress: number) {
   const lip = waterfallLip(progress),
-    plateau = plateauHeight(x, z),
-    // The river's channel across the plateau, cut a little way into the cap.
-    channel =
-      waterfallBed(Math.min(x, lip - 0.001), progress) +
-      0.42 * Math.max(0, Math.abs(z - channelZ(x, progress)) - 0.18) ** 1.4,
-    rim = Math.min(plateau, channel),
-    inside = -gorgeDistance(x, z, progress);
-  if (inside <= 0) return rim;
-  return Math.min(rim, gorgeWall(inside, gorgeFloor(x, z, progress), rim));
+    d = x - lip;
+  const { center, width, surface } = riverSection(x, progress, d < 0);
+  const bank = Math.abs(z - center) - width;
+  const n = noise(3 * x, 3 * z) - 0.5,
+    detail = noise(10 * x + 2, 10 * z) - 0.5;
+  const bumps = 0.34 * n + 0.11 * detail + 0.035 * (noise(34 * x, 34 * z) - 0.5);
+  const upland = plateauHeight(x, z) + smooth(0.5, 1.4, Math.abs(z)) * (0.13 + bumps);
+  const downstream = smooth(0.68, 3.5, d);
+  const top = riverSection(lip, progress, true);
+  const ledge =
+    top.surface -
+    0.061 +
+    0.061 * smooth(-0.2, 0, Math.abs(z) - top.width) +
+    Math.max(0, Math.abs(z) - top.width) * (0.62 + bumps);
+  const rim = Math.min(upland, ledge + 0.6 * d) - downstream * (0.67 + 0.24 * n);
+  const bed = surface - 0.061 + (d < 0 ? 0 : -poolDepth(x, z, progress));
+  if (d < 0) {
+    return (
+      Math.min(upland, bed + 0.061 * smooth(-0.2, 0, bank) + Math.max(0, bank) * (0.62 + bumps)) *
+      margin(x, z)
+    );
+  }
+  // A broad headwall behind the curtain narrows into an irregular channel.
+  const inside = -gorgeDistance(x, z, progress);
+  const bankRock = bed + 0.061 * smooth(-0.12, 0, bank) + Math.max(0, bank) * (0.57 + bumps);
+  const shelf = gorgeWall(inside, gorgeFloor(x, z, progress), Math.max(CAP_BASE + 0.02, rim));
+  const cliff = Math.min(rim, shelf + smooth(0.02, 0.2, inside) * bumps * 0.47);
+  const floor = Math.min(rim, Math.max(bankRock, cliff));
+
+  return (bank < 0 && d > 0.34 ? bed + 0.061 * smooth(-0.12, 0, bank) : floor) * margin(x, z);
 }

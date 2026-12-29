@@ -1,6 +1,6 @@
 import { StudyButton } from "../shared/study-button";
 import { waterfallLip } from "@/lib/fluvial-science";
-import { useMemo, useEffect, useRef } from "react";
+import { useMemo, useEffect, useRef, useState } from "react";
 import RealGrandCanyon from "./real-grand-canyon";
 import * as THREE from "three";
 import { Line } from "@react-three/drei";
@@ -13,7 +13,7 @@ import { SectionMaterial } from "../shared/section-material";
 import { withSurfaceY } from "../shared/section-utils";
 import { cliffFaceGlsl, landSectionGlsl } from "../shared/land-section";
 import { POTHOLE_ROCK } from "./rocks";
-import { Waterfall, WaterfallTrees } from "./waterfall";
+import { Waterfall } from "./waterfall";
 import { terrainBlockGeometry } from "../shared/science-geometry";
 import { landscapeNoise as noise, landscapeRandom as random } from "../shared/landscape-noise";
 import { Tag } from "../shared/kit";
@@ -351,6 +351,7 @@ function ModelRiverErosion() {
   const tr = useT();
   const { params, trueScale, setParam } = useLabState("params", "trueScale", "setParam");
   useLabTick(1 / 45);
+  const [measure, setMeasure] = useState(false);
   const mode = Math.round(params.feature ?? 0),
     progress = params.retreat ?? 0.35,
     vertical = trueScale ? 1 : 1.5;
@@ -359,7 +360,7 @@ function ModelRiverErosion() {
       <ScienceStudio
         horizon
         slug="river-erosion"
-        camera={mode === 1 ? [1.6, 2.6, 4.2] : mode === 0 ? [5.6, 5.0, 2.6] : [5.4, 4.2, 1.6]}
+        camera={mode === 1 ? [1.6, 2.6, 4.2] : mode === 0 ? [6.5, 4.7, 2.85] : [5.4, 4.2, 1.6]}
         scale={
           mode === 1
             ? tr("Pothole close-up · 1 unit = 1 m · block cut through the hollow · stones enlarged")
@@ -377,9 +378,9 @@ function ModelRiverErosion() {
           <Pothole />
         ) : mode === 0 ? (
           <>
+            <Waterfall progress={progress} vertical={vertical} measure={measure} />
             <group scale={[1, vertical, 1]}>
-              <Waterfall progress={progress} />
-              {progress > 0 && (
+              {measure && progress > 0 && (
                 <>
                   <Line
                     points={[
@@ -414,7 +415,6 @@ function ModelRiverErosion() {
                 </>
               )}
             </group>
-            <WaterfallTrees progress={progress} vertical={vertical} />
           </>
         ) : (
           <VValley vertical={vertical} />
@@ -423,6 +423,9 @@ function ModelRiverErosion() {
       <ScienceReadout>
         {mode === 0 && (
           <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            <StudyButton aria-pressed={measure} onClick={() => setMeasure(!measure)}>
+              {tr("Measure retreat")}
+            </StudyButton>
             {["0 m", "10 m", "20 m", "25 m"].map((n, i) => (
               <StudyButton
                 key={n}
@@ -437,10 +440,15 @@ function ModelRiverErosion() {
           </div>
         )}
         {mode === 0
-          ? tr(
-              "The waterfall has moved {retreat} m upstream. The dashed line marks its starting position once it moves. Each tick spans another 5 m.",
-              { retreat: (25 * progress).toFixed(1) },
-            )
+          ? measure && progress > 0
+            ? tr(
+                "The waterfall has moved {retreat} m upstream. The dashed line marks its starting position once it moves. Each tick spans another 5 m.",
+                { retreat: (25 * progress).toFixed(1) },
+              )
+            : tr(
+                "Water flows downstream; the waterfall retreats upstream by {retreat} m in this chosen sequence. Change Retreat to expose a longer gorge.",
+                { retreat: (25 * progress).toFixed(1) },
+              )
           : mode === 1
             ? tr(
                 "Flow swirls stones around a hollow in the bedrock. The block is cut through the center of a 1.24 m wide, 0.85 m deep example.",

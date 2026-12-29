@@ -5,6 +5,7 @@
 export const ES: Record<string, string> = {
   "Start at the southern headwater and trace the stream north to the tributary outlined in red.": "Empieza en la cabecera sur y sigue el arroyo hacia el norte hasta el afluente delimitado en rojo.",
   "Cawston Creek drainage map adapted from Steven Earle, Physical Geology, Fig. 13.4. Elevations are illustrative": "Mapa de la cuenca de Cawston Creek adaptado de Steven Earle, Physical Geology, fig. 13.4. Las elevaciones son ilustrativas",
+  "Measure retreat": "Medir el retroceso",
   "Surface route": "Ruta superficial",
   "Underground route": "Ruta subterránea",
   "Previous step": "Paso anterior",

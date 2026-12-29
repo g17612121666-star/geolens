@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { waterfallLip } from "../src/lib/fluvial-science.ts";
 import {
   CAP_BASE,
+  cascadePoint,
+  riverSection,
   gorgeDistance,
   gorgeFloor,
   gorgeHalfWidth,
@@ -46,4 +48,42 @@ test("the walls drop from a cap cliff to a talus apron, and the plunge pool is t
     lip = waterfallLip(progress),
     pool = gorgeFloor(lip + 0.62, 0, progress);
   for (let dx = 1; dx < 2.5; dx += 0.2) assert.ok(gorgeFloor(lip + dx, 0, progress) > pool + 0.05);
+});
+
+test("the waterfall accelerates off the lip and lands in the pool at every retreat setting", () => {
+  for (let step = 0; step <= 50; step++) {
+    const p = step / 50,
+      lip = waterfallLip(p);
+    const top = riverSection(lip, p, true);
+    const bottom = riverSection(lip + 0.62, p, false);
+    for (const u of [-1, 0, 1]) {
+      const start = cascadePoint(p, u, 0),
+        mid = cascadePoint(p, u, 0.5),
+        end = cascadePoint(p, u, 1);
+      assert.ok(Math.abs(start[1] - top.surface) < 1e-8);
+      assert.ok(Math.abs(end[1] - bottom.surface) < 1e-8);
+      assert.ok(Math.abs(end[2] - bottom.center) < bottom.width);
+      assert.ok(Math.abs(end[0] - lip - 0.62) < 1e-8);
+      assert.ok(Math.abs((start[1] - mid[1]) / (start[1] - end[1]) - 0.25) < 1e-8);
+    }
+  }
+});
+
+test("the creek stays downhill and above its bed through all four presets", () => {
+  for (const p of [0, 0.4, 0.8, 1]) {
+    const lip = waterfallLip(p);
+    for (const [start, end, upper] of [
+      [-3, lip - 0.001, true],
+      [lip + 0.62, 3, false],
+    ]) {
+      let previous = Infinity;
+      for (let i = 0; i <= 100; i++) {
+        const x = start + ((end - start) * i) / 100,
+          r = riverSection(x, p, upper);
+        assert.ok(r.width > 0 && r.surface < previous);
+        assert.ok(waterfallTerrain(x, r.center, p) < r.surface);
+        previous = r.surface;
+      }
+    }
+  }
 });
