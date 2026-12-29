@@ -2,7 +2,7 @@
   "title": "Los puntos calientes",
   "hook": "¿Por qué los volcanes más antiguos de Hawái están tan lejos de los activos?",
   "objective": "Busca el volcán más joven de cada cadena. ¿Hacia dónde se llevó la placa a los más antiguos?",
-  "modelDescription": "Una pluma naranja asciende bajo la placa del Pacífico. El cráter brillante señala el volcán activo. Al moverse la placa, el cráter se apaga y crece un volcán submarino. Las islas y la pluma tienen escalas distintas.",
+  "modelDescription": "Una pluma naranja permanece fija bajo la placa en movimiento. Compara las islas de Hawái con las calderas continentales de Yellowstone. El cráter brillante señala el volcán activo. Al moverse la placa, el cráter se apaga y crece un volcán submarino. Las islas y la pluma tienen escalas distintas.",
   "steps": [
     {
       "title": "Observar",

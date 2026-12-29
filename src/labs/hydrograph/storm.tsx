@@ -1,8 +1,8 @@
 import { StudyButton } from "../shared/study-button";
 import { useMemo, useState } from "react";
 import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
-import { Tag } from "../shared/kit";
-import { CatchmentLandscape } from "../shared/catchment-landscape";
+
+import { Runoff } from "../shared/runoff";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { stormHydrograph, stormSection } from "@/lib/hydrology-science";
@@ -43,15 +43,16 @@ export default function Hydrograph() {
           "1 km² idealized catchment · relief, river width and vegetation enlarged · 24-hour storm view",
         )}
         trueScale={tr("Storm model uses SI volumes and time · land geometry is conceptual")}
-        camera={[2.4, 5.4, 4.4]}
+        camera={[2.2, 5.7, 6.55]}
       >
-        <CatchmentLandscape
+        <Runoff
+          kind="storm"
           urban={urban}
           rain={data.rainAt(hour) / 32}
-          flow={Math.sqrt(flow)}
-          runoff={hour === 0 ? 0 : section[index].spread}
+          q={flow}
+          spread={hour === 0 ? 0 : section[index].spread}
         />
-        <group position={[2.25, 0.08, 0]}>
+        <group position={[0.45, 0.13, 2.04]}>
           <mesh position={[0, 0.36, 0]}>
             <boxGeometry args={[0.1, 0.72, 0.1]} />
             <meshStandardMaterial color="#a7aba1" roughness={0.85} />
@@ -64,14 +65,6 @@ export default function Hydrograph() {
             <boxGeometry args={[0.21, 0.019, 0.024]} />
             <meshBasicMaterial color="#facc80" />
           </mesh>
-          <Tag
-            pos={[0.12, 0.98, 0]}
-            text={`${row.q.toFixed(2)} m³/s`}
-            note={tr(
-              "The bar shows discharge at the selected hour on a fixed 0–5 m³/s scale, not water depth. The river width and rain in the landscape match the same hour on the graph.",
-            )}
-            occlude={false}
-          />
         </group>
       </ScienceStudio>
       <ScienceReadout>
@@ -194,6 +187,33 @@ export default function Hydrograph() {
           peak: data.peak.q.toFixed(2),
           lag: data.lag.toFixed(2),
         })}{" "}
+        <div className="grid grid-cols-2 gap-4 mt-1 text-xs tabular-nums">
+          <div>
+            {es ? "Escorrentía en tránsito" : "Runoff in transit"} ·{" "}
+            {hour === 0 ? 0 : Math.round(section[index].transit)} m³
+            <div className="mt-1 h-1.5 rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-amber-300"
+                style={{
+                  width:
+                    (hour === 0 ? 0 : Math.min(100, (100 * section[index].transit) / 18000)) + "%",
+                }}
+              />
+            </div>
+          </div>
+          <div>
+            {es ? "Ascenso del nivel freático" : "Water table rise"} ·{" "}
+            {(hour === 0 ? 0 : section[index].riseCm).toFixed(2)} cm
+            <div className="mt-1 h-1.5 rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-sky-300"
+                style={{
+                  width: (hour === 0 ? 0 : Math.min(100, (100 * section[index].riseCm) / 12)) + "%",
+                }}
+              />
+            </div>
+          </div>
+        </div>
         <br />
         {tr("Runoff fraction {fraction}; storage time {tau} h in this model catchment.", {
           fraction: data.coefficient.toFixed(2),

@@ -2,7 +2,7 @@
   "title": "Hidrograma de tormenta",
   "hook": "Ha dejado de llover. ¿Por qué sigue subiendo el río?",
   "objective": "Mide el tiempo entre la lluvia más intensa y el caudal máximo. ¿Qué cambia al pavimentar más superficie?",
-  "modelDescription": "Llueve sobre un valle boscoso y el agua llega al río. La gráfica muestra la lluvia y el caudal en el mismo eje de tiempo. Primero llega el máximo de lluvia. El caudal sube, alcanza su máximo más tarde y luego baja. Al pavimentar más terreno, el agua llega antes al cauce.",
+  "modelDescription": "Llueve sobre un valle boscoso y el agua llega al río. La gráfica muestra la lluvia y el caudal en el mismo eje de tiempo. Primero llega el máximo de lluvia. El caudal sube, alcanza su máximo más tarde y luego baja. Al pavimentar más terreno, el agua llega antes al cauce. Dos barras comparan la escorrentía en tránsito y el ascenso retardado del nivel freático.",
   "steps": [
     {
       "title": "Observar",
@@ -141,6 +141,7 @@
   },
   "modelNotes": [
     "Una tormenta triangular de cuatro horas alcanza un máximo de 20 mm/h multiplicado por el valor de Lluvia.",
+    "La mitad de las pérdidas pasa por el suelo. El ejemplo supone tres horas de percolación, 18 horas de recesión del agua subterránea y un rendimiento específico del 20 %. El caudal base del río no cambia.",
     "La Cobertura urbana sube la fracción de escorrentía de 0.25 a 0.85 y acorta el retardo y el tiempo de almacenamiento. Son supuestos didácticos, no valores medidos en un lugar real.",
     "La gráfica muestra 24 horas, así que corta parte de la larga recesión; el modelo conserva esa agua almacenada. Un caudal base constante de 0.05 m³/s representa el agua subterránea que mantiene el río fluyendo entre tormentas."
   ],

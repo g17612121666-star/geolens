@@ -3656,7 +3656,7 @@
         "In the main Hawaiian island chain, older volcanoes generally lie northwest of the currently active southeastern end. Kauaʻi preserves rocks about 5–5.5 Ma old.",
         "From Yellowstone, follow the Snake River Plain southwest. The oldest part of this volcanic track dates back about 17 million years."
       ],
-      "modelDescription": "An orange plume rises beneath the Pacific Plate. A glowing vent marks the active volcano. As the plate moves, the vent fades and a new volcano grows underwater. The islands and plume are not to scale.",
+      "modelDescription": "A fixed orange plume rises beneath the moving plate. Compare the Hawaiian island chain with the continental calderas of the Yellowstone track. A glowing vent marks the active volcano. As the plate moves, the vent fades and a new volcano grows underwater. The islands and plume are not to scale.",
       "predict": {
         "prompt": "Kauaʻi is older than the Big Island. If the hotspot stayed put, which way did the Pacific Plate move?"
       },
@@ -5899,10 +5899,11 @@
       },
       "modelNotes": [
         "A four-hour triangular storm peaks at 20 mm/h multiplied by the Rain setting.",
+        "The water table example routes half the losses through soil with a three-hour percolation time, 18-hour groundwater recession and 20% specific yield. It does not change river baseflow.",
         "Urban cover raises the runoff fraction from 0.25 to 0.85 and shortens the delay and storage time. These are teaching assumptions, not values measured at a real site.",
         "The graph shows 24 hours and so cuts off part of the long recession; the model keeps that water in storage. A constant baseflow of 0.05 m³/s stands for groundwater that keeps the river flowing between storms."
       ],
-      "modelDescription": "Rain falls on a wooded valley and water drains into the river. The graph places rainfall and river flow on the same timeline. Rain peaks first. The river rises, peaks later and then falls. Adding paved ground speeds the water’s journey to the channel.",
+      "modelDescription": "Rain falls on a wooded valley and water drains into the river. The graph places rainfall and river flow on the same timeline. Rain peaks first. The river rises, peaks later and then falls. Adding paved ground speeds the water’s journey to the channel. Two bars compare runoff still traveling to the river and the delayed rise of groundwater.",
       "predict": {
         "prompt": "If fields around a river are covered with roads and roofs, will the river flood sooner or later after a storm? Higher or lower?"
       },
