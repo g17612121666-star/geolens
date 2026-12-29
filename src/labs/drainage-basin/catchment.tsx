@@ -1,3 +1,4 @@
+import { basinRoute, basinStops as stops } from "@/lib/river-observations";
 import { StudyButton } from "../shared/study-button";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
@@ -47,11 +48,9 @@ export default function DrainageBasin() {
       },
     ];
   const route = (time: number, side: number): [number, number, number] => {
-    const x = time < 0.5 ? (side ? -1.7 : -1.8) * (1 - time * 2) : 4 * (time - 0.5);
-    const z = side * 1.2 * Math.max(0, 1 - 2 * time);
+    const [x, z] = basinRoute(time, side);
     return [x, catchmentHeight(x, z) + 0.052, z];
   };
-  const stops = [0, 0.2, 0.5, 1];
   return (
     <>
       <ScienceStudio

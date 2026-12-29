@@ -22,6 +22,7 @@ import { labThumbSrc } from "@/lib/lab-thumbs";
 
 import { fieldLabs, diagramLabs } from "./diagram-labs";
 
+const RiverGuide = lazy(() => import("../diagrams/river-guide"));
 const ProcessGuide = lazy(() => import("../diagrams/process-guide"));
 const StormSection = lazy(() => import("../diagrams/storm-section"));
 const FieldGuide = lazy(() => import("../diagrams/field-guide"));
@@ -84,6 +85,17 @@ export function WhyPanel({ lab, onShowModel }: { lab: LabMeta; onShowModel?: () 
             ) && (
               <Suspense fallback={null}>
                 <ProcessGuide slug={lab.slug} />
+              </Suspense>
+            )}
+            {[
+              "river-erosion",
+              "river-deposition",
+              "rivers",
+              "drainage-basin",
+              "river-hydrology",
+            ].includes(lab.slug) && (
+              <Suspense fallback={null}>
+                <RiverGuide slug={lab.slug} />
               </Suspense>
             )}
             {lab.slug === "hydrograph" && (

@@ -1,5 +1,5 @@
 import { StudyButton } from "../shared/study-button";
-import { useMemo, useEffect } from "react";
+import { useMemo, useEffect, useLayoutEffect } from "react";
 import * as THREE from "three";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
@@ -41,13 +41,13 @@ function Basin({
       vertical,
     [alpine, vertical],
   );
-  const geometry = useMemo(() => {
+  const { geometry, bare, elevations } = useMemo(() => {
     const g = terrainBlockGeometry(relief, 3.2, 3.2, 140, -0.12);
     const p = g.attributes.position,
       c = new Float32Array(p.count * 3),
       col = new THREE.Color(),
       tone = new THREE.Color(),
-      snowline = 0.85 - Math.min(0.6, snow / 400);
+      elevations = new Float32Array(p.count);
     for (let i = 0; i < p.count; i++) {
       const u = p.getX(i),
         z = p.getZ(i),
@@ -59,12 +59,30 @@ function Basin({
         col.lerp(tone.set("#8a9a6a"), ss(h, 0.6, 0.72) * 0.8);
         col.lerp(tone.set("#8b857a"), ss(h, 0.78, 0.9) * (0.5 + 0.5 * n));
       }
-      if (snow > 1 && h > snowline - 0.05 * n) col.set("#eef3f4");
+      elevations[i] = h + 0.05 * n;
       c.set([col.r, col.g, col.b], i * 3);
     }
     g.setAttribute("color", new THREE.BufferAttribute(c, 3));
-    return g;
-  }, [snow, vertical, relief, alpine]);
+    return { geometry: g, bare: c.slice(), elevations };
+  }, [vertical, relief, alpine]);
+  // Update only the snow cover. Keep terrain, rock and valley shading across days.
+  useLayoutEffect(() => {
+    if (!alpine) return;
+    const colors = geometry.attributes.color;
+    const ice = new THREE.Color("#eef3f4");
+    const line = 0.85 - Math.min(0.6, snow / 400);
+    for (let i = 0; i < colors.count; i++) {
+      const cover = ss(snow, 0, 6) * ss(elevations[i], line - 0.04, line + 0.04);
+      const j = 3 * i;
+      colors.setXYZ(
+        i,
+        bare[j] + cover * (ice.r - bare[j]),
+        bare[j + 1] + cover * (ice.g - bare[j + 1]),
+        bare[j + 2] + cover * (ice.b - bare[j + 2]),
+      );
+    }
+    colors.needsUpdate = true;
+  }, [geometry, bare, elevations, snow, alpine]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   const houses = useMemo(
     () => settlement(-1.05, 0.55, 9, 0.28, 0.05, alpine ? 4 : 8, (_u, z) => Math.abs(z) > 0.2),

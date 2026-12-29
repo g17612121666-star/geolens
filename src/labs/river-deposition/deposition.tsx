@@ -1,3 +1,4 @@
+import { grainDepth } from "@/lib/river-observations";
 import { StudyButton } from "../shared/study-button";
 import { useState } from "react";
 import { GuideLine as Line } from "../shared/guide-line";
@@ -472,13 +473,7 @@ export default function RiverDeposition() {
               depthWrite={false}
             />
           </mesh>
-          <mesh
-            position={[
-              0,
-              -0.45 + Math.max(0, 1 - (t * settlingVelocity(grain * 1e-6) * 1200) / 2) * 0.9,
-              0,
-            ]}
-          >
+          <mesh position={[0, 0.45 - 0.45 * grainDepth(grain, t), 0]}>
             <icosahedronGeometry args={[0.05, 1]} />
             <meshStandardMaterial color="#d2be93" roughness={0.9} />
           </mesh>
