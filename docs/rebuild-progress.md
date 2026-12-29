@@ -9,7 +9,7 @@
 - [x] volcanoes — 火山岛，熔岩与裂隙流道、喷泉、穹丘、火山灰及按需剖切。保留真实火山参考模式。对照 /workspace/rebuild/volcanoes/comparison.webp，5 个渲染状态，9 项相关测试通过，类型和 lint 通过。
 - [x] earthquakes — 河谷震源、穿过断层的波前、三个可切换测站与模拟记录。对照 /workspace/rebuild/earthquakes/comparison.webp，默认、40 km 和 5 km 三种震源深度。9 组到时验证，首次加载无报错。两站合计 16 项相关测试及 390 px 下 8 次控制切换通过，记录在 /workspace/rebuild/mobile.log 与 joint.log。
 - [x] plate-boundaries — 真实位置与地形联看，三种板块运动、海沟水体和 120 Ma 重建，5 个状态对照 /workspace/rebuild/plate-boundaries/comparison.webp。实测西语 390 px 切换、显隐和动画。海底与速率为示意。
-- [ ] folds-faults
+- [x] folds-faults — 分层露头、侵蚀反转、追踪标志层、比较隧道覆盖厚度及公路错断。6 个状态对照 /workspace/rebuild/folds-faults/comparison.webp。西语 390 px 实测切换侵蚀阶段。两项共 18 项测试通过，记录在 /workspace/rebuild/geo-tests.log、touch6.log。
 - [ ] wilson-cycle
 - [ ] water-cycle
 - [ ] groundwater
