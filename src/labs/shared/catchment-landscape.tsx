@@ -12,7 +12,7 @@ import { CloudVolume, RainStreaks } from "../atmosphere-layers/weather-volumes";
 import { landscapeRandom as random, landscapeNoise as noise } from "./landscape-noise";
 import { catchmentHeight, catchmentRelief, streamDistance } from "./catchment-height";
 // The storm view bends the whole drainage network, keeping the confluence fixed.
-// The separate drainage-basin lab retains its straight labelled teaching transects.
+// The drainage-basin lab has its own Cawston Creek terrain and river network.
 function bend(x: number) {
   return Math.sin((x * Math.PI) / 2) * (0.15 + 0.09 * Math.cos(5 * x));
 }

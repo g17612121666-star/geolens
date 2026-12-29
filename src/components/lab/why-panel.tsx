@@ -80,29 +80,6 @@ export function WhyPanel({ lab, onShowModel }: { lab: LabMeta; onShowModel?: () 
       <div className="p-4 text-sm leading-6" role="tabpanel">
         {tab === "why" && (
           <div className="space-y-4">
-            {["groundwater", "earthquakes", "water-cycle", "volcanoes", "coasts"].includes(
-              lab.slug,
-            ) && (
-              <Suspense fallback={null}>
-                <ProcessGuide slug={lab.slug} />
-              </Suspense>
-            )}
-            {[
-              "river-erosion",
-              "river-deposition",
-              "rivers",
-              "drainage-basin",
-              "river-hydrology",
-            ].includes(lab.slug) && (
-              <Suspense fallback={null}>
-                <RiverGuide slug={lab.slug} />
-              </Suspense>
-            )}
-            {lab.slug === "hydrograph" && (
-              <Suspense fallback={null}>
-                <StormSection />
-              </Suspense>
-            )}
             {diagramLabs.has(lab.slug) && (
               <Suspense fallback={null}>
                 {fieldLabs.has(lab.slug) ? (
@@ -110,6 +87,23 @@ export function WhyPanel({ lab, onShowModel }: { lab: LabMeta; onShowModel?: () 
                 ) : (
                   <LiveDiagram key={lab.slug} slug={lab.slug} lang={lang} />
                 )}
+              </Suspense>
+            )}
+            {["groundwater", "earthquakes", "water-cycle", "volcanoes", "coasts"].includes(
+              lab.slug,
+            ) && (
+              <Suspense fallback={null}>
+                <ProcessGuide slug={lab.slug} />
+              </Suspense>
+            )}
+            {["river-erosion", "river-deposition", "river-hydrology"].includes(lab.slug) && (
+              <Suspense fallback={null}>
+                <RiverGuide slug={lab.slug} />
+              </Suspense>
+            )}
+            {lab.slug === "hydrograph" && (
+              <Suspense fallback={null}>
+                <StormSection />
               </Suspense>
             )}
             {lab.why.map((w, i) => (

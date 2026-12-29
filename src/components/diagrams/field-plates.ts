@@ -2168,13 +2168,25 @@ export const plates: Record<string, Plate> = {
     ],
     stops: [
       {
+        name: msg("Source"),
+        note: msg(
+          "Start at the southern headwater and trace the stream north to the tributary outlined in red.",
+        ),
+        x: 76.5,
+        y: 95,
+        trace: "M694 675 L694 623 L644 591 L626 534 L645 485 L625 422 L616 365 L607 304",
+        time: 0,
+        params: { overlay: 1, feature: 0 },
+      },
+      {
         name: msg("Tributary basin"),
         note: msg(
           "Start inside the red dashed line. Trace the small stream to the edge of its basin. The model shows a similar network in relief.",
         ),
         x: 90,
         y: 43,
-        trace: "M843.5 309.3 Q825.4 281.2 780.0 309.3 L707.5 330.4 L644.0 309.3",
+        trace: "M843.5 309.3 Q825.4 281.2 780.0 309.3 L707.5 330.4 L644.0 309.3 L607 304",
+        time: 0.2,
         params: { overlay: 1, feature: 1 },
       },
       {
@@ -2184,7 +2196,8 @@ export const plates: Record<string, Plate> = {
         ),
         x: 67,
         y: 44,
-        trace: "M644.0 309.3 L607.7 309.3 L507.9 232.0",
+        trace: "M607 304 L566 274 L534 230",
+        time: 0.5,
         params: { overlay: 1, feature: 2 },
       },
       {
@@ -2192,10 +2205,11 @@ export const plates: Record<string, Plate> = {
         note: msg(
           "Follow the creek west to the Similkameen River. Water from every branch inside the blue line can leave here.",
         ),
-        x: 15,
-        y: 38,
+        x: 9.2,
+        y: 37.2,
         trace:
-          "M507.9 232.0 Q390.0 98.4 299.3 140.6 L272.1 182.8 L254.0 232.0 L199.5 210.9 L181.4 239.0 L136.1 267.1",
+          "M534 230 L492 207 L460 166 Q338 90 251 145 Q240 243 230 229 L208 211 L180 209 L138 178 L159 221 L85 235 L84 261",
+        time: 1,
         params: { overlay: 1, feature: 3 },
       },
     ],

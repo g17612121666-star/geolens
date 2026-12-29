@@ -53,6 +53,9 @@ export default function FieldGuide({
     plate = plates[slug],
     stops = plate.stops;
   const modelStop = useLabControls(({ params }) => {
+    if (slug === "drainage-basin")
+      return stops.findIndex((s) => s.params.feature === params.feature);
+    if (slug === "rivers") return stops.findIndex((s) => s.params.bendStep === params.bendStep);
     if (slug === "enso") return params.enso > 0.3 ? 1 : params.enso < -0.3 ? 2 : 0;
     if (slug === "water-cycle")
       return stops.findIndex((s) => s.params.transfer === params.transfer);
@@ -95,8 +98,9 @@ export default function FieldGuide({
   function pick(i: number) {
     select(i);
     play(false);
+    if (slug === "drainage-basin" || river) applyStep(stops[i]);
   }
-  function show() {
+  function applyStep(step: (typeof stops)[number]) {
     const state = useLabControls.getState();
     play(false);
     if (fold) state.setT(0.9);
@@ -104,6 +108,9 @@ export default function FieldGuide({
     if (step.slice !== undefined) state.setSlice(step.slice);
     if (step.explode !== undefined) state.setExplode(step.explode);
     for (const [key, value] of Object.entries(step.params)) state.setParam(key, value);
+  }
+  function show() {
+    applyStep(step);
     dialog.current?.close();
     onShowModel?.();
   }

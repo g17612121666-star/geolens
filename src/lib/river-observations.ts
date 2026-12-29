@@ -6,7 +6,3 @@ export function grainDepth(microns: number, t: number) {
 }
 
 export const basinStops = [0, 0.2, 0.5, 1];
-export function basinRoute(t: number, side: number): [number, number] {
-  const upstream = Math.max(0, 1 - 2 * t);
-  return [t < 0.5 ? (side ? -1.7 : -1.8) * upstream : 4 * (t - 0.5), side * 1.2 * upstream];
-}
