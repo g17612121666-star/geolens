@@ -11,7 +11,7 @@
 - [x] plate-boundaries — 真实位置与地形联看，三种板块运动、海沟水体和 120 Ma 重建，5 个状态对照 /workspace/rebuild/plate-boundaries/comparison.webp。实测西语 390 px 切换、显隐和动画。海底与速率为示意。
 - [x] folds-faults — 分层露头、侵蚀反转、追踪标志层、比较隧道覆盖厚度及公路错断。6 个状态对照 /workspace/rebuild/folds-faults/comparison.webp。西语 390 px 实测切换侵蚀阶段。两项共 18 项测试通过，记录在 /workspace/rebuild/geo-tests.log、touch6.log。
 - [x] wilson-cycle — 六阶段剖面与地形联动，测距、比较高差、播放序列和海水显隐。/workspace/rebuild/wilson-cycle/comparison.webp。实测 390 px 西语阶段切换，8 项测试通过，逐公里核验 1806 个采样点。地质演变为分阶段示意。
-- [ ] water-cycle
+- [x] water-cycle — 雪山流域、河网、雨强与地下水、双路径和抛物面水库。5 个状态对照 /workspace/rebuild/water-cycle/comparison.webp。21 档取水水量与岸线、河床和地下水梯度验证通过。西语 390 px 实测取水和路线切换。
 - [ ] groundwater
 - [ ] ocean-currents
 - [ ] thermohaline
@@ -109,3 +109,7 @@
 - [ ] periglacial
 - [ ] storm-surge
 
+
+### 板块边界至水循环的复核
+
+对照页 /workspace/GeoLens-field-review.html。全库 449 项测试通过。390 px 软件 WebGL 播放各采样 12 次回调，四项均有 11 次绘制且时间推进，无横向溢出。按清单顺序，末帧绘制调用为 36、17、18、30，三角形约 36.9、18.2、32.0、29.9 万。板块双视图负担最大，低端真机帧率待实测。
