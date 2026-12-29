@@ -14,7 +14,7 @@
 - [x] water-cycle — 雪山流域、河网、雨强与地下水、双路径和抛物面水库。5 个状态对照 /workspace/rebuild/water-cycle/comparison.webp。21 档取水水量与岸线、河床和地下水梯度验证通过。西语 390 px 实测取水和路线切换。
 - [x] groundwater — 山地井场剖面、可移动观测井、径向孔隙流与测压水头面。/workspace/rebuild/groundwater/comparison.webp。核验两类含水层、三种边界水头、21 档抽水量，390 px 西语实测井距、测压面和承压模式。示踪速度为示意。
 - [x] ocean-currents — 五洋盆曲面、按航程积分的流速动画、东西岸浮标释放、风带和全球路线对照。/workspace/rebuild/ocean-currents/comparison.webp。六个状态及西语 390 px 风带、地球切换实测。曲面采用投影，局部尺度和流速为示意。
-- [ ] thermohaline
+- [x] thermohaline — 弧形海盆、海冰、等温线、随流测温和双筒密度实验。/workspace/rebuild/thermohaline/comparison.webp。10001 点航迹与三种浮力方向通过，390 px 西语实测下沉、回流、双筒和中性样本。双筒播放及复位通过，运动为示意。
 - [ ] enso
 - [ ] continental-drift
 - [ ] earth-interior
