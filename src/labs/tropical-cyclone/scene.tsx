@@ -1,20 +1,161 @@
 import { StudyButton } from "../shared/study-button";
 import { useState } from "react";
-import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { tropicalVortex } from "@/lib/tropical-cyclone-science";
-import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
-import { Tag } from "../shared/kit";
+import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
 import { EyeCloud } from "./eye-cloud";
 import { CloudShield, RainCurtains } from "./cloud-shield";
-import { CloudSection, CloudTops } from "./storm-clouds";
-import { OceanSection, OceanSurface } from "./ocean";
-import { KM_TO_UNITS, OCEAN_DEPTH_UNITS, oceanTemperature } from "./field";
+import { OCEAN_DEPTH_UNITS, oceanTemperature } from "./field";
 import { useT } from "@/lib/i18n";
 
 type V3 = [number, number, number];
-
+import { useMemo } from "react";
+import { Color } from "three";
+import { Line } from "@react-three/drei";
+import { Billows, Current } from "../shared/weather-flow";
+import { patch, range } from "../shared/relief-geometry";
+import { Skin } from "../shared/relief";
+import { landscapeNoise as noise } from "../shared/landscape-noise";
+import { isotherm, towers } from "./spiral";
+import { RainStreaks } from "../atmosphere-layers/weather-volumes";
+import { useLayoutEffect } from "react";
+import { useThree } from "@react-three/fiber";
+import { Vector3 } from "three";
+// Reorient only when crossing between plan view and section. Subsequent
+// slice adjustments preserve the student's orbit and pan.
+function StormView({ open }: { open: boolean }) {
+  const { camera, controls, invalidate } = useThree();
+  useLayoutEffect(() => {
+    const orbit = controls as unknown as { target: Vector3; update: () => void } | null;
+    if (!orbit) return;
+    const d = camera.position.distanceTo(orbit.target);
+    camera.position
+      .set(0, open ? 4.4 : 19, 8.6)
+      .setLength(d)
+      .add(orbit.target);
+    camera.lookAt(orbit.target);
+    orbit.update();
+    invalidate();
+  }, [camera, controls, invalidate, open]);
+  return null;
+}
+function Basin({ strength, wedge }: { strength: number; wedge: number }) {
+  const water = useMemo(
+    () =>
+      patch(310, 130, (u, v, c) => {
+        const r = v * 5.5,
+          a = Math.PI / 2 + wedge + u * (Math.PI * 2 - 2 * wedge),
+          x = r * Math.cos(a),
+          z = r * Math.sin(a),
+          n = noise(13 * x, 14 * z);
+        c.set("#0b214e")
+          .lerp(new Color("#17759a"), 0.19 + 0.35 * n + 0.24 * noise(3 * x, 3 * z))
+          .multiplyScalar((0.48 + 0.36 * noise(54 * x, 58 * z)) * (r < 0.4 ? 0.7 : 1));
+        return [x, 0.015 * n, z];
+      }),
+    [wedge],
+  );
+  const sections = useMemo(
+    () =>
+      [-1, 1].map((d) => {
+        const a = Math.PI / 2 + wedge * d;
+        const pos = (r: number, m: number): V3 => [
+          r * Math.cos(a),
+          (-OCEAN_DEPTH_UNITS * m) / 150,
+          r * Math.sin(a),
+        ];
+        const section = patch(140, 48, (u, v, c) => {
+          const temp = oceanTemperature(u * 5.5, v * 150, strength);
+          c.set("#102956")
+            .lerp(new Color("#26b9c0"), Math.max(0, Math.min(1, (temp - 16) / 9)))
+            .lerp(new Color("#fa872b"), Math.max(0, (temp - 25) / 4));
+          return pos(u * 5.5, v * 150);
+        });
+        const threshold = range(90).map((u) => pos(u * 5.5, isotherm(u * 5.5, strength)));
+        return { section, threshold };
+      }),
+    [strength, wedge],
+  );
+  return (
+    <>
+      <Skin geometry={water} water />
+      {wedge > 0 &&
+        sections.map(({ section, threshold }, i) => (
+          <group key={i}>
+            <Skin geometry={section} water />
+            <Line
+              dashed
+              dashSize={0.1}
+              gapSize={0.05}
+              points={threshold}
+              color="white"
+              lineWidth={2}
+              renderOrder={5}
+              depthTest={false}
+              transparent
+            />
+          </group>
+        ))}
+    </>
+  );
+}
+function Interior({ wedge }: { wedge: number }) {
+  return (
+    <>
+      {[-1, 1].map((d) => {
+        const a = Math.PI / 2 + d * wedge;
+        const p = (r: number, y: number): V3 => [
+          r * Math.cos(a) + d * Math.sin(a) * 0.26,
+          y,
+          r * Math.sin(a) - d * Math.cos(a) * 0.26,
+        ];
+        return (
+          <group key={d}>
+            <Current
+              color="#ff761a"
+              count={5}
+              size={0.11}
+              points={[
+                p(4, 0.12),
+                p(2, 0.1),
+                p(0.94, 0.12),
+                p(0.62, 0.31),
+                p(0.61, 0.75),
+                p(0.74, 1.37),
+              ]}
+            />
+            <Current
+              color="#1a89ff"
+              count={4}
+              size={0.105}
+              points={[p(0.74, 1.37), p(1.39, 1.58), p(2.61, 1.5), p(4, 1.28)]}
+            />
+            {[2.55, 3.21, 3.84].map((r) => (
+              <Current
+                key={r}
+                color="#ffcd72"
+                count={1}
+                size={0.071}
+                points={range(34).map((u) => p(r + 0.06 * Math.sin(12 * u), 0.12 + u * 0.61))}
+              />
+            ))}
+          </group>
+        );
+      })}
+      <Current
+        color="#caffff"
+        points={[
+          [0, 1.55, 0.13],
+          [0, 0.86, 0.13],
+          [0, 0.13, 0.13],
+        ]}
+        count={3}
+        size={0.083}
+      />
+    </>
+  );
+}
 export default function TropicalCyclone() {
   const tr = useT();
   const { params, t, trueScale, slice } = useLabState("params", "t", "trueScale", "slice");
@@ -25,21 +166,14 @@ export default function TropicalCyclone() {
     spin = params.sh > 0.5 ? 1 : -1,
     satellite = (params.satellite ?? 0) > 0.5,
     vertical = trueScale ? 0.2 : 1,
-    km = KM_TO_UNITS * vertical,
     turn = (spin * t * 7200) / 50000,
     center = tropicalVortex(0, maximum),
     open = slice > 0.02,
-    wedge = slice * Math.PI * 0.48;
-  // A point on one cutaway face (side -1 right, +1 left as seen from the front), nudged into the gap.
-  const onFace = (side: number, r: number, y: number): V3 => {
-    const cut = Math.PI / 2 + side * wedge,
-      off = 0.07;
-    return [
-      Math.cos(cut) * r + Math.sin(cut) * side * off,
-      y,
-      Math.sin(cut) * r - Math.cos(cut) * side * off,
-    ];
-  };
+    wedge = open ? slice * Math.PI * 0.48 : 0;
+  const puffs = useMemo(
+    () => (satellite ? [] : towers(strength, spin, turn, wedge)),
+    [satellite, strength, spin, turn, wedge],
+  );
   const warmSea = oceanTemperature(4, 0, strength),
     coolSea = oceanTemperature(0.7, 0, strength);
   const reading = tropicalVortex(distance * 1000, maximum);
@@ -52,8 +186,8 @@ export default function TropicalCyclone() {
     <>
       <ScienceStudio
         slug="tropical-cyclone"
-        horizon
-        camera={[0, 4.4, 8.6]}
+        lights={false}
+        camera={[0, open ? 4.4 : 19, 8.6]}
         scale={
           satellite
             ? tr(
@@ -67,171 +201,51 @@ export default function TropicalCyclone() {
           "Clouds at common scale: 15 km tops on a storm 550 km across. The ocean layer stays exaggerated so it remains visible",
         )}
       >
-        {/* Frame the storm's core and inner rainbands; the outer sea and bands may run off the edges. */}
-        <mesh userData={{ fitProxy: true }} visible={false} position={[0, 0.55, 0.5]}>
-          <boxGeometry args={[7, 2.2, 5.6]} />
+        <StormView open={open} />
+        <hemisphereLight args={["#ecfaff", "#86a1be", 1.45]} />
+        <directionalLight position={[-5, 7, 3]} intensity={2.27} />
+        <mesh userData={{ fitProxy: true }} visible={false} position={[0, 0.55, 0]}>
+          <boxGeometry args={[9.7, 2.3, open ? 5.9 : 9.6]} />
         </mesh>
         <group userData={{ noFit: true }}>
-          <OceanSurface spin={spin} vmax={maximum} strength={strength} slice={slice} t={t} />
-          <OceanSection spin={spin} vmax={maximum} strength={strength} slice={slice} t={t} />
-          {satellite ? (
-            <group scale={[1, vertical, 1]}>
-              <CloudShield slice={slice} spin={spin} t={t} maximum={maximum} vertical={1} />
-              <RainCurtains vertical={1} maximum={maximum} />
-              <EyeCloud slice={slice} spin={spin} t={t} maximum={maximum} />
-            </group>
-          ) : (
-            <>
-              <CloudTops
-                spin={spin}
-                turn={turn}
-                vmax={maximum}
-                strength={strength}
-                slice={slice}
-                vertical={vertical}
-              />
-              <CloudSection
-                spin={spin}
-                turn={turn}
-                vmax={maximum}
-                strength={strength}
-                slice={slice}
-                vertical={vertical}
-              />
-            </>
-          )}
-        </group>
-
-        {open &&
-          [-1, 1].map((side) => (
-            <group key={side}>
-              {/* Warm, moist air spirals in just above the sea. */}
-              <Arrow
-                from={onFace(side, 4.7, 0.09)}
-                to={onFace(side, 1.05, 0.09)}
-                color="#efb27a"
-                width={2.2}
-              />
-              {/* It rises in the eyewall, releasing latent heat as its water vapor condenses. */}
-              <Arrow
-                from={onFace(side, 0.74, 0.2)}
-                to={onFace(side, 0.82, 0.04 + 13.2 * km)}
-                color="#f08a5b"
-                width={2.2}
-              />
-              {/* Cold, dry air spreads out at the top. */}
-              <Arrow
-                from={onFace(side, 1.1, 0.04 + 14.4 * km)}
-                to={onFace(side, 4.5, 0.04 + 11.5 * km)}
-                color="#9fd0e6"
-                width={2.2}
-              />
-              {/* Evaporation from the warm sea surface feeds the inflow. */}
-              {[2.3, 3.1, 3.9].map((r) => (
-                <Line
-                  key={r}
-                  points={Array.from({ length: 13 }, (_, i) => {
-                    const u = i / 12;
-                    return onFace(side, r + 0.07 * Math.sin(u * Math.PI * 3), 0.01 + u * 0.32);
+          <Basin wedge={wedge} strength={strength} />
+          <group scale-y={vertical}>
+            {satellite ? (
+              <>
+                <CloudShield slice={slice} spin={spin} t={t} maximum={maximum} vertical={1} />
+                {!open && <RainCurtains vertical={1} maximum={maximum} />}
+                <EyeCloud slice={slice} spin={spin} t={t} maximum={maximum} />
+              </>
+            ) : (
+              <>
+                <Billows puffs={puffs} />
+                {range(19)
+                  .slice(1)
+                  .map((u, i) => {
+                    const a = Math.PI / 2 + wedge + u * (Math.PI * 2 - 2 * wedge);
+                    return (
+                      <RainStreaks
+                        key={i}
+                        position={[0.82 * Math.cos(a), 0.65, 0.82 * Math.sin(a)]}
+                        count={Math.round(24 + strength * 44)}
+                        height={0.64}
+                        depth={0.27}
+                        width={0.26}
+                      />
+                    );
                   })}
-                  color="#f6d7a8"
-                  lineWidth={1.6}
-                />
-              ))}
-            </group>
-          ))}
-        {open && (
-          <Arrow
-            from={[0, 0.04 + 13.5 * km, 0]}
-            to={[0, 0.04 + 2.5 * km, 0]}
-            color="#e9c9b8"
-            width={1.8}
-          />
-        )}
-
-        <Tag
-          pos={[0, 0.35 + 17 * km, 0]}
-          text={open ? tr("Eye · sinking air") : tr("Eye")}
-          short={tr("Eye")}
-          priority={2}
-          note={tr(
-            "The eye has light winds and sinking air that warms as it is compressed, so it is often clear. It is surrounded by the strongest winds and deepest clouds of the eyewall; it is not a funnel touching the sea.",
-          )}
-          occlude={false}
-        />
-        <Tag
-          pos={open ? onFace(-1, 1.6, 0.04 + 16.8 * km) : [1.6, 0.04 + 15.5 * km, -0.9]}
-          text={tr("Eyewall · tallest clouds")}
-          short={tr("Eyewall")}
-          priority={2}
-          note={tr(
-            "Warm, moist air rises fastest here. As its water vapor condenses it releases latent heat, which warms the core of the storm and keeps the air rising. In this model the wind peaks 30 km from the center; that heat is described, not calculated.",
-          )}
-          occlude={false}
-        />
-        <Tag
-          pos={[-3.4, 0.04 + 10 * km, -2.3]}
-          text={tr("Spiral rainbands")}
-          short={tr("Rainbands")}
-          priority={1}
-          note={tr(
-            "Bands of thunderstorms spiral in toward the eyewall, separated by gaps with lighter rain. In the Northern Hemisphere they curve counterclockwise inward; in the Southern Hemisphere, clockwise.",
-          )}
-          occlude={false}
-        />
-        {open && (
-          <>
-            <Tag
-              pos={onFace(-1, 4.3, 0.55)}
-              text={tr("Inflow · warm, moist air")}
-              short={tr("Inflow")}
-              tone="sandstone"
-              note={tr(
-                "Near the surface, air spirals in toward low pressure at the center, picking up heat and water vapor from the warm sea as it goes.",
-              )}
-              occlude={false}
-            />
-            <Tag
-              pos={onFace(1, 4.4, 0.04 + 13 * km)}
-              text={tr("Outflow aloft")}
-              short={tr("Outflow")}
-              tone="ice"
-              note={tr(
-                "At the top of the storm, the air that rose in the eyewall spreads outward, often as a cirrus canopy. Removing air aloft lets more air flow in near the surface.",
-              )}
-              occlude={false}
-            />
-            <Tag
-              pos={onFace(1, 3.1, -0.55 * OCEAN_DEPTH_UNITS)}
-              text={tr("Warm sea ≥ 26.5 °C")}
-              short={tr("Warm sea")}
-              tone="magma"
-              note={tr(
-                "Tropical cyclones usually need surface water of about 26.5 °C or warmer, through a deep enough layer, to keep supplying heat and moisture. The dashed line marks 26.5 °C. Under the core, strong winds mix up cooler water from below, which can weaken a slow-moving storm.",
-              )}
-              occlude={false}
-            />
-          </>
-        )}
-        {distance > 0 && (
-          <Line
-            points={Array.from({ length: 129 }, (_, i): V3 => [
-              (distance / 50) * Math.cos((i * Math.PI) / 64),
-              0.04,
-              (distance / 50) * Math.sin((i * Math.PI) / 64),
-            ])}
-            color="#ffd681"
-            transparent
-            depthTest={false}
-            opacity={0.8}
-            renderOrder={10}
-            lineWidth={1.8}
-          />
-        )}
-        <mesh position={[0, 0.04, distance / 50]} renderOrder={11}>
-          <sphereGeometry args={[0.06, 20, 16]} />
-          <meshBasicMaterial color="#ffd681" transparent depthTest={false} />
-        </mesh>
+              </>
+            )}
+            {open && <Interior wedge={wedge} />}
+          </group>
+          <mesh
+            position={[(distance / 50) * Math.sin(wedge), 0.045, (distance / 50) * Math.cos(wedge)]}
+            renderOrder={12}
+          >
+            <sphereGeometry args={[0.078]} />
+            <meshBasicMaterial color="#ffb818" toneMapped={false} transparent depthTest={false} />
+          </mesh>
+        </group>
       </ScienceStudio>
       <ScienceReadout>
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">

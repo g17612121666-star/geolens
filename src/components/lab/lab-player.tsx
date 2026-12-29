@@ -197,7 +197,7 @@ function LabPlayerView({
     hydrate(defaultParams(lab));
     recordLabVisit(lab.slug);
     setInteractive(true);
-    if (lab.controls.slice) {
+    if (lab.controls.slice && lab.slug !== "tropical-cyclone") {
       useLabControls.getState().setSlice(0.42);
     }
     applyLabUrl(lab);

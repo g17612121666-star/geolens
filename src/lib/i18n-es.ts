@@ -2584,8 +2584,8 @@ export const ES: Record<string, string> = {
   Friction: "Fricción",
   "Near the ground, friction with the surface slows the wind and acts against its direction.":
     "Cerca del suelo, la fricción con la superficie frena el viento y actúa en contra de su dirección.",
-  "North is up. The wind arrow has its own scale. The landscape shows where the wind blows":
-    "El norte queda arriba. La flecha del viento tiene su propia escala. El paisaje sirve de referencia",
+  "North is up. The wind arrow has its own scale. Isobars are labelled in hPa":
+    "El norte queda arriba. La flecha del viento tiene su propia escala. Las isobaras se indican en hPa",
   "A force arrow 1.1 units long represents 0.001 m/s². A wind arrow 0.7 units long represents 10 m/s":
     "Una flecha de fuerza de 1.1 unidades representa 0.001 m/s². Una flecha de viento de 0.7 unidades representa 10 m/s",
   "{z} hPa": "{z} hPa",
@@ -2695,8 +2695,8 @@ export const ES: Record<string, string> = {
     "Reproduce o arrastra Proceso para seguir el frente frío, que es más rápido. Las pendientes y las velocidades las fija el modelo, y las nubes son ilustrativas. Un frente en un mapa del tiempo marca dónde un límite inclinado toca el suelo.",
 
   // Batch E: weather systems and climate scenes
-  "Idealized pressure system about 2,000 km across · heights exaggerated about 25× · coastline, fronts and clouds schematic":
-    "Sistema de presión idealizado de unos 2,000 km de ancho · alturas exageradas unas 25× · costa, frentes y nubes esquemáticos",
+  "Idealized pressure system about 2,000 km across · heights exaggerated about 25× · fronts and clouds schematic":
+    "Sistema de presión idealizado de unos 2,000 km de ancho · alturas exageradas unas 25× · frentes y nubes esquemáticos",
   "At true scale the map is 2,000 km across, but the weather fills only its lowest 12 km: the clouds would be a film thinner than the map's edge":
     "A escala real el mapa mide 2,000 km de ancho, pero el tiempo atmosférico ocupa solo sus 12 km inferiores: las nubes serían una película más delgada que el borde del mapa",
   "{level} hPa": "{level} hPa",

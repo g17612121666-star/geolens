@@ -1,60 +1,217 @@
 import { useState } from "react";
 import { passage } from "./station";
 import { StudyButton } from "../shared/study-button";
-import { useMemo, useEffect } from "react";
+import { useMemo } from "react";
 import * as THREE from "three";
-import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
 import { frontSection } from "@/lib/front-science";
-import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
-import { Tag } from "../shared/kit";
+import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
 import { RainStreaks } from "../atmosphere-layers/weather-volumes";
-import { FrontClouds } from "./front-clouds";
-import { PlantStand, TerrainMaterial } from "../shared/natural-world";
-import { terrainBlockGeometry } from "../shared/science-geometry";
 import { Buildings } from "../shared/hazard-parts";
-import { farmland, fbm, settlement } from "../shared/hazard-utils";
-import { useT } from "@/lib/i18n";
-
-/**
- * An air mass between two heights. The full-depth volume is a faint tint; a thin slab on the
- * near face carries the strong color, so the face reads as a section through the atmosphere
- * while the ground and clouds behind it stay clear.
- */
-function airVolume(
-  bottom: (x: number) => number,
-  top: (x: number) => number,
-  factor: number,
-  depth = 1.8,
-) {
-  const shape = new THREE.Shape(),
-    samples = Array.from({ length: 193 }, (_, i) => -300 + (i / 192) * 600);
-  const occupied = samples
-    .map((x, i) => (top(x) - bottom(x) > 1e-6 ? i : -1))
-    .filter((i) => i >= 0);
-  if (!occupied.length) return new THREE.BufferGeometry();
-  const points = samples.slice(
-    Math.max(0, occupied[0] - 1),
-    Math.min(samples.length, occupied.at(-1)! + 2),
+import { settlement } from "../shared/hazard-utils";
+import { useT, useLang } from "@/lib/i18n";
+import { Line } from "@react-three/drei";
+import { patch, range, type XYZ } from "../shared/relief-geometry";
+import { Skin } from "../shared/relief";
+import { landscapeNoise as n, landscapeRandom as r } from "../shared/landscape-noise";
+import { Billows, Current, type Puff } from "../shared/weather-flow";
+const ground = (x: number, z: number) =>
+  -0.02 +
+  0.018 * n(5 * x, z) +
+  Math.pow(Math.max(0, -z - 0.58), 2) * (0.15 + 0.21 * n(x * 3, z * 2));
+function Valley() {
+  const { fields, town } = useMemo(() => {
+    const fields = patch(300, 160, (u, v, c) => {
+      const x = 6 * u - 3,
+        z = 3 * v - 1.5,
+        y = ground(x, z),
+        a = (x + 0.11 * z) * 4,
+        b = (z - 0.14 * x) * 5;
+      c.set("#719444").lerp(new THREE.Color("#e4b763"), r(Math.floor(a) + 82 * Math.floor(b)));
+      if (Math.abs(Math.sin(a * Math.PI) * Math.sin(b * Math.PI)) < 0.08) c.multiplyScalar(0.62);
+      if (Math.abs(z - 0.14 * Math.sin(3 * x)) < 0.026) c.set("#e0d7ac");
+      c.lerp(new THREE.Color("#244e44"), THREE.MathUtils.smoothstep(-z, 0.55, 1.1)).multiplyScalar(
+        0.72 + 0.48 * n(22 * x, 23 * z),
+      );
+      return [x, y, z];
+    });
+    return {
+      fields,
+      town: settlement(-0.45, 0.31, 48, 0.91, 0.095, 35, (_, z) => z > -0.4 && z < 1),
+    };
+  }, []);
+  return (
+    <group>
+      <Skin geometry={fields} />
+      <Buildings items={town} ground={ground} />
+    </group>
   );
-  const height = (x: number, upper: boolean) => {
-    const middle = ((top(x) + bottom(x)) / 2 / 100) * factor,
-      half = Math.max(0, ((top(x) - bottom(x)) / 2 / 100) * factor - 0.001);
-    return middle + (upper ? half : -half) + 0.003;
-  };
-  shape.moveTo(points[0] / 100, height(points[0], true));
-  for (const x of points.slice(1)) shape.lineTo(x / 100, height(x, true));
-  for (const x of points.reverse()) shape.lineTo(x / 100, height(x, false));
-  shape.closePath();
-  const geometry = new THREE.ExtrudeGeometry(shape, {
-    depth,
-    bevelEnabled: false,
-    curveSegments: 1,
-    steps: 1,
-  });
-  geometry.translate(0, 0, 0.9 - depth);
-  return geometry;
+}
+function Sky({ s }: { s: ReturnType<typeof frontSection> }) {
+  const x0 = (s.occluded ? s.meeting : s.coldFront) / 100,
+    x1 = (s.occluded ? s.meeting : s.warmFront) / 100;
+  const storm = useMemo(() => {
+    const p: Puff[] = [];
+    for (let i = 0; i < 103; i++) {
+      const a = r(i),
+        x = -0.34 * a + (r(i + 465) - 0.5) * (0.38 + 0.38 * a ** 4);
+      p.push([
+        x,
+        0.39 + 0.72 * a,
+        r(i + 400) * 1.78 - 1,
+        0.12 + 0.1 * r(757 + i),
+        0.13 + 0.08 * r(i + 323),
+        0.19,
+        0.1 + 0.88 * a,
+      ]);
+    }
+    return p;
+  }, []);
+  const sheet = useMemo(
+    () =>
+      range(88).map((_, i): Puff => {
+        const x = r(i + 152) * 1.64;
+        return [
+          x,
+          0.39 + x * 0.17 + r(i) * 0.086,
+          r(i + 311) * 1.7 - 1,
+          0.23,
+          0.066 + 0.05 * r(i + 824),
+          0.24,
+          0.42 + 0.44 * r(i),
+        ];
+      }),
+    [],
+  );
+  const base = (x: number) => s.warmBase(100 * x) * 0.2;
+  return (
+    <>
+      <group position={[x0 - 0.08, 0, 0]}>
+        <Billows puffs={storm} />
+        <RainStreaks
+          width={0.45}
+          height={0.35}
+          depth={1.62}
+          count={310}
+          position={[0, 0.35, -0.1]}
+        />
+      </group>
+      <group position={[x1, 0, 0]} scale-x={Math.min(1, (3 - x1) / 1.85)}>
+        <Billows puffs={sheet} />
+        <RainStreaks
+          width={0.85}
+          height={0.42}
+          depth={1.5}
+          count={145}
+          position={[0.46, 0.42, -0.1]}
+        />
+      </group>
+      {[-1, 1].map((d) => {
+        const origin = d < 0 ? x0 : x1;
+        return (
+          <Current
+            key={d}
+            color="#e77518"
+            count={3}
+            size={0.052}
+            points={range(50).map((u): XYZ => {
+              const x = origin + d * u * Math.min(1.9, 2.96 - origin * d);
+              return [x, base(x) + 0.08 + 0.28 * u, 1.17];
+            })}
+          />
+        );
+      })}
+    </>
+  );
+}
+function Layers({ s }: { s: ReturnType<typeof frontSection> }) {
+  const air = useMemo(
+    () =>
+      [
+        { color: "#2367c2", lo: () => 0, hi: s.cold },
+        { color: "#7f7ed7", lo: s.cold, hi: s.warmBase },
+        { color: "#ffa035", lo: s.warmBase, hi: () => s.ceiling },
+      ].map(({ color, lo, hi }) => {
+        const face = patch(300, 2, (u, v, c) => {
+          const x = 600 * u - 300;
+          c.set(color).lerp(new THREE.Color("#ffffff"), 0.47 * v);
+          return [x / 100, 0.2 * (lo(x) * (1 - v) + hi(x) * v), 1.49];
+        });
+        const top = patch(300, 2, (u, v, c) => {
+          c.set(color);
+          return [6 * u - 3, 0.2 * hi(600 * u - 300), 3 * v - 1.5];
+        });
+        return { face, top, color };
+      }),
+    [s],
+  );
+  return (
+    <>
+      {air.map(({ face, top, color }, i) => (
+        <group key={color}>
+          <mesh geometry={face}>
+            <meshBasicMaterial
+              vertexColors
+              side={THREE.DoubleSide}
+              transparent
+              opacity={0.49}
+              toneMapped={false}
+              depthWrite={false}
+            />
+          </mesh>
+          {i !== 2 && (
+            <mesh geometry={top}>
+              <meshBasicMaterial
+                vertexColors
+                side={THREE.DoubleSide}
+                transparent
+                opacity={0.24}
+                toneMapped={false}
+                depthWrite={false}
+              />
+            </mesh>
+          )}
+        </group>
+      ))}
+      {[-1, 1].map((d) => {
+        const start = (s.occluded ? s.meeting : d < 0 ? s.coldFront : s.warmFront) / 100,
+          color = d < 0 ? "#136ce8" : "#e94534";
+        return (
+          <group key={d}>
+            <Line
+              color={color}
+              lineWidth={3}
+              points={range(101).map((u): XYZ => {
+                const x = start + (d * 3 - start) * u;
+                return [x, 0.2 * s.warmBase(x * 100), 1.5];
+              })}
+            />
+            {(!s.occluded || d < 0) && (
+              <Line
+                points={[
+                  [start, 0.016, -1.45],
+                  [start, 0.016, 1.5],
+                ]}
+                color={s.occluded ? "#9e39ae" : color}
+                lineWidth={4}
+              />
+            )}
+          </group>
+        );
+      })}
+      {s.occluded && (
+        <Line
+          points={[
+            [s.meeting / 100, 0, 1.5],
+            [s.meeting / 100, s.liftAtMeeting * 0.2, 1.5],
+          ]}
+          color="#9638ad"
+          lineWidth={4}
+        />
+      )}
+    </>
+  );
 }
 export default function Fronts() {
   const tr = useT();
@@ -66,159 +223,46 @@ export default function Fronts() {
   useLabTick(1 / 45);
   const f = trueScale ? 1 : 20,
     s = useMemo(() => frontSection(t), [t]);
-  const volumes = useMemo(() => {
-    const masses: [(x: number) => number, (x: number) => number][] = [
-      [() => 0, s.cold],
-      [(x) => s.cold(x), (x) => Math.max(s.cold(x), s.cool(x))],
-      [s.warmBase, () => s.ceiling],
-    ];
-    return [
-      ...masses.map(([bottom, top]) => airVolume(bottom, top, f)),
-      ...masses.map(([bottom, top]) => airVolume(bottom, top, f, 0.012)),
-    ];
-  }, [s, f]);
-  useEffect(() => () => volumes.forEach((g) => g.dispose()), [volumes]);
-  const interfacePoints = (height: (x: number) => number) =>
-    Array.from({ length: 193 }, (_, i): [number, number, number] => {
-      const x = -300 + (i / 192) * 600;
-      return [x / 100, (height(x) / 100) * f, 0.915];
-    });
+  const [layers, setLayers] = useState(true),
+    es = useLang() === "es";
   return (
     <>
       <ScienceStudio
         slug="fronts"
+        lights={false}
         scale={tr("Vertical dimensions ×20 · cold slope 1:50 · warm slope 1:150")}
         trueScale={tr("Same scale in every direction · 1 scene unit = 100 km")}
-        camera={[0.2, 1.8, 8]}
+        camera={[1, 3.95, 8]}
       >
-        <FrontGround />
+        <hemisphereLight args={["#fffdfa", "#8496bf", 1.16]} />
+        <directionalLight position={[-4, 5, 2]} intensity={1.85} />
+        <group scale-y={f / 20}>
+          <Valley />
+          <Sky s={s} />
+          {layers && <Layers s={s} />}
+        </group>
         {station !== null && (
-          <group position={[station / 100, 0, 1]}>
-            <mesh position={[0, 0.18, 0]}>
-              <cylinderGeometry args={[0.012, 0.012, 0.36, 8]} />
-              <meshBasicMaterial color="#ffd282" />
+          <group position={[station / 100, 0, 1.525]}>
+            <mesh position-y={0.235}>
+              <cylinderGeometry args={[0.014, 0.014, 0.47]} />
+              <meshBasicMaterial color="#744418" />
             </mesh>
-            <mesh position={[0, 0.36, 0]}>
-              <sphereGeometry args={[0.048, 14, 10]} />
-              <meshBasicMaterial color="#ffd282" />
+            <mesh position-y={0.47}>
+              <sphereGeometry args={[0.061]} />
+              <meshBasicMaterial color="#ffb900" />
             </mesh>
-            <Tag
-              pos={[0, 0.55, 0]}
-              text={station === 120 ? tr("Station A") : tr("Station B")}
-              priority={4}
-              occlude={false}
-            />
           </group>
         )}
-
-        <FrontSurface height={s.cold} from={-300} to={s.coldFront} factor={f} color="#4f8fd0" />
-        {!s.occluded && (
-          <FrontSurface height={s.cool} from={s.warmFront} to={300} factor={f} color="#d0614f" />
-        )}
-        {volumes.map((geometry, i) => (
-          <mesh key={i} geometry={geometry}>
-            <meshBasicMaterial
-              color={["#5f9fd6", "#86c5b3", "#e9a35f"][i % 3]}
-              transparent
-              opacity={i < 3 ? [0.16, 0.14, 0.06][i] : [0.5, 0.46, 0.3][i - 3]}
-              depthWrite={false}
-            />
-          </mesh>
-        ))}
-        <FrontClouds
-          cold={s.coldFront}
-          warm={s.warmFront}
-          occluded={s.occluded}
-          factor={f}
-          ceiling={s.ceiling}
-          time={t * 40}
-        />
-        <Line points={interfacePoints(s.cold)} color="#75b9d6" lineWidth={2} />
-        <Line
-          points={interfacePoints(s.cool).filter(
-            (point) => point[0] * 100 >= Math.max(s.warmFront, s.meeting),
-          )}
-          color="#deac7e"
-          lineWidth={2}
-        />
-        <Arrow from={[-2.7, 0.08, 0.98]} to={[-2.1, 0.08, 0.98]} color="#75b9d6" width={0.7} />
-        <Arrow
-          from={[s.meeting / 100 - 0.25, ((s.liftAtMeeting + 0.5) / 100) * f, 0.98]}
-          to={[s.meeting / 100 - 0.65, ((s.liftAtMeeting + 2) / 100) * f, 0.98]}
-          color="#deac7e"
-          width={0.65}
-        />
-        {Array.from({ length: 10 }, (_, i) => {
-          const begin = s.occluded ? s.meeting - 40 : s.warmFront + 20,
-            end = Math.min(295, begin + 128),
-            x = begin + ((end - begin) * i) / 9,
-            h = Math.min(6, s.warmBase(x) + 0.9),
-            ceiling = (h / 100) * f + 0.02;
-          return (
-            <group key={i}>
-              <RainStreaks
-                position={[x / 100, ceiling, 0]}
-                width={0.2}
-                depth={1.3}
-                height={Math.max(0.03, (1.3 / 100) * f)}
-                count={20}
-              />
-            </group>
-          );
-        })}
-        {/* Towering convective cloud and heavy showers along the steep cold front. */}
-        {!s.occluded && (
-          <group>
-            <RainStreaks
-              position={[s.coldFront / 100 + 0.12, (2.5 / 100) * f + 0.02, 0]}
-              width={0.22}
-              depth={1.4}
-              height={Math.max(0.04, (2.5 / 100) * f)}
-              count={40}
-            />
-          </group>
-        )}
-        {/* After occlusion the surface trace is where the cold air meets the cool air at the ground;
-            the meeting point of the two frontal surfaces lies aloft, behind it. */}
-        <ChartFront x={s.coldFront / 100} kind={s.occluded ? "occluded" : "cold"} />
-        {!s.occluded && <ChartFront x={s.warmFront / 100} kind="warm" />}
-        <Tag
-          pos={[-2.4, 0.15, 0.98]}
-          text={tr("Cold air")}
-          note={
-            trueScale
-              ? tr(
-                  "The advancing cold air pushes under the warmer air. The boundary rises 1 km for every 50 km across.",
-                )
-              : tr(
-                  "The advancing cold air pushes under the warmer air. The boundary rises 1 km for every 50 km across; the teaching view stretches heights ×20.",
-                )
-          }
-          occlude={false}
-        />
-        <Tag
-          pos={[0, (s.ceiling / 100) * f + 0.4, 0]}
-          text={s.occluded ? tr("Warm air lifted off surface") : tr("Warm sector")}
-          note={tr(
-            "When the cold front catches the warm front, the warm sector is lifted off the ground (occlusion). This example is a cold occlusion; real occlusions vary.",
-          )}
-          occlude={false}
-        />
-        <Tag
-          pos={
-            s.occluded
-              ? [2.9, ((s.cold(290) + Math.max(s.cold(290), s.cool(290))) / 200) * f + 0.03, 0.98]
-              : [2.5, 0.15, 0.98]
-          }
-          text={tr("Cool air ahead")}
-          note={tr(
-            "The warm-front boundary slopes 1:150. Clouds show where rising air can condense; they are not a calculated cloud base or rainfall rate.",
-          )}
-          occlude={false}
-        />
       </ScienceStudio>
       <ScienceReadout>
         <div className="flex flex-wrap mb-1 gap-2 items-center">
+          <StudyButton aria-pressed={layers} onClick={() => setLayers(!layers)}>
+            {es ? "Masas de aire" : "Air masses"}
+          </StudyButton>
+          <StudyButton onClick={() => setT(0.22)}>
+            {es ? "Sector cálido" : "Warm sector"}
+          </StudyButton>
+          <StudyButton onClick={() => setT(0.94)}>{es ? "Oclusión" : "Occlusion"}</StudyButton>
           {[120, 210].map((x) => (
             <StudyButton
               key={x}
@@ -295,132 +339,5 @@ export default function Fronts() {
         )}
       </ScienceReadout>
     </>
-  );
-}
-
-/** The front's ground trace drawn as on a weather chart; symbols point the way it moves. */
-function ChartFront({ x, kind }: { x: number; kind: "cold" | "warm" | "occluded" }) {
-  const color = kind === "cold" ? "#2f6fd0" : kind === "warm" ? "#d0402f" : "#8a46b8";
-  return (
-    <group position={[x, 0.006, 0]}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.03, 1.8]} />
-        <meshBasicMaterial color={color} />
-      </mesh>
-      {Array.from({ length: 5 }, (_, i) => {
-        const z = -0.72 + i * 0.36,
-          triangle = kind === "cold" || (kind === "occluded" && i % 2 === 0);
-        return (
-          <mesh key={i} position={[0.05, 0, z]} rotation={[-Math.PI / 2, 0, 0]}>
-            {triangle ? (
-              <circleGeometry args={[0.075, 3]} />
-            ) : (
-              <circleGeometry args={[0.065, 24, -Math.PI / 2, Math.PI]} />
-            )}
-            <meshBasicMaterial color={color} side={THREE.DoubleSide} />
-          </mesh>
-        );
-      })}
-    </group>
-  );
-}
-
-/** The sloping frontal boundary as a translucent sheet across the section. */
-function FrontSurface({
-  height,
-  from,
-  to,
-  factor,
-  color,
-}: {
-  height: (x: number) => number;
-  from: number;
-  to: number;
-  factor: number;
-  color: string;
-}) {
-  const geometry = useMemo(() => {
-    const n = 96,
-      pos: number[] = [],
-      idx: number[] = [];
-    for (let i = 0; i <= n; i++) {
-      const x = from + ((to - from) * i) / n,
-        y = (height(x) / 100) * factor + 0.004;
-      pos.push(x / 100, y, -0.9, x / 100, y, 0.9);
-      if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    return g;
-  }, [height, from, to, factor]);
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  return (
-    <mesh geometry={geometry}>
-      <meshStandardMaterial
-        color={color}
-        transparent
-        opacity={0.32}
-        side={THREE.DoubleSide}
-        depthWrite={false}
-        roughness={0.4}
-      />
-    </mesh>
-  );
-}
-
-/** Farmland, woods, a river and villages beneath the section (600 km × 180 km, illustrative). */
-function FrontGround() {
-  const height = useMemo(
-    () => (x: number, z: number) =>
-      0.012 * (fbm(x * 2, z * 3) - 0.5) -
-      0.01 * Math.exp(-(((z - 0.25 * Math.sin(x * 1.3)) / 0.05) ** 2)),
-    [],
-  );
-  const geometry = useMemo(() => {
-    const g = terrainBlockGeometry(height, 6, 1.85, 220, -0.16),
-      p = g.attributes.position,
-      c = new Float32Array(p.count * 3),
-      col = new THREE.Color(),
-      tone = new THREE.Color();
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i),
-        z = p.getZ(i);
-      col.copy(farmland(x * 1.5, z * 1.5, 0.34));
-      if (fbm(x * 1.8 + 3, z * 2) > 0.63) col.lerp(tone.set("#4b673a"), 0.8);
-      if (Math.abs(z - 0.25 * Math.sin(x * 1.3)) < 0.04) col.set("#3f7d96");
-      c.set([col.r, col.g, col.b], i * 3);
-    }
-    g.setAttribute("color", new THREE.BufferAttribute(c, 3));
-    return g;
-  }, [height]);
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  const towns = useMemo(
-    () => [
-      ...settlement(-1.6, -0.45, 8, 0.2, 0.045, 3),
-      ...settlement(0.7, 0.55, 9, 0.22, 0.045, 7),
-      ...settlement(2.2, -0.5, 7, 0.2, 0.045, 5),
-    ],
-    [],
-  );
-  const trees = useMemo(() => {
-    const out: [number, number, number][] = [];
-    for (let i = 0; out.length < 90 && i < 1600; i++) {
-      const x = -2.9 + 5.8 * ((i * 0.618034) % 1),
-        z = -0.85 + 1.7 * ((i * 0.7548777) % 1);
-      if (fbm(x * 1.8 + 3, z * 2) > 0.65) out.push([x, height(x, z) - 0.002, z]);
-    }
-    return out;
-  }, [height]);
-  return (
-    <group>
-      <mesh geometry={geometry} receiveShadow>
-        <TerrainMaterial attach="material-0" kind="grass" color="#d4d4d4" vertexColors />
-        <TerrainMaterial attach="material-1" kind="soil" color="#7a6450" />
-      </mesh>
-      <PlantStand kind="broadleaf" positions={trees} scale={0.05} seed={21} />
-      <Buildings items={towns} ground={height} />
-    </group>
   );
 }

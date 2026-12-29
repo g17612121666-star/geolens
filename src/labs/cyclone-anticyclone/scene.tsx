@@ -8,172 +8,245 @@ import {
   frontLines,
   isobarRadius,
 } from "@/lib/pressure-system-science";
-import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
-import { Tag } from "../shared/kit";
-import { CloudDeck, Fronts, FrontalRain, Isobars, RegionMap, WindPaths } from "./weather-map";
-import { surface } from "./region";
-import { useT } from "@/lib/i18n";
+import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
+import { useT, useLang } from "@/lib/i18n";
 
 const LOW_LEVELS = [984, 992, 1000, 1008, 1016],
-  HIGH_LEVELS = [1032, 1028, 1024],
-  /** Isobar labels sit along this ray (radians from east), to the southwest over land. */
-  LABEL_ANGLE = -2.2;
-
-/** Air rising through the low and spreading out aloft, or converging aloft and sinking. */
-function VerticalMotion({ high, color }: { high: boolean; color: string }) {
-  const aloft = useMemo(
-    () =>
-      Array.from({ length: 6 }, (_, k) => {
-        const a = (k / 6) * Math.PI * 2 + 0.5,
-          inner: [number, number, number] = [0.3 * Math.cos(a), 1.32, 0.3 * Math.sin(a)],
-          outer: [number, number, number] = [1.3 * Math.cos(a), 1.32, 1.3 * Math.sin(a)];
-        return high ? { from: outer, to: inner } : { from: inner, to: outer };
-      }),
-    [high],
-  );
+  HIGH_LEVELS = [1032, 1028, 1024];
+import { useState, useEffect } from "react";
+import * as T from "three";
+import {
+  surfacePressure,
+  streamline,
+  cloudPattern,
+  contourSegments,
+} from "@/lib/pressure-system-science";
+import { Billows, Current, type Puff } from "../shared/weather-flow";
+import { Drift } from "../shared/relief";
+import { landscapeRandom as r } from "../shared/landscape-noise";
+import type { XYZ } from "../shared/relief-geometry";
+type System = { high: boolean; south: boolean };
+function chart(high: boolean, south: boolean) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1360;
+  const c = canvas.getContext("2d")!;
+  c.translate(680, 680);
+  c.scale(200, 200);
+  const field = (x: number, z: number) => surfacePressure(x, z, high, south);
+  const a = new T.Color(high ? "#914222" : "#142456"),
+    b = new T.Color(high ? "#db9a42" : "#087d8c"),
+    color = new T.Color();
+  for (let i = -170; i < 170; i++)
+    for (let j = -170; j < 170; j++) {
+      const x = i / 50,
+        z = j / 50,
+        q = high ? (1036 - field(x, z)) / 17 : (field(x, z) - 976) / 45;
+      c.fillStyle = color
+        .copy(a)
+        .lerp(b, T.MathUtils.clamp(0.45 * q + (0.55 * Math.floor(q * 14)) / 14, 0, 1))
+        .getStyle();
+      c.fillRect(x, z, 0.021, 0.021);
+    }
+  c.strokeStyle = "#ffffff21";
+  c.lineWidth = 0.007;
+  for (let i = -3; i <= 3; i++) {
+    c.beginPath();
+    c.moveTo(i, -3.4);
+    c.lineTo(i, 3.4);
+    c.moveTo(-3.4, i);
+    c.lineTo(3.4, i);
+    c.stroke();
+  }
+  c.lineWidth = 0.013;
+  c.strokeStyle = "#ffffffa8";
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  for (const level of high ? HIGH_LEVELS : LOW_LEVELS) {
+    c.beginPath();
+    const segments = contourSegments(field, level);
+    for (let i = 0; i < segments.length; i += 4) {
+      const [x, z, u, v] = segments.slice(i, i + 4);
+      c.moveTo(x, z);
+      c.lineTo(u, v);
+    }
+    c.stroke();
+    const angle = south ? 2.7 : -2.7,
+      rad = isobarRadius(level, angle, high, south);
+    if (rad) {
+      const x = rad * Math.cos(angle),
+        z = -rad * Math.sin(angle);
+      c.fillStyle = "#122b44";
+      c.fillRect(x - 0.21, z - 0.094, 0.42, 0.19);
+      c.fillStyle = "#ffffff";
+      c.font = ".14px sans-serif";
+      c.fillText(String(level), x, z);
+    }
+  }
+  if (!high) {
+    const { cold, warm, warmSector } = frontLines(south);
+    for (const line of [cold, warm]) {
+      c.fillStyle = c.strokeStyle = line === cold ? "#58baff" : "#ff664f";
+      c.lineWidth = 0.052;
+      c.beginPath();
+      let length = 0,
+        next = 0.48;
+      for (let i = 1; i < line.length; i++) {
+        const [x, z] = line[i - 1],
+          [u, v] = line[i],
+          dx = u - x,
+          dz = v - z,
+          len = Math.hypot(dx, dz);
+        c.moveTo(x, z);
+        c.lineTo(u, v);
+        c.stroke();
+        c.beginPath();
+        while (next < length + len) {
+          const f = (next - length) / len;
+          c.save();
+          c.translate(x + dx * f, z + dz * f);
+          c.rotate(Math.atan2(dz, dx));
+          const toward = dx * (warmSector[1] - z) - dz * (warmSector[0] - x) > 0;
+          if (toward !== (line === cold)) c.scale(1, -1);
+          if (line === cold) {
+            c.moveTo(-0.11, 0);
+            c.lineTo(0, 0.17);
+            c.lineTo(0.11, 0);
+          } else c.arc(0, 0, 0.12, 0, Math.PI);
+          c.fill();
+          c.beginPath();
+          c.restore();
+          next += 0.41;
+        }
+        length += len;
+      }
+    }
+  }
+  c.fillStyle = "#ffffff";
+  c.font = "bold .4px sans-serif";
+  c.fillText(high ? "H" : "L", 0, 0);
+  c.font = ".15px sans-serif";
+  c.fillText((high ? HIGH_CENTER_HPA : LOW_CENTER_HPA) + " hPa", 0, 0.29);
+  const tex = new T.CanvasTexture(canvas);
+  tex.colorSpace = T.SRGBColorSpace;
+  return tex;
+}
+function Synoptic({ high, south, clouds, scale }: { clouds: boolean; scale: number } & System) {
+  const map = useMemo(() => chart(high, south), [high, south]);
+  useEffect(() => () => map.dispose(), [map]);
+  const { puffs, paths } = useMemo(() => {
+    const puffs: Puff[] = [];
+    for (let i = 0; i < 1100; i++) {
+      const x = (r(i) - 0.5) * 6.4,
+        z = (r(i + 2048) - 0.5) * 6.4 * (south ? -1 : 1);
+      const { cover, top, rain } = cloudPattern(x, z, high, south);
+      if (r(i + 3411) > cover ** 2 * (high ? 0.28 : 0.85) || Math.hypot(x, z) < 0.62) continue;
+      const h = 0.034 + top * 0.17;
+      for (let j = 0; j < 4; j++) {
+        const b = r(i + j * 1056),
+          a = j * 2.4;
+        puffs.push([
+          x + 0.133 * Math.cos(a),
+          0.137 + h + b * top * 0.22,
+          z + 0.13 * Math.sin(a),
+          0.084 + 0.084 * b,
+          h * 0.81,
+          0.124,
+          0.35 + 0.45 * b - 0.25 * rain,
+        ]);
+      }
+      puffs.push([
+        x,
+        0.154 + h + 0.22 * top * r(i + 45),
+        z,
+        0.095 + 0.13 * top,
+        h,
+        0.125 + 0.1 * top,
+        0.73 - 0.58 * rain,
+      ]);
+    }
+    const paths = [0, 1, 2, 3].map((i) => {
+      const a = (i * Math.PI) / 2,
+        rad = high ? 0.53 : 3.11;
+      const path: XYZ[] = [];
+      for (const [x, z] of streamline([rad * Math.cos(a), rad * Math.sin(a)], high, south)) {
+        if (!high && Math.hypot(x, z) < 0.48) break;
+        path.push([x, 0.058, z]);
+      }
+      return path;
+    });
+    return { puffs, paths };
+  }, [high, south]);
   return (
     <group>
-      <Arrow
-        from={[0, high ? 1.45 : 0.1, 0]}
-        to={[0, high ? 0.1 : 1.45, 0]}
-        color={color}
-        width={3}
-      />
-      {aloft.map((a, k) => (
-        <Arrow key={k} from={a.from} to={a.to} color={color} width={1.8} />
+      <mesh position-y={-0.064}>
+        <boxGeometry args={[6.81, 0.12, 6.81]} />
+        <meshStandardMaterial color="#22384a" />
+      </mesh>
+      <mesh rotation-x={-Math.PI / 2}>
+        <planeGeometry args={[6.8, 6.8]} />
+        <meshBasicMaterial map={map} toneMapped={false} />
+      </mesh>
+      {paths.map((points, i) => (
+        <Current
+          key={i}
+          points={points}
+          count={5}
+          size={0.089}
+          pace={high ? 0.67 : 1.43}
+          color={high ? "#143859" : "#ffdf54"}
+        />
       ))}
+      <Drift path={paths[0]} count={1} pace={1} radius={0.092} />
+      <group scale-y={scale}>
+        {clouds && <Billows puffs={puffs} />}
+        {[-1, 1].map((d) => (
+          <Current
+            key={d}
+            points={(high ? [1, 0.68, 0.32, 0.07] : [0.07, 0.32, 0.68, 1]).map((y) => [
+              d * (0.29 + 0.19 * y * y),
+              y,
+              0,
+            ])}
+            color={high ? "#61edff" : "#ff9d29"}
+            count={2}
+            size={0.074}
+          />
+        ))}
+      </group>
     </group>
   );
 }
-
 export default function PressureCentres() {
   const tr = useT();
   const { params, setParam, setT } = useLabState("params", "setParam", "setT");
   useLabTick(1 / 30);
   const high = params.anti > 0.5,
-    south = params.sh > 0.5,
-    spin = (high ? -1 : 1) * (south ? -1 : 1),
-    flow = high ? "#ffb347" : "#ffe14d",
-    vertical = high ? "#f0b45e" : "#7fd0ec",
-    levels = high ? HIGH_LEVELS : LOW_LEVELS,
-    labelled = high ? HIGH_LEVELS : [984, 1000, 1016],
-    { cold, warm } = frontLines(south);
+    south = params.sh > 0.5;
+  const [clouds, setClouds] = useState(true),
+    es = useLang() === "es";
+  const { trueScale } = useLabState("trueScale");
   return (
     <>
       <ScienceStudio
         slug="cyclone-anticyclone"
-        camera={[1.4, 6.7, 6]}
+        lights={false}
+        camera={[0, 9, 4]}
         scale={tr(
-          "Idealized pressure system about 2,000 km across · heights exaggerated about 25× · coastline, fronts and clouds schematic",
+          "Idealized pressure system about 2,000 km across · heights exaggerated about 25× · fronts and clouds schematic",
         )}
         trueScale={tr(
           "At true scale the map is 2,000 km across, but the weather fills only its lowest 12 km: the clouds would be a film thinner than the map's edge",
         )}
       >
-        <RegionMap />
-        <Isobars high={high} south={south} levels={levels} />
-        {!high && <Fronts south={south} />}
-        <WindPaths high={high} south={south} color={flow} />
-        <CloudDeck high={high} south={south} />
-        {!high && <FrontalRain south={south} />}
-        <VerticalMotion high={high} color={vertical} />
-        {labelled.map((level) => {
-          const r = isobarRadius(level, LABEL_ANGLE, high, south) ?? 2,
-            x = r * Math.cos(LABEL_ANGLE),
-            z = -r * Math.sin(LABEL_ANGLE);
-          return (
-            <Tag
-              key={level}
-              pos={[x, surface(x, z) + 0.05, z]}
-              text={tr("{level} hPa", { level })}
-              note={
-                high
-                  ? tr(
-                      "Isobar: a line joining places with the same sea-level pressure, here {level} hPa. Around a high the isobars are far apart, so the pressure gradient and the winds are weak.",
-                      { level },
-                    )
-                  : tr(
-                      "Isobar: a line joining places with the same sea-level pressure, here {level} hPa. Isobars packed close together mean a steep pressure gradient and strong winds.",
-                      { level },
-                    )
-              }
-              occlude={false}
-            />
-          );
-        })}
-        <Tag
-          pos={[0, 1.62, 0]}
-          text={
-            high
-              ? tr("H · {pressure} hPa · sinking", { pressure: HIGH_CENTER_HPA })
-              : tr("L · {pressure} hPa · rising", { pressure: LOW_CENTER_HPA })
-          }
-          short={high ? tr("H · sinking") : tr("L · rising")}
-          priority={2}
-          note={
-            high
-              ? tr(
-                  "Air sinks from above to replace the air spreading out at the surface. Sinking air warms as it is compressed, which tends to clear the sky. The vertical arrow is exaggerated.",
-                )
-              : tr(
-                  "Air converging at the surface has nowhere to go but up. Rising air cools, and its water vapor condenses into cloud. The vertical arrow is exaggerated.",
-                )
-          }
-          occlude={false}
-        />
-        <Tag
-          pos={[1.75, 1.3, 0.8]}
-          priority={0.5}
-          text={high ? tr("Air converges aloft") : tr("Air spreads out aloft")}
-          short={high ? tr("Converges aloft") : tr("Spreads aloft")}
-          note={
-            high
-              ? tr(
-                  "High in the troposphere, air flows in over the high and sinks, feeding the outflow at the surface.",
-                )
-              : tr(
-                  "Near the top of the troposphere, the rising air spreads out over the low. If more air leaves aloft than arrives at the surface, the low deepens.",
-                )
-          }
-          occlude={false}
-        />
-        <Tag
-          pos={[-3.2, 0.1, -0.5]}
-          text={tr("{hemisphere} · {spin}", {
-            hemisphere: south ? tr("SH") : tr("NH"),
-            spin: spin > 0 ? tr("counterclockwise") : tr("clockwise"),
-          })}
-          priority={2}
-          note={tr(
-            "Viewed from above. Switching hemisphere reverses the spin, but a low still converges and a high still diverges near the surface. Friction turns the surface wind about 25° across the isobars.",
-          )}
-          occlude={false}
-        />
-        {!high && (
-          <>
-            <Tag
-              pos={[cold[2][0], surface(cold[2][0], cold[2][1]) + 0.08, cold[2][1]]}
-              priority={1}
-              text={tr("Cold front")}
-              note={tr(
-                "Blue triangles point the way the cold front moves: cold air pushes under the warm air, lifting it steeply into a narrow band of tall shower clouds.",
-              )}
-              occlude={false}
-            />
-            <Tag
-              pos={[warm[3][0], surface(warm[3][0], warm[3][1]) + 0.08, warm[3][1]]}
-              priority={1}
-              text={tr("Warm front")}
-              note={tr(
-                "Red half circles point the way the warm front moves: warm air slides gently up over the cold air ahead, spreading a wide sheet of layered cloud and steady rain. This is a midlatitude depression, not a tropical cyclone.",
-              )}
-              occlude={false}
-            />
-          </>
-        )}
+        <hemisphereLight args={["#f4faff", "#7e9aba", 1.35]} />
+        <directionalLight position={[-4, 7, -3]} intensity={2.07} />
+        <Synoptic high={high} south={south} clouds={clouds} scale={trueScale ? 0.04 : 1} />
       </ScienceStudio>
       <ScienceReadout>
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          <StudyButton aria-pressed={clouds} onClick={() => setClouds(!clouds)}>
+            {es ? "Nubes" : "Clouds"}
+          </StudyButton>
           {[tr("Northern low"), tr("Southern low"), tr("Northern high"), tr("Southern high")].map(
             (n, i) => (
               <StudyButton
