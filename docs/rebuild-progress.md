@@ -7,7 +7,7 @@
 ## 全新建模
 
 - [x] volcanoes — 火山岛，熔岩与裂隙流道、喷泉、穹丘、火山灰及按需剖切。保留真实火山参考模式。对照 /workspace/rebuild/volcanoes/comparison.webp，5 个渲染状态，9 项相关测试通过，类型和 lint 通过。
-- [ ] earthquakes
+- [x] earthquakes — 河谷震源、穿过断层的波前、三个可切换测站与模拟记录。对照 /workspace/rebuild/earthquakes/comparison.webp，默认、40 km 和 5 km 三种震源深度。9 组到时验证，首次加载无报错。两站合计 16 项相关测试及 390 px 下 8 次控制切换通过，记录在 /workspace/rebuild/mobile.log 与 joint.log。
 - [ ] plate-boundaries
 - [ ] folds-faults
 - [ ] wilson-cycle
