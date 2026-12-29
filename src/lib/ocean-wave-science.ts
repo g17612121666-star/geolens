@@ -26,3 +26,19 @@ export function shelfSetup(windMS:number,depthM:number,pressureDropPa:number,len
   for(let i=1;i<=n;i++){const k1=derivative(eta),k2=derivative(eta+dx*k1/2),k3=derivative(eta+dx*k2/2),k4=derivative(eta+dx*k3);eta+=dx*(k1+2*k2+2*k3+k4)/6;points.push({x:i*dx,eta});}
   return {points,coastalSetup:eta,stress,inverseBarometer:drop/(WATER_DENSITY*GRAVITY),depth,length:lengthM};
 }
+
+/** Interpolate between the uplift and the departing wave packet over the first
+ * two illustrated minutes. This is a visual handoff, not a source inversion. */
+export function tsunamiStage(point:{x:number;travel:number;amplitude:number}, t:number, total:number){
+  const seconds = Math.max(0,(t-.15)/.85)*(total+1200);
+  const u=Math.min(1,seconds/120);
+  const blend=u*u*(3-2*u);
+  const mound=Math.min(1,t/.15)*Math.exp(-.5*(point.x/50000)**2);
+  return mound*(1-blend)+longWaveElevation(point,seconds)*blend;
+}
+
+/** At teaching scale, prevent an exaggerated trough cutting into the shelf.
+ * The graph and gauges always report the unclipped physical elevation. */
+export function surfaceOffset(height:number,depth:number,physical:boolean){
+  return physical ? height/100000 : Math.max(height*.12,-.8*depth/5000);
+}

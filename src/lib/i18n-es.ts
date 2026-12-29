@@ -3,6 +3,12 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Section notes": "Notas del perfil",
+  "The central crest has passed the last sample. Watch the trailing trough.": "La cresta central ya pasó el último punto de medición. Observa el valle que la sigue.",
+  "1 scene unit = 100 km · depth ×20 · wave height a further ×600 · land relief ×80 · troughs clipped above the bed · town illustrative": "1 unidad = 100 km · profundidad ×20 · altura de ola ×600 adicionales · relieve ×80 · valles limitados por el fondo · pueblo ilustrativo",
+  "Storm · 5 m": "Tormenta · 5 m",
+  "Calm · 5 m": "Calma · 5 m",
+  "Dunes hold back the sea": "Las dunas contienen el mar",
   "Start at the southern headwater and trace the stream north to the tributary outlined in red.": "Empieza en la cabecera sur y sigue el arroyo hacia el norte hasta el afluente delimitado en rojo.",
   "Cawston Creek drainage map adapted from Steven Earle, Physical Geology, Fig. 13.4. Elevations are illustrative": "Mapa de la cuenca de Cawston Creek adaptado de Steven Earle, Physical Geology, fig. 13.4. Las elevaciones son ilustrativas",
   "Measure retreat": "Medir el retroceso",

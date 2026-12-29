@@ -1,15 +1,16 @@
 import { StudyButton } from "../shared/study-button";
-import { useEffect, useLayoutEffect, useMemo } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
-import { longWaveTransect, longWaveElevation } from "@/lib/ocean-wave-science";
+import { longWaveTransect, surfaceOffset, tsunamiStage } from "@/lib/ocean-wave-science";
 import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
 import { Tag } from "../shared/kit";
 import { RockMaterial } from "../shared/rock-material";
 import { TerrainMaterial, PlantStand } from "../shared/natural-world";
-import { FlowWaterMaterial } from "../shared/flow-water";
+import { sectionSides } from "../shared/section-sides";
+import { ShelfWater, WaterSection } from "../shared/shelf-water";
 import { terrainBlockGeometry } from "../shared/science-geometry";
 import { Buildings } from "../shared/hazard-parts";
 import { farmland, fbm, settlement } from "../shared/hazard-utils";
@@ -40,7 +41,11 @@ function floorMetres(x: number, z: number) {
   let y = -transectDepth(x);
   if (x > COAST) {
     const inland = x - COAST;
-    y = 4 + 60 * Math.min(1, inland / 0.5) ** 1.5 + 50 * (fbm(x * 2.5, z * 2.5) - 0.5) * inland;
+    y =
+      4 +
+      60 * Math.min(1, inland / 0.5) ** 1.5 +
+      50 * (fbm(x * 2.5, z * 2.5) - 0.5) * inland +
+      320 * inland ** 2 * fbm(x * 6, z * 4);
   }
   const deep = 1 - THREE.MathUtils.smoothstep(x, -0.3, 0.6);
   const seamounts =
@@ -55,22 +60,21 @@ function floorMetres(x: number, z: number) {
 export default function Tsunami() {
   const tr = useT();
   const { t, trueScale, setT } = useLabState("t", "trueScale", "setT");
+  const [details, showDetails] = useState(false);
   useLabTick(1 / 55);
   const source = t < 0.15,
     uplift = Math.min(1, t / 0.15),
     seconds = Math.max(0, (t - 0.15) / 0.85) * (TRANSECT.totalTravel + 1200),
     f = trueScale ? 1 : 20,
-    lift = trueScale ? 1 : 600,
+    departed = seconds > TRANSECT.totalTravel + 1e-6,
     toY = (m: number) => (m / 100000) * f,
-    floorY = (m: number) => toY(m > 0 ? m * LAND_RELIEF : m),
-    waveY = (m: number) => (m / 100000) * f * lift;
+    floorY = (m: number) => toY(m > 0 && !trueScale ? m * LAND_RELIEF : m),
+    waveY = (m: number, depth: number) => surfaceOffset(m, depth, trueScale);
   // Drawn rise of the uplifted seafloor block: enlarged, but always well below the sea surface.
-  const rise = uplift * 0.15 * Math.abs(toY(-4000)),
+  const rise = uplift * (trueScale ? toY(1) : 0.15 * Math.abs(toY(-4000))),
     sunk = 0.04 * Math.abs(toY(-4000));
-  const sourceShape = (x: number) => Math.exp((-x * x) / (2 * 50000 ** 2));
   const elevation = (p: (typeof TRANSECT.points)[number]) =>
-    source ? uplift * sourceShape(p.x) : longWaveElevation(p, seconds);
-
+    tsunamiStage(p, t, TRANSECT.totalTravel);
   const floor = useMemo(() => {
     const g = terrainBlockGeometry(
       (x, z) => floorY(floorMetres(x + (X0 + LAND) / 2, z)),
@@ -125,26 +129,16 @@ export default function Tsunami() {
   const water = useMemo(() => {
     const g = new THREE.BufferGeometry(),
       pos = new Float32Array(xs.length * NZ * 3),
-      uv = new Float32Array(xs.length * NZ * 2),
-      col = new Float32Array(xs.length * NZ * 3),
-      idx: number[] = [],
-      deep = new THREE.Color("#0f3d5c"),
-      shallow = new THREE.Color("#3f9fb0"),
-      c = new THREE.Color();
+      idx: number[] = [];
     xs.forEach((x, i) => {
       for (let j = 0; j < NZ; j++) {
         const z = -HALF + (j / (NZ - 1)) * HALF * 2,
           k = i * NZ + j;
         pos.set([x, 0, z], k * 3);
-        uv.set([(x - X0) / 2, z / 2], k * 2);
-        c.copy(deep).lerp(shallow, 1 - THREE.MathUtils.smoothstep(transectDepth(x), 60, 2500));
-        col.set([c.r, c.g, c.b], k * 3);
         if (i < xs.length - 1 && j < NZ - 1) idx.push(k, k + 1, k + NZ, k + 1, k + NZ + 1, k + NZ);
       }
     });
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
     g.setIndex(idx);
     return g;
   }, [xs]);
@@ -173,11 +167,13 @@ export default function Tsunami() {
         const p = TRANSECT.points[Math.min(i, TRANSECT.points.length - 1)],
           // Over the beach the drawn surface eases back to sea level: run-up is not modeled.
           ease = 1 - THREE.MathUtils.smoothstep(x, X1, COAST + 0.04);
-        return waveY(elevation(p)) * ease;
+        return waveY(elevation(p), p.depth) * ease;
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- waveY and elevation are redefined each render and read only source, uplift, seconds, f and lift, which are listed
-    [xs, source, uplift, seconds, f, lift],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- waveY and elevation are redefined each render and read only t and trueScale, which are listed
+    [xs, t, trueScale],
   );
+  const sides = useMemo(() => sectionSides(xs.length - 1, NZ - 1), [xs]);
+  useEffect(() => () => sides.geometry.dispose(), [sides]);
   useLayoutEffect(() => {
     const p = water.attributes.position as THREE.BufferAttribute,
       q = column.attributes.position as THREE.BufferAttribute;
@@ -188,11 +184,16 @@ export default function Tsunami() {
     });
     p.needsUpdate = true;
     q.needsUpdate = true;
+    sides.update(
+      p,
+      (i, j) => i * NZ + j,
+      (x, z) => floorY(floorMetres(x, z)),
+    );
     water.computeVertexNormals();
     water.computeBoundingSphere();
     column.computeBoundingSphere();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- floorY is redefined each render from f; heights (listed) is recomputed whenever f changes
-  }, [heights, water, column, xs]);
+  }, [heights, water, column, xs, sides]);
 
   const crest = TRANSECT.points.reduce(
     (best, p) => (Math.abs(p.travel - seconds) < Math.abs(best.travel - seconds) ? p : best),
@@ -211,7 +212,7 @@ export default function Tsunami() {
         0.05,
         30,
         0.6,
-        0.05,
+        0.076,
         2,
         (x, z) => x > COAST + 0.12 && x < LAND - 0.05 && Math.abs(z) < HALF - 0.05,
       ),
@@ -237,9 +238,9 @@ export default function Tsunami() {
     <>
       <ScienceStudio
         slug="tsunami"
-        camera={[1.6, 3.2, 6.4]}
+        camera={[-2.5, 3.75, 6.2]}
         scale={tr(
-          "1 scene unit = 100 km · depth ×20 · wave height a further ×600 · land relief ×80 · seamounts, canyon and town illustrative",
+          "1 scene unit = 100 km · depth ×20 · wave height a further ×600 · land relief ×80 · troughs clipped above the bed · town illustrative",
         )}
         trueScale={tr(
           "Depth and wave at one common scale · a meters-high wave is invisible over 4 km of water",
@@ -250,23 +251,13 @@ export default function Tsunami() {
           <RockMaterial attach="material-1" color="#a28d73" strata />
         </mesh>
         <mesh geometry={water} receiveShadow>
-          <FlowWaterMaterial
-            color="#ffffff"
-            vertexColors
-            opacity={0.82}
-            flow={[1, 0.15]}
-            speed={0.35}
-          />
+          <ShelfWater />
+        </mesh>
+        <mesh geometry={sides.geometry}>
+          <WaterSection depth={-toY(-4000)} />
         </mesh>
         <mesh geometry={column}>
-          <meshPhysicalMaterial
-            color="#2f7896"
-            transparent
-            opacity={0.32}
-            roughness={0.4}
-            depthWrite={false}
-            side={THREE.DoubleSide}
-          />
+          <WaterSection depth={-toY(-4000)} opacity={source ? 0.63 : 1} />
         </mesh>
         <Line
           points={xs.map(
@@ -302,15 +293,15 @@ export default function Tsunami() {
             </mesh>
           </group>
         ))}
-        <PlantStand kind="palm" positions={trees} scale={0.06} seed={3} />
+        <PlantStand kind="palm" positions={trees} scale={0.105} seed={3} />
         <Buildings items={town} ground={ground} />
+        {/* Uplifted block of seafloor under the source; its rise is enlarged to be visible. */}
+        <mesh position={[X0 + 0.32, toY(-4000) - sunk + (sunk + rise) / 2, 0]}>
+          <boxGeometry args={[0.6, sunk + rise, HALF * 2 - 0.01]} />
+          <meshStandardMaterial color="#ddbb7f" roughness={0.8} />
+        </mesh>
         {source ? (
           <>
-            {/* Uplifted block of seafloor under the source; its rise is enlarged to be visible. */}
-            <mesh position={[X0 + 0.32, toY(-4000) - sunk + (sunk + rise) / 2, 0]}>
-              <boxGeometry args={[0.6, sunk + rise, HALF * 2 - 0.01]} />
-              <meshStandardMaterial color="#ddbb7f" roughness={0.8} />
-            </mesh>
             <Arrow
               from={[X0 + 0.32, toY(-4000) + 0.02, HALF + 0.06]}
               to={[X0 + 0.32, toY(-4000) + 0.2 + uplift * 0.45, HALF + 0.06]}
@@ -329,63 +320,69 @@ export default function Tsunami() {
             />
           </>
         ) : (
+          !departed && (
+            <>
+              <Line
+                points={Array.from(
+                  { length: 13 },
+                  (_, j) =>
+                    [
+                      crestX,
+                      waveY(elevation(crest), crest.depth) + 0.012,
+                      -HALF + (j / 12) * HALF * 2,
+                    ] as [number, number, number],
+                )}
+                color="#f0c46e"
+                lineWidth={3}
+              />
+              <Line
+                points={[
+                  [crestX, waveY(elevation(crest), crest.depth), HALF + 0.004],
+                  [crestX, toY(-crest.depth), HALF + 0.004],
+                ]}
+                color="#f0c46e"
+                lineWidth={1.5}
+                dashed
+                dashSize={0.025}
+                gapSize={0.018}
+              />
+            </>
+          )
+        )}
+        {details && (
           <>
-            <Line
-              points={Array.from(
-                { length: 13 },
-                (_, j) =>
-                  [crestX, waveY(elevation(crest)) + 0.012, -HALF + (j / 12) * HALF * 2] as [
-                    number,
-                    number,
-                    number,
-                  ],
+            <Tag
+              pos={[-1.7, 0.45, -0.4]}
+              text={tr("Deep ocean · 4000 m")}
+              short={tr("Deep ocean")}
+              note={tr(
+                "In deep water the wave travels at about 200 m/s with an amplitude of only 0.5 m. Its period is 20 minutes. The front edge shows the depth used in the calculation.",
               )}
-              color="#f0c46e"
-              lineWidth={3}
+              occlude={false}
             />
-            <Line
-              points={[
-                [crestX, waveY(elevation(crest)), HALF + 0.004],
-                [crestX, toY(-crest.depth), HALF + 0.004],
-              ]}
-              color="#f0c46e"
-              lineWidth={1.5}
-              dashed
-              dashSize={0.025}
-              gapSize={0.018}
+            <Tag
+              pos={[1.8, 0.45, -0.4]}
+              text={tr("Shelf · 100–200 m")}
+              short={tr("Shelf")}
+              note={tr(
+                "Wave speed is √(g h), so it falls as the water shallows. Green’s law makes the amplitude grow as depth to the power −1/4, which keeps the wave’s energy flux constant while depth changes slowly.",
+              )}
+              occlude={false}
+            />
+            <Tag
+              pos={[3.15, -0.2, HALF]}
+              text={tr("Coast · run-up not modeled")}
+              short={tr("Coast")}
+              note={tr(
+                "The calculation ends offshore in 100 m of water. It cannot tell us which buildings would flood.",
+              )}
+              occlude={false}
             />
           </>
         )}
-        <Tag
-          pos={[-1.7, 0.45, -0.4]}
-          text={tr("Deep ocean · 4000 m")}
-          short={tr("Deep ocean")}
-          note={tr(
-            "In deep water the wave travels at about 200 m/s with an amplitude of only 0.5 m. Its period is 20 minutes. The front edge shows the depth used in the calculation.",
-          )}
-          occlude={false}
-        />
-        <Tag
-          pos={[1.8, 0.45, -0.4]}
-          text={tr("Shelf · 100–200 m")}
-          short={tr("Shelf")}
-          note={tr(
-            "Wave speed is √(g h), so it falls as the water shallows. Green’s law makes the amplitude grow as depth to the power −1/4, which keeps the wave’s energy flux constant while depth changes slowly.",
-          )}
-          occlude={false}
-        />
-        <Tag
-          pos={[3.15, -0.2, HALF]}
-          text={tr("Coast · run-up not modeled")}
-          short={tr("Coast")}
-          note={tr(
-            "The calculation ends offshore in 100 m of water. It cannot tell us which buildings would flood.",
-          )}
-          occlude={false}
-        />
-        {!source && (
+        {!source && !departed && (
           <Tag
-            pos={[crestX, waveY(elevation(crest)) + 0.3, HALF]}
+            pos={[crestX, waveY(elevation(crest), crest.depth) + 0.3, HALF]}
             text={`${crest.speed.toFixed(0)} m/s`}
             priority={2}
             tone="sandstone"
@@ -398,6 +395,7 @@ export default function Tsunami() {
       </ScienceStudio>
       <ScienceReadout>
         <div className="flex flex-wrap gap-1 mb-1">
+          <StudyButton onClick={() => setT(0.12)}>{tr("Uplift")}</StudyButton>
           {gauges.map((j, i) => {
             const sample = TRANSECT.points[j];
             const at = 0.15 + (0.85 * sample.travel) / (TRANSECT.totalTravel + 1200);
@@ -407,10 +405,14 @@ export default function Tsunami() {
                 onClick={() => setT(at)}
                 aria-pressed={Math.abs(t - at) < 0.00001}
               >
-                {i ? tr("Orange buoy") : tr("Yellow buoy")} ({elevation(sample).toFixed(2)} m)
+                {i ? tr("Orange buoy") : tr("Yellow buoy")} (
+                {Number(elevation(sample).toFixed(2)).toFixed(2)} m)
               </StudyButton>
             );
           })}
+          <StudyButton aria-pressed={details} onClick={() => showDetails(!details)}>
+            {tr("Section notes")}
+          </StudyButton>
         </div>
         <svg
           viewBox="0 0 600 125"
@@ -436,6 +438,26 @@ export default function Tsunami() {
             </g>
           ))}
           <polyline points={trace} fill="none" stroke="var(--color-ice)" strokeWidth="2" />
+          {gauges.map((j, i) => (
+            <g key={j}>
+              <line
+                x1={profile[j].x}
+                x2={profile[j].x}
+                y1={6}
+                y2={105}
+                stroke="currentColor"
+                opacity={0.3}
+                strokeDasharray="3 4"
+              />
+              <circle
+                cx={profile[j].x}
+                cy={profile[j].y}
+                r={5}
+                fill={i ? "#ff8f56" : "#ffdf65"}
+                stroke="#3e4446"
+              />
+            </g>
+          ))}
           <text x="32" y="122" fill="var(--color-mist)" fontSize="11">
             {"0 km"}
           </text>
@@ -448,15 +470,17 @@ export default function Tsunami() {
               "The seabed rises {uplift} m, lifting the water above it. The gold arrow exaggerates that rise. As the water spreads both ways, we follow the wave heading toward land.",
               { uplift: uplift.toFixed(2) },
             )
-          : tr(
-              "Propagation stage: {min} min · crest {speed} m/s at {depth} m depth. The central crest reaches 100 m depth at {total} min.",
-              {
-                min: (seconds / 60).toFixed(1),
-                speed: crest.speed.toFixed(1),
-                depth: crest.depth.toFixed(0),
-                total: (TRANSECT.totalTravel / 60).toFixed(1),
-              },
-            )}{" "}
+          : departed
+            ? tr("The central crest has passed the last sample. Watch the trailing trough.")
+            : tr(
+                "Propagation stage: {min} min · crest {speed} m/s at {depth} m depth. The central crest reaches 100 m depth at {total} min.",
+                {
+                  min: (seconds / 60).toFixed(1),
+                  speed: crest.speed.toFixed(1),
+                  depth: crest.depth.toFixed(0),
+                  total: (TRANSECT.totalTravel / 60).toFixed(1),
+                },
+              )}{" "}
         <br />
         {tr(
           "Choose a buoy to stop the crest there. The dashed line marks still water. Read the height on the chart because the model enlarges the wave. It stops before the wave reaches shore.",

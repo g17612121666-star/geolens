@@ -1,5 +1,5 @@
 import { StudyButton } from "../shared/study-button";
-import { useEffect, useLayoutEffect, useMemo } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { GuideLine as Line } from "@/labs/shared/guide-line";
 import { useLabState } from "@/lib/store/lab-controls";
@@ -8,7 +8,8 @@ import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
 import { Tag } from "../shared/kit";
 import { RockMaterial } from "../shared/rock-material";
 import { TerrainMaterial, PlantStand } from "../shared/natural-world";
-import { FlowWaterMaterial } from "../shared/flow-water";
+import { sectionSides } from "../shared/section-sides";
+import { ShelfWater, WaterSection } from "../shared/shelf-water";
 import { terrainBlockGeometry } from "../shared/science-geometry";
 import { Buildings } from "../shared/hazard-parts";
 import { farmland, fbm, settlement } from "../shared/hazard-utils";
@@ -21,7 +22,7 @@ import {
   NX,
   NZ,
   X0,
-  floodLimit,
+  connectedFlood,
   floorMetres,
 } from "./coast";
 import { CloudVolume } from "../atmosphere-layers/weather-volumes";
@@ -35,6 +36,7 @@ export default function StormSurge() {
     pressure = params.pressure ?? 3000,
     f = trueScale ? 1 : 1000,
     s = f / 20000;
+  const [details, showDetails] = useState(false);
   const levels = [5, 20, 50, 100];
   const reference = useMemo(() => shelfSetup(wind, 20, pressure), [wind, pressure]);
   const result = useMemo(() => shelfSetup(wind, depth, pressure), [wind, depth, pressure]);
@@ -82,9 +84,9 @@ export default function StormSurge() {
   useEffect(() => () => floor.dispose(), [floor]);
 
   const surface = useMemo(() => {
-    const g = new THREE.PlaneGeometry(COAST + 0.02 - X0, HALF * 2, NX, NZ);
+    const g = new THREE.PlaneGeometry(COAST - 0.08 - X0, HALF * 2, NX, NZ);
     g.rotateX(-Math.PI / 2);
-    g.translate((X0 + COAST + 0.02) / 2, 0, 0);
+    g.translate((X0 + COAST - 0.08) / 2, 0, 0);
     (g.attributes.position as THREE.BufferAttribute).setUsage(THREE.DynamicDrawUsage);
     return g;
   }, []);
@@ -111,14 +113,20 @@ export default function StormSurge() {
   /** The pressure part of the rise at x: the pressure drop grows steadily toward the coast. */
   const pressurePart = (x: number) =>
     result.inverseBarometer * THREE.MathUtils.clamp((x - X0) / (COAST - X0), 0, 1);
+  const sides = useMemo(() => sectionSides(NX, NZ), []);
+  useEffect(() => () => sides.geometry.dispose(), [sides]);
   useLayoutEffect(() => {
     const p = surface.attributes.position as THREE.BufferAttribute,
-      chop = trueScale ? 0 : 0.004 + (wind / 45) * 0.012;
+      chop = trueScale ? 0 : (wind / 45) * 0.019;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i),
         z = p.getZ(i);
       // Wind waves are an optical cue only; the modeled setup is the smooth slope beneath them.
-      const waves = chop * Math.sin(x * 26 + Math.sin(z * 5) * 2) * Math.sin(z * 19 + x * 4);
+      const waves =
+        chop *
+        (0.6 * Math.sin(x * 26 + Math.sin(z * 7 + x) * 2) + 0.4 * Math.sin(x * 55 + z * 12)) *
+        Math.max(0, 1 - (z / HALF) ** 8) *
+        THREE.MathUtils.smoothstep(COAST - x, 0.08, 0.3);
       p.setY(i, eta(x) * s + waves);
     }
     const set = (
@@ -128,7 +136,7 @@ export default function StormSurge() {
     ) => {
       const q = g.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i <= NX; i++) {
-        const x = X0 + (i / NX) * (COAST + 0.02 - X0),
+        const x = X0 + (i / NX) * (COAST - 0.08 - X0),
           floorY = ground(x, HALF),
           top = Math.max(floorY, high(x)),
           bottom = Math.min(top, Math.max(floorY, low(x)));
@@ -154,43 +162,44 @@ export default function StormSurge() {
       (x) => eta(x) * s,
     );
     p.needsUpdate = true;
+    sides.update(p, (i, j) => j * (NX + 1) + i, ground);
     surface.computeVertexNormals();
     surface.computeBoundingSphere();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- eta and pressurePart are redefined each render and read only result, which is listed
-  }, [result, s, wind, trueScale, surface, layers, ground]);
+  }, [result, s, wind, trueScale, surface, layers, ground, sides]);
 
   // Low land the water at the coast can reach: a sheet at the coastal water level from the shore
   // to each row's flood limit, with its waterline, and the flood water on the front face.
   const level = result.coastalSetup;
   const flood = useMemo(() => {
-    const limits = Array.from({ length: FLOOD_ROWS + 1 }, (_, j) => {
-        const z = -HALF + (j / FLOOD_ROWS) * HALF * 2;
-        return { z, x: floodLimit(level, z, depth) };
-      }),
+    const { limits, wet, width, xAt } = connectedFlood(level, depth),
       y = level * s,
       positions: number[] = [],
       index: number[] = [];
-    limits.forEach(({ z, x }, j) => {
-      for (let i = 0; i <= FLOOD_STEPS; i++)
-        positions.push(COAST - 0.02 + ((x - COAST + 0.02) * i) / FLOOD_STEPS, y + 0.002, z);
-      if (j > 0)
-        for (let i = 0; i < FLOOD_STEPS; i++) {
-          const a = (j - 1) * (FLOOD_STEPS + 1) + i,
-            b = a + FLOOD_STEPS + 1;
-          index.push(a, b, a + 1, a + 1, b, b + 1);
-        }
+    limits.forEach(({ z }, j) => {
+      for (let i = 0; i <= FLOOD_STEPS; i++) {
+        positions.push(xAt(i), y, z);
+        if (!j || !i) continue;
+        const d = j * width + i,
+          a = d - width - 1;
+        // Extend to the next dry vertex. The terrain depth test clips the
+        // water at the intersection, leaving dry islands above the surface.
+        if (wet[a] || wet[a + 1] || wet[d - 1] || wet[d])
+          index.push(a, d - 1, a + 1, a + 1, d - 1, d);
+      }
     });
     const sheet = new THREE.BufferGeometry();
     sheet.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
     sheet.setIndex(index);
     sheet.computeVertexNormals();
-    const front = limits[FLOOD_ROWS].x,
+    const front = FLOOD_ROWS * width,
       face: number[] = [],
       faceIndex: number[] = [];
-    for (let i = 0; i <= 40; i++) {
-      const x = COAST + 0.02 + ((front - COAST - 0.02) * i) / 40;
+    for (let i = 0; i <= FLOOD_STEPS; i++) {
+      const x = xAt(i);
       face.push(x, Math.min(y, ground(x, HALF)), HALF + 0.001, x, y, HALF + 0.001);
-      if (i > 0) faceIndex.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1);
+      if (i > 0 && (wet[front + i] || wet[front + i - 1]))
+        faceIndex.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1);
     }
     const column = new THREE.BufferGeometry();
     column.setAttribute("position", new THREE.Float32BufferAttribute(face, 3));
@@ -219,7 +228,7 @@ export default function StormSurge() {
         0,
         34,
         0.75,
-        0.07,
+        0.085,
         4,
         (x, z) => x > COAST + 0.3 && x < LAND - 0.06 && Math.abs(z) < HALF - 0.06,
       ),
@@ -234,7 +243,7 @@ export default function StormSurge() {
     }
     return out;
   }, [ground]);
-  const gauge: [number, number] = [COAST - 0.06, 0.62];
+  const gauge: [number, number] = [COAST - 0.085, 0.82];
   const gaugeBase = ground(gauge[0], gauge[1]),
     gaugeTop = Math.max(8 * s, 0.25),
     bands = Math.ceil((gaugeTop - gaugeBase) / Math.max(s, 0.01));
@@ -243,7 +252,7 @@ export default function StormSurge() {
     <>
       <ScienceStudio
         slug="storm-surge"
-        camera={[1.2, 2.8, 6.4]}
+        camera={[3.5, 4.2, 6.2]}
         scale={tr(
           "1 scene unit = 20 km · heights ×1000 · 100 km flat shelf · steady setup · flooding inland is a bathtub estimate · wind waves and town illustrative",
         )}
@@ -254,17 +263,13 @@ export default function StormSurge() {
           <RockMaterial attach="material-1" color="#a99474" strata />
         </mesh>
         <mesh geometry={surface} receiveShadow>
-          <FlowWaterMaterial color="#1f6580" opacity={0.88} flow={[1, 0.1]} speed={0.6} />
+          <ShelfWater wind={wind} />
+        </mesh>
+        <mesh geometry={sides.geometry}>
+          <WaterSection depth={s * depth} />
         </mesh>
         <mesh geometry={layers.still}>
-          <meshPhysicalMaterial
-            color="#2f7896"
-            transparent
-            opacity={0.3}
-            roughness={0.4}
-            depthWrite={false}
-            side={THREE.DoubleSide}
-          />
+          <WaterSection depth={s * depth} opacity={0.94} />
         </mesh>
         <mesh geometry={layers.pressure}>
           <meshBasicMaterial
@@ -285,7 +290,13 @@ export default function StormSurge() {
           />
         </mesh>
         <mesh geometry={flood.sheet} receiveShadow>
-          <FlowWaterMaterial color="#3f7d8f" opacity={0.86} flow={[1, 0.15]} speed={0.4} />
+          <meshBasicMaterial
+            color="#219793"
+            transparent
+            opacity={0.76}
+            side={THREE.DoubleSide}
+            depthWrite={false}
+          />
         </mesh>
         <mesh geometry={flood.column}>
           <meshBasicMaterial
@@ -350,64 +361,48 @@ export default function StormSurge() {
             <meshBasicMaterial color="#ffd36b" />
           </mesh>
         </group>
-        <PlantStand kind="palm" positions={palms} scale={0.09} seed={2} />
+        <PlantStand kind="palm" positions={palms} scale={0.12} seed={2} />
         <Buildings items={town} ground={ground} />
-        {wind > 0 &&
-          [-0.55, 0, 0.55].flatMap((z) =>
-            [0.55, 0.8].map((h) => (
-              <Line
-                key={`${z}-${h}`}
-                points={Array.from(
-                  { length: 65 },
-                  (_, i) =>
-                    [-2.35 + (i / 64) * 4.65, h + 0.012 * Math.sin(i * 0.6 + z), z] as [
-                      number,
-                      number,
-                      number,
-                    ],
-                )}
-                color="#d8d7c0"
-                transparent
-                opacity={0.12 + (wind / 45) * 0.28}
-                lineWidth={0.6 + wind / 45}
-              />
-            )),
-          )}
         {wind > 0 &&
           [-1.5, 0, 1.5].map((x) => (
             <Arrow
               key={x}
-              from={[x - 0.35, 0.7, 0]}
-              to={[x + 0.35, 0.7, 0]}
-              color="#d9b57e"
-              width={1.2}
+              from={[x - 0.35, 0.48, 0.54]}
+              to={[x + 0.35, 0.48, 0.54]}
+              color="#cc7730"
+              width={2.1}
             />
           ))}
         {wind >= 15 &&
           [
-            [-2, 1.15, -0.5],
-            [-1.1, 1.3, 0.3],
-            [-0.2, 1.2, -0.6],
-            [0.8, 1.35, 0.2],
+            [-1.8, 0.89, -0.52],
+            [-1.3, 1.19, -0.3],
+            [-0.28, 0.84, -0.48],
+            [0.16, 1.08, -0.45],
+            [1.42, 0.72, -0.63],
           ].map((p, i) => (
             <CloudVolume
               key={i}
               position={p as [number, number, number]}
-              scale={[0.7, 0.22, 0.45]}
+              scale={[0.86, 0.47 + 0.1 * Math.sin(i * 4), 0.63]}
+              tint="#969fb0"
+              density={22}
               seed={i * 5 + 2}
               opacity={0.35 + (wind / 45) * 0.35}
             />
           ))}
-        <Tag
-          pos={[-1.8, 1.0, 0]}
-          text={tr("Onshore wind {wind} m/s", { wind: wind })}
-          short={tr("Wind {wind} m/s", { wind: wind })}
-          priority={1}
-          note={tr(
-            "Wind stress = air density × drag coefficient × wind speed², using 1.225 kg/m³ and a fixed drag coefficient of 0.0015. Whitecaps and clouds grow with the wind but are only illustrative.",
-          )}
-          occlude={false}
-        />
+        {details && (
+          <Tag
+            pos={[-1.8, 1.0, 0]}
+            text={tr("Onshore wind {wind} m/s", { wind: wind })}
+            short={tr("Wind {wind} m/s", { wind: wind })}
+            priority={1}
+            note={tr(
+              "Wind stress = air density × drag coefficient × wind speed², using 1.225 kg/m³ and a fixed drag coefficient of 0.0015. Whitecaps and clouds grow with the wind but are only illustrative.",
+            )}
+            occlude={false}
+          />
+        )}
         <Tag
           pos={[gauge[0] - 0.45, Math.max(setupY, gaugeTop) + 0.2, gauge[1]]}
           text={tr("Setup {result} m", { result: result.coastalSetup.toFixed(2) })}
@@ -424,50 +419,72 @@ export default function StormSurge() {
           )}`}
           occlude={false}
         />
-        <Tag
-          pos={[0, -depth * s - 0.3, HALF]}
-          text={tr("Shelf depth {depth} m", { depth: depth })}
-          short={tr("Shelf {depth} m", { depth: depth })}
-          priority={1}
-          note={tr(
-            "The shelf is flat. A shallow shelf lets the wind pile water up more. Real coastal bathymetry, storm track, duration, tide, Coriolis and wave breaking are excluded.",
-          )}
-          occlude={false}
-        />
-        <Tag
-          pos={[3.3, 0.85, -0.7]}
-          text={flood.overtopped ? tr("Coast flooded · dunes overtopped") : tr("Low-lying coast")}
-          short={flood.overtopped ? tr("Flooded") : tr("Coast")}
-          tone={flood.overtopped ? "glacier" : undefined}
-          note={[
-            tr("The town and dunes show what is exposed."),
-            flood.overtopped &&
-              tr(
-                "The water at the coast is higher than the dune crest in places, so it pours over and floods the lower land behind.",
-              ),
-            tr(
-              "Land lower than the water at the coast and open to the sea is shown flooded: a 'bathtub' estimate that assumes the surge lasts long enough to fill it. Real flooding also depends on how long the surge lasts, drainage and defenses; the model itself calculates the water level only up to the coastline.",
-            ),
-          ]
-            .filter(Boolean)
-            .join(" ")}
-          occlude={false}
-        />
-        {level > 0.6 && (
-          <Tag
-            pos={[COAST - 1.2, eta(COAST - 1.2) * s + 0.22, HALF + 0.02]}
-            text={tr("Water piled up by the storm")}
-            short={tr("Piled-up water")}
-            priority={2}
-            note={tr(
-              "On the cut face, the pale band is water piled up by the wind and the blue band beneath it is the rise caused by the low air pressure. Both grow toward the coast; the dashed line is mean sea level.",
+        {details && (
+          <>
+            <Tag
+              pos={[0, -depth * s - 0.3, HALF]}
+              text={tr("Shelf depth {depth} m", { depth: depth })}
+              short={tr("Shelf {depth} m", { depth: depth })}
+              priority={1}
+              note={tr(
+                "The shelf is flat. A shallow shelf lets the wind pile water up more. Real coastal bathymetry, storm track, duration, tide, Coriolis and wave breaking are excluded.",
+              )}
+              occlude={false}
+            />
+            <Tag
+              pos={[3.3, 0.85, -0.7]}
+              text={
+                flood.overtopped ? tr("Coast flooded · dunes overtopped") : tr("Low-lying coast")
+              }
+              short={flood.overtopped ? tr("Flooded") : tr("Coast")}
+              tone={flood.overtopped ? "glacier" : undefined}
+              note={[
+                tr("The town and dunes show what is exposed."),
+                flood.overtopped &&
+                  tr(
+                    "The water at the coast is higher than the dune crest in places, so it pours over and floods the lower land behind.",
+                  ),
+                tr(
+                  "Land lower than the water at the coast and open to the sea is shown flooded: a 'bathtub' estimate that assumes the surge lasts long enough to fill it. Real flooding also depends on how long the surge lasts, drainage and defenses; the model itself calculates the water level only up to the coastline.",
+                ),
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              occlude={false}
+            />
+            {level > 0.6 && (
+              <Tag
+                pos={[COAST - 1.2, eta(COAST - 1.2) * s + 0.22, HALF + 0.02]}
+                text={tr("Water piled up by the storm")}
+                short={tr("Piled-up water")}
+                priority={2}
+                note={tr(
+                  "On the cut face, the pale band is water piled up by the wind and the blue band beneath it is the rise caused by the low air pressure. Both grow toward the coast; the dashed line is mean sea level.",
+                )}
+                occlude={false}
+              />
             )}
-            occlude={false}
-          />
+          </>
         )}
       </ScienceStudio>
       <ScienceReadout>
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+          {[0, 45].map((w) => (
+            <StudyButton
+              key={w}
+              aria-pressed={wind === w && pressure === (w ? 8000 : 0) && depth === 5}
+              onClick={() => {
+                setParam("depth", 5);
+                setParam("wind", w);
+                setParam("pressure", w ? 8000 : 0);
+              }}
+            >
+              {w ? tr("Storm · 5 m") : tr("Calm · 5 m")}
+            </StudyButton>
+          ))}
+          <StudyButton aria-pressed={details} onClick={() => showDetails(!details)}>
+            {tr("Section notes")}
+          </StudyButton>
           {levels
             .map((d) => d + " m")
             .map((n, i) => (
@@ -481,6 +498,11 @@ export default function StormSurge() {
                 {n}
               </StudyButton>
             ))}
+          <strong>
+            {flood.overtopped
+              ? tr("Coast flooded · dunes overtopped")
+              : tr("Dunes hold back the sea")}
+          </strong>
           {tr("At 20 m shelf depth the rise is {m} m.", { m: reference.coastalSetup.toFixed(2) })}
         </div>
         {tr(
