@@ -8,7 +8,7 @@ import { landscapeNoise as noise } from "./landscape-noise";
 // One instanced cloud field. A common sun direction and a darker base
 // tie separate turrets together as a single bank.
 export type Puff = [number, number, number, number, number, number, number];
-export function Billows({ puffs }: { puffs: Puff[] }) {
+export function Billows({ puffs, embers = false }: { puffs: Puff[]; embers?: boolean }) {
   const ref = useRef<T.InstancedMesh>(null);
   const shape = useMemo(() => {
     const g = new T.IcosahedronGeometry(1, 3),
@@ -34,16 +34,21 @@ export function Billows({ puffs }: { puffs: Puff[] }) {
       m.scale.set(w, h, d);
       m.updateMatrix();
       mesh.setMatrixAt(i, m.matrix);
-      mesh.setColorAt(i, c.set("#52637d").lerp(new T.Color("#fffdf6"), light));
+      mesh.setColorAt(
+        i,
+        c
+          .set(embers ? "#ff3000" : "#52637d")
+          .lerp(new T.Color(embers ? "#ffdd57" : "#fffdf6"), light),
+      );
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.computeBoundingBox();
     mesh.computeBoundingSphere();
-  }, [puffs]);
+  }, [puffs, embers]);
   return (
     <instancedMesh ref={ref} args={[shape, undefined, puffs.length]}>
-      <meshStandardMaterial roughness={1} />
+      {embers ? <meshBasicMaterial toneMapped={false} /> : <meshStandardMaterial roughness={1} />}
     </instancedMesh>
   );
 }

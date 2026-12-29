@@ -6,7 +6,7 @@
 
 ## 全新建模
 
-- [ ] volcanoes
+- [x] volcanoes — 火山岛，熔岩与裂隙流道、喷泉、穹丘、火山灰及按需剖切。保留真实火山参考模式。对照 /workspace/rebuild/volcanoes/comparison.webp，5 个渲染状态，9 项相关测试通过，类型和 lint 通过。
 - [ ] earthquakes
 - [ ] plate-boundaries
 - [ ] folds-faults
