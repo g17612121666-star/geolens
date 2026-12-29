@@ -7720,7 +7720,7 @@
         "A separate Stokes calculation uses isolated 10–50 μm quartz spheres, still fresh water at 20 °C, density 998 kg/m³ and dynamic viscosity 1.002 mPa·s.",
         "It estimates terminal settling speed and the distance traveled at 0.1 m/s through 2 m depth."
       ],
-      "modelDescription": "The river curves across a wooded floodplain. Sand collects on the inside of the bend. Across the channel, faster water cuts a steep bank. The sides of the model expose buried sediment. You can also watch water spill onto the floodplain or a delta grow at the river mouth.",
+      "modelDescription": "The river curves across a wooded floodplain. Sand collects on the inside of the bend. Across the channel, faster water cuts a steep bank. Move the gold probe to compare water depths. You can also watch water spill onto the floodplain or a delta grow at the river mouth.",
       "predict": {
         "prompt": "On a river bend, where do you think the water flows fastest: on the inside or the outside of the bend? Where would sand be dropped?"
       },
@@ -8188,7 +8188,7 @@
         ]
       },
       "modelNotes": [
-        "The chalk headland, with flint bands, stands on a wave-cut platform. The cave and arch are real openings through the rock, drawn at a common scale (1 unit = 10 m)."
+        "The chalk headland, with flint bands, stands on a wave-cut platform. The cave ends in a back wall. The arch opens through the rock. One scene unit represents 10 m."
       ],
       "modelDescription": "Waves break against chalk cliffs striped with flint. A flat rock platform extends from their base. Switch stages to see a cave open into an arch, then a lone stack wear down to a stump. Other views show a groyne trapping sand and a spit growing across a bay.",
       "predict": {
@@ -10675,7 +10675,7 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Move slowly through the first stage. Watch the patch of seabed that rises. How much does the water surface above it rise?"
+          "body": "Move slowly through the first stage. Follow the gold arrow marking the seafloor uplift. How much does the water surface above it rise?"
         },
         {
           "id": "tinker",
@@ -10831,11 +10831,11 @@
       "modelNotes": [
         "The traveling stage starts with a set 20-minute wave packet with a 0.5 m amplitude in deep water.",
         "Along a 500 km transect, depth stays at 4000 m for the first 180 km, then declines smoothly to 100 m.",
-        "In the first 15% of Process the seafloor rises by up to 1 m and lifts the water above it; the gold block and arrow show the uplift, enlarged. The hump then splits into two waves of about half its height, and the model follows the one heading for the coast (0.5 m).",
-        "In the teaching view depth is enlarged ×20 and wave height a further ×600; Physical scale shows both at true scale.",
+        "In the first 15% of Process the seafloor rises by up to 1 m and lifts the water above it; the gold arrow shows the uplift, enlarged. The hump then splits into two waves of about half its height, and the model follows the one heading for the coast (0.5 m).",
+        "Physical scale shows the wave height at map scale. Land and buoys are schematic. Shore sequence uses its own timeline to illustrate one possible arrival. The offshore model does not calculate inundation.",
         "Gradually varying depth, no reflection and no lateral spreading are strong assumptions; the transect ends in 100 m water before the coast."
       ],
-      "modelDescription": "The seabed rises and lifts the water above it. The wave crosses deep water toward a town on the coast. Over the shallow shelf it slows down and grows taller. Compare the crest at the two buoys. The model exaggerates the rise of the seabed.",
+      "modelDescription": "The seabed rises and lifts the water above it. The wave crosses deep water toward a town on the coast. Over the shallow shelf it slows down and grows taller. Compare the crest at the two buoys. The gold arrow exaggerates the rise of the seabed. Shore sequence shows a separate example of water retreating and then flooding low ground.",
       "predict": {
         "prompt": "Out in the deep ocean, do you think a tsunami is tall or short, fast or slow? What happens as it reaches shallow water?"
       },
@@ -13220,7 +13220,7 @@
         {
           "id": "observe",
           "title": "Observe",
-          "body": "Start with the wind and pressure drop at zero. Find the reference waterline. Now turn up the wind."
+          "body": "Start with the wind and pressure drop at zero. Locate the gold ring on the gauge. Now turn up the wind."
         },
         {
           "id": "tinker",
@@ -13408,7 +13408,7 @@
         "This steady experiment has a flat 100 km shelf, an offshore sea level held at zero and a closed coast. The pressure drop is assumed to grow steadily from zero offshore to its full value at the coast.",
         "Wind stress uses air density 1.225 kg/m³ and a constant drag coefficient of 0.0015."
       ],
-      "modelDescription": "A dashed line marks normal sea level off a coastal town. Wind blowing toward land and falling air pressure raise the water at the shore. The rise is greater over a shallower shelf. At physical scale, the change in height looks tiny beside the width of the shelf.",
+      "modelDescription": "A gold ring on a striped gauge marks the water level at the shore of a bay. Wind blowing toward land and falling air pressure raise the water at the shore. The rise is greater over a shallower shelf. At physical scale, the change in height looks tiny beside the width of the shelf.",
       "predict": {
         "prompt": "A hurricane approaches two coasts: one with deep water offshore and one with a wide, shallow shelf. Which coast gets the higher storm surge?"
       },

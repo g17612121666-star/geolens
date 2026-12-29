@@ -3,6 +3,17 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Radial wave · 500 km along the buoy line · height exaggerated · offshore model only": "Onda radial · 500 km entre el origen y el final del perfil · altura exagerada · solo mar adentro",
+  "Wave height at map scale · land and buoys schematic": "Altura de la ola a escala del mapa · tierra y boyas esquemáticas",
+  "Shore sequence": "Secuencia costera",
+  "Local shore · illustrative sequence only": "Costa local · secuencia ilustrativa",
+  "Back to buoys": "Volver a las boyas",
+  "Inundation": "Inundación",
+  "Recession": "Retroceso",
+  "An independent illustration of one possible arrival. Water can also rise first. The offshore calculation does not predict flooding.": "Ejemplo independiente de una posible llegada. El agua también puede subir primero. El cálculo en mar abierto no predice la inundación.",
+  "740 × 530 m reach · relief ×5 · sediment enlarged": "Tramo de 740 × 530 m · relieve ×5 · sedimentos ampliados",
+  "1 scene unit = 100 m · sediment enlarged": "1 unidad = 100 m · sedimentos ampliados",
+  "Storm bay · local shore enlarged · steady setup from a 100 km shelf · flooded areas are estimates": "Bahía en tormenta · costa ampliada · subida estacionaria sobre una plataforma de 100 km · inundación estimada",
   "Limestone towers · 10 m per unit · relief ×1.3 · joints enlarged": "Torres de caliza · 10 m por unidad · relieve ×1.3 · diaclasas ampliadas",
   "Slip surface": "Superficie de deslizamiento",
   "The blue line separates accumulation and ablation. The dashed gold line measures retreat along the valley axis.": "La línea azul separa la acumulación de la ablación. La línea dorada discontinua mide el retroceso a lo largo del eje del valle.",
