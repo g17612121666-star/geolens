@@ -12,7 +12,7 @@
 - [x] folds-faults — 分层露头、侵蚀反转、追踪标志层、比较隧道覆盖厚度及公路错断。6 个状态对照 /workspace/rebuild/folds-faults/comparison.webp。西语 390 px 实测切换侵蚀阶段。两项共 18 项测试通过，记录在 /workspace/rebuild/geo-tests.log、touch6.log。
 - [x] wilson-cycle — 六阶段剖面与地形联动，测距、比较高差、播放序列和海水显隐。/workspace/rebuild/wilson-cycle/comparison.webp。实测 390 px 西语阶段切换，8 项测试通过，逐公里核验 1806 个采样点。地质演变为分阶段示意。
 - [x] water-cycle — 雪山流域、河网、雨强与地下水、双路径和抛物面水库。5 个状态对照 /workspace/rebuild/water-cycle/comparison.webp。21 档取水水量与岸线、河床和地下水梯度验证通过。西语 390 px 实测取水和路线切换。
-- [ ] groundwater
+- [x] groundwater — 山地井场剖面、可移动观测井、径向孔隙流与测压水头面。/workspace/rebuild/groundwater/comparison.webp。核验两类含水层、三种边界水头、21 档抽水量，390 px 西语实测井距、测压面和承压模式。示踪速度为示意。
 - [ ] ocean-currents
 - [ ] thermohaline
 - [ ] enso
