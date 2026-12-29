@@ -8629,7 +8629,7 @@
           {
             "key": "cutaway",
             "label": "Cutaway",
-            "defaultOn": true
+            "defaultOn": false
           }
         ],
         "extra": [

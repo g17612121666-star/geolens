@@ -3,6 +3,14 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Limestone towers · 10 m per unit · relief ×1.3 · joints enlarged": "Torres de caliza · 10 m por unidad · relieve ×1.3 · diaclasas ampliadas",
+  "Slip surface": "Superficie de deslizamiento",
+  "The blue line separates accumulation and ablation. The dashed gold line measures retreat along the valley axis.": "La línea azul separa la acumulación de la ablación. La línea dorada discontinua mide el retroceso a lo largo del eje del valle.",
+  "Retreat {m} m": "Retroceso de {m} m",
+  "Play retreat": "Animar el retroceso",
+  "Manual extent": "Extensión manual",
+  "Turn on Ice to follow the orange markers.": "Activa Hielo para seguir los marcadores naranjas.",
+  "Alpine landscape · 1 km per unit · relief ×1.5 · illustrative ice motion": "Paisaje alpino · 1 km por unidad · relieve ×1.5 · movimiento del hielo ilustrativo",
   "Section notes": "Notas del perfil",
   "The central crest has passed the last sample. Watch the trailing trough.": "La cresta central ya pasó el último punto de medición. Observa el valle que la sigue.",
   "1 scene unit = 100 km · depth ×20 · wave height a further ×600 · land relief ×80 · troughs clipped above the bed · town illustrative": "1 unidad = 100 km · profundidad ×20 · altura de ola ×600 adicionales · relieve ×80 · valles limitados por el fondo · pueblo ilustrativo",

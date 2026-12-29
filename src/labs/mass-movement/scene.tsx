@@ -1,368 +1,152 @@
-import { StudyButton } from "../shared/study-button";
-import { useEffect, useLayoutEffect, useMemo } from "react";
-import * as THREE from "three";
+import { useMemo, useState } from "react";
+import { Color } from "three";
 import { Line } from "@react-three/drei";
 import { useLabControls, useLabState } from "@/lib/store/lab-controls";
-import { useLabTick } from "@/labs/tick";
-import { SLUMP, slumpBase, slumpStability, rotateSlump } from "@/lib/slump-science";
-import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
-import { SectionMaterial } from "../shared/section-material";
-import { useSectionUniforms } from "../shared/section-utils";
-import { PlantStand, TerrainMaterial } from "../shared/natural-world";
-import { RootNetwork, DebrisField } from "../shared/geomorphic-terrain";
-import { Tag } from "../shared/kit";
-import { landscapeNoise as noise, landscapeRandom as random } from "../shared/landscape-noise";
-import { heightBlockGeometry, setBlockHeights, type HeightBlockSpec } from "../shared/height-block";
-import {
-  BLOCK,
-  Region,
-  SLIDE_GLSL,
-  SLIDE_HALF_WIDTH,
-  hillside,
-  rotate,
-  slideField,
-  slipSpan,
-} from "./slide";
+import { useLabTick } from "../tick";
 import { useT } from "@/lib/i18n";
+import { slumpStability, slumpBase, SLUMP } from "@/lib/slump-science";
+import { slideColumn, hillside, Region, rotate, slipSpan } from "./slide";
+import { HabitatMesh, Skin } from "../shared/relief";
+import { wild, patch, range, smooth, type XYZ } from "../shared/relief-geometry";
+import { Woodland } from "../shared/woodland";
+import { landscapeNoise as n, landscapeRandom as rand } from "../shared/landscape-noise";
+import { Buildings } from "../shared/hazard-parts";
+import { settlement } from "../shared/hazard-utils";
+import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
+import { StudyButton } from "../shared/study-button";
 
-/** Grid of the ground surface: about 2.5 cm (25 cm on the ground) between points. */
-const NX = 300,
-  NZ = 72;
-const W = BLOCK.right - BLOCK.left,
-  D = -BLOCK.back;
-
-/**
- * Cut faces: topsoil, a weathered zone and laminated clay over mudstone, below the original
- * hillside. Inside the slumped block, points are turned back to where they started, so the
- * block's layers tilt with it; the toe spread beyond the slip surface is churned soil.
- */
-const SLOPE_GLSL = `uniform float uAngle;
-${SLIDE_GLSL}
-vec3 slLayers(float x,float y,float d,float g,float zc){
-  vec3 col;
-  if(d<.035)col=mix(vec3(.30,.23,.17),vec3(.37,.28,.20),g);
-  else if(d<.3+.06*sNoise(vec2(x*3.,0.))){
-    col=mix(vec3(.58,.44,.30),vec3(.64,.50,.34),g);
-    col=mix(col,vec3(.72,.52,.30),smoothstep(.68,.74,sNoise(vec2(x+zc,y)*22.))*.6);
-  }else{
-    float lam=fract(y*13.+.12*sNoise(vec2(x*2.,0.)));
-    col=mix(vec3(.56,.51,.44),vec3(.49,.45,.39),step(.55,lam))*mix(.93,1.06,g);
-  }
-  if(y<-.42+.05*sNoise(vec2(x*2.,1.))){
-    float bed=fract(y*5.);
-    col=mix(vec3(.43,.42,.41),vec3(.37,.36,.35),g)*mix(.75,1.,smoothstep(0.,.08,bed));
-  }
-  return col;
-}
-vec3 sectionColour(vec3 p,vec3 w){
-  float g=grain(p.xy+p.zy),r2=slR2(p.z),toe=slToe(r2);
-  float c=cos(uAngle),s=sin(uAngle);
-  vec2 q=vec2(p.x,p.y-SL_CY),o=vec2(q.x*c+q.y*s,SL_CY-q.x*s+q.y*c);
-  bool moving=r2>0.&&uAngle>0.;
-  vec3 col;
-  if(moving&&p.x<=toe&&o.x*o.x+(o.y-SL_CY)*(o.y-SL_CY)<r2&&o.y<1.-.25*o.x)
-    col=slLayers(o.x,o.y,1.-.25*o.x-o.y,g,p.z);
-  else if(moving&&p.x>toe&&p.y>slHill(p.x)){
-    float lump=smoothstep(.55,.7,sNoise(p.xy*vec2(26.,30.)+p.z*3.));
-    col=mix(mix(vec3(.47,.37,.27),vec3(.58,.46,.33),g),vec3(.30,.25,.19),lump*.6);
-  }else col=slLayers(p.x,p.y,slHill(p.x)-p.y,g,p.z);
-  // The shear zone along the slip surface, where it runs through the ground.
-  if(r2>0.&&p.y<slHill(p.x)+.01){
-    float rho=length(vec2(p.x,p.y-SL_CY));
-    col*=mix(.55,1.,smoothstep(0.,.03,abs(rho-sqrt(r2))));
-  }
-  return col;
-}
-vec3 sectionGlow(vec3 p,vec3 w){return vec3(0.);}`;
-
-const MEADOW = new THREE.Color("#7f9a55"),
-  LUSH = new THREE.Color("#6a8a46"),
-  DRY = new THREE.Color("#9aa064"),
-  TOPSOIL = new THREE.Color("#6f5743"),
-  WEATHERED = new THREE.Color("#c39463"),
-  CLAY = new THREE.Color("#b3aa9b"),
-  CRACK = new THREE.Color("#4f3f30"),
-  CHURNED = new THREE.Color("#7a5f43");
-
-/** Surface colors: grass on the old ground surface, bare soil and clay on the fresh scarp,
- * tension cracks in the ground above it and across the block, torn turf on the toe. */
-function paint(
-  colors: THREE.BufferAttribute,
-  field: ReturnType<typeof slideField>,
-  heights: ArrayLike<number>,
-) {
-  const c = new THREE.Color();
-  for (let j = 0; j <= NZ; j++) {
-    const z = BLOCK.back + (j * D) / NZ,
-      span = slipSpan(z);
-    for (let i = 0; i <= NX; i++) {
-      const k = j * (NX + 1) + i,
-        x = BLOCK.left + (i * W) / NX,
-        n = noise(x * 3.1 + 7, z * 3.1),
-        fine = noise(x * 17, z * 17);
-      c.copy(MEADOW).lerp(LUSH, n * 0.6);
-      // The upland and the valley floor are a little drier and damper than the slope.
-      c.lerp(DRY, (1 - THREE.MathUtils.smoothstep(x, -3.6, -2.9)) * 0.35);
-      c.lerp(LUSH, THREE.MathUtils.smoothstep(x, 2.2, 3.2) * 0.4);
-      const region = field.region[k];
-      if (region === Region.Scarp) {
-        // Fresh scar: topsoil at its lip, then weathered soil, then gray clay; damp toward its foot.
-        const depth = hillside(x) - heights[k];
-        c.copy(TOPSOIL)
-          .lerp(WEATHERED, THREE.MathUtils.smoothstep(depth, 0.015, 0.05))
-          .lerp(CLAY, THREE.MathUtils.smoothstep(depth, 0.22, 0.34));
-        // Streaks where soil and water have run down the fresh face.
-        c.multiplyScalar(0.9 + 0.2 * noise(z * 40, depth * 6));
-      } else if (region === Region.Block && span) {
-        // Cracks open across the block where it bends over its curved base, mostly near the head.
-        const from = field.from[k],
-          wobble = 0.03 * (noise(z * 6, from * 4) - 0.5);
-        let crack = 0;
-        for (const d of [0.22, 0.48, 0.8])
-          crack = Math.max(crack, Math.exp(-(((from - span.left - d + wobble) / 0.018) ** 2)));
-        c.lerp(DRY, 0.15).lerp(CRACK, crack * (0.55 + 0.4 * fine));
-      } else if (region === Region.Toe) {
-        // Turf torn along cracks that open downslope as the toe spreads; bare soil at its front.
-        const radial = Math.abs(Math.sin(z * 26 + 3 * noise(x * 5, z * 5))),
-          front = 1 - THREE.MathUtils.smoothstep(heights[k] - hillside(x), 0.01, 0.06);
-        c.lerp(CHURNED, Math.max((1 - THREE.MathUtils.smoothstep(radial, 0.05, 0.2)) * 0.8, front));
-      } else if (span && x < span.left && x > span.left - 0.3) {
-        // Tension cracks in the ground above the crown, parallel to it.
-        const lip = span.left - x;
-        c.lerp(CRACK, Math.exp(-(((lip - 0.16) / 0.012) ** 2)) * 0.7 * fine);
-      }
-      colors.setXYZ(k, c.r, c.g, c.b);
+const soil = new Color("#8b4b2e"),
+  grass = new Color("#a9af5b");
+const road = (z: number) => -0.88 + 0.26 * Math.sin(z * 2.56);
+const moving = settlement(-0.21, -0.55, 4, 0.51, 0.24, 17, (x, z) => x > -0.53 && z < -0.18);
+const village = settlement(2.63, -0.47, 8, 0.86, 0.21, 21, (x) => x > 2.19 && x < 3.12);
+function Hillside({ angle, cut, rain }: { angle: number; cut: boolean; rain: number }) {
+  const { land, wall, trees, sizes, ground } = useMemo(() => {
+    const ground = (x: number, z: number) =>
+      slideColumn(x, z, angle).height +
+      smooth(1.08, 2.2, Math.abs(z)) * (n(x * 1.6, z * 2) * 0.38 + 0.06 * n(x * 8, z * 8));
+    const land = wild({
+      length: 3.7,
+      width: 2.5,
+      cut,
+      height: ground,
+      resolution: 148,
+      count: 1850,
+      size: 0.095,
+      paint: (x, z, y, c) => {
+        const q = slideColumn(x, z, angle),
+          d = Math.abs(q.from - road(z));
+        c.set("#5e853f").lerp(grass, n(q.from * 2.5, z * 3));
+        if (q.region === Region.Scarp || q.region === Region.Toe)
+          c.lerp(soil, 0.7 + 0.28 * n(x * 13, z * 12));
+        else if (d < 0.145) c.set(d < 0.113 ? "#646061" : "#dac299");
+        else if (q.region === Region.Block)
+          c.lerp(soil, 0.7 * smooth(0.03, 0.24, angle) * n(q.from * 13, z * 7));
+        c.multiplyScalar(1 - 0.16 * rain);
+      },
+      plant: (x, z) =>
+        !slipSpan(z) || x < -2.68 || (x > 1.99 && z > 0.68)
+          ? Math.abs(x - road(z)) > 0.22
+            ? 0.75
+            : 0
+          : 0,
+    });
+    const wall = patch(190, 12, (u, v, c) => {
+      const x = -3.7 + 7.4 * u,
+        y = ground(x, 0);
+      c.set("#75462d").lerp(new Color("#dcb78c"), v * 0.8 + 0.18 * n(x * 4, v * 5));
+      return [x, -0.2 + v * (y + 0.2), 0];
+    });
+    const trees: XYZ[] = [],
+      sizes: number[] = [];
+    for (let i = 0; i < 320; i++) {
+      const x = -2.37 + 3.68 * rand(i),
+        z = 1.07 * (2 * rand(340 + i) - 1),
+        s = slipSpan(z);
+      if (
+        !s ||
+        x < s.left + 0.06 ||
+        x > s.right - 0.5 ||
+        Math.abs(x - road(z)) < 0.23 ||
+        (cut && z > -0.09) ||
+        (x > -0.63 && z < 0) ||
+        rand(212 + i) > 0.56
+      )
+        continue;
+      trees.push([x, hillside(x) - 0.024, z]);
+      sizes.push(0.06 + rand(i + 765) * 0.095);
     }
-  }
-  colors.needsUpdate = true;
-}
-
-const SLOPE: HeightBlockSpec = {
-  x0: BLOCK.left,
-  x1: BLOCK.right,
-  z0: BLOCK.back,
-  z1: 0,
-  nx: NX,
-  nz: NZ,
-  base: BLOCK.base,
-};
-
-/** The hillside and the slump block, updated in place when the block's rotation changes. */
-function SlopeGround({ angle }: { angle: number }) {
-  const block = useMemo(() => heightBlockGeometry(SLOPE, (x) => hillside(x)), []);
-  useEffect(() => () => block.geometry.dispose(), [block]);
-  useLayoutEffect(() => {
-    const field = slideField(angle, NX, NZ);
-    setBlockHeights(block, field.height);
-    paint(block.geometry.attributes.color as THREE.BufferAttribute, field, field.height);
-  }, [block, angle]);
-  const uniforms = useSectionUniforms({ uAngle: angle });
+    return { land, wall, trees, sizes, ground };
+  }, [angle, cut, rain]);
   return (
-    <mesh geometry={block.geometry} castShadow receiveShadow>
-      <TerrainMaterial attach="material-0" kind="grass" color="#d4d4d4" vertexColors />
-      <SectionMaterial
-        attach="material-1"
-        glsl={SLOPE_GLSL}
-        uniforms={uniforms}
-        cacheKey="slump-slope-v2"
-      />
-    </mesh>
+    <>
+      <HabitatMesh land={land} />
+      <Buildings items={cut ? village.filter((b) => b.z < -0.13) : village} ground={ground} />
+      <group position-y={SLUMP.centreY} rotation-z={angle}>
+        <group position-y={-SLUMP.centreY}>
+          <Buildings items={moving} ground={hillside} />
+          <Woodland trees={trees} sizes={sizes} />
+        </group>
+      </group>
+      {cut && (
+        <>
+          <Skin geometry={wall} />
+          <Line
+            points={range(120).map((u): XYZ => {
+              const x = SLUMP.left + (SLUMP.right - SLUMP.left) * u;
+              return [x, slumpBase(x), 0.014];
+            })}
+            color="#ffb02b"
+            lineWidth={3}
+          />
+          {rain > 0 && (
+            <Line
+              points={range(100).map((u): XYZ => {
+                const x = SLUMP.left + (SLUMP.right - SLUMP.left) * u;
+                return [x, slumpBase(x) + rain * (hillside(x) - slumpBase(x)), 0.02];
+              })}
+              color="#3cc5ff"
+              dashed
+              dashSize={0.075}
+              gapSize={0.04}
+              lineWidth={2}
+            />
+          )}
+        </>
+      )}
+    </>
   );
 }
-
-/** Trees on stable ground: the upland and upper slope, and the valley floor beyond the toe. */
-const STABLE_TREES = (() => {
-  const out: [number, number, number][] = [];
-  for (let i = 0; out.length < 34 && i < 600; i++) {
-    const x = BLOCK.left + 0.1 + random(i + 11) * (W - 0.2),
-      z = BLOCK.back + 0.08 + random(i + 23) * (D - 0.16),
-      span = slipSpan(z);
-    // Keep clear of the slump, its toe and the cut face.
-    if (span && x > span.left - 0.3 && x < span.right + 0.75) continue;
-    if (Math.abs(z) < SLIDE_HALF_WIDTH + 0.2 && x > -2.85 && x < 2.5) continue;
-    if (random(i + 29) > 0.75) continue;
-    out.push([x, hillside(x) - 0.004, z]);
-  }
-  return out;
-})();
-/** Trees on the slump block, at their places on the original slope (the block turns them). */
-const BLOCK_TREES = (() => {
-  const out: [number, number, number][] = [];
-  for (let i = 0; out.length < 16 && i < 600; i++) {
-    const z = -0.06 - random(i + 101) * (SLIDE_HALF_WIDTH - 0.25),
-      span = slipSpan(z);
-    if (!span) continue;
-    const x = span.left + 0.25 + random(i + 131) * (span.right - span.left - 0.7);
-    out.push([x, hillside(x) - 0.004, z]);
-  }
-  return out;
-})();
-const ARC = Array.from({ length: 121 }, (_, i): [number, number, number] => {
-  const x = SLUMP.left + ((SLUMP.right - SLUMP.left) * i) / 120;
-  return [x, slumpBase(x), 0.012];
-});
-const PRE_FAILURE = Array.from({ length: 81 }, (_, i): [number, number, number] => {
-  const x = SLUMP.left - 0.2 + ((SLUMP.right - SLUMP.left + 0.8) * i) / 80;
-  return [x, hillside(x), 0.014];
-});
-
-export default function MassMovement() {
-  const tr = useT();
-  const { params, setT, setParam } = useLabState("params", "setT", "setParam");
-  useLabTick(1 / 45);
+export default function Slope() {
+  const tr = useT(),
+    [cut, setCut] = useState(false);
+  const { params, setParam, setT } = useLabState("params", "setParam", "setT");
+  useLabTick(1 / 30);
   const rain = params.rain ?? 0.15,
     result = useMemo(() => slumpStability(rain), [rain]),
-    // Play rotates the block only when the slope has failed; steps keep the ground rebuilds rare.
     reach = 0.3 * Math.min(1, Math.max(0, (1 - result.factor) / 0.2)),
     angle = useLabControls((s) => Math.round(s.t * reach * 400) / 400);
-  const span = slipSpan(0)!,
-    crown: [number, number] = [span.left, hillside(span.left)],
-    back = rotate(crown[0], crown[1], angle),
-    toe = rotate(span.right, hillside(span.right), angle);
-  const waterTable = useMemo(
-      () =>
-        result.slices.map(
-          (sl) =>
-            [...rotateSlump(sl.x, slumpBase(sl.x) + (rain * sl.h) / 10, angle), 0.016] as [
-              number,
-              number,
-              number,
-            ],
-        ),
-      [result, rain, angle],
-    ),
-    ticks = useMemo(
-      () =>
-        result.slices
-          .filter((_, i) => i % 16 === 8)
-          .map(
-            (s) =>
-              [
-                [...rotateSlump(s.x, slumpBase(s.x), angle), 0.016],
-                [...rotateSlump(s.x, slumpBase(s.x) + (rain * s.h) / 10, angle), 0.016],
-              ] as [number, number, number][],
-          ),
-      [result, rain, angle],
-    ),
-    debris = useMemo(
-      () =>
-        Array.from({ length: 22 }, (_, i): [number, number, number] => {
-          const z = -0.05 - random(i + 701) * (SLIDE_HALF_WIDTH * 0.75),
-            s = slipSpan(z)!,
-            [bx] = rotate(s.left, hillside(s.left), angle),
-            x = bx - 0.02 - 0.06 * random(i + 733);
-          return [x, slideFieldHeight(x, z, angle) + 0.02, z];
-        }),
-      [angle],
-    );
+  const crown = [SLUMP.left, hillside(SLUMP.left)],
+    back = rotate(crown[0], crown[1], angle);
   return (
     <>
       <ScienceStudio
-        horizon
         slug="mass-movement"
-        camera={[2.4, 3.1, 6.6]}
+        camera={[3.6, 4.2, 7.1]}
+        fitKey={String(cut)}
         scale={tr(
-          "Spoon-shaped slip surface · the cut face is the 2-D section the factor of safety uses · 1 scene unit = 10 m · no vertical exaggeration",
+          "One common scale · rotation after failure is illustrative · trees and roots enlarged",
         )}
         trueScale={tr(
           "One common scale · rotation after failure is illustrative · trees and roots enlarged",
         )}
       >
-        <SlopeGround angle={angle} />
-        <PlantStand kind="broadleaf" positions={STABLE_TREES} scale={0.085} seed={41} />
-        {/* The block turns about the slip surface's axis, carrying its trees and roots with it. */}
-        <group position={[0, SLUMP.centreY, 0]} rotation={[0, 0, angle]}>
-          <group position={[0, -SLUMP.centreY, 0]}>
-            <PlantStand kind="broadleaf" positions={BLOCK_TREES} scale={0.08} seed={3} />
-            {[-1.4, -0.5, 0.4, 1.2].map((x, i) => (
-              <group key={i} position={[x, hillside(x), -0.006]}>
-                <RootNetwork depth={0.18} spread={0.14} seed={i} />
-              </group>
-            ))}
-          </group>
-        </group>
-        {angle > 0.02 && <DebrisField points={debris} size={0.03} color="#9a8b78" />}
-        {angle > 0 && (
-          <Line
-            points={Array.from(
-              { length: 25 },
-              (_, i) =>
-                [...rotate(crown[0], crown[1], (angle * i) / 24), 0.042] as [
-                  number,
-                  number,
-                  number,
-                ],
-            )}
-            color="#ffd884"
-            lineWidth={2.5}
-          />
-        )}
-        <mesh position={[back[0], back[1], 0.042]}>
-          <sphereGeometry args={[0.052, 24, 16]} />
-          <meshBasicMaterial color="#ffe4a2" />
-        </mesh>
-        <Line points={ARC} color="#e0ad80" lineWidth={2} />
-        {angle > 0.005 && (
-          <Line
-            points={PRE_FAILURE}
-            color="#f2efe6"
-            lineWidth={1.4}
-            dashed
-            dashSize={0.06}
-            gapSize={0.05}
-            transparent
-            opacity={0.85}
-          />
-        )}
-        {/* Water table from the model's pore-pressure heads: it rises with Pore pressure and
-            moves with the block, so it never floats in the gap at the head. */}
-        <Line
-          points={waterTable}
-          color="#3d8fd0"
-          lineWidth={2.5}
-          dashed
-          dashSize={0.08}
-          gapSize={0.04}
-        />
-        {ticks.map((points, i) => (
-          <Line key={i} points={points} color="#83b9d0" transparent opacity={0.65} />
-        ))}
-        <Tag
-          pos={[(crown[0] + back[0]) / 2, crown[1] + 0.55, -0.55]}
-          text={tr("Crown / head scarp")}
-          note={tr(
-            "The crown is the top edge of the slide, where the head scarp breaks away. In 3-D the scarp curves round into the hill like a horseshoe, highest in the middle and dying out at the flanks. Cracks in the ground above it show where it may break back next.",
-          )}
-          occlude={false}
-        />
-        <Tag
-          pos={[Math.max(toe[0], span.right) + 0.3, hillside(span.right) + 0.5, -0.35]}
-          text={tr("Toe")}
-          note={tr(
-            "As the block turns, its toe heaves up and is pushed out over the ground below, where it spreads and tears its turf. Real slumps deform as they move, can develop several shear surfaces and may turn into flows.",
-          )}
-          occlude={false}
-        />
-        {angle > 0.08 && (
-          <Tag
-            pos={[back[0] + 0.9, back[1] + 0.35, -0.7]}
-            text={tr("Back-tilted block")}
-            note={tr(
-              "Turning on its curved base, the block's surface tilts back toward the hill: trees on it lean uphill, and water can pond against the scarp. The rotation is illustrative; the model does not calculate how far or how fast the block moves.",
-            )}
-            occlude={false}
-          />
-        )}
-        <Tag
-          pos={[0, -0.25, 0.05]}
-          text={tr("Curved shear surface")}
-          note={tr(
-            "The slip surface is spoon-shaped. The cut face shows its central section, the 2-D slice the factor of safety is calculated for; the model tests this one chosen surface and does not search for the weakest one. Blue lines show water-pressure levels in the soil, not an underground lake. The dashed line is the ground surface before failure.",
-          )}
-          occlude={false}
-        />
+        <Hillside angle={angle} cut={cut} rain={rain} />
       </ScienceStudio>
       <ScienceReadout>
+        <StudyButton aria-pressed={cut} onClick={() => setCut(!cut)}>
+          {tr("Slip surface")}
+        </StudyButton>
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
           {[tr("Low pressure"), tr("Before slip"), tr("Mid-slide"), tr("After slip")].map(
             (n, i) => (
@@ -420,14 +204,4 @@ export default function MassMovement() {
       </ScienceReadout>
     </>
   );
-}
-
-/** Ground height at one point, for placing loose blocks on the slumped surface. */
-function slideFieldHeight(x: number, z: number, angle: number) {
-  const span = slipSpan(z);
-  if (!span) return hillside(x);
-  const [bx] = rotate(span.left, hillside(span.left), angle);
-  // At the foot of the head scarp the ground is the exposed slip surface.
-  if (x >= span.left && x < bx) return SLUMP.centreY - Math.sqrt(Math.max(0, span.r2 - x * x));
-  return hillside(x);
 }

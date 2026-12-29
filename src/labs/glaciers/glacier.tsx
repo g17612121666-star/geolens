@@ -1,360 +1,265 @@
-import { useMemo, useEffect, useRef } from "react";
-import * as THREE from "three";
+import { useMemo, useState, useRef, useEffect } from "react";
 import { Line } from "@react-three/drei";
+import { Color, InstancedMesh, Object3D } from "three";
 import { useLabControls, useLabState } from "@/lib/store/lab-controls";
-import { useLabFrame, useLabTick } from "@/labs/tick";
-import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
-import { GeomorphicTerrain, WaterRibbon, DebrisField } from "../shared/geomorphic-terrain";
-import { landscapeNoise as noise } from "../shared/landscape-noise";
-import { Tag } from "../shared/kit";
-import { PlantStand } from "../shared/natural-world";
-import { IceMaterial } from "./ice-material";
-import { GNEISS, MEADOW, OUTWASH, POLISHED, ROCK, SNOW, TILL, shape } from "./ground";
-import {
-  ELA_SHARE,
-  HANGING,
-  ICE_HEAD,
-  MORAINE_X,
-  floorHeight,
-  glacierIceGeometry,
-  iceLength,
-  iceMargins,
-  iceSurface,
-  land,
-  moraineHeight,
-  streamZ,
-} from "./geometry";
-import { Cirques } from "./cirques";
+import { useLabFrame, useLabTick } from "../tick";
+import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
+import { StudyButton } from "../shared/study-button";
+import { HabitatMesh, Skin, Drift, Channel } from "../shared/relief";
+import { wild, patch, range, smooth, type XYZ } from "../shared/relief-geometry";
+import { landscapeNoise as n } from "../shared/landscape-noise";
+import { axis, span, bed, alpine, icePoint, markerPosition } from "./alpine";
+import { ICE_HEAD, iceLength, ELA_SHARE } from "./geometry";
 import RealYosemite from "./real-yosemite";
 import { useT } from "@/lib/i18n";
-
-const smooth = THREE.MathUtils.smoothstep;
-/** The glacier at its largest recent extent, which left the terminal moraine and the trimline. */
-const LONGEST = iceLength(1);
-/** Snow lies year-round on gentle ground above about this height (km). */
-const SNOWLINE = 1.68;
-
-/**
- * Ground colors: fresh, pale rock below the trimline that the ice reached at its largest, older
- * weathered rock above it, meadow on gentle low ground, barren till and outwash on the valley
- * floor the ice has left, and patchy snow on gentle high ground. Hollows and gullies are shaded
- * darker than ribs and crests.
- */
-function groundColor(x: number, y: number, z: number) {
-  const n = noise(x * 3 + 1, z * 3),
-    { gradient, curvature } = shape(land, x, z),
-    steep = smooth(gradient, 0.55, 1.25),
-    trim = iceSurface(x, z, LONGEST) + 0.05 + 0.03 * (n - 0.5),
-    below = 1 - smooth(y, trim - 0.03, trim + 0.03),
-    c = ROCK.clone().lerp(POLISHED, below);
-  // Alpine meadows on the gentle shoulders above the trough and on low ground.
-  c.lerp(MEADOW, (1 - steep) * (1 - smooth(y, 1.35, 1.55 + 0.1 * n)) * (1 - 0.85 * below) * 0.9);
-  const floor = 1 - smooth(y - floorHeight(x), 0.04, 0.12),
-    inside = 1 - smooth(x, MORAINE_X, MORAINE_X + 0.15);
-  c.lerp(TILL, floor * inside * 0.9);
-  c.lerp(
-    OUTWASH,
-    floor * (1 - smooth(Math.abs(z - streamZ(x)), 0.08, 0.32)) * smooth(x, -0.6, 0.2) * 0.8,
-  );
-  if (moraineHeight(x, z) > 0.012) c.lerp(TILL, 0.75);
-  // Snow lasts on gentle high ground and in the hollows and gullies where drifts collect.
-  const lodged =
-    Math.max(1 - steep, smooth(curvature, 0.5, 3)) * smooth(noise(x * 4 + 4, z * 4), 0.3, 0.55);
-  c.lerp(SNOW, smooth(y, SNOWLINE + 0.12 * n, SNOWLINE + 0.2 + 0.12 * n) * lodged);
-  c.multiplyScalar(1 - 0.28 * smooth(curvature, 0.5, 4) + 0.1 * smooth(-curvature, 0.5, 4));
-  return c.getStyle();
+const snow = new Color("#effaff"),
+  stone = new Color("#766f69");
+function mountain(x: number, z: number, y: number, c: Color) {
+  const grain = n(11 * x, z * 12),
+    v = y + 0.42 * grain + 0.14 * n(34 * x, z * 34);
+  c.set("#849650")
+    .lerp(stone, smooth(0.58, 1.11, v))
+    .lerp(snow, smooth(1.49, 1.74, v));
 }
-
-function Ice({ length }: { length: number }) {
-  const geometry = useMemo(() => glacierIceGeometry(length), [length]);
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  return (
-    <mesh geometry={geometry} castShadow receiveShadow>
-      <IceMaterial ela={ELA_SHARE} kind="valley" />
-    </mesh>
-  );
-}
-
-/** Markers carried down-glacier by the ice, moved every frame from lab time. */
-function FlowMarkers({ length }: { length: number }) {
-  const COUNT = 24,
-    mesh = useRef<THREE.InstancedMesh>(null),
-    m = useMemo(() => new THREE.Matrix4(), []);
+function IceMarkers({ end }: { end: number }) {
+  const ref = useRef<InstancedMesh>(null),
+    obj = useMemo(() => new Object3D(), []);
   useLabFrame((t) => {
-    if (!mesh.current) return;
-    for (let i = 0; i < COUNT; i++) {
-      const s = (t * 0.6 + i / COUNT) % 1,
-        x = ICE_HEAD + 0.25 + s * (length - 0.4),
-        // Lanes on both sides of the medial moraine, one for each cirque glacier.
-        z = (i % 2 ? 1 : -1) * (0.18 + 0.24 * ((i * 0.618) % 1)),
-        y = Math.max(iceSurface(x, z, length), land(x, z));
-      m.makeTranslation(x, y + 0.02, z);
-      mesh.current.setMatrixAt(i, m);
+    const m = ref.current;
+    if (!m) return;
+    for (let i = 0; i < 12; i++) {
+      const x = markerPosition(t, i);
+      obj.position.set(...icePoint(x, ((i % 3) - 1) * 0.38, end));
+      obj.position.y += 0.03;
+      obj.scale.setScalar(0.038 * smooth(0, 0.14, end - x) * smooth(-2.71, -2.62, x));
+      obj.updateMatrix();
+      m.setMatrixAt(i, obj.matrix);
     }
-    mesh.current.instanceMatrix.needsUpdate = true;
+    m.instanceMatrix.needsUpdate = true;
   });
   return (
-    <instancedMesh ref={mesh} args={[undefined, undefined, COUNT]} frustumCulled={false}>
-      <sphereGeometry args={[0.024, 10, 8]} />
-      <meshBasicMaterial color="#c0602a" />
+    <instancedMesh ref={ref} args={[undefined, undefined, 12]} frustumCulled={false}>
+      <sphereGeometry args={[1, 12, 9]} />
+      <meshBasicMaterial color="#ff6b0c" />
     </instancedMesh>
   );
 }
-
-const onGround = (x: number, z: number, lift = 0.012): [number, number, number] => [
-  x,
-  land(x, z) + lift,
-  z,
-];
-
-export default function Glaciers() {
-  const view = useLabControls((s) => s.params.view ?? 0);
-  return view > 1.5 ? <RealYosemite /> : <ModelGlaciers />;
-}
-
-function ModelGlaciers() {
-  const tr = useT();
-  const { params, trueScale } = useLabState("params", "trueScale");
-  useLabTick(1 / 50);
-  const extent = params.extent ?? 0.5,
-    length = iceLength(extent),
-    snout = ICE_HEAD + length,
-    vertical = trueScale ? 1 : 1.5,
-    showIce = params.ice > 0.5,
-    cirques = params.view > 0.5;
-  const elaX = ICE_HEAD + ELA_SHARE * length;
-  // Ground distance along the valley axis, independent of vertical exaggeration.
-  const retreat = LONGEST - length;
-  const reference = useMemo(() => {
-    const axis = Array.from({ length: 65 }, (_, i) =>
-      onGround(snout + retreat * (i / 64), 0, 0.04),
-    );
-    const end = Array.from({ length: 21 }, (_, i) =>
-      onGround(ICE_HEAD + LONGEST, (i - 10) * 0.026, 0.04),
-    );
-    return { axis, end };
-  }, [retreat, snout]);
-  const elaLine = useMemo(() => {
-    const [lo, hi] = iceMargins(elaX, length);
-    return Array.from({ length: 33 }, (_, j) => {
-      const z = lo + ((hi - lo) * j) / 32;
-      return [elaX, iceSurface(elaX, z, length) + 0.012, z] as [number, number, number];
-    });
-  }, [elaX, length]);
-  // Meltwater leaves the snout, braids across the outwash plain and cuts through the moraines.
-  const streams = useMemo(() => {
-    const start = showIce ? snout + 0.03 : ICE_HEAD + 0.4,
-      main = Array.from({ length: 90 }, (_, i) => {
-        const x = start + ((2.98 - start) * i) / 89;
-        return onGround(x, streamZ(x));
-      }),
-      a = Math.max(start + 0.05, -0.3),
-      b = MORAINE_X - 0.12,
-      braid =
-        b - a > 0.4
-          ? Array.from({ length: 40 }, (_, i) => {
-              const x = a + ((b - a) * i) / 39;
-              return onGround(x, streamZ(x) + 0.13 * Math.sin((Math.PI * i) / 39));
-            })
-          : null;
-    return { main, braid };
-  }, [snout, showIce]);
-  // The tributary stream crosses its hanging valley and falls over the lip into the trough.
-  const waterfall = useMemo(
+function Valley({ end, ice }: { end: number; ice: boolean }) {
+  const land = useMemo(
     () =>
-      Array.from({ length: 50 }, (_, i) => {
-        const z = -1.9 + (1.32 * i) / 49,
-          x = HANGING.x + 0.03 * Math.sin(z * 6);
-        return onGround(x, z, 0.014);
+      wild({
+        height: alpine,
+        paint: (x, z, h, c) => {
+          mountain(x, z, h, c);
+          if (Math.abs(z - axis(x)) < span(x) * 1.05) c.lerp(stone, 0.78);
+        },
+        plant: (x, z) => (alpine(x, z) < 0.95 && Math.abs(z - axis(x)) > span(x) * 1.13 ? 0.85 : 0),
+        count: 3500,
       }),
     [],
   );
-  const trees = useMemo(() => {
-    const out: [number, number, number][] = [];
-    for (let i = 0; out.length < 90 && i < 4000; i++) {
-      const r = (k: number) => {
-          const s = Math.sin(k * 71.37 + 23) * 43758.54;
-          return s - Math.floor(s);
+  const body = useMemo(
+    () =>
+      patch(240, 56, (u, v, c) => {
+        const a = v * 2 - 1,
+          x = ICE_HEAD + u * (end - ICE_HEAD);
+        const p = icePoint(x, a, end);
+        const crack = Math.pow(Math.max(0, Math.sin(42 * x + 2 * a * a + 3 * n(x * 15, a * 3))), 8);
+        c.set("#86c6dc")
+          .lerp(snow, 0.48 + 0.31 * (1 - u) + 0.16 * n(x * 8, a * 20))
+          .lerp(new Color("#267697"), crack * (0.18 + 0.57 * smooth(-1.6, -0.8, x)));
+        c.lerp(stone, smooth(0.79, 0.98, Math.abs(a) + 0.09 * n(x * 19, a * 18)));
+        p[1] -= 0.42 * smooth(0.88, 1, Math.abs(a));
+        return p;
+      }),
+    [end],
+  );
+  const stream = range(94).map((u): XYZ => {
+    const x = (ice ? end - 0.12 : -2.82) * (1 - u) + 2.96 * u;
+    return [x, bed(x) + 0.018, axis(x)];
+  });
+  const ela = ICE_HEAD + (end - ICE_HEAD) * ELA_SHARE;
+  return (
+    <>
+      <HabitatMesh land={land} />
+      <Channel path={stream} width={0.078} count={5} />
+      {ice && (
+        <>
+          <Skin geometry={body} />
+          <IceMarkers end={end} />
+          <Line
+            points={range(36).map((u) => {
+              const p = icePoint(ela, (u - 0.5) * 1.64, end);
+              p[1] += 0.018;
+              return p;
+            })}
+            color="#175b77"
+            lineWidth={2}
+          />
+          {end < 2.42 && (
+            <Line
+              points={range(50).map((u): XYZ => {
+                const x = end + u * (2.45 - end);
+                return [x, bed(x) + 0.11, axis(x)];
+              })}
+              color="#fda651"
+              dashed
+              dashSize={0.068}
+              gapSize={0.038}
+              lineWidth={3}
+            />
+          )}
+        </>
+      )}
+    </>
+  );
+}
+// Three scalloped basins radial to a pyramidal summit.
+function Horn({ ice, extent }: { ice: boolean; extent: number }) {
+  const rock = useMemo(
+    () =>
+      wild({
+        length: 3,
+        width: 3,
+        height: (x, z) => {
+          const r = Math.hypot(x, z),
+            theta = Math.atan2(z, x),
+            f = 0.5 + 0.5 * Math.cos(3 * theta);
+          return (
+            0.15 +
+            Math.max(0, 2.22 - r * 1.02) *
+              (0.82 + 0.23 * n(x * 5, z * 5)) *
+              (1 - smooth(0.16, 0.96, r) * Math.pow(f, 0.58)) +
+            0.28 * Math.exp(-((r - 1.65) ** 2) / 0.052) * f +
+            0.07 * n(11 * x, 11 * z)
+          );
         },
-        x = 0.9 + r(i + 1) * 2.05,
-        z = (r(i + 400) - 0.5) * 3.6,
-        y = land(x, z),
-        trim = iceSurface(x, z, LONGEST) + 0.05;
-      // Forest grows on gentle ground below the treeline, outside the ground the ice has left.
-      if (y < 1.05 && shape(land, x, z).gradient < 0.6 && (y > trim || x > MORAINE_X + 0.1))
-        out.push([x, y * vertical, z]);
-    }
-    return out;
-  }, [vertical]);
-  const head = useMemo(() => {
-    const at = (x: number) => [x, iceSurface(x, 0.45, length) + 0.32, 0.45] as const;
-    return {
-      from: [...at(-2.35)] as [number, number, number],
-      to: [...at(-1.45)] as [number, number, number],
-    };
-  }, [length]);
+        paint: mountain,
+        plant: (x, z) => (Math.hypot(x, z) > 2 ? 0.52 : 0),
+      }),
+    [],
+  );
+  const bowl = useMemo(
+    () =>
+      patch(76, 60, (u, v, c) => {
+        const x = 0.49 + u * (ice ? 1.22 + extent * 0.43 : 1.1);
+        c.set(ice ? "#8cc8df" : "#238ba4").lerp(snow, n(u * 19, v * 12) * 0.32 + 0.32 * (1 - u));
+        return [
+          x,
+          ice ? 0.8 - 0.47 * u + 0.018 * n(u * 32, v * 7) : 0.324,
+          1.42 * (v - 0.5) * Math.sqrt(4 * u * (1 - u)) * (1 - 0.4 * u + 0.24 * n(u * 8, v * 4)),
+        ];
+      }),
+    [ice, extent],
+  );
+  useEffect(() => () => bowl.dispose(), [bowl]);
+  return (
+    <>
+      <HabitatMesh land={rock} />
+      {[0, 1, 2].map((i) => (
+        <group key={i} rotation-y={(i * 2 * Math.PI) / 3}>
+          <mesh geometry={bowl}>
+            <meshStandardMaterial vertexColors />
+          </mesh>
+          {ice && (
+            <Drift
+              path={[
+                [0.78, 0.76, 0],
+                [1.06, 0.68, 0],
+                [1.42, 0.52, 0],
+              ]}
+              color="#e86721"
+              count={2}
+            />
+          )}
+        </group>
+      ))}
+    </>
+  );
+}
+export default function Glaciers() {
+  const view = useLabControls((s) => s.params.view ?? 0);
+  return view > 1.5 ? <RealYosemite /> : <Alps horn={view > 0.5} />;
+}
+function Alps({ horn }: { horn: boolean }) {
+  const tr = useT(),
+    { params, trueScale, setT, play, setParam } = useLabState(
+      "params",
+      "trueScale",
+      "setT",
+      "play",
+      "setParam",
+    );
+  const [observe, setObserve] = useState(false);
+  useLabTick(1 / 40);
+  const ice = (params.ice ?? 1) > 0.5;
+  useEffect(
+    () =>
+      useLabControls.subscribe((next, old) => {
+        if (
+          next.params.extent !== old.params.extent ||
+          next.params.view !== old.params.view ||
+          next.params.ice !== old.params.ice
+        )
+          setObserve(false);
+      }),
+    [],
+  );
+  const stage = useLabControls((s) => (observe && !horn && ice ? Math.round(s.t * 80) / 80 : 0));
+  const extent = observe && !horn && ice ? 1 - stage : (params.extent ?? 0.5),
+    length = iceLength(extent),
+    end = ICE_HEAD + length;
   return (
     <>
       <ScienceStudio
-        horizon
         slug="glaciers"
-        camera={[5.6, 7, 3.2]}
-        scale={
-          cirques
-            ? tr("6 × 6 km cirque block · relief ×1.5 · ice flows away from the headwalls")
-            : tr("6 × 4 km valley · relief ×1.5 · ice always flows down-valley")
-        }
+        camera={horn ? [4, 6, 5] : [4.6, 6.4, 5.4]}
+        fitKey={String(horn)}
+        scale={tr("Alpine landscape · 1 km per unit · relief ×1.5 · illustrative ice motion")}
         trueScale={tr(
           "1 scene unit = 1 km · equal geometric scales · debris, cracks and vegetation enlarged",
         )}
       >
-        <group scale={[1, vertical, 1]}>
-          {cirques ? (
-            <Cirques ice={showIce} />
-          ) : (
-            <>
-              <GeomorphicTerrain
-                height={land}
-                color={groundColor}
-                resolution={220}
-                base={-0.15}
-                cliff={0.55}
-                mottle={0.09}
-                section={{ custom: GNEISS, soil: 0.015, regolith: 0.06, soilTone: "thin" }}
-              />
-              {showIce && <Ice length={length} />}
-              {showIce && <FlowMarkers length={length} />}
-              {showIce && retreat >= 0.05 && (
-                <>
-                  <Line
-                    points={reference.axis}
-                    color="#ffcb70"
-                    lineWidth={2.5}
-                    dashed
-                    dashSize={0.055}
-                    gapSize={0.03}
-                  />
-                  <Line points={reference.end} color="#ffcb70" lineWidth={2.5} />
-                </>
-              )}
-              <WaterRibbon path={streams.main} width={0.035} color="#7fb3bd" />
-              {streams.braid && <WaterRibbon path={streams.braid} width={0.022} color="#7fb3bd" />}
-              <WaterRibbon path={waterfall} width={0.03} color="#8cc0c9" />
-              <DebrisField
-                points={Array.from({ length: 70 }, (_, i) => {
-                  const z = (((i * 0.618) % 1) - 0.5) * 1.5,
-                    x = MORAINE_X - 0.38 * (z / 0.9) ** 2 + 0.06 * Math.sin(i * 5);
-                  return onGround(x, z, 0.012);
-                })}
-                size={0.032}
-                color="#948c7e"
-              />
-              {showIce && (
-                <>
-                  <Arrow from={head.from} to={head.to} color="#e1bc84" width={2.5} />
-                  <Line
-                    points={elaLine}
-                    color="#1d5a8c"
-                    lineWidth={2.5}
-                    dashed
-                    dashSize={0.06}
-                    gapSize={0.04}
-                  />
-                  <Tag
-                    pos={[elaX, iceSurface(elaX, 0.5, length) + 0.25, 0.75]}
-                    text={tr("Equilibrium line")}
-                    note={tr(
-                      "Above this line more snow falls each year than melts, so snow builds up and turns to ice (the accumulation zone); below it, melting removes more than falls (the ablation zone). The balance between the two decides whether the snout advances or retreats.",
-                    )}
-                    occlude={false}
-                  />
-                  <Tag
-                    pos={[snout - 0.1, floorHeight(snout) + 0.18, 0.55]}
-                    text={tr("Snout")}
-                    note={tr(
-                      "The lower end of the glacier, also called the terminus. Ice keeps arriving here from up-valley; the snout retreats when melting removes ice faster than it arrives. Meltwater streams out from under it.",
-                    )}
-                    occlude={false}
-                  />
-                  <Tag
-                    pos={[
-                      Math.min(snout - 0.5, 0.9),
-                      iceSurface(Math.min(snout - 0.5, 0.9), 0, length) + 0.06,
-                      0,
-                    ]}
-                    text={tr("Medial moraine")}
-                    priority={-1}
-                    note={tr(
-                      "Where two glaciers meet, the rock debris along their touching edges joins into one dark stripe down the middle of the ice. Here the two cirque glaciers at the head merge below the ridge between them.",
-                    )}
-                    occlude={false}
-                  />
-                </>
-              )}
-              <Tag
-                pos={[-2.55, 1.75, -0.5]}
-                text={tr("Accumulation")}
-                note={tr(
-                  "Snow that survives from year to year compacts into firn and then glacier ice, which flows down-valley from these two cirque basins.",
-                )}
-                occlude={false}
-              />
-              <Tag
-                pos={[0.2, 1.55, 1.25]}
-                text={tr("U-shaped trough")}
-                note={tr(
-                  "Abrasion and plucking by debris-laden ice widen and deepen the valley, leaving a flat floor and steep walls. The paler rock below the trimline was scraped bare by the ice at its largest. Switch off Ice to see the bed.",
-                )}
-                occlude={false}
-              />
-              <Tag
-                pos={[HANGING.x, land(HANGING.x, -1.45) + 0.12, -1.45]}
-                text={tr("Hanging valley")}
-                note={tr(
-                  "A smaller glacier cut this side valley less deeply than the main glacier cut the trough, so when the ice melted its floor was left hanging high above the trough floor. Its stream now falls over the lip as a waterfall.",
-                )}
-                occlude={false}
-              />
-              <Tag
-                pos={[MORAINE_X + 0.12, 0.42, -0.85]}
-                text={tr("Terminal moraine")}
-                note={tr(
-                  "A ridge of unsorted debris piled up at the snout when the glacier was at its longest. The smaller ridge up-valley is a recessional moraine, where the snout paused as it retreated. Even while a glacier retreats, its ice still flows down-valley.",
-                )}
-                occlude={false}
-              />
-            </>
-          )}
+        <group scale={[1, trueScale ? 1 : 1.5, 1]}>
+          {horn ? <Horn ice={ice} extent={extent} /> : <Valley ice={ice} end={end} />}
         </group>
-        {!cirques && <PlantStand kind="conifer" scale={0.055} seed={3} positions={trees} />}
       </ScienceStudio>
       <ScienceReadout>
-        {cirques ? (
-          <>
-            {tr(
-              "Three neighboring cirques leave arêtes between them and a horn in the center. Switch off Ice to see the bare rock and the tarns in the cirque floors.",
-            )}{" "}
-            <br />
-            {tr(
-              "Relief is exaggerated ×1.5; Physical scale removes this. Ice and flow tracers are schematic, and Ice extent applies only to Valley glacier.",
-            )}
-          </>
+        {horn ? (
+          tr(
+            "Three neighboring cirques leave arêtes between them and a horn in the center. Switch off Ice to see the bare rock and the tarns in the cirque floors.",
+          )
+        ) : !ice ? (
+          tr("Turn on Ice to follow the orange markers.")
         ) : (
           <>
+            <StudyButton
+              aria-pressed={observe}
+              onClick={() => {
+                if (observe) {
+                  setParam("extent", extent);
+                  setObserve(false);
+                } else {
+                  setT(0);
+                  setObserve(true);
+                  play();
+                }
+              }}
+            >
+              {observe ? tr("Manual extent") : tr("Play retreat")}
+            </StudyButton>{" "}
             {tr("Glacier length {length} km. Play always moves ice down-valley.", {
               length: length.toFixed(2),
             })}{" "}
-            <br />
-            {showIce && retreat >= 0.05
-              ? tr(
-                  "The dashed line runs {meters} m from the ice front to its farthest position along the valley. Watch which way the orange markers move.",
-                  { meters: Math.round(retreat * 1000) },
-                )
-              : tr(
-                  "Shorten the glacier to measure how far its front retreats. Turn off Ice to see the valley floor.",
-                )}
+            {tr("Retreat {m} m", { m: Math.round((iceLength(1) - length) * 1000) })}
           </>
         )}
+        {!horn && ice && <br />}
+        {!horn &&
+          ice &&
+          tr(
+            "The blue line separates accumulation and ablation. The dashed gold line measures retreat along the valley axis.",
+          )}
       </ScienceReadout>
     </>
   );
