@@ -14,29 +14,30 @@ const smooth = (a: number, b: number, x: number) => {
 const ridged = (x: number, z: number) => 1 - Math.abs(2 * noise(x, z) - 1);
 
 /** The plain's meandering river. */
-export const plainRiver = (x: number) => 0.55 * Math.sin(x * 1.6) - 0.2;
+export const plainRiver = (x: number) => 0.64 * Math.sin(x * 2.21) - 0.18;
 /** The stream between the hills. */
-export const hillStream = (x: number) => 0.9 + 0.25 * Math.sin(x * 1.3 + 0.5);
+export const hillStream = (x: number) => 0.72 + 0.31 * Math.sin(x * 1.62 + 0.5);
 /** The river that crosses the plateau in its canyon and leaves through the escarpment. */
-export const canyonRiver = (z: number) => 1.15 + 0.2 * Math.sin(z * 1.9 + 0.8);
+export const canyonRiver = (z: number) => 0.84 + 0.28 * Math.sin(z * 2.35 + 0.8);
 /** Center of the basin and the bearing of its outlet. */
 export const BASIN_CENTER: [number, number] = [0.1, -0.1];
-export const BASIN_OUTLET = -0.9;
+export const BASIN_OUTLET = 0.85;
 
 /**
  * Mountains: a cluster of peaks joined by sharp ridges, with steep valleys between them that open
  * out into forested foothills at the edges of the sample.
  */
 function mountain(x: number, z: number) {
-  const wx = x + 0.4 * (noise(x * 0.7 + 3, z * 0.7) - 0.5),
-    wz = z + 0.4 * (noise(x * 0.7, z * 0.7 + 5) - 0.5),
-    // Big ridges with valleys between them, then smaller spurs, then crags.
-    r1 = ridged(wx * 0.7 + 1.3, wz * 0.7 - 0.4),
-    r2 = ridged(wx * 1.5 + 4, wz * 1.5 + 1),
-    r3 = ridged(wx * 3.3 - 2, wz * 3.3 + 3),
-    envelope = Math.max(0, 1 - (Math.hypot(x + 0.25, z + 0.2) / 2.85) ** 2),
-    relief = 0.9 * r1 ** 2 + 0.38 * r2 ** 2 * (0.4 + 0.6 * r1) + 0.13 * r3 ** 2 * r1;
-  return 0.12 + envelope ** 1.15 * (0.22 + relief) + 0.02 * (noise(x * 2, z * 2) - 0.5);
+  const crease = z + 0.18 - 0.27 * Math.sin(x * 2.4) + 0.24 * (noise(x * 3, z * 2) - 0.5);
+  const backbone = Math.exp(-Math.abs(crease) * 1.36);
+  const peak = Math.max(0, 1 - Math.hypot(x + 0.35, crease * 0.72) / 1.78);
+  const rib = ridged(x * 1.6 + 0.42 * Math.sin(z * 3.4), z * 0.85);
+  const spur = ridged(x * 4.1 + z * 0.55, z * 2.7);
+  return (
+    0.085 +
+    (0.17 + 0.4 * backbone + 0.86 * peak ** 1.6) * (0.7 + 0.34 * rib + 0.14 * spur) +
+    0.082 * ridged(x * 6, z * 5) * backbone
+  );
 }
 
 /** Rolling hills: rounded summits, gentle slopes and a shallow valley with a stream. */
@@ -55,7 +56,7 @@ function hill(x: number, z: number) {
 /** Signed distance from the plateau's escarpment: positive up on the plateau. */
 function escarpment(x: number, z: number) {
   return (
-    Math.min(x + 0.95, 0.7 - z) +
+    Math.min(x + 1.24, 0.88 - z) +
     0.14 * Math.sin(z * 2.6 + 1) +
     0.1 * Math.sin(x * 3.1) +
     0.06 * (noise(x * 3, z * 3) - 0.5)

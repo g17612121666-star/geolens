@@ -3,6 +3,7 @@
  * American Spanish, addressing students as "tú". A string missing here stays in English.
  */
 export const ES: Record<string, string> = {
+  "Magnetic stripes": "Bandas magnéticas",
   "Unexaggerated relief · basin outlines, river width, dam and vegetation are schematic": "Relieve sin exageración · contornos, anchura del río, presa y vegetación esquemáticos",
   "Radial wave · 500 km along the buoy line · height exaggerated · offshore model only": "Onda radial · 500 km entre el origen y el final del perfil · altura exagerada · solo mar adentro",
   "Wave height at map scale · land and buoys schematic": "Altura de la ola a escala del mapa · tierra y boyas esquemáticas",
