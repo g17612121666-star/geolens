@@ -1,275 +1,166 @@
 import { StudyButton } from "../shared/study-button";
 import { useLabState } from "@/lib/store/lab-controls";
-import { useLabTick } from "@/labs/tick";
+import { useLabTick } from "../tick";
 import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
 import { ReconstructionGlobe, PlateLines } from "../shared/geo-globe";
-import { PlateSection } from "../shared/plate-section";
 import { Graticule, CityMarker } from "@/components/globe/earth";
-import { Tag } from "../shared/kit";
 import { latLonToXYZ } from "@/lib/geo";
 import * as THREE from "three";
-import { useState, useLayoutEffect, useRef, type ReactNode } from "react";
-import { useThree } from "@react-three/fiber";
-import { msg, useT } from "@/lib/i18n";
-
-const HAWAII = { lat: 19.4, lon: -155.3 };
-
-/**
- * Turns the globe about its axis so Hawaiʻi faces the current camera when the hotspot is shown;
- * otherwise the marker would usually sit on the far side, out of view.
- */
-function GlobeSpin({ faceHawaii, children }: { faceHawaii: boolean; children: ReactNode }) {
-  const group = useRef<THREE.Group>(null);
-  const camera = useThree((s) => s.camera),
-    invalidate = useThree((s) => s.invalidate);
-  useLayoutEffect(() => {
-    if (!group.current) return;
-    // latLonToXYZ places longitude L at azimuth atan2(x, z) = L + 180°; rotation.y adds to it.
-    group.current.rotation.y = faceHawaii
-      ? Math.atan2(camera.position.x, camera.position.z) -
-        THREE.MathUtils.degToRad(HAWAII.lon + 180)
-      : Math.PI;
-    invalidate();
-  }, [faceHawaii, camera, invalidate]);
-  return (
-    <group ref={group} rotation-y={Math.PI}>
-      {children}
-    </group>
-  );
-}
-
+import { useState } from "react";
+import { useT, useLang } from "@/lib/i18n";
+import { Outcrop } from "./outcrop";
+const sites = [
+  [-30, -13.5, "Mid-Atlantic Ridge", "Dorsal mesoatlántica"],
+  [-20, -71.8, "Peru–Chile Trench", "Fosa de Perú-Chile"],
+  [35.8, -120.4, "San Andreas Fault", "Falla de San Andrés"],
+  [19.4, -155.3, "Hawaiʻi", "Hawái"],
+] as const;
 export default function Plates() {
-  const [grid, setGrid] = useState(true);
-  const [motions, setMotions] = useState(true);
-  const [boundaries, setBoundaries] = useState(true);
-  const { params, setParam } = useLabState("params", "setParam");
-  const tr = useT();
+  const [grid, setGrid] = useState(false),
+    [motions, setMotions] = useState(true),
+    [boundaries, setBoundaries] = useState(true),
+    [sea, toggleSea] = useState(true);
+  const { params, setParam, t, setT, playing, toggle } = useLabState(
+    "params",
+    "setParam",
+    "t",
+    "setT",
+    "playing",
+    "toggle",
+  );
   useLabTick(1 / 16);
   const age = params.ageMa ?? 0,
-    section = params.section > 0.5,
     kind = Math.round(params.boundary ?? 0),
-    hotspot = params.hotspot > 0.5;
+    hotspot = params.hotspot > 0.5,
+    section = params.section > 0.5;
+  const tr = useT(),
+    es = useLang() === "es",
+    site = sites[hotspot ? 3 : kind];
+  const paired = age < 5 && !section && !hotspot;
+  const rotation = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(
+      THREE.MathUtils.degToRad((age >= 5 ? 0 : site[0]) - 28),
+      THREE.MathUtils.degToRad(-180 - (age >= 5 ? 0 : site[1])),
+      0,
+      "XYZ",
+    ),
+  );
   return (
     <>
       <ScienceStudio
         slug="plate-boundaries"
+        camera={[0.45, 4.35, 8]}
         scale={
-          section
-            ? tr("Schematic cross-section · arrows show relative motion")
-            : tr(
+          age >= 5 && !section
+            ? tr(
                 "Globe to scale · boundaries from Bird PB2002 · reconstructed coastlines from GPlates",
               )
+            : tr("Schematic cross-section · arrows show relative motion")
         }
-        trueScale={
-          section
-            ? tr("Schematic cross-section · no measured length or speed scale")
-            : tr("Spherical geometry unchanged · marker sizes enlarged for legibility")
-        }
-        camera={section ? [3.5, 2.3, 6.5] : [2.8, 1.2, 3.8]}
+        trueScale={tr("Schematic cross-section · no measured length or speed scale")}
       >
-        {section ? (
-          <PlateSection kind={kind} />
-        ) : (
-          <GlobeSpin faceHawaii={hotspot && age < 5}>
+        {!section && (
+          <group position-x={paired ? -1.84 : 0} scale={paired ? 1 : 1.06} quaternion={rotation}>
             <ReconstructionGlobe age={age} />
             {grid && <Graticule radius={1.255} />}
-            {age < 5 && boundaries && <PlateLines />}
-            {age < 5 && motions && <PlateMotion />}
-            {age < 5 &&
-              EXAMPLES.map((e) => (
-                <Tag
-                  key={e.text}
-                  pos={latLonToXYZ(e.lat, e.lon, 1.3)}
-                  text={tr(e.text)}
-                  short={tr(e.short)}
-                  note={tr(e.note)}
-                  tone={e.tone}
-                  priority={e.priority ?? 0}
-                />
-              ))}
-            {hotspot && age < 5 && (
+            {age < 5 && (
               <>
-                <CityMarker lat={HAWAII.lat} lon={HAWAII.lon} radius={1.26} color="#f99c75" />
-                <Tag
-                  pos={latLonToXYZ(HAWAII.lat, HAWAII.lon, 1.4)}
-                  text={tr("Hawaiʻi hotspot")}
-                  note={tr(
-                    "Young volcanism at the southeastern end of the Hawaiian chain. Older islands extend northwest as the Pacific plate moves relative to the hotspot.",
-                  )}
-                />
+                {boundaries && <PlateLines />}
+                {motions && <PlateMotion />}
+                <CityMarker lat={site[0]} lon={site[1]} radius={1.285} color="#ffcb45" />
               </>
             )}
-          </GlobeSpin>
+          </group>
+        )}
+        {(section || paired) && (
+          <group scale={paired ? 0.57 : 1} position={paired ? [1.37, 0.42, 0] : [0, 0, 0]}>
+            <Outcrop t={t} kind={kind} water={sea} />
+          </group>
         )}
       </ScienceStudio>
       <ScienceReadout>
-        {!section && (
-          <div className="mb-2 flex flex-wrap gap-1">
-            <StudyButton aria-pressed={grid} onClick={() => setGrid(!grid)}>
-              {tr("Coordinate grid")}
+        <div className="flex flex-wrap gap-1 mb-1">
+          {!section && (
+            <>
+              <StudyButton aria-pressed={grid} onClick={() => setGrid(!grid)}>
+                {tr("Coordinate grid")}
+              </StudyButton>
+              {age < 5 && (
+                <>
+                  <StudyButton aria-pressed={boundaries} onClick={() => setBoundaries(!boundaries)}>
+                    {tr("Plate boundaries")}
+                  </StudyButton>
+                  <StudyButton aria-pressed={motions} onClick={() => setMotions(!motions)}>
+                    {tr("Motion arrows")}
+                  </StudyButton>
+                </>
+              )}
+            </>
+          )}
+          {section && (
+            <StudyButton onClick={() => setParam("section", 0)}>{tr("Back to globe")}</StudyButton>
+          )}
+          {(age < 5 || section) &&
+            [tr("Ridge section"), tr("Trench section"), tr("Transform section")].map((label, i) => (
+              <StudyButton
+                key={label}
+                aria-pressed={section && kind === i}
+                onClick={() => {
+                  setParam("boundary", i);
+                  setParam("section", 1);
+                  setParam("hotspot", 0);
+                }}
+              >
+                {label}
+              </StudyButton>
+            ))}
+        </div>
+        {(section || paired) && (
+          <div className="flex gap-2 items-center mb-1 flex-wrap">
+            <StudyButton aria-pressed={playing} onClick={toggle}>
+              {es ? (playing ? "Pausa" : "Animar") : playing ? "Pause motion" : "Animate"}
             </StudyButton>
-            {age < 5 && (
-              <>
-                <StudyButton aria-pressed={boundaries} onClick={() => setBoundaries(!boundaries)}>
-                  {tr("Plate boundaries")}
-                </StudyButton>
-                <StudyButton aria-pressed={motions} onClick={() => setMotions(!motions)}>
-                  {tr("Motion arrows")}
-                </StudyButton>
-              </>
-            )}
-          </div>
-        )}
-        {age < 5 && (
-          <div className="flex flex-wrap gap-1 mb-2">
-            {section && (
-              <StudyButton onClick={() => setParam("section", 0)}>
-                {tr("Back to globe")}
+            <input
+              aria-label={es ? "Movimiento relativo" : "Relative motion"}
+              type="range"
+              min={0}
+              max={1}
+              step={0.005}
+              value={t}
+              onChange={(e) => setT(Number(e.target.value))}
+            />
+            {kind === 1 && (
+              <StudyButton aria-pressed={sea} onClick={() => toggleSea(!sea)}>
+                {es ? "Agua" : "Water"}
               </StudyButton>
             )}
-            {[tr("Ridge section"), tr("Trench section"), tr("Transform section")].map(
-              (label, i) => (
-                <StudyButton
-                  key={i}
-                  aria-pressed={section && kind === i}
-                  onClick={() => {
-                    setParam("boundary", i);
-                    setParam("section", 1);
-                  }}
-                >
-                  {label}
-                </StudyButton>
-              ),
-            )}
           </div>
         )}
-        {section ? (
-          [
-            tr("The plates separate, allowing new oceanic crust to form at the ridge."),
-            tr("An oceanic plate descends beneath another plate at this convergent boundary."),
-            tr("The plates slide past one another along a transform boundary."),
-          ][kind]
-        ) : age < 5 ? (
-          <>
-            <p>
-              {tr(
-                "White arrows show direction relative to hotspots. Their length is fixed. Compare the arrows on both sides of a boundary before opening its section.",
-              )}
-            </p>
-            <div className="mt-2 grid grid-cols-3 gap-2 text-sm">
-              {[
-                { name: tr("Divergent"), color: "#69dfce" },
-                { name: tr("Convergent"), color: "#f39676" },
-                { name: tr("Transform"), color: "#e5ca85" },
-              ].map((item) => (
-                <span key={item.name} className="rounded-lg border border-white/15 px-2 py-2">
-                  <span
-                    className="mr-2 inline-block h-2 w-3 rounded-full"
-                    style={{ backgroundColor: item.color }}
-                  />
-                  {item.name}
-                </span>
-              ))}
-            </div>
-          </>
-        ) : (
-          tr(
-            "Continental positions {age} million years ago. Move toward the present to compare how the continents have shifted.",
-            { age: Math.round(age / 10) * 10 },
-          )
-        )}
-        {hotspot && age >= 5 && !section && " " + tr("Return to the present to locate Hawaiʻi.")}{" "}
+        {(section || age < 5) && <strong>{(section ? sites[kind] : site)[es ? 3 : 2]} · </strong>}
+        {section || paired
+          ? [
+              tr("The plates separate, allowing new oceanic crust to form at the ridge."),
+              tr("An oceanic plate descends beneath another plate at this convergent boundary."),
+              tr("The plates slide past one another along a transform boundary."),
+            ][kind]
+          : age >= 5
+            ? tr(
+                "Continental positions {age} million years ago. Move toward the present to compare how the continents have shifted.",
+                { age: Math.round(age / 10) * 10 },
+              )
+            : tr("Hawaiʻi hotspot")}
         <br />
-        {section
+        {age >= 5 && !section
           ? tr(
-              "Arrows show relative plate motion. Compare the section with the surface pattern on the globe.",
-            )
-          : tr(
               "The reconstruction moves today’s coastlines back in time. Past sea levels would have shifted the actual shoreline.",
-            )}
+            )
+          : es
+            ? "El punto dorado localiza el ejemplo. Las flechas del globo muestran el movimiento respecto de puntos calientes y las amarillas el movimiento relativo en el corte idealizado."
+            : "The gold point locates the example. Globe arrows show motion relative to hotspots. Yellow arrows track relative motion in the idealized section."}
       </ScienceReadout>
     </>
   );
 }
-
-/** Named examples of each boundary type, US first; hidden when they turn to the far side. */
-const EXAMPLES: {
-  lat: number;
-  lon: number;
-  text: string;
-  short: string;
-  note: string;
-  tone: "glacier" | "magma" | "sandstone";
-  priority?: number;
-}[] = [
-  {
-    lat: 35.8,
-    lon: -120.4,
-    text: msg("San Andreas Fault · transform"),
-    short: msg("San Andreas"),
-    tone: "sandstone",
-    priority: 1,
-    note: msg(
-      "The Pacific plate slides northwest past the North American plate, about 4–5 cm per year across the whole boundary. Crust is neither made nor destroyed, but stuck sections slip in earthquakes.",
-    ),
-  },
-  {
-    lat: 45,
-    lon: -125.5,
-    text: msg("Cascadia · convergent"),
-    short: msg("Cascadia"),
-    tone: "magma",
-    note: msg(
-      "The small Juan de Fuca plate sinks beneath North America. Melting above it feeds the Cascade volcanoes, including Mount St. Helens and Mount Rainier.",
-    ),
-  },
-  {
-    lat: -30,
-    lon: -13.5,
-    text: msg("Mid-Atlantic Ridge · divergent"),
-    short: msg("Mid-Atlantic Ridge"),
-    tone: "glacier",
-    priority: 1,
-    note: msg(
-      "The plates on either side move apart by a few centimeters a year. Magma rises into the gap and forms new ocean floor, so the Atlantic is slowly widening.",
-    ),
-  },
-  {
-    lat: -20,
-    lon: -71.8,
-    text: msg("Peru–Chile Trench · convergent"),
-    short: msg("Peru–Chile Trench"),
-    tone: "magma",
-    note: msg(
-      "The Nazca plate dives beneath South America. The deep trench, the Andes and their volcanoes and large earthquakes all come from this subduction.",
-    ),
-  },
-  {
-    lat: 28.5,
-    lon: 84,
-    text: msg("Himalaya · collision"),
-    short: msg("Himalaya"),
-    tone: "magma",
-    note: msg(
-      "Two continents meet: India pushes north into Eurasia. Continental crust is too buoyant to sink far, so it crumples and thickens into the highest mountains on Earth.",
-    ),
-  },
-  {
-    lat: 1,
-    lon: 36.5,
-    text: msg("East African Rift · divergent"),
-    short: msg("East African Rift"),
-    tone: "glacier",
-    note: msg(
-      "A continent beginning to split: the Somali plate pulls away from the rest of Africa, opening rift valleys with volcanoes such as Kilimanjaro nearby.",
-    ),
-  },
-];
-
-/**
- * Representative present-day plate motions (direction only, relative to a fixed hotspot
- * frame, generalized from the MORVEL/NUVEL-1A models). Arrow length is not to scale.
- */
 const MOTIONS: { lat: number; lon: number; bearing: number; name: string }[] = [
   { lat: 18, lon: -150, bearing: 300, name: "Pacific" },
   { lat: -12, lon: -95, bearing: 82, name: "Nazca" },
