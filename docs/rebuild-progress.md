@@ -1,0 +1,111 @@
+# GeoLens · 续作记录
+
+基线 7c6bf93，工作分支 labs/rebuild-remaining。保留前五批 25 项。先完成其余 37 项，再逐项检查全部 62 个实验的专业教学图与控件联动。
+
+运行 node scripts/rebuild-status.mjs 查看下一项。每项在下方标记 [x] 前记录新场景、关键参数截图路径、科学验证及遗留问题。旧版可用 git show 7c6bf93:public/labs/thumbs/实验名.webp 恢复。保留双语、比例、移动端和无障碍操作。教学图需来源、授权、署名和内容匹配，禁用自绘图代替。逐站实测参数、时间、复位、切换、移动端及图片加载。
+
+## 全新建模
+
+- [ ] volcanoes
+- [ ] earthquakes
+- [ ] plate-boundaries
+- [ ] folds-faults
+- [ ] wilson-cycle
+- [ ] water-cycle
+- [ ] groundwater
+- [ ] ocean-currents
+- [ ] thermohaline
+- [ ] enso
+- [ ] continental-drift
+- [ ] earth-interior
+- [ ] rock-cycle
+- [ ] weathering
+- [ ] geologic-time
+- [ ] atmosphere-layers
+- [ ] energy-budget
+- [ ] three-cell
+- [ ] climate-types
+- [ ] carbon-cycle
+- [ ] seasons
+- [ ] rotation
+- [ ] solar-altitude
+- [ ] sun-earth
+- [ ] tides
+- [ ] moon-phases
+- [ ] eclipses
+- [ ] solar-system
+- [ ] universe-scale
+- [ ] contours
+- [ ] graticule
+- [ ] map-projections
+- [ ] grid-references
+- [ ] drainage-basin
+- [ ] rivers
+- [ ] river-erosion
+- [ ] soil-texture
+
+## 教学图与联动验收
+
+- [ ] seasons
+- [ ] rotation
+- [ ] moon-phases
+- [ ] earth-interior
+- [ ] plate-boundaries
+- [ ] contours
+- [ ] rivers
+- [ ] water-cycle
+- [ ] solar-system
+- [ ] sun-earth
+- [ ] universe-scale
+- [ ] geologic-time
+- [ ] eclipses
+- [ ] tides
+- [ ] solar-altitude
+- [ ] continental-drift
+- [ ] hotspots
+- [ ] seafloor-spreading
+- [ ] atmosphere-layers
+- [ ] energy-budget
+- [ ] thermal-circulation
+- [ ] wind
+- [ ] three-cell
+- [ ] fronts
+- [ ] cyclone-anticyclone
+- [ ] climate-types
+- [ ] drainage-basin
+- [ ] hydrograph
+- [ ] river-hydrology
+- [ ] ocean-currents
+- [ ] thermohaline
+- [ ] carbon-cycle
+- [ ] enso
+- [ ] landform-types
+- [ ] river-erosion
+- [ ] river-deposition
+- [ ] river-capture
+- [ ] coasts
+- [ ] glaciers
+- [ ] karst
+- [ ] folds-faults
+- [ ] aeolian
+- [ ] rock-cycle
+- [ ] soil-profile
+- [ ] soil-texture
+- [ ] weathering
+- [ ] soil-erosion
+- [ ] earthquakes
+- [ ] volcanoes
+- [ ] tsunami
+- [ ] tropical-cyclone
+- [ ] graticule
+- [ ] map-projections
+- [ ] grid-references
+- [ ] mass-movement
+- [ ] rain-shadow
+- [ ] groundwater
+- [ ] isostasy
+- [ ] wilson-cycle
+- [ ] soil-catena
+- [ ] periglacial
+- [ ] storm-surge
+
