@@ -10,7 +10,7 @@
 - [x] earthquakes — 河谷震源、穿过断层的波前、三个可切换测站与模拟记录。对照 /workspace/rebuild/earthquakes/comparison.webp，默认、40 km 和 5 km 三种震源深度。9 组到时验证，首次加载无报错。两站合计 16 项相关测试及 390 px 下 8 次控制切换通过，记录在 /workspace/rebuild/mobile.log 与 joint.log。
 - [x] plate-boundaries — 真实位置与地形联看，三种板块运动、海沟水体和 120 Ma 重建，5 个状态对照 /workspace/rebuild/plate-boundaries/comparison.webp。实测西语 390 px 切换、显隐和动画。海底与速率为示意。
 - [x] folds-faults — 分层露头、侵蚀反转、追踪标志层、比较隧道覆盖厚度及公路错断。6 个状态对照 /workspace/rebuild/folds-faults/comparison.webp。西语 390 px 实测切换侵蚀阶段。两项共 18 项测试通过，记录在 /workspace/rebuild/geo-tests.log、touch6.log。
-- [ ] wilson-cycle
+- [x] wilson-cycle — 六阶段剖面与地形联动，测距、比较高差、播放序列和海水显隐。/workspace/rebuild/wilson-cycle/comparison.webp。实测 390 px 西语阶段切换，8 项测试通过，逐公里核验 1806 个采样点。地质演变为分阶段示意。
 - [ ] water-cycle
 - [ ] groundwater
 - [ ] ocean-currents
