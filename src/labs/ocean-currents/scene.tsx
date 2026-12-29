@@ -1,253 +1,189 @@
 import { StudyButton } from "../shared/study-button";
 import { type Sketch, type Point, canJoin, limit, parseSketch } from "./sketch";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Line } from "@react-three/drei";
+import { Line, useTexture } from "@react-three/drei";
 import { useLabState } from "@/lib/store/lab-controls";
-import { useIsCompact } from "@/hooks/use-media";
-import { useLabFrame, useLabTick } from "@/labs/tick";
+import { useLabFrame, useLabTick } from "../tick";
 import { latLonToXYZ } from "@/lib/geo";
-import { liveUniforms } from "@/lib/shader-uniforms";
-import { COOL_BRANCH, SUBTROPICAL_GYRES, WARM_BRANCH } from "@/lib/ocean-circulation-science";
-import { ScienceStudio, ScienceReadout, Arrow } from "../shared/science-kit";
+import { SUBTROPICAL_GYRES } from "@/lib/ocean-circulation-science";
+import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
 import { Tag } from "../shared/kit";
-import { EarthMesh, Atmosphere } from "@/components/globe/earth";
-import { useT } from "@/lib/i18n";
+import { EarthMesh } from "@/components/globe/earth";
+import { useLang, useT } from "@/lib/i18n";
+import { reach, circuit, type BasinData as Gyre } from "./drift";
+import { patch } from "../shared/relief-geometry";
+import { Skin } from "../shared/relief";
 
-type Gyre = (typeof SUBTROPICAL_GYRES)[number];
-type Waypoint = Gyre["route"][number];
-const SURFACE = 1.672;
-
-function Globe() {
-  return (
-    <>
-      <EarthMesh radius={1.65} lighting="viewer" />
-      <Atmosphere radius={1.71} />
-    </>
-  );
-}
-
-/** A smooth closed curve through a gyre's waypoints, kept on the sphere. */
-function routeCurve(route: readonly Waypoint[], radius = SURFACE) {
-  const points = route
-    .slice(0, -1)
-    .map(([lat, lon]) => new THREE.Vector3(...latLonToXYZ(lat, lon, radius)));
-  return new THREE.CatmullRomCurve3(points, true, "centripetal");
-}
-
-const WARM = new THREE.Color("#f0703f"),
-  NEUTRAL = new THREE.Color("#dfe7e3"),
-  COOL = new THREE.Color("#3d9be0");
-/** Travel time along the route, in units that keep the moving pattern at one speed scale. */
-const TIME_UNIT = 0.6;
-
-/**
- * The gyre as a band lying on the sea surface: narrow where the current is fast, broad where it
- * is slow, orange where it carries warm water poleward and blue where it carries cool water
- * toward the equator. Chevrons drift along it at the local current speed, so they race up the
- * western boundary current and crawl along the eastern one; their spacing grows with speed.
- */
-function gyreRibbon(route: readonly Waypoint[]) {
-  const waypoints = route.slice(0, -1),
-    curve = routeCurve(route),
-    n = 600,
-    samples = Array.from({ length: n }, (_, i) => {
-      const u = i / n,
-        at = u * waypoints.length,
-        k = Math.floor(at),
-        f = THREE.MathUtils.smoothstep(at - k, 0, 1),
-        a = waypoints[k],
-        b = waypoints[(k + 1) % waypoints.length];
-      return {
-        p: curve.getPoint(u).setLength(SURFACE),
-        speed: THREE.MathUtils.lerp(a[2], b[2], f),
-        warmth: THREE.MathUtils.lerp(a[3], b[3], f),
-      };
+function BasinRelief({ g }: { g: Gyre }) {
+  const [albedo, height] = useTexture(["/textures/earth-day.webp", "/textures/earth-bump.webp"]);
+  const view = useMemo(() => {
+    const [day, bump] = [albedo, height].map((m) => {
+      const tex = m.clone();
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.needsUpdate = true;
+      return tex;
     });
-  samples.push({ ...samples[0], p: samples[0].p.clone() });
-  // Travel time from the start; the pattern repeats a whole number of times around the loop.
-  const time = [0];
-  for (let i = 1; i < samples.length; i++) {
-    const a = samples[i - 1],
-      b = samples[i];
-    time.push(time[i - 1] + a.p.distanceTo(b.p) / ((a.speed + b.speed) / 2));
-  }
-  const repeats = Math.max(8, Math.round(time[n] / TIME_UNIT)),
-    positions: number[] = [],
-    phases: number[] = [],
-    colors: number[] = [],
-    index: number[] = [],
-    side = new THREE.Vector3(),
-    color = new THREE.Color();
-  samples.forEach((s, i) => {
-    const before = samples[(i + n - 1) % n].p,
-      after = samples[(i + 1) % n].p,
-      half = 0.01 + 0.036 * (1 - s.speed) ** 1.5;
-    side.subVectors(after, before).cross(s.p).normalize();
-    for (const sign of [-1, 1]) {
-      positions.push(
-        ...s.p
-          .clone()
-          .addScaledVector(side, sign * half)
-          .setLength(SURFACE)
-          .toArray(),
-      );
-      phases.push((time[i] / time[n]) * repeats, sign < 0 ? 0 : 1);
+    day.colorSpace = THREE.SRGBColorSpace;
+    const { west, east, south, north, point } = reach(g);
+    const mesh = new THREE.PlaneGeometry(1, 1, 272, 136),
+      { position, uv } = mesh.attributes;
+    for (let i = 0; i < position.count; i++) {
+      const x = THREE.MathUtils.lerp(west, east, uv.getX(i)),
+        y = THREE.MathUtils.lerp(south, north, uv.getY(i));
+      position.setXYZ(i, ...point(y, x).toArray());
+      uv.setXY(i, (x + 180) / 360, (y + 90) / 180);
     }
-    color
-      .copy(NEUTRAL)
-      .lerp(s.warmth > 0 ? WARM : COOL, THREE.MathUtils.smoothstep(Math.abs(s.warmth), 0.15, 0.85));
-    colors.push(color.r, color.g, color.b, color.r, color.g, color.b);
-    if (i > 0) index.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1);
-  });
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  g.setAttribute("uv", new THREE.Float32BufferAttribute(phases, 2));
-  g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-  g.setIndex(index);
-  return g;
-}
-
-const RIBBON_VERTEX = /* glsl */ `
-attribute vec3 color;
-varying vec2 vUv; varying vec3 vColor;
-void main(){ vUv=uv; vColor=color; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
-const RIBBON_FRAGMENT = /* glsl */ `
-uniform float uTime;
-varying vec2 vUv; varying vec3 vColor;
-void main(){
-  float across=abs(vUv.y-.5)*2.;
-  // Chevrons pointing downstream: the center of each runs ahead of its edges.
-  float ph=fract(vUv.x-uTime+across*.45);
-  float chevron=smoothstep(.0,.1,ph)*(1.-smoothstep(.22,.34,ph));
-  float edge=1.-smoothstep(.62,1.,across);
-  gl_FragColor=vec4(vColor*(.72+.5*chevron),edge*(.5+.45*chevron));
-  #include <colorspace_fragment>
-}`;
-
-function CurrentRibbon({ route }: { route: readonly Waypoint[] }) {
-  const geometry = useMemo(() => gyreRibbon(route), [route]);
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  const uniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
-  useLabFrame((t) => {
-    uniforms.uTime.value = t * 12;
-  });
+    mesh.computeVertexNormals();
+    return { mesh, day, bump };
+  }, [g, albedo, height]);
+  useEffect(
+    () => () => {
+      view.mesh.dispose();
+      view.day.dispose();
+      view.bump.dispose();
+    },
+    [view],
+  );
   return (
-    <mesh geometry={geometry} renderOrder={2}>
-      <shaderMaterial
-        ref={liveUniforms(uniforms)}
-        vertexShader={RIBBON_VERTEX}
-        fragmentShader={RIBBON_FRAGMENT}
-        uniforms={uniforms}
-        transparent
-        depthWrite={false}
+    <mesh geometry={view.mesh}>
+      <meshStandardMaterial
+        map={view.day}
+        emissive="#0b3850"
+        emissiveIntensity={0.58}
+        displacementMap={view.bump}
+        displacementScale={0.105}
         side={THREE.DoubleSide}
+        roughness={0.84}
       />
     </mesh>
   );
 }
 
-function Gyre({
-  index,
-  show,
-  lines,
-  start,
-  pick,
-}: {
-  index: number;
-  show: boolean;
-  lines: Sketch[];
-  start: Point | null;
-  pick?: (p: Point) => void;
-}) {
-  const tr = useT();
-  const g = SUBTROPICAL_GYRES[index];
-  const { western, eastern, center } = useMemo(() => {
-    const at = ([lat, lon]: Waypoint) => latLonToXYZ(lat, lon, SURFACE);
-    const path = g.route.map(at),
-      center = path
-        .reduce((sum, q) => sum.add(new THREE.Vector3(...q)), new THREE.Vector3())
-        .divideScalar(path.length);
-    // Name the western current at its fastest point and the eastern one mid-way along it.
-    const warm = g.route.filter((w) => w[3] >= WARM_BRANCH),
-      cool = g.route.filter((w) => w[3] <= COOL_BRANCH),
-      fastest = warm.reduce((a, b) => (b[2] > a[2] ? b : a));
-    return { western: at(fastest), eastern: at(cool[Math.floor(cool.length / 2)]), center };
-  }, [g]);
-  const rotation = new THREE.Quaternion().setFromEuler(
-    new THREE.Euler(
-      (g.center[0] * Math.PI) / 180,
-      Math.PI - (g.center[1] * Math.PI) / 180,
-      0,
-      "XYZ",
-    ),
-  );
+function Passage({ g, globalView, release }: { g: Gyre; globalView: boolean; release: number }) {
+  const ships = useRef<THREE.InstancedMesh>(null);
+  const { ribbon, move } = useMemo(() => {
+    const { samples, clock, locate } = circuit(g),
+      { point } = reach(g),
+      last = samples.length - 1;
+    const path = samples.map((p) =>
+      globalView
+        ? new THREE.Vector3(...latLonToXYZ(p.lat, p.lon, 1.692))
+        : point(p.lat, p.lon, 0.064),
+    );
+    const plane = patch(last, 8, (u, v, c) => {
+      const k = Math.round(last * u),
+        p = samples[k],
+        center = path[k],
+        side = 2 * v - 1;
+      const normal = globalView
+        ? center.clone().normalize()
+        : point(p.lat, p.lon, 1.064).sub(center);
+      const across = path[(k + 1) % last]
+        .clone()
+        .sub(path[(k + last - 1) % last])
+        .cross(normal)
+        .normalize();
+      const width = (globalView ? 0.017 : 0.046) * (2.1 - 1.32 * p.speed);
+      c.set("#fff6c1")
+        .lerp(new THREE.Color(p.heat > 0 ? "#ff5216" : "#29baff"), Math.abs(p.heat))
+        .multiplyScalar(1 - 0.59 * side ** 2);
+      return center
+        .clone()
+        .addScaledVector(across, width * side)
+        .addScaledVector(normal, 0.008 * (1 - side ** 2))
+        .toArray();
+    });
+    const obj = new THREE.Object3D();
+    const launch = samples.reduce((a, b) =>
+      (release === 1 ? b.speed > a.speed : b.heat < a.heat) ? b : a,
+    );
+    const pos = (t: number) => {
+      const f = locate(t),
+        k = Math.floor(f);
+      return path[k].clone().lerp(path[k + 1], f - k);
+    };
+    const move = (m: THREE.InstancedMesh, t: number) => {
+      for (let i = 0; i < m.count; i++) {
+        const time = release ? launch.time + t * clock : (clock * i) / m.count + (t * clock) / 4;
+        const a = pos(time),
+          dir = pos(time + 0.012)
+            .sub(a)
+            .normalize();
+        obj.position.copy(a);
+        if (globalView) obj.position.setLength(1.711);
+        else obj.position.z += 0.034;
+        obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+        obj.scale.setScalar((globalView ? 0.44 : 1) * (release ? 1.65 : 1));
+        obj.updateMatrix();
+        m.setMatrixAt(i, obj.matrix);
+      }
+      m.instanceMatrix.needsUpdate = true;
+    };
+    return { ribbon: plane, move };
+  }, [g, globalView, release]);
+  useLabFrame((t) => {
+    if (ships.current) move(ships.current, t);
+  });
   return (
-    <group quaternion={rotation}>
-      <Globe />
-      {pick && (
-        <mesh
-          onClick={(e) => {
-            e.stopPropagation();
-            if (e.delta > 5) return;
-            pick(e.object.worldToLocal(e.point.clone()).normalize().toArray());
-          }}
-        >
-          <sphereGeometry args={[1.66, 80, 56]} />
-          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-        </mesh>
-      )}
-      {start && (
-        <mesh position={new THREE.Vector3(...start).multiplyScalar(1.7)}>
-          <sphereGeometry args={[0.045, 12, 12]} />
-          <meshBasicMaterial color="#ffec80" />
-        </mesh>
-      )}
-      {lines.map((line, i) => (
-        <SketchLine key={i} line={line} />
-      ))}
-      {show && (
-        <>
-          <OtherGyres selected={index} />
-          <DrivingWinds index={index} />
-          <CurrentRibbon route={g.route} />
-          <Tag
-            pos={outside(western, center)}
-            text={tr(g.western)}
-            tone="magma"
-            note={tr(
-              "Western boundary current: narrow, fast and warm, carrying water poleward along the edge of the continent.",
-            )}
-            occlude={false}
-          />
-          <Tag
-            pos={outside(eastern, center)}
-            text={tr(g.eastern)}
-            tone="glacier"
-            note={tr(
-              "Eastern boundary current: broad, slow and cool, carrying water toward the equator.",
-            )}
-            occlude={false}
-          />
-        </>
-      )}{" "}
-    </group>
+    <>
+      <Skin geometry={ribbon} water />
+      <instancedMesh
+        ref={ships}
+        args={[undefined, undefined, release ? 1 : 32]}
+        frustumCulled={false}
+      >
+        <coneGeometry args={[0.039, 0.122, 8]} />
+        <meshBasicMaterial color={release ? "#ffea00" : "#102844"} />
+      </instancedMesh>
+    </>
   );
 }
-/** Place a current's label just outside the loop, so it names the branch without covering it. */
-function outside(p: [number, number, number], center: THREE.Vector3) {
-  const point = new THREE.Vector3(...p),
-    away = point.clone().sub(center).setLength(0.8);
-  return point.add(away).setLength(1.78).toArray() as [number, number, number];
+function Winds({ g }: { g: Gyre }) {
+  const { south, north, east, west, point } = reach(g);
+  return (
+    <>
+      {[-1, 1].flatMap((sign) =>
+        [0, 1, 2, 3].map((i) => {
+          const lat = sign > 0 ? north - 5 : south + 5,
+            dir = Math.sign(g.center[0]) * sign;
+          const lon = west + (east - west) * (0.26 + i * 0.16);
+          const at = (s: number) =>
+            point(
+              lat + (dir < 0 ? -Math.sign(lat) * s : 0),
+              lon + dir * s * (east - west) * 0.053,
+              0.12,
+            );
+          const p = at(1),
+            d = p.clone().sub(at(0.98)).normalize();
+          return (
+            <group key={sign * 5 + i}>
+              <Line points={[at(-1), at(0), p]} color="#efffff" lineWidth={2} />
+              <mesh
+                position={p}
+                quaternion={new THREE.Quaternion().setFromUnitVectors(
+                  new THREE.Vector3(0, 1, 0),
+                  d,
+                )}
+              >
+                <coneGeometry args={[0.043, 0.14, 12]} />
+                <meshBasicMaterial color="#efffff" />
+              </mesh>
+            </group>
+          );
+        }),
+      )}
+    </>
+  );
 }
 export default function OceanCurrents() {
   const { params } = useLabState("params");
   useLabTick(1 / 50);
   const index = Math.round(params.basin ?? 0),
     g = SUBTROPICAL_GYRES[index];
-  return <Basin key={index} index={index} g={g} />;
+  return <Basin key={index} g={g} />;
 }
-function Basin({ index, g }: { index: number; g: Gyre }) {
+function Basin({ g }: { g: Gyre }) {
   const tr = useT();
   const key = "geolens.gyre.v1." + g.name;
   const [lines, setLines] = useState<Sketch[]>(() => {
@@ -283,34 +219,109 @@ function Basin({ index, g }: { index: number; g: Gyre }) {
     setName("");
   }
   const drawing = mode === "draw";
+  const es = useLang() === "es";
+  const { params, setParam, setT, play } = useLabState("params", "setParam", "setT", "play");
+  const globalView = mode !== "view" || params.globe > 0.5,
+    winds = params.winds > 0.5,
+    release = params.release ?? 0;
+  const rotation = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(
+      (g.center[0] * Math.PI) / 180,
+      Math.PI - (g.center[1] * Math.PI) / 180,
+      0,
+      "XYZ",
+    ),
+  );
   return (
     <>
       <ScienceStudio
         slug="ocean-currents"
-        camera={[0, 0.8, 6]}
-        scale={tr(
-          "Geographic globe · current routes schematic · band width and chevron speed show relative current speed, not measured widths",
-        )}
-        trueScale={tr("Globe at one scale · band widths are symbols, not measured current widths")}
+        camera={[0, 0, 7]}
+        fitKey={String(globalView)}
+        scale={
+          es
+            ? "Corrientes esquemáticas · tiempo relativo · relieve exagerado"
+            : "Schematic currents · relative transit time · exaggerated relief"
+        }
       >
-        <Gyre
-          index={index}
-          show={!drawing}
-          pick={drawing ? pick : undefined}
-          start={start}
-          lines={mode === "view" ? [] : lines}
-        />
-        <Tag
-          pos={[0, 2.05, 0]}
-          text={tr("{gyre} subtropical gyre", { gyre: tr(g.name) })}
-          note={tr(
-            "The routes show the broad direction of the surface currents. Trace the western branch flowing poleward and the eastern branch flowing toward the equator. Band width and the chevrons' speed show where the current is fast or slow, on one scale for all five gyres.",
-          )}
-          occlude={false}
-        />
+        {globalView ? (
+          <group quaternion={rotation}>
+            <EarthMesh radius={1.65} lighting="viewer" />
+            {drawing && (
+              <mesh
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (e.delta <= 5)
+                    pick(e.object.worldToLocal(e.point.clone()).normalize().toArray());
+                }}
+              >
+                <sphereGeometry args={[1.669, 80, 60]} />
+                <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+              </mesh>
+            )}
+            {start && (
+              <mesh position={new THREE.Vector3(...start).multiplyScalar(1.7)}>
+                <sphereGeometry args={[0.036, 16, 12]} />
+                <meshBasicMaterial color="#ffec80" />
+              </mesh>
+            )}
+            {mode !== "view" && lines.map((line, i) => <SketchLine key={i} line={line} />)}
+            {!drawing &&
+              SUBTROPICAL_GYRES.map((other) =>
+                other === g ? (
+                  <Passage key={other.name} g={g} globalView release={0} />
+                ) : (
+                  <Line
+                    key={other.name}
+                    points={other.route.map((w) => latLonToXYZ(w[0], w[1], 1.71))}
+                    color="#acfcff"
+                    transparent
+                    opacity={0.65}
+                    lineWidth={1.6}
+                  />
+                ),
+              )}
+          </group>
+        ) : (
+          <>
+            <BasinRelief g={g} />
+            <Passage g={g} globalView={false} release={release} />
+            {winds && <Winds g={g} />}
+          </>
+        )}
       </ScienceStudio>
       <ScienceReadout>
         <div className="flex flex-wrap items-center gap-2 mb-1">
+          {mode === "view" && (
+            <>
+              <StudyButton
+                aria-pressed={globalView}
+                onClick={() => setParam("globe", +!globalView)}
+              >
+                {es ? "Globo" : "Globe"}
+              </StudyButton>
+              {!globalView && (
+                <>
+                  <StudyButton aria-pressed={winds} onClick={() => setParam("winds", +!winds)}>
+                    {es ? "Vientos" : "Winds"}
+                  </StudyButton>
+                  {[g.western, g.eastern].map((name, i) => (
+                    <StudyButton
+                      key={name}
+                      aria-pressed={release === i + 1}
+                      onClick={() => {
+                        setParam("release", release === i + 1 ? 0 : i + 1);
+                        setT(0);
+                        if (release !== i + 1) play();
+                      }}
+                    >
+                      {es ? "Soltar boya" : "Release buoy"} · {tr(name)}
+                    </StudyButton>
+                  ))}
+                </>
+              )}
+            </>
+          )}
           {!drawing && (
             <StudyButton onClick={() => setMode("draw")}>{tr("Draw currents")}</StudyButton>
           )}
@@ -401,108 +412,18 @@ function Basin({ index, g }: { index: number; g: Gyre }) {
                 )}{" "}
           </>
         )}
-        <br />
-        {drawing
-          ? null
-          : tr(
-              "The same circulation squeezes into a narrow, fast current on the western side of each ocean basin (westward intensification, also a result of Earth's rotation) and spreads slowly across the rest. Viewed on a map, northern subtropical gyres turn clockwise and southern ones counterclockwise; the faint loops show the other four. Trade winds blowing toward the west on the equator side and westerlies on the poleward side drive each gyre. Currents shape coastal climates: the cool California Current helps keep San Francisco's summers cool and foggy, while the Gulf Stream carries warm water along the U.S. East Coast and on across the Atlantic.",
-            )}
+        {!drawing &&
+          (globalView
+            ? es
+              ? "Los otros cuatro giros se ven en azul claro."
+              : "The other four gyres appear in pale blue."
+            : es
+              ? "Los alisios soplan hacia el oeste y los vientos de latitudes medias hacia el este. Suelta una boya y compara distancias en el mismo intervalo."
+              : "Trade winds blow west and midlatitude westerlies blow east. Release a buoy on each side and compare distances over the same time interval.")}
       </ScienceReadout>
     </>
   );
 }
-
-/** Gyre loops on the globe for the four basins not selected, so the global pattern shows. */
-function OtherGyres({ selected }: { selected: number }) {
-  const loops = useMemo(
-    () =>
-      SUBTROPICAL_GYRES.flatMap((g, k) =>
-        k === selected
-          ? []
-          : [
-              {
-                key: g.name,
-                points: routeCurve(g.route, 1.668)
-                  .getPoints(160)
-                  .map((v) => v.setLength(1.668).toArray() as [number, number, number]),
-              },
-            ],
-      ),
-    [selected],
-  );
-  return (
-    <>
-      {loops.map((l) => (
-        <Line
-          key={l.key}
-          points={l.points}
-          color="#d9e4e1"
-          transparent
-          opacity={0.42}
-          lineWidth={1.6}
-        />
-      ))}
-    </>
-  );
-}
-
-/**
- * The winds that drive the selected gyre: trade winds blowing toward the west on its
- * equator side and westerlies blowing toward the east on its poleward side. Schematic.
- */
-function DrivingWinds({ index }: { index: number }) {
-  const tr = useT();
-  const g = SUBTROPICAL_GYRES[index],
-    south = g.center[0] < 0,
-    lats = g.route.map(([lat]) => Math.abs(lat)),
-    lons = g.route.map(([, lon]) => lon),
-    west = Math.min(...lons) + 6,
-    east = Math.max(...lons) - 6,
-    band = (absLat: number, toward: 1 | -1) =>
-      Array.from({ length: 3 }, (_, k) => {
-        const lat = (south ? -1 : 1) * absLat,
-          span = (east - west) / 3,
-          a = west + span * (k + 0.15),
-          b = west + span * (k + 0.85),
-          [from, to] = toward > 0 ? [a, b] : [b, a];
-        return {
-          from: latLonToXYZ(lat, from, 1.775),
-          to: latLonToXYZ(lat + (toward > 0 ? 0 : south ? 2 : -2), to, 1.775),
-        };
-      }),
-    trades = band(Math.min(...lats) - 1, -1),
-    westerlies = band(Math.max(...lats) + 2, 1),
-    // On phones the readout names the winds; labels there would cover the arrows.
-    compact = useIsCompact();
-  return (
-    <>
-      {[...trades, ...westerlies].map((w, i) => (
-        <Arrow key={i} from={w.from} to={w.to} color="#e6eef0" width={1.3} />
-      ))}
-      {!compact && (
-        <Tag
-          pos={latLonToXYZ((south ? -1 : 1) * (Math.min(...lats) - 7), (west + east) / 2, 1.82)}
-          text={tr("Trade winds")}
-          note={tr(
-            "Easterly trade winds blow toward the west (and toward the equator) on the gyre's equator side. Together with the westerlies they set the gyre turning; Earth's rotation and the coasts shape it.",
-          )}
-          occlude={false}
-        />
-      )}
-      {!compact && (
-        <Tag
-          pos={latLonToXYZ((south ? -1 : 1) * (Math.max(...lats) + 8), (west + east) / 2, 1.82)}
-          text={tr("Westerlies")}
-          note={tr(
-            "In the middle latitudes, westerly winds blow toward the east on the gyre's poleward side.",
-          )}
-          occlude={false}
-        />
-      )}
-    </>
-  );
-}
-
 function sketchColor(kind: Sketch["temperature"]) {
   return kind === "warm" ? "#ff895f" : kind === "cool" ? "#65cbff" : "#ffec80";
 }

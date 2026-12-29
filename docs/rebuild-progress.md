@@ -13,7 +13,7 @@
 - [x] wilson-cycle — 六阶段剖面与地形联动，测距、比较高差、播放序列和海水显隐。/workspace/rebuild/wilson-cycle/comparison.webp。实测 390 px 西语阶段切换，8 项测试通过，逐公里核验 1806 个采样点。地质演变为分阶段示意。
 - [x] water-cycle — 雪山流域、河网、雨强与地下水、双路径和抛物面水库。5 个状态对照 /workspace/rebuild/water-cycle/comparison.webp。21 档取水水量与岸线、河床和地下水梯度验证通过。西语 390 px 实测取水和路线切换。
 - [x] groundwater — 山地井场剖面、可移动观测井、径向孔隙流与测压水头面。/workspace/rebuild/groundwater/comparison.webp。核验两类含水层、三种边界水头、21 档抽水量，390 px 西语实测井距、测压面和承压模式。示踪速度为示意。
-- [ ] ocean-currents
+- [x] ocean-currents — 五洋盆曲面、按航程积分的流速动画、东西岸浮标释放、风带和全球路线对照。/workspace/rebuild/ocean-currents/comparison.webp。六个状态及西语 390 px 风带、地球切换实测。曲面采用投影，局部尺度和流速为示意。
 - [ ] thermohaline
 - [ ] enso
 - [ ] continental-drift
@@ -113,3 +113,7 @@
 ### 板块边界至水循环的复核
 
 对照页 /workspace/GeoLens-field-review.html。全库 449 项测试通过。390 px 软件 WebGL 播放各采样 12 次回调，四项均有 11 次绘制且时间推进，无横向溢出。按清单顺序，末帧绘制调用为 36、17、18、30，三角形约 36.9、18.2、32.0、29.9 万。板块双视图负担最大，低端真机帧率待实测。
+
+### 地下水与洋流复核
+
+/workspace/GeoLens-survey-review.html 为两组对照。390 px 软件 WebGL 实测抽水与浮标播放、复位，12 次采样均有绘制，末帧分别为 24 和 4 次绘制调用。此后调整洋盆投影和箭头对比度，重新渲染全部五个洋盆及风带。未测真机帧率。类型、增量 lint、全库 456 项测试、生产构建及 65 个本地 SSR 路由通过。
