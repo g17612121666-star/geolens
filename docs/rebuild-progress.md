@@ -11,7 +11,7 @@
 - [x] enso — 三相位同视角复核。体积云、云影、风箭头与海面反光，西语 390 px 切换和播放通过。/workspace/polish/newenso.png、nina.png、nino.png。
 - [x] thermohaline — 极地峡谷、碎冰、波面反光与流线。西语 390 px 切换下沉、回流、等温线和播放通过。/workspace/polish/newthermohaline.png、sinking.png、deep.png。
 - [x] continental-drift — 分离古地貌与现代影像材质，视角缓动和双球占位。故意延迟古地图两秒后两球均完整入镜。西语 390 px 切换年代、物种与参考球通过。/workspace/polish/newcontinental-drift.png、pangaea.png、opening.png、gloss.png、today.png。
-- [ ] ocean-currents
+- [x] ocean-currents — 沿实际路径的相对流速驱动亮纹，减小箭头并突出选中浮标。五洋盆、风带、浮标实渲及西语 390 px 切换通过。/workspace/polish/newocean-currents.png、buoy.png、winds.png。
 - [ ] water-cycle
 - [ ] groundwater
 - [ ] volcanoes

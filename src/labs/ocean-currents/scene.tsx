@@ -13,7 +13,6 @@ import { EarthMesh } from "@/components/globe/earth";
 import { useLang, useT } from "@/lib/i18n";
 import { reach, circuit, type BasinData as Gyre } from "./drift";
 import { patch } from "../shared/relief-geometry";
-import { Skin } from "../shared/relief";
 
 function BasinRelief({ g }: { g: Gyre }) {
   const [albedo, height] = useTexture(["/textures/earth-day.webp", "/textures/earth-bump.webp"]);
@@ -49,7 +48,9 @@ function BasinRelief({ g }: { g: Gyre }) {
     <mesh geometry={view.mesh}>
       <meshStandardMaterial
         map={view.day}
-        emissive="#0b3850"
+        emissive="#0e3e57"
+        bumpMap={view.bump}
+        bumpScale={0.046}
         emissiveIntensity={0.58}
         displacementMap={view.bump}
         displacementScale={0.105}
@@ -62,6 +63,7 @@ function BasinRelief({ g }: { g: Gyre }) {
 
 function Passage({ g, globalView, release }: { g: Gyre; globalView: boolean; release: number }) {
   const ships = useRef<THREE.InstancedMesh>(null);
+  const beacon = useRef<THREE.Group>(null);
   const { ribbon, move } = useMemo(() => {
     const { samples, clock, locate } = circuit(g),
       { point } = reach(g),
@@ -71,7 +73,7 @@ function Passage({ g, globalView, release }: { g: Gyre; globalView: boolean; rel
         ? new THREE.Vector3(...latLonToXYZ(p.lat, p.lon, 1.692))
         : point(p.lat, p.lon, 0.064),
     );
-    const plane = patch(last, 8, (u, v, c) => {
+    const plane = patch(last, 12, (u, v, c) => {
       const k = Math.round(last * u),
         p = samples[k],
         center = path[k],
@@ -84,16 +86,19 @@ function Passage({ g, globalView, release }: { g: Gyre; globalView: boolean; rel
         .sub(path[(k + last - 1) % last])
         .cross(normal)
         .normalize();
-      const width = (globalView ? 0.017 : 0.046) * (2.1 - 1.32 * p.speed);
-      c.set("#fff6c1")
-        .lerp(new THREE.Color(p.heat > 0 ? "#ff5216" : "#29baff"), Math.abs(p.heat))
-        .multiplyScalar(1 - 0.59 * side ** 2);
+      const width = (globalView ? 0.018 : 0.052) * (2.1 - 1.32 * p.speed);
+      c.set("#c1e4d5")
+        .lerp(new THREE.Color(p.heat > 0 ? "#ff5216" : "#29baff"), Math.abs(p.heat) ** 0.7)
+        .multiplyScalar(1 - 0.34 * side ** 2);
       return center
         .clone()
         .addScaledVector(across, width * side)
         .addScaledVector(normal, 0.008 * (1 - side ** 2))
         .toArray();
     });
+    // Travel time, rather than longitude, drives the luminous streaks.
+    const transit = plane.getAttribute("uv");
+    for (let i = 0; i < transit.count; i++) transit.setX(i, samples[i % (last + 1)].time / clock);
     const obj = new THREE.Object3D();
     const launch = samples.reduce((a, b) =>
       (release === 1 ? b.speed > a.speed : b.heat < a.heat) ? b : a,
@@ -113,6 +118,10 @@ function Passage({ g, globalView, release }: { g: Gyre; globalView: boolean; rel
         obj.position.copy(a);
         if (globalView) obj.position.setLength(1.711);
         else obj.position.z += 0.034;
+        if (release && beacon.current) {
+          beacon.current.position.copy(obj.position);
+          obj.position.z += 0.065;
+        }
         obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
         obj.scale.setScalar((globalView ? 0.44 : 1) * (release ? 1.65 : 1));
         obj.updateMatrix();
@@ -122,18 +131,60 @@ function Passage({ g, globalView, release }: { g: Gyre; globalView: boolean; rel
     };
     return { ribbon: plane, move };
   }, [g, globalView, release]);
+  const flow = useMemo(() => ({ progress: { value: 0 } }), []);
+  useEffect(() => () => ribbon.dispose(), [ribbon]);
   useLabFrame((t) => {
+    flow.progress.value = t * (release ? 1 : 0.25);
     if (ships.current) move(ships.current, t);
   });
   return (
     <>
-      <Skin geometry={ribbon} water />
+      <mesh geometry={ribbon}>
+        <shaderMaterial
+          uniforms={flow}
+          side={THREE.DoubleSide}
+          vertexColors
+          transparent
+          depthWrite={false}
+          vertexShader={`
+ varying vec2 st;
+ varying vec3 tint;
+ void main(){st=uv;tint=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+ `}
+          fragmentShader={`
+ varying vec2 st;
+ varying vec3 tint;
+ uniform float progress;
+ void main(){
+  float u=st.x-progress;
+  float crossStream=st.y+.018*sin(st.x*6.283185*14.+st.y*9.);
+  float edge=abs(crossStream*2.-1.);
+  float strand=.5+.5*cos(6.283185*(crossStream*9.+sin(st.x*6.283185*8.)*.19));
+  float trace=pow(.5+.5*cos(6.283185*(u*36.+crossStream*1.5)),5.);
+  vec3 lit=tint*(.84+.20*strand)+vec3(.5)*strand*trace;
+  gl_FragColor=vec4(lit,1.-smoothstep(.48,1.,edge));
+  #include <colorspace_fragment>
+ }`}
+        />
+      </mesh>
+      {release > 0 && (
+        <group ref={beacon}>
+          <mesh>
+            <torusGeometry args={[0.133, 0.014, 8, 40]} />
+            <meshBasicMaterial color="#feffdd" />
+          </mesh>
+          <mesh>
+            <circleGeometry args={[0.12, 40]} />
+            <meshBasicMaterial color="#092740" opacity={0.7} transparent depthWrite={false} />
+          </mesh>
+        </group>
+      )}
       <instancedMesh
         ref={ships}
-        args={[undefined, undefined, release ? 1 : 32]}
+        args={[undefined, undefined, release ? 1 : 24]}
         frustumCulled={false}
       >
-        <coneGeometry args={[0.039, 0.122, 8]} />
+        <coneGeometry args={[0.033, 0.107, 8]} />
         <meshBasicMaterial color={release ? "#ffea00" : "#102844"} />
       </instancedMesh>
     </>
