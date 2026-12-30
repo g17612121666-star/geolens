@@ -17,7 +17,7 @@ export function reliefKm(stage: number, x: number, z: number) {
     f = noise(4 * a, 3 * z),
     g = noise(x * 18, z * 18);
   const locality = ramp((FRONT - z) / 0.42);
-  const crust = y < 0 ? 0.21 : 0.66;
+  const crust = 0.21 + 0.45 * ramp(y / 0.24);
   let detail = crust * (0.87 * f + 0.5 * g - 0.6);
   if (stage === 5)
     detail +=
@@ -42,4 +42,32 @@ export function plateDepth(stage: number, x: number, scale: number) {
   const dx = x - GAPS[stage];
   const start = elevationKm(stage, GAPS[stage]) * scale * KM;
   return start - 0.46 * dx - 0.76 * dx * dx;
+}
+
+// Solve each shore independently in world coordinates. This keeps the surface
+// on the waterline even where the basin twists away from the cut face.
+export function waterline(stage: number, z: number, side: number) {
+  const level = stage === 0 ? -0.15 : 0;
+  let wet = 0,
+    dry = GAPS[stage] + 0.88;
+  for (let i = 0; i < 18; i++) {
+    const x = (wet + dry) / 2;
+    if (reliefKm(stage, x * side, z) < level) wet = x;
+    else dry = x;
+  }
+  return (side * (wet + dry)) / 2;
+}
+
+// Trace the middle of the oceanic crust through the trench, clipping to the
+// lower edge of the displayed section rather than extrapolating off screen.
+export function subductionPath(stage: number, relief: number, base: number) {
+  const gap = GAPS[stage];
+  const points: [number, number, number][] = [];
+  for (let j = -64; j <= 125; j++) {
+    const x = gap + j / 100;
+    const top = j < 0 ? elevationKm(stage, x) * KM * relief : plateDepth(stage, x, relief);
+    if (top - 0.07 < base + 0.04) break;
+    points.push([x, top - 0.07, FRONT + 0.026]);
+  }
+  return points;
 }

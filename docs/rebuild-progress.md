@@ -21,7 +21,9 @@
 
 - [x] plate-boundaries — 依岸线与海床封合水体，沿中脊轴上涌，走滑错开后河道沿断层连通。岸线与下坡河床 129 组采样通过。西语 390 px 切换海沟、水体、播放与复位通过。/workspace/polish3/{newplate-boundaries,ridge,trench,slide,ancient}.png。
 - [x] folds-faults — 以地层坐标绘制砾石、交错层理和节理，断层两侧公路跟随位移，隧道选项接入复位。西语 390 px 侵蚀、隧道、播放与复位通过。/workspace/polish3/{newfolds-faults,arch,inverted,normal,reversefault,strike}.png。
-- [ ] wilson-cycle
+- [x] wilson-cycle — 解除裂谷地形跳变，双岸水位拟合、海沟俯冲轨迹、阶段倍速和窄屏网格。6 阶段 1806 个测点、970 个岸线采样通过。390 px 西语切换、播放、复位及 4 倍速停在碰撞阶段通过。/workspace/polish3/{rift,young,newwilson-cycle,subduct,close,suture}.png。初次截图超时后末两项单独重跑。窄屏软件渲染同操作从 12.97 秒减为 3.84 秒，未测真机帧率。
+
+本轮精修 11/11 完成，恢复下方重建队列。末三项与 9f73684 对照见 /workspace/GeoLens-polish-03.html，16 对截图、390 和 1280 px 验证。466 项测试、增量 lint、类型、生产构建及 65 本地路由通过。证据 /workspace/GeoLens-polish-03-validation.zip。未部署。
 
 ## 全新建模
 

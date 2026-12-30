@@ -1,3 +1,4 @@
+import { useThree } from "@react-three/fiber";
 import { Current } from "../shared/weather-flow";
 import { useLabTick } from "../tick";
 import { useEffect, useMemo } from "react";
@@ -7,7 +8,15 @@ import { useLabState } from "@/lib/store/lab-controls";
 import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
 import { StudyButton } from "../shared/study-button";
 import { STAGES, GAPS, KM, ARC, BELT, elevationKm } from "./section";
-import { FRONT, reading, sectionX, reliefKm, plateDepth } from "./transect";
+import {
+  FRONT,
+  reading,
+  sectionX,
+  reliefKm,
+  plateDepth,
+  waterline,
+  subductionPath,
+} from "./transect";
 import { patch, range, type XYZ } from "../shared/relief-geometry";
 import { Skin } from "../shared/relief";
 import { landscapeNoise as n } from "../shared/landscape-noise";
@@ -15,13 +24,16 @@ import { gauss, ramp } from "../shared/shores";
 import { useLang, useT } from "@/lib/i18n";
 const base = -1.43;
 function Landscape({ stage, relief, water }: { stage: number; relief: number; water: boolean }) {
+  // Spend the small-screen triangle budget on the measured front face.
+  // Keep sampling the same elevation functions and exact shoreline stations.
+  const compact = useThree((s) => s.size.width < 540);
   const { panels, ocean } = useMemo(() => {
     const gap = GAPS[stage],
       active = stage === 3 || stage === 4;
     const height = (x: number, z: number) => reliefKm(stage, x, z) * relief * KM;
     const extent = (z: number) => 3 - 0.62 * ramp((-z - 0.72) / 0.66);
     const panels = [
-      patch(284, 126, (u, v, c) => {
+      patch(compact ? 180 : 284, compact ? 54 : 126, (u, v, c) => {
         const z = FRONT * (2 * v - 1),
           x = (2 * u - 1) * extent(z),
           h = height(x, z),
@@ -40,72 +52,104 @@ function Landscape({ stage, relief, water }: { stage: number; relief: number; wa
             .lerp(new Color("#f5f6f2"), ramp((km + f + g - 4.1) / 1.34));
           if (stage === 5 && Math.abs(sectionX(x, z) - BELT) < 0.047) c.set("#474949");
         }
-        c.multiplyScalar(0.76 + 0.4 * g + 0.12 * f);
+        const slope = reliefKm(stage, x + 0.025, z) - km;
+        const light = Math.max(0.59, Math.min(1.19, 0.95 + 0.61 * slope));
+        c.multiplyScalar((0.76 + 0.4 * g + 0.12 * f) * light);
         return [x, h, z];
       }),
     ];
     for (let side = 0; side < 4; side++)
       panels.push(
-        patch(side < 2 ? 280 : 66, 128, (u, v, c) => {
-          const z = side < 2 ? (side === 0 ? FRONT : -FRONT) : (2 * u - 1) * FRONT;
-          const x = (side < 2 ? 2 * u - 1 : side === 2 ? -1 : 1) * extent(z),
-            q = sectionX(x, z),
-            h = height(x, z),
-            y = base + (h - base) * v,
-            d = h - y;
-          const f = n(11 * x, 15 * y + z);
-          const delta = Math.abs(q) - gap;
-          const continent = stage === 5 ? 1 : ramp((delta + 0.14) / 0.29);
-          const thick =
-            stage === 5
-              ? 0.7 + 0.55 * gauss((q - BELT) / 0.77)
-              : stage === 0
-                ? 0.34 + 0.36 * continent
-                : 0.14 + 0.56 * continent;
-          c.set("#523038").lerp(new Color("#cd582a"), ramp((-y - 0.67) / 0.86));
-          if (d < thick)
-            c.set(continent > 0.52 ? (d < thick * 0.46 ? "#c49259" : "#945e47") : "#1d485d");
-          if (stage < 3) {
-            const axis = stage === 0 ? 0.32 : 0.136;
-            c.lerp(new Color("#ffac36"), gauss(q / (axis + 0.32 * d * d)) * ramp((d - 0.032) * 10));
-          } else if (active && q >= gap) {
-            const slab = plateDepth(stage, q, relief) - y;
-            if (slab > 0 && slab < 0.14) c.set(slab < 0.022 ? "#89c0c4" : "#16394b");
-            if (slab <= 0 && d > 0.013)
+        patch(
+          compact ? (side < 2 ? 180 : 54) : side < 2 ? 280 : 66,
+          compact ? (side === 0 ? 88 : 30) : 128,
+          (u, v, c) => {
+            const z = side < 2 ? (side === 0 ? FRONT : -FRONT) : (2 * u - 1) * FRONT;
+            const x = (side < 2 ? 2 * u - 1 : side === 2 ? -1 : 1) * extent(z),
+              q = sectionX(x, z),
+              h = height(x, z),
+              y = base + (h - base) * v,
+              d = h - y;
+            const f = n(11 * x, 15 * y + z);
+            const delta = Math.abs(q) - gap;
+            const continent = stage === 5 ? 1 : ramp((delta + 0.14) / 0.29);
+            const thick =
+              stage === 5
+                ? 0.7 + 0.55 * gauss((q - BELT) / 0.77)
+                : stage === 0
+                  ? 0.34 + 0.36 * continent
+                  : 0.14 + 0.56 * continent;
+            c.set("#523038").lerp(new Color("#cd582a"), ramp((-y - 0.67) / 0.86));
+            if (d < thick)
+              c.set(continent > 0.52 ? (d < thick * 0.46 ? "#c49259" : "#945e47") : "#1d485d");
+            if (stage < 3) {
+              const axis = stage === 0 ? 0.32 : 0.136;
               c.lerp(
-                new Color("#f79129"),
-                gauss((q - gap - ARC + 0.08 * Math.sin(y * 8)) / (0.044 + 0.126 * d)),
+                new Color("#ffac36"),
+                gauss(q / (axis + 0.32 * d * d)) * ramp((d - 0.032) * 10),
               );
-          } else if (stage === 5 && Math.abs(q - BELT + 0.11 * Math.sin(5 * y)) < 0.052 && d < 0.97)
-            c.set("#324c4e");
-          if (d < 0.12 && continent > 0.55)
-            c.multiplyScalar(0.84 + 0.17 * Math.sin(142 * d + 2 * f));
-          c.multiplyScalar(
-            0.79 + 0.19 * f + 0.14 * n(70 * x + z, 74 * y) + 0.065 * Math.sin(y * 83 + 3 * f),
-          );
-          return [x, y, z];
+            } else if (active && q >= gap) {
+              const slab = plateDepth(stage, q, relief) - y;
+              if (slab > 0 && slab < 0.14) c.set(slab < 0.022 ? "#89c0c4" : "#16394b");
+              if (slab <= 0 && d > 0.013)
+                c.lerp(
+                  new Color("#f79129"),
+                  gauss((q - gap - ARC + 0.08 * Math.sin(y * 8)) / (0.044 + 0.126 * d)),
+                );
+            } else if (
+              stage === 5 &&
+              Math.abs(q - BELT + 0.11 * Math.sin(5 * y)) < 0.052 &&
+              d < 0.97
+            )
+              c.set("#324c4e");
+            if (d < 0.12 && continent > 0.55)
+              c.multiplyScalar(0.84 + 0.17 * Math.sin(142 * d + 2 * f));
+            c.multiplyScalar(
+              0.79 + 0.19 * f + 0.14 * n(70 * x + z, 74 * y) + 0.065 * Math.sin(y * 83 + 3 * f),
+            );
+            return [x, y, z];
+          },
+        ),
+      );
+    const ocean = [];
+    if (stage < 5) {
+      const sea = stage === 0 ? -0.15 : 0;
+      const shores = range(97).map((v) => {
+        const z = (2 * v - 1) * FRONT;
+        return [waterline(stage, z, -1), waterline(stage, z, 1)];
+      });
+      const span = (u: number, v: number) => {
+        const [l, r] = shores[Math.round(v * 96)];
+        return l + (r - l) * u;
+      };
+      ocean.push(
+        patch(compact ? 78 : 174, compact ? 48 : 96, (u, v, c) => {
+          const z = (2 * v - 1) * FRONT,
+            x = span(u, v);
+          const depth = Math.max(0, sea - reliefKm(stage, x, z));
+          const swell = n(32 * x, 61 * z);
+          c.set("#bef8df")
+            .lerp(new Color("#14a3b5"), ramp(depth / (stage === 0 ? 0.1 : 1.2)))
+            .lerp(new Color("#092957"), ramp(depth / 6));
+          c.multiplyScalar(0.72 + 0.41 * swell + 0.13 * Math.sin(73 * z + 4 * swell + 6 * x));
+          return [x, sea * KM * relief, z];
         }),
       );
-    const ocean =
-      stage === 5
-        ? []
-        : [
-            patch(185, 85, (u, v, c) => {
-              const z = (2 * v - 1) * FRONT,
-                x = -gap - 0.03 + u * (2 * gap + (active ? 0.47 : 0.09));
-              const bend = sectionX(x, z) - x;
-              c.set("#539fab").multiplyScalar(0.65 + 0.65 * n(x * 46, z * 61));
-              return [x - bend, stage === 0 ? -0.15 * KM * relief : 0, z];
-            }),
-            patch(194, 8, (u, v, c) => {
-              const x = -gap + u * (2 * gap + (active ? 0.42 : 0)),
-                y = stage === 0 ? -0.15 * KM * relief : 0;
-              c.set("#064075").lerp(new Color("#259dba"), v);
-              return [x, Math.min(height(x, FRONT), y) * (1 - v) + v * y, FRONT + 0.002];
-            }),
-          ];
+      for (const side of [1, 0]) {
+        ocean.push(
+          patch(compact ? 132 : 220, compact ? 7 : 14, (u, v, c) => {
+            const x = span(u, side),
+              z = (2 * side - 1) * FRONT;
+            const y = sea * KM * relief;
+            const d = Math.max(0, y - height(x, z)) * (1 - v);
+            c.set("#249fb7").lerp(new Color("#032442"), ramp(d * 5.3));
+            return [x, y - d, z + (2 * side - 1) * 0.003];
+          }),
+        );
+      }
+    }
     return { panels, ocean };
-  }, [stage, relief]);
+  }, [stage, relief, compact]);
   useEffect(() => () => ocean.forEach((g) => g.dispose()), [ocean]);
   return (
     <>
@@ -118,7 +162,7 @@ function Landscape({ stage, relief, water }: { stage: number; relief: number; wa
             <meshBasicMaterial
               vertexColors
               transparent
-              opacity={i ? 0.52 : 0.25}
+              opacity={i ? 0.48 : 0.38}
               depthWrite={false}
               side={2}
             />
@@ -184,8 +228,12 @@ export default function WilsonCycle() {
     gap = GAPS[stage];
   const km = params.stationKm ?? 150,
     water = (params.showSea ?? 1) > 0.5;
-  const { playing: running, play, pause } = useLabState("playing", "play", "pause");
+  const { playing: running, play, pause, speed } = useLabState("playing", "play", "pause", "speed");
   useLabTick(1 / 19.2);
+  const track = useMemo(
+    () => (stage === 3 || stage === 4 ? subductionPath(stage, relief, base) : null),
+    [stage, relief],
+  );
   const sample = reading(stage, km);
   const previous = stage > 0 ? elevationKm(stage - 1, sample.x) : null;
   useEffect(() => {
@@ -193,9 +241,9 @@ export default function WilsonCycle() {
     const timer = setTimeout(() => {
       if (stage === 5) pause();
       else setParam("stage", stage + 1);
-    }, 3200);
+    }, 3200 / speed);
     return () => clearTimeout(timer);
-  }, [running, stage, setParam, pause]);
+  }, [running, stage, setParam, pause, speed]);
   return (
     <>
       <ScienceStudio
@@ -224,6 +272,16 @@ export default function WilsonCycle() {
               })}
             />
           ))}
+          {track && (
+            <Current
+              points={track}
+              color="#89faff"
+              count={3}
+              size={0.043}
+              pace={2}
+              opacity={0.84}
+            />
+          )}
           <Survey stage={stage} km={km} relief={relief} />
         </group>
       </ScienceStudio>
@@ -289,6 +347,13 @@ export default function WilsonCycle() {
             </button>
           ))}
         </div>
+        {track && (
+          <p>
+            {es
+              ? "Las flechas turquesas siguen la corteza oceánica que se hunde en la fosa."
+              : "Turquoise arrows follow oceanic crust as it descends at the trench."}
+          </p>
+        )}
         <strong>{tr(STAGES[stage])}</strong>{" "}
         {stage > 0 &&
           stage < 5 &&

@@ -62,15 +62,19 @@ export function elevationKm(stage: number, x: number) {
   if (stage === 0) {
     if (m < 0) return -0.25 + 0.1 * Math.cos(x * 9) * (1 - ss(-m, 0, 0.1));
     // Steep boundary faults, then uplifted rift shoulders that fall away from the rift.
-    const scarp = ss(m, -0.005, 0.03);
-    return -0.25 + scarp * (0.7 + 1.5 * bump(m, 0.12, 0.25) + 0.25);
+    const scarp = ss(m, 0, 0.04);
+    return (
+      -0.25 +
+      0.1 * Math.cos(gap * 9) * (1 - scarp) +
+      scarp * (0.7 + 1.5 * bump(m, 0.12, 0.25) + 0.25)
+    );
   }
   if (stage === 1) {
     if (m < 0) {
       // New ocean floor with an axial trough where the plates part, as in the Red Sea.
       return -1.8 - 0.7 * bump(x, 0, 0.07);
     }
-    return -1.8 + ss(m, -0.01, 0.06) * (2.6 + 0.8 * bump(m, 0.15, 0.3));
+    return -1.8 + ss(m, 0, 0.06) * (2.6 + 0.8 * bump(m, 0.15, 0.3));
   }
   // Ocean floor: a ridge crest at 2.5 km that deepens with the square root of age (stage 2), or
   // old, deep floor once the ridge has gone (stages 3–4).
