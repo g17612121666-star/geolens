@@ -1,3 +1,5 @@
+import { CollectionView } from "./collection-view";
+import { relatedSpecimen } from "./collection";
 import { StudyButton } from "../shared/study-button";
 import * as THREE from "three";
 import { Line } from "@react-three/drei";
@@ -161,6 +163,16 @@ export default function RockCycle() {
       ),
     },
   ];
+  function trace(i: number) {
+    const [process, temp, pressure] = steps[i];
+    setParam("process", process);
+    setParam("temp", temp);
+    setParam("pressure", pressure);
+    setT(0.6);
+  }
+  const collection = (
+    <CollectionView initial={relatedSpecimen(route.from, route.to)} trace={trace} />
+  );
   if (landscape)
     return (
       <>
@@ -194,6 +206,7 @@ export default function RockCycle() {
         </ScienceStudio>
         <ScienceReadout>
           <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
+            {collection}
             {[
               tr("Cool magma"),
               tr("Erode rock"),
@@ -207,11 +220,7 @@ export default function RockCycle() {
                   selectedRoute === steps[i][0] && temp === steps[i][1] && pressure === steps[i][2]
                 }
                 onClick={() => {
-                  const [process, temp, pressure] = steps[i];
-                  setParam("process", process);
-                  setParam("temp", temp);
-                  setParam("pressure", pressure);
-                  setT(0.6);
+                  trace(i);
                 }}
               >
                 {n}
@@ -324,6 +333,7 @@ export default function RockCycle() {
         ))}
       </ScienceStudio>
       <ScienceReadout>
+        <div className="mb-2">{collection}</div>
         {conditions} <br />
         {tr(
           "Select another path; the cycle has branches and loops, with no compulsory order. Depth assumes a uniform rock density of 2800 kg/m³. The condition bands are broad guides: temperature and pressure alone do not identify a rock or how much of it melts; composition, fluids, time and history also matter. Melting begins near 650 °C only for granitic rock containing water, while dry basalt needs about 1100 °C or more. The moving specimen changes type halfway along the route; it shows the route, not a reaction rate.",
