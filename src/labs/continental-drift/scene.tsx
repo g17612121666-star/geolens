@@ -1,267 +1,284 @@
-import { StudyButton } from "../shared/study-button";
-import { useState } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { Line } from "@react-three/drei";
-import { useEffect, useMemo, useRef } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
-import * as THREE from "three";
-import { useLabState } from "@/lib/store/lab-controls";
-import { ReconstructionGlobe } from "../shared/geo-globe";
+import * as T from "three";
+import { useLabControls, useLabState } from "@/lib/store/lab-controls";
+import { useLabTick, useLabFrame } from "../tick";
+import { useLang, useT } from "@/lib/i18n";
 import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
-import { Graticule } from "@/components/globe/earth";
-import { latLonToXYZ } from "@/lib/geo";
-import { Tag } from "../shared/kit";
-import FOSSILS from "./fossil-sites.json";
-import CONTINENTS from "./continent-labels.json";
-import { useT } from "@/lib/i18n";
+import { StudyButton } from "../shared/study-button";
+import { Atmosphere } from "@/components/globe/earth";
+import fossils from "./fossil-sites.json";
+import { step, unit, measure } from "./evidence";
 
-const TAXON_COLOUR: Record<string, string> = {
-  mesosaurus: "#5fe3d0",
-  glossopteris: "#a6dc6a",
-  lystrosaurus: "#f3b25a",
-  cynognathus: "#f3868c",
-};
-
-const BASE = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0));
-const AFRICA = CONTINENTS.continents.find((c) => c.name === "Africa")!;
-
-function siteIndex(age: number) {
-  return Math.max(0, FOSSILS.ages.indexOf(Math.max(0, Math.min(250, Math.round(age / 10) * 10))));
+const colors = ["#49ffe1", "#c1ff49", "#ffae36", "#ff638a"];
+const pairs = [
+  [0, 2],
+  [0, 2],
+  [0, 1],
+  [0, 1],
+];
+function survey(index: number, kind: number) {
+  const taxon = fossils.taxa[kind];
+  const [a, b] = pairs[kind].map((i) => taxon.sites[i].positions[index]);
+  return measure(a, b);
 }
-
-/**
- * Turns the globe so Africa, at the heart of Pangaea, faces the viewer at every age: South
- * America, India and Antarctica stay in view as they part from it, and so do the fossil sites.
- */
-function FacingGlobe({ age, children }: { age: number; children: React.ReactNode }) {
-  const group = useRef<THREE.Group>(null);
-  const { camera, invalidate } = useThree();
-  const target = useMemo(() => new THREE.Quaternion(), []);
-  // The first view opens already facing the fit; later age changes turn the globe smoothly.
-  const placed = useRef(false);
+const radius = 1.42;
+// Only keep the two displayed epochs in GPU memory. Closing decoded bitmaps
+// is important on phones when stepping through all 26 original 4K maps.
+function useEpoch(index: number) {
+  const [frame, setFrame] = useState<{ index: number; map: T.Texture<ImageBitmap> } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
   useEffect(() => {
-    const [lat, lon] = AFRICA.positions[siteIndex(age)];
-    // Spin about the polar axis, then tilt toward the viewer, so north never rolls sideways.
-    const local = new THREE.Vector3(...latLonToXYZ(lat, lon, 1)).normalize().applyQuaternion(BASE);
-    const view = camera.position.clone().normalize();
-    const yaw = new THREE.Quaternion().setFromAxisAngle(
-      new THREE.Vector3(0, 1, 0),
-      Math.atan2(view.x, view.z) - Math.atan2(local.x, local.z),
-    );
-    const turned = local.clone().applyQuaternion(yaw);
-    const pitch = new THREE.Quaternion().setFromUnitVectors(turned, view);
-    target.copy(pitch.multiply(yaw).multiply(BASE));
-    if (!placed.current && group.current) {
-      group.current.quaternion.copy(target);
-      placed.current = true;
+    const controller = new AbortController();
+    async function load() {
+      const url = index
+        ? "/geo/reconstruction/paleo-" + index * 10 + ".webp"
+        : "/textures/earth-day.webp";
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw Error(String(response.status));
+      const image = await createImageBitmap(await response.blob(), {
+        resizeWidth: 1536,
+        resizeHeight: 768,
+        imageOrientation: "flipY",
+        resizeQuality: "high",
+      });
+      if (controller.signal.aborted) {
+        image.close();
+        return;
+      }
+      const map = new T.Texture<ImageBitmap>(image);
+      map.colorSpace = T.SRGBColorSpace;
+      map.needsUpdate = true;
+      setFrame({ index, map });
     }
-    invalidate();
-  }, [age, camera, target, invalidate]);
-  useFrame((_, dt) => {
-    const g = group.current;
-    if (!g || g.quaternion.angleTo(target) < 0.001) return;
-    g.quaternion.rotateTowards(
-      target,
-      Math.max(0.02, g.quaternion.angleTo(target) * Math.min(1, dt * 4)),
-    );
-    invalidate();
+    setFailed(false);
+    load().catch(() => {
+      if (!controller.signal.aborted) setFailed(true);
+    });
+    return () => controller.abort();
+  }, [index, attempt]);
+  useEffect(
+    () => () => {
+      if (frame) {
+        frame.map.dispose();
+        frame.map.image.close();
+      }
+    },
+    [frame],
+  );
+  return { frame, failed, retry: () => retry((x) => x + 1) };
+}
+function Pulse({ points }: { points: T.Vector3[] }) {
+  const marker = useRef<T.Mesh>(null);
+  useLabFrame((t) => {
+    if (marker.current)
+      marker.current.position
+        .copy(points[Math.floor(t * 64) % 64])
+        .lerp(points[(Math.floor(t * 64) % 64) + 1], (t * 64) % 1);
   });
   return (
-    <group ref={group} quaternion={BASE}>
-      {children}
-    </group>
+    <mesh ref={marker} position={points[0]}>
+      <sphereGeometry args={[0.028, 12, 10]} />
+      <meshBasicMaterial color="#fffbc5" />
+    </mesh>
   );
 }
-
-/** Representative fossil localities, rotated with the same plate model as the coastlines. */
-function FossilSites({ age }: { age: number }) {
-  const index = siteIndex(age);
+type Frame = NonNullable<ReturnType<typeof useEpoch>["frame"]>;
+function World({ frame, kind, show, x }: { frame: Frame; kind: number; show: boolean; x: number }) {
+  const { map, index } = frame;
+  const { rotation, path } = useMemo(() => {
+    const result = survey(index, show ? kind : 0);
+    const mid = result.arc[32];
+    const center = show
+      ? mid
+      : mid.clone().lerp(unit(fossils.taxa[1].sites[1].positions[index]), 0.36).normalize();
+    const lon = Math.atan2(center.x, center.z);
+    const rotation = new T.Quaternion().setFromEuler(
+      new T.Euler(Math.asin(center.y), -lon, 0, "XYZ"),
+    );
+    rotation.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), -x * 0.11));
+    return { rotation, path: result.arc.map((p) => p.clone().multiplyScalar(radius + 0.025)) };
+  }, [index, kind, show, x]);
   return (
-    <group>
-      {FOSSILS.taxa.flatMap((taxon) =>
-        taxon.sites.map((site) => {
-          const [lat, lon] = site.positions[index];
-          const color = TAXON_COLOUR[taxon.key];
-          return (
-            <group key={`${taxon.key}-${site.label}`} position={latLonToXYZ(lat, lon, 1.262)}>
-              <mesh>
-                <sphereGeometry args={[0.026, 20, 14]} />
-                <meshBasicMaterial color={color} toneMapped={false} />
-              </mesh>
-              <mesh>
-                <sphereGeometry args={[0.045, 20, 14]} />
-                <meshBasicMaterial
-                  color={color}
-                  transparent
-                  opacity={0.28}
-                  depthWrite={false}
-                  toneMapped={false}
-                />
-              </mesh>
-            </group>
-          );
-        }),
+    <group position={[x, 0, 0]} quaternion={rotation}>
+      <mesh rotation={[0, Math.PI / 2, 0]}>
+        <sphereGeometry args={[radius, 156, 96]} />
+        <meshStandardMaterial
+          map={map}
+          emissiveMap={map}
+          emissive="#ffffff"
+          emissiveIntensity={0.53}
+          roughness={0.94}
+          bumpMap={map}
+          bumpScale={0.007}
+        />
+      </mesh>
+      <Atmosphere radius={radius + 0.049} />
+      {show && (
+        <>
+          <Line
+            points={path}
+            color="#fff4ac"
+            lineWidth={2}
+            dashed
+            dashSize={0.044}
+            gapSize={0.021}
+          />
+          <Pulse points={path} />
+          {fossils.taxa[kind].sites.map((site, i) => {
+            const p = unit(site.positions[index]);
+            const active = pairs[kind].includes(i);
+            return (
+              <group
+                key={site.label}
+                position={p.clone().multiplyScalar(radius + 0.016)}
+                quaternion={new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), p)}
+              >
+                <mesh>
+                  <sphereGeometry args={[0.032, 16, 12]} />
+                  <meshBasicMaterial color={colors[kind]} />
+                </mesh>
+                {active && (
+                  <mesh>
+                    <torusGeometry args={[0.057, 0.011, 8, 28]} />
+                    <meshBasicMaterial color="#fffbdc" />
+                  </mesh>
+                )}
+              </group>
+            );
+          })}
+        </>
       )}
     </group>
   );
 }
-/** Continent names at each snapshot, rotated with the same plate model as the coastlines. */
-function ContinentLabels({ age }: { age: number }) {
-  const tr = useT();
-  const index = siteIndex(age),
-    when = index ? tr("{n} million years ago", { n: FOSSILS.ages[index] }) : tr("today");
-  return (
-    <>
-      {CONTINENTS.continents.map((c) => {
-        const [lat, lon] = c.positions[index];
-        return (
-          <Tag
-            key={c.name}
-            pos={latLonToXYZ(lat, lon, 1.3)}
-            text={tr(c.name)}
-            short={tr(c.short)}
-            note={tr(
-              "{continent} {when}. The label rides on the same plate as the reconstructed coastline, so it marks the same rocks at every step.",
-              { continent: tr(c.name), when },
-            )}
-          />
-        );
-      })}
-    </>
-  );
-}
-
-const sites = FOSSILS.taxa.find((t) => t.key === "mesosaurus")!.sites;
-function pairAt(ma: number) {
-  return [0, 2].map(
-    (i) =>
-      new THREE.Vector3(...latLonToXYZ(...(sites[i].positions[siteIndex(ma)] as [number, number]))),
-  );
-}
-
-function separationKm(ma: number) {
-  const [from, to] = pairAt(ma);
-  return Math.round(from.angleTo(to) * 6371);
-}
-
 export default function ContinentalDrift() {
-  const tr = useT();
-  const [pair, setPair] = useState(false);
-  const { params, setParam } = useLabState("params", "setParam"),
-    age = params.ageMa ?? 200;
-  const [a, b] = pairAt(age);
-  const distance = a.angleTo(b) * 6371;
-  const showPair = pair && params.fossils > 0.5;
-
+  const tr = useT(),
+    es = useLang() === "es";
+  const { params, setParam, playing, play, pause } = useLabState(
+    "params",
+    "setParam",
+    "playing",
+    "play",
+    "pause",
+  );
+  const index = step(params.ageMa ?? 200),
+    reference = params.anchor === 250 ? 25 : 0;
+  const kind = Math.min(3, Math.max(0, Math.round(params.taxon ?? 0))),
+    show = params.fossils > 0.5;
+  const left = useEpoch(index),
+    right = useEpoch(reference);
+  const current = left.frame?.index ?? index,
+    anchor = right.frame?.index ?? reference;
+  const busy = left.frame?.index !== index || right.frame?.index !== reference;
+  const distance = survey(current, kind).km,
+    base = survey(anchor, kind).km;
+  useLabTick(1 / 5);
+  useEffect(() => {
+    if (!playing || busy) return;
+    if (index === 0) {
+      pause();
+      return;
+    }
+    const timer = setTimeout(
+      () => setParam("ageMa", (index - 1) * 10),
+      1100 / useLabControls.getState().speed,
+    );
+    return () => clearTimeout(timer);
+  }, [busy, index, playing, pause, setParam]);
+  const age = (i: number) => (i ? i * 10 + " Ma" : tr("Today"));
+  const choose = (i: number) => {
+    pause();
+    setParam("ageMa", i * 10);
+  };
   return (
     <>
       <ScienceStudio
         slug="continental-drift"
+        camera={[0, 0, 8]}
+        space
         scale={tr(
           "GPlates MULLER2019 · 10 Ma snapshots · modern coastlines moved back in time · land relief and colors illustrative",
         )}
         trueScale={tr("Globe to scale · positions shown only at reconstructed 10 Ma steps")}
-        camera={[2.8, 1.2, 3.8]}
       >
-        <FacingGlobe age={age}>
-          <ReconstructionGlobe age={age} />
-          <Graticule radius={1.255} />
-          <ContinentLabels age={age} />
-          {params.fossils > 0.5 && <FossilSites age={age} />}
-          {showPair && (
-            <>
-              <Line
-                points={Array.from({ length: 65 }, (_, i) =>
-                  a
-                    .clone()
-                    .lerp(b, i / 64)
-                    .setLength(1.282)
-                    .toArray(),
-                )}
-                color="#ffda84"
-                lineWidth={2.6}
-              />
-              {[a, b].map((p, i) => (
-                <mesh key={i} position={p.clone().setLength(1.282)}>
-                  <sphereGeometry args={[0.038, 18, 12]} />
-                  <meshBasicMaterial color="#ffda84" />
-                </mesh>
-              ))}
-            </>
-          )}
-        </FacingGlobe>
+        {left.frame && <World x={-1.58} frame={left.frame} kind={kind} show={show} />}
+        {right.frame && <World x={1.58} frame={right.frame} kind={kind} show={show} />}
       </ScienceStudio>
       <ScienceReadout>
-        <div className="mb-1 flex items-center justify-center gap-2 flex-wrap">
-          <StudyButton
-            aria-pressed={showPair}
-            onClick={() => {
-              if (!showPair) setParam("fossils", 1);
-              setPair(!showPair);
-            }}
-          >
-            {tr("Compare Mesosaurus sites")}
-          </StudyButton>
-          {showPair &&
-            tr("Brazil to Namibia, about {km} km between sites.", { km: Math.round(distance) })}
-        </div>
-        <div className="pointer-events-auto mb-2 flex flex-wrap justify-center gap-1">
-          {[
-            { ma: 0, label: tr("Today") },
-            { ma: 70, label: tr("70 Ma · Late Cretaceous") },
-            { ma: 120, label: tr("120 Ma · South Atlantic opens") },
-            { ma: 200, label: tr("200 Ma · break-up") },
-            { ma: 250, label: tr("250 Ma · Pangaea") },
-          ].map((step) => (
-            <button
-              key={step.ma}
-              type="button"
-              aria-pressed={Math.round(age / 10) * 10 === step.ma}
-              onClick={() => setParam("ageMa", step.ma)}
-              className={`min-h-11 rounded-lg border px-2 text-xs ${Math.round(age / 10) * 10 === step.ma ? "border-glacier text-chalk" : "border-white/10 text-mist"}`}
-            >
-              {step.label}
-              {showPair && (
-                <span className="block font-mono text-glacier">{separationKm(step.ma)} km</span>
-              )}
-            </button>
+        <div className="grid grid-cols-2 text-center font-bold">
+          {[current, anchor].map((s, i) => (
+            <span key={i}>
+              {age(s)}
+              {show && " · " + (i ? base : distance) + " km"}
+            </span>
           ))}
         </div>
-        <p>
-          {Math.round(age / 10) * 10 === 0
-            ? tr("Present-day continental positions.")
-            : tr("Reconstructed continental positions {age} million years ago.", {
-                age: Math.round(age / 10) * 10,
-              })}
-        </p>
-        {params.fossils > 0.5 ? (
-          <>
-            <ul className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
-              {FOSSILS.taxa.map((taxon) => (
-                <li key={taxon.key} className="flex items-center gap-1.5">
-                  <span
-                    aria-hidden
-                    className="inline-block size-2.5 rounded-full"
-                    style={{ background: TAXON_COLOUR[taxon.key] }}
-                  />
-                  <span className="text-chalk">{taxon.name}</span>
-                  <span className="hidden text-mist sm:inline">{tr(taxon.kind)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2">
-              {tr(
-                "Dots: fossil sites, moved with their plates. At 250 Ma the Mesosaurus sites of Brazil and Namibia sit side by side.",
-              )}
-            </p>
-          </>
-        ) : (
-          <p className="mt-2">
-            {tr(
-              "Move toward 200–250 million years ago to examine Pangaea, then turn on Fossil evidence and rotate the globe to compare where the same fossils occur.",
-            )}
+        <div className="flex flex-wrap items-center justify-center gap-2 my-1">
+          {left.failed || right.failed ? (
+            <StudyButton
+              onClick={() => {
+                left.retry();
+                right.retry();
+              }}
+            >
+              {es ? "Reintentar" : "Retry"}
+            </StudyButton>
+          ) : (
+            busy && <span>{es ? "Cargando…" : "Loading…"}</span>
+          )}
+          <StudyButton
+            aria-pressed={playing}
+            onClick={() => {
+              if (playing) pause();
+              else {
+                if (!index) setParam("ageMa", 250);
+                play();
+              }
+            }}
+          >
+            {playing ? tr("Pause") : es ? "Separación" : "Play breakup"}
+          </StudyButton>
+          {[25, 20, 12, 7, 0].map((i) => (
+            <StudyButton key={i} aria-pressed={index === i} onClick={() => choose(i)}>
+              {age(i)}
+            </StudyButton>
+          ))}
+          <StudyButton
+            aria-pressed={reference === 25}
+            onClick={() => setParam("anchor", reference ? 0 : 250)}
+          >
+            {es ? "Fijar Pangea" : "Pin Pangaea"}
+          </StudyButton>
+        </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          {fossils.taxa.map((taxon, i) => (
+            <StudyButton
+              key={taxon.key}
+              aria-pressed={show && i === kind}
+              onClick={() => {
+                setParam("taxon", i);
+                setParam("fossils", +(i !== kind || !show));
+              }}
+            >
+              {taxon.name}
+            </StudyButton>
+          ))}
+        </div>
+        {show ? (
+          <p>
+            {tr(fossils.taxa[kind].kind)} ·{" "}
+            {pairs[kind].map((i) => fossils.taxa[kind].sites[i].label).join(" ↔ ")} ·{" "}
+            {es ? "Diferencia" : "Difference"} {Math.abs(distance - base)} km
           </p>
-        )}{" "}
-        <br />
+        ) : (
+          <p>
+            {es
+              ? "Elige un fósil para comparar las mismas dos localidades. A la izquierda cambia la edad y a la derecha queda la referencia."
+              : "Select a fossil to measure between the same two sites. Change the age on the left and keep a reference on the right."}
+          </p>
+        )}
         {tr(
           "The reconstruction moves modern coastlines; ancient shorelines also changed with sea level and landscape development.",
         )}

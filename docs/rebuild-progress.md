@@ -16,7 +16,7 @@
 - [x] ocean-currents — 五洋盆曲面、按航程积分的流速动画、东西岸浮标释放、风带和全球路线对照。/workspace/rebuild/ocean-currents/comparison.webp。六个状态及西语 390 px 风带、地球切换实测。曲面采用投影，局部尺度和流速为示意。
 - [x] thermohaline — 弧形海盆、海冰、等温线、随流测温和双筒密度实验。/workspace/rebuild/thermohaline/comparison.webp。10001 点航迹与三种浮力方向通过，390 px 西语实测下沉、回流、双筒和中性样本。双筒播放及复位通过，运动为示意。
 - [x] enso — 太平洋温度场、沃克环流、云雨与上升流、移动浮标。/workspace/rebuild/enso/comparison.webp。41 相位 × 101 个位置核验，西语 390 px 实测冷暖相切换。双筒及 ENSO 各采样 12 帧，播放和复位通过。459 项测试及构建、65 个本地路由通过。
-- [ ] continental-drift
+- [x] continental-drift — 并列重建与参考球、26 个年代快照播放、四类化石及球面测距。/workspace/rebuild/continental-drift/comparison.webp。390 px 西语五次切换无溢出，播放从 120 Ma 到 110 Ma 后复位，12 次采样有 11 次绘制，末帧 21 次调用约 7.4 万三角形。未测真机帧率。类型、增量 lint、全库 461 项测试、生产构建、65 个本地 SSR 路由通过。
 - [ ] earth-interior
 - [ ] rock-cycle
 - [ ] weathering
