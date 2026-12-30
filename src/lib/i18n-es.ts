@@ -615,8 +615,8 @@ export const ES: Record<string, string> = {
     "Sigue la última flecha hacia la izquierda. Cuando se funde parte de la roca, vuelve a haber magma. ¿Qué otras flechas llevan a la superficie?",
   "What blocks an S wave?": "¿Qué detiene una onda S?",
   "Mantle paths": "Trayectorias en el manto",
-  "Start at the star. Both types of wave travel through the solid mantle. The model uses straight paths so you can see which layers they enter.":
-    "Empieza en la estrella. Ambos tipos de onda atraviesan el manto sólido. Las líneas rectas del modelo permiten ver en qué capas entran.",
+  "Start at the star. Both types of wave travel through the solid mantle. The model bends the paths at changes in wave speed.":
+    "Empieza en la estrella. Ambos tipos de onda atraviesan el manto sólido. Las trayectorias cambian de dirección al cambiar la velocidad de las ondas.",
   "S wave shadow": "Sombra de ondas S",
   "On the left, no direct S waves reach the red arc. Find the end of the amber line in the model. It stops where the liquid outer core begins.":
     "A la izquierda, ninguna onda S directa llega al arco rojo. Busca el extremo de la línea ámbar en el modelo. Allí empieza el núcleo externo líquido.",

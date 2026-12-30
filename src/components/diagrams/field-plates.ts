@@ -1873,7 +1873,7 @@ export const plates: Record<string, Plate> = {
       {
         name: msg("Mantle paths"),
         note: msg(
-          "Start at the star. Both types of wave travel through the solid mantle. The model uses straight paths so you can see which layers they enter.",
+          "Start at the star. Both types of wave travel through the solid mantle. The model bends the paths at changes in wave speed.",
         ),
         x: 24,
         y: 7,

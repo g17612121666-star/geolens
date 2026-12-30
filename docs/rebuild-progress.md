@@ -40,7 +40,7 @@
 - [x] thermohaline — 弧形海盆、海冰、等温线、随流测温和双筒密度实验。/workspace/rebuild/thermohaline/comparison.webp。10001 点航迹与三种浮力方向通过，390 px 西语实测下沉、回流、双筒和中性样本。双筒播放及复位通过，运动为示意。
 - [x] enso — 太平洋温度场、沃克环流、云雨与上升流、移动浮标。/workspace/rebuild/enso/comparison.webp。41 相位 × 101 个位置核验，西语 390 px 实测冷暖相切换。双筒及 ENSO 各采样 12 帧，播放和复位通过。459 项测试及构建、65 个本地路由通过。
 - [x] continental-drift — 并列重建与参考球、26 个年代快照播放、四类化石及球面测距。/workspace/rebuild/continental-drift/comparison.webp。390 px 西语五次切换无溢出，播放从 120 Ma 到 110 Ma 后复位，12 次采样有 11 次绘制，末帧 21 次调用约 7.4 万三角形。未测真机帧率。类型、增量 lint、全库 461 项测试、生产构建、65 个本地 SSR 路由通过。
-- [ ] earth-interior
+- [x] earth-interior — 原版 bd0a756。新建可开合球壳、分层材质、温度剖面和深度探针。两种 P 波入射路径按球层速度折射，直达 S 波止于液态外核，速度与温度为教学近似。修正云层透明通道、经度拉伸和温度色差。/workspace/GeoLens-earth.html 四组同视角新旧实渲与四张附图。/workspace/deep/ 下 last.log 英语 7 状态，tap.log 实点 3467/1910 km，m3.log 西语 390 px 十次操作与播放复位，控件需上下滚动，软件 WebGL 末帧 21 次绘制、73426 三角形，未测真机帧率。两比例逐公里逆算和折射守恒通过，三档缩略图更新，lint、类型和 473 项测试通过。 生产构建与 65 条本地路由检查通过。
 - [ ] rock-cycle
 - [ ] weathering
 - [ ] geologic-time
