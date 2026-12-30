@@ -63,7 +63,7 @@
 - [ ] drainage-basin
 - [ ] rivers
 - [ ] river-erosion
-- [ ] soil-texture
+- [x] soil-texture — 为实用公开模型提前完成。以 0e094f6 为对照，重建 NVIDIA SimReady 样品罐（CC BY 4.0，转 GLB，151316 B，12452 三角面，署名见 public/models/scientific/soil-jar.txt）、沉降颗粒、分层和可点选 USDA 三角图。质量比映射层厚，示意时间与放大颗粒，不能用作定量沉降预测。5151 组配比双向校验、390 px 西语配比、四阶段切换、重播复位及英文点图通过。/workspace/GeoLens-jar.html、/workspace/assets4/{finish,replay}.log、mobile.png。469 项测试、类型检查、增量 lint、生产构建与 65 个 SSR 路由通过。软件渲染，未测真机帧率。专业图全站验收仍待执行。
 
 ## 教学图与联动验收
 

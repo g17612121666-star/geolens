@@ -1,15 +1,17 @@
+import { toPlate } from "@/labs/soil-texture/settling";
 import { useLabControls } from "@/lib/store/lab-controls";
 import { soilFractions, soilTexture } from "@/lib/soil-science";
 import { useT } from "@/lib/i18n";
 
 // The printed USDA triangle has vertices (5,766), (873,766), (439,16).
-// Use the same mass fractions as the specimen bars in 3D.
+// Use the same mass fractions as the settling jar in 3D.
 export function TexturePoint() {
   const sand = useLabControls((s) => s.params.sand ?? 40);
   const clay = useLabControls((s) => s.params.clay ?? 20);
   const sample = soilFractions(sand, clay);
-  const x = 873 - 8.68 * sample.sand - 4.34 * sample.clay;
-  const y = 766 - 7.5 * sample.clay;
+  const [u, v] = toPlate(sample.sand, sample.clay);
+  const x = u * 916,
+    y = (1 - v) * 878;
   return (
     <svg
       className="pointer-events-none absolute inset-0 h-full w-full"

@@ -1,0 +1,13 @@
+Glass jar, silver lid (container_jar_glass_silver_a01)
+NVIDIA, SimReady Assets. Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/datasets/nvidia/simready-assets/tree/main/container_jar_glass_silver_a01
+
+GeoLens converted USD to glTF, triangulated and simplified geometry, changed
+axes and applied the original lid transform. Original physics and materials
+were omitted. New glass and metal shaders, contents and markings by GeoLens.
+Source geometry SHA-256
+1f1a220b653ad351d7f29895127c5beae5cdac4bcb39825b85f9b4aa68b4c1e6
+
+Soil texture triangle by USDA (public domain), via Physical Geology, Fig. 5.14
+https://opentextbc.ca/geology/chapter/5-4-weathering-and-the-formation-of-soil/
