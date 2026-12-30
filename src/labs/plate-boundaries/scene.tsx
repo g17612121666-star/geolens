@@ -18,8 +18,7 @@ const sites = [
 export default function Plates() {
   const [grid, setGrid] = useState(false),
     [motions, setMotions] = useState(true),
-    [boundaries, setBoundaries] = useState(true),
-    [sea, toggleSea] = useState(true);
+    [boundaries, setBoundaries] = useState(true);
   const { params, setParam, t, setT, playing, toggle } = useLabState(
     "params",
     "setParam",
@@ -29,6 +28,7 @@ export default function Plates() {
     "toggle",
   );
   useLabTick(1 / 16);
+  const sea = params.hideSea !== 1;
   const age = params.ageMa ?? 0,
     kind = Math.round(params.boundary ?? 0),
     hotspot = params.hotspot > 0.5,
@@ -130,7 +130,7 @@ export default function Plates() {
               onChange={(e) => setT(Number(e.target.value))}
             />
             {kind === 1 && (
-              <StudyButton aria-pressed={sea} onClick={() => toggleSea(!sea)}>
+              <StudyButton aria-pressed={sea} onClick={() => setParam("hideSea", +sea)}>
                 {es ? "Agua" : "Water"}
               </StudyButton>
             )}

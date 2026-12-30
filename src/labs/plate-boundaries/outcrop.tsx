@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Color } from "three";
 import { Line } from "@react-three/drei";
 import { patch, range, type XYZ } from "../shared/relief-geometry";
@@ -6,7 +6,7 @@ import { Skin } from "../shared/relief";
 import { Current } from "../shared/weather-flow";
 import { landscapeNoise as n } from "../shared/landscape-noise";
 import { ramp, gauss } from "../shared/shores";
-import { margin, axis, slab, hinge, faultOffset } from "./margin";
+import { margin, axis, channelZ, coast, riverBed, slab, hinge, faultOffset } from "./margin";
 const width = 2.84,
   half = 1.51,
   base = -2.12;
@@ -29,9 +29,21 @@ function Block({ kind, side, water }: { kind: number; side: number; water: boole
           .lerp(new Color("#376838"), ramp(h / 0.23))
           .lerp(new Color("#62473c"), ramp((h - 0.3) / 0.43))
           .lerp(new Color("#ede1cb"), ramp((h - 0.77) / 0.31));
-        if (kind === 2 && Math.abs(z - 0.2 * Math.sin(x * 3)) < 0.06) c.set("#1689ad");
       }
-      c.multiplyScalar(0.69 + 0.63 * f);
+      const offset = Math.abs(x - axis(z));
+      if (kind === 0) {
+        const basalt = ramp(offset / 1.6);
+        const fabric = Math.sin(offset * 32 + 0.62 * n(8 * x, 6 * z));
+        c.lerp(new Color("#293747"), 0.46 * basalt).multiplyScalar(0.92 + 0.14 * fabric);
+        c.lerp(new Color("#ffb143"), gauss(offset / 0.026));
+      }
+      if (kind === 2) {
+        const bank = Math.min(Math.abs(z - channelZ(x)), Math.abs(x));
+        if (bank < 0.13) c.set("#bda068");
+        if (Math.abs(z - channelZ(x)) < 0.078) c.set("#0075ae");
+      }
+      const shade = ground(x + 0.029, z) - h;
+      c.multiplyScalar((0.75 + 0.49 * f) * Math.max(0.52, Math.min(1.2, 0.94 + shade * 4)));
       return [x, h, z];
     });
     const faces = [0, 1, 2, 3].map((i) =>
@@ -63,7 +75,8 @@ function Block({ kind, side, water }: { kind: number; side: number; water: boole
           );
           if (Math.abs(x) < 0.03) c.set("#372529");
         }
-        c.multiplyScalar(0.79 + 0.36 * f);
+        const bedding = kind === 2 ? 0.105 * Math.sin(y * 103 + x * 8 + z * 4 + f) : 0;
+        c.multiplyScalar(0.79 + 0.36 * f + bedding);
         return [x, y, z];
       }),
     );
@@ -78,37 +91,56 @@ function Block({ kind, side, water }: { kind: number; side: number; water: boole
         <Line
           points={range(90).map((u): XYZ => {
             const x = u * width * side,
-              z = 0.2 * Math.sin(x * 3);
+              z = channelZ(x);
             return [x, margin(kind, x, z) + 0.025, z];
           })}
-          color="#56d2ff"
-          lineWidth={3}
+          color="#189ddd"
+          lineWidth={5}
         />
       )}
-      {kind === 1 && water && side === -1 && (
-        <group>
-          <mesh rotation-x={-Math.PI / 2} position={[-1.25, 0, 0]}>
-            <planeGeometry args={[3.18, half * 2]} />
-            <meshBasicMaterial transparent opacity={0.27} depthWrite={false} color="#0585ad" />
-          </mesh>
-          {[-1, 1].map((d) => (
-            <mesh key={d} position={[-1.25, -0.505, d * half]}>
-              <planeGeometry args={[3.18, 1.01]} />
-              <meshBasicMaterial
-                side={2}
-                transparent
-                depthWrite={false}
-                opacity={0.33}
-                color="#057a9e"
-              />
-            </mesh>
-          ))}
-          <mesh rotation-y={-Math.PI / 2} position={[-width, -0.29, 0]}>
-            <planeGeometry args={[2 * half, 0.58]} />
-            <meshBasicMaterial transparent depthWrite={false} opacity={0.38} color="#0a799c" />
-          </mesh>
-        </group>
-      )}
+      {kind === 1 && water && side === -1 && <TrenchWater />}
+    </>
+  );
+}
+function TrenchWater() {
+  const panels = useMemo(() => {
+    const shore = range(129).map((v) => coast((2 * v - 1) * half));
+    const edge = (v: number) => shore[Math.round(v * 128)];
+    const water = patch(144, 128, (u, v, c) => {
+      const z = (2 * v - 1) * half,
+        x = -width + (width + edge(v)) * u;
+      const depth = Math.max(0, -margin(1, x, z));
+      c.set("#b6fff5")
+        .lerp(new Color("#098caa"), ramp(depth * 4))
+        .lerp(new Color("#063764"), ramp(depth));
+      c.multiplyScalar(0.85 + 0.34 * n(x * 64, z * 105));
+      return [x, 0, z];
+    });
+    const sides = [0, 1, 2].map((i) =>
+      patch(154, 10, (u, v, c) => {
+        const z = i === 2 ? (2 * u - 1) * half : (2 * i - 1) * half;
+        const x = i === 2 ? -width : -width + (width + edge(i)) * u;
+        const y = Math.min(0, margin(1, x, z)) * (1 - v);
+        c.set("#44cfc9").lerp(new Color("#05224d"), ramp(-y * 1.25));
+        return [x, y, z];
+      }),
+    );
+    return [water, ...sides];
+  }, []);
+  useEffect(() => () => panels.forEach((p) => p.dispose()), [panels]);
+  return (
+    <>
+      {panels.map((geometry, i) => (
+        <mesh key={i} geometry={geometry}>
+          <meshBasicMaterial
+            vertexColors
+            side={2}
+            transparent
+            opacity={i ? 0.52 : 0.41}
+            depthWrite={false}
+          />
+        </mesh>
+      ))}
     </>
   );
 }
@@ -117,7 +149,7 @@ export function Outcrop({ kind, t, water }: { kind: number; t: number; water: bo
     () =>
       [-1, 1].map((side) =>
         range(50).map((u): XYZ => {
-          if (kind === 2) return [side * 0.54, 0.4, (2 * u - 1) * side * 1.21];
+          if (kind === 2) return [side * 0.54, 0.53, (2 * u - 1) * side * 1.21];
           if (kind === 1) {
             const x = side < 0 ? -2.68 + 3.87 * u : 2.65 - 2.21 * u;
             return [x, side < 0 ? slab(x) - 0.16 : -0.14, half + 0.036];
@@ -138,14 +170,21 @@ export function Outcrop({ kind, t, water }: { kind: number; t: number; water: bo
           <Current points={paths[i]} size={0.09} color="#ffed87" count={3} pace={1} />
         </group>
       ))}
+      {kind === 2 && Math.abs(t - 0.5) > 0.0001 && (
+        <Line
+          points={[-1, 1].map((side): XYZ => [0, riverBed(0) + 0.025, faultOffset(side, t)])}
+          color="#189ddd"
+          lineWidth={5}
+        />
+      )}
       {kind !== 2 && (
         <Current
           points={
             kind === 0
               ? [
-                  [0.2, -1.91, 1.55],
-                  [0.2, -1, 1.55],
-                  [0.18, -0.36, 1.55],
+                  [axis(half), -1.91, 1.55],
+                  [axis(half), -1, 1.55],
+                  [axis(half), margin(0, axis(half), half) - 0.02, 1.55],
                 ]
               : [
                   [1.21, -1.31, 1.55],

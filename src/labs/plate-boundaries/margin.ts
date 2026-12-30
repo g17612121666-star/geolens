@@ -32,8 +32,22 @@ export function margin(kind: number, x: number, z: number) {
     );
   }
   const ridge = 0.48 * gauss((Math.abs(x) - 1.68 - 0.23 * Math.sin(z * 2)) / 0.59);
-  const stream = gauss((z - 0.2 * Math.sin(x * 3)) / 0.083);
-  return (
-    0.17 + ridge * (1 + 0.88 * f) + 0.11 * f + 0.058 * g - 0.112 * stream - 0.065 * gauss(x / 0.075)
-  );
+  const channel = Math.abs(z - channelZ(x));
+  const upland = 0.17 + ridge * (1 + 0.88 * f) + 0.11 * f + 0.058 * g;
+  const valley = ramp((channel - 0.068) / (0.52 + 0.41 * ridge)) * ramp(Math.abs(x) / 0.13);
+  return riverBed(x) + valley * upland + 0.014 * ramp(channel / 0.09);
+}
+export const channelZ = (x: number) => 0.2 * Math.sin(x * 3);
+export const riverBed = (x: number) => 0.065 - 0.019 * x;
+
+// The volcanic margin rises from the trench toward the arc.
+export function coast(z: number) {
+  let wet = hinge,
+    dry = 0.93;
+  for (let i = 0; i < 16; i++) {
+    const mid = (wet + dry) / 2;
+    if (margin(1, mid, z) < 0) wet = mid;
+    else dry = mid;
+  }
+  return (wet + dry) / 2;
 }

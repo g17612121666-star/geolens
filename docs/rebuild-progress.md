@@ -19,7 +19,7 @@
 
 本轮三项以 9d23bc2 为基准。/workspace/GeoLens-polish-02.html 含 12 组对照与 1 张新增近井图，390 和 1280 px 复核通过。地震浅源截图超时后独立重跑通过。软件渲染仅采样绘制开销，未测真机帧率。463 项测试及构建、65 路由通过，日志见 /workspace/polish2/。
 
-- [ ] plate-boundaries
+- [x] plate-boundaries — 依岸线与海床封合水体，沿中脊轴上涌，走滑错开后河道沿断层连通。岸线与下坡河床 129 组采样通过。西语 390 px 切换海沟、水体、播放与复位通过。/workspace/polish3/{newplate-boundaries,ridge,trench,slide,ancient}.png。
 - [ ] folds-faults
 - [ ] wilson-cycle
 
