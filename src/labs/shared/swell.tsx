@@ -8,14 +8,21 @@ export function Swell({
   geometry,
   shadow = 9,
   thermal = false,
+  bay = false,
 }: {
   geometry: BufferGeometry;
   shadow?: number;
   thermal?: boolean;
+  bay?: boolean;
 }) {
   const uniforms = useMemo(
-    () => ({ phase: { value: 0 }, cloud: { value: shadow }, thermal: { value: thermal } }),
-    [shadow, thermal],
+    () => ({
+      phase: { value: 0 },
+      cloud: { value: shadow },
+      thermal: { value: thermal },
+      bay: { value: bay },
+    }),
+    [shadow, thermal, bay],
   );
   useLabFrame((t) => {
     uniforms.phase.value = 2 * Math.PI * t;
@@ -45,7 +52,7 @@ export function Swell({
  varying vec2 st;
  varying vec3 ray;
  uniform float phase,cloud;
- uniform bool thermal;
+ uniform bool thermal,bay;
  void main(){
   vec2 q=p.xz;
   float h=sin(q.x*11.+q.y*15.-phase*3.)+.43*sin(q.x*29.-q.y*31.+phase*5.);
@@ -58,7 +65,8 @@ export function Swell({
   float shelf=1.-smoothstep(.0,.085,edge);
   float caustic=1.-smoothstep(0.,.008,abs(edge-.016-.004*h));
   vec3 c=tint*(.97+.12*s);
-  if(!thermal)c=mix(c,vec3(.014,.51,.53),shelf*.72);
+  if(bay)caustic=0.;
+  if(!thermal&&!bay)c=mix(c,vec3(.014,.51,.53),shelf*.72);
   float fresnel=pow(1.-clamp(abs(ray.x),0.,1.),4.);
   c=mix(c,vec3(.47,.81,.95),fresnel*(thermal?.09:.38));
   c+=vec3(.89,.96,1.)*(glint*.25+caustic*(.08+.07*s));

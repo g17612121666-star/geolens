@@ -16,6 +16,16 @@ export function storage(draw: number) {
 }
 export const head = (x: number, rain: number) =>
   -0.014 + (0.13 + 0.105 * rain) * ramp((1.51 - x) / 4.18);
+// Use the same curving ridgelines for relief and the optional watershed trace.
+export function divideZ(x: number, side: number) {
+  const upper =
+    side < 0
+      ? -1.62 + 0.09 * Math.sin(3 * x) + 0.04 * Math.sin(8 * x)
+      : 1.36 + 0.19 * Math.sin(2.4 * x) + 0.05 * Math.cos(7 * x);
+  const width = ramp((1.43 - x) / 1.6) * ramp((x + 3.29) / 0.52);
+  const axis = center(x);
+  return axis + (upper - axis) * Math.sqrt(width);
+}
 export function ground(x: number, z: number) {
   const r = lakeRadius(x, z);
   if (r <= 1) return 0.15 + 0.25 * r * r;
@@ -26,9 +36,9 @@ export function ground(x: number, z: number) {
   const rock =
     0.31 + 0.79 * n(1.24 * x, z * 1.53) + 0.31 * n(x * 4, z * 4) + 0.11 * n(16 * x, z * 14);
   const crest =
-    0.45 * gauss((z + 1.43) / 0.41) +
-    0.23 * gauss((z - 1.31) / 0.31) +
-    0.6 * gauss((x + 2.84) / 0.38);
+    0.36 * gauss((z - divideZ(x, -1)) / 0.34) +
+    0.42 * gauss((z - divideZ(x, 1)) / 0.31) +
+    0.36 * gauss((x + 2.76) / 0.61);
   const bank =
     ramp((d - 0.052) / 0.25) * 0.079 + ramp((d - 0.16) / 1.38) * (0.21 + 0.83 * u) * rock;
   const valley =
@@ -36,7 +46,11 @@ export function ground(x: number, z: number) {
     (bank + crest * (0.27 + u) * rock) *
       ramp((d - 0.067) / 0.37) *
       (0.78 - 0.56 * ramp((z - 0.29) / 1.04));
-  const land = -0.39 + 0.39 * ramp((shore + 0.72) / 0.76) + ramp((shore + 0.1) / 0.54) * valley;
+  const nearest = Math.min(Math.abs(z - divideZ(x, 1)), Math.abs(z - divideZ(x, -1)));
+  const ridge = 0.16 * gauss(nearest / 0.115) * ramp((d - 0.13) / 0.27);
+  const highland = valley < 1.23 ? valley : 1.23 + 0.81 * Math.tanh((valley - 1.23) / 0.92);
+  const land =
+    -0.39 + 0.39 * ramp((shore + 0.72) / 0.76) + ramp((shore + 0.1) / 0.54) * (highland + ridge);
   const w = ramp((r - 1) / 0.35);
   const surface = (0.4 + 0.16 * (r - 1)) * (1 - w) + w * land;
   // Continue the incised bed through the intertidal apron.

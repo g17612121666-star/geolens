@@ -12,7 +12,7 @@
 - [x] thermohaline — 极地峡谷、碎冰、波面反光与流线。西语 390 px 切换下沉、回流、等温线和播放通过。/workspace/polish/newthermohaline.png、sinking.png、deep.png。
 - [x] continental-drift — 分离古地貌与现代影像材质，视角缓动和双球占位。故意延迟古地图两秒后两球均完整入镜。西语 390 px 切换年代、物种与参考球通过。/workspace/polish/newcontinental-drift.png、pangaea.png、opening.png、gloss.png、today.png。
 - [x] ocean-currents — 沿实际路径的相对流速驱动亮纹，减小箭头并突出选中浮标。五洋盆、风带、浮标实渲及西语 390 px 切换通过。/workspace/polish/newocean-currents.png、buoy.png、winds.png。
-- [ ] water-cycle
+- [x] water-cycle — 云体随雨量变化，河流随径流加速，地形和可选分水岭共用弯曲山脊。800 个断面侧点、河床和水库水量验证通过，西语 390 px 实测取水、切换和播放。/workspace/polish/newwater-cycle.png、full.png、dry.png、aquifer.png、melt.png。
 - [ ] groundwater
 - [ ] volcanoes
 - [ ] earthquakes
@@ -133,3 +133,9 @@
 ### 地下水与洋流复核
 
 /workspace/GeoLens-survey-review.html 为两组对照。390 px 软件 WebGL 实测抽水与浮标播放、复位，12 次采样均有绘制，末帧分别为 24 和 4 次绘制调用。此后调整洋盆投影和箭头对比度，重新渲染全部五个洋盆及风带。未测真机帧率。类型、增量 lint、全库 456 项测试、生产构建及 65 个本地 SSR 路由通过。
+
+### 首轮 5 项精修复查
+
+交互对照页 /workspace/GeoLens-polish-01.html 含 22 组同角度状态，每一组左侧取自 /workspace/rebuild，右侧为 /workspace/polish。已在 390 和 1280 px 宽度核对所有切换和图片解码。每个模型以 Chromium 软件 WebGL 采样 12 次播放回调，均有 11 次绘制且时间推进，日志见 /workspace/polish/mobile.log、mobile2.log、water-mobile.log。未实测真机帧率，云体采样需要关注低端机。全站教学图与联动验收仍另列。
+
+待精修项的观察重点包括地下水近井读数与岩土连续性、火山熔岩明暗与流动、地震波和测站遮挡、板块边界的地形与两视图比例、褶皱处层理质感、威尔逊旋回阶段间地势变化。依据实渲决定改法，未通过前不跳到地球内部结构。

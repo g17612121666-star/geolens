@@ -52,10 +52,14 @@ function density() {
   tex.needsUpdate = true;
   return tex;
 }
-export function RainCloud() {
-  const uniforms = useMemo(() => ({ vapor: { value: density() }, phase: { value: 0 } }), []);
+export function RainCloud({ rain = 0.65 }: { rain?: number } = {}) {
+  const uniforms = useMemo(
+    () => ({ vapor: { value: density() }, phase: { value: 0 }, rain: { value: 0.65 } }),
+    [],
+  );
   useEffect(() => () => uniforms.vapor.value.dispose(), [uniforms]);
   useLabFrame((t) => {
+    uniforms.rain.value = rain;
     uniforms.phase.value = t * Math.PI * 2;
   });
   return (
@@ -74,7 +78,7 @@ export function RainCloud() {
  }`}
         fragmentShader={`
  uniform highp sampler3D vapor;
- uniform float phase;
+ uniform float phase,rain;
  varying vec3 local,eye;
  void main(){
  vec3 dir=normalize(local-eye);
@@ -88,7 +92,7 @@ export function RainCloud() {
  if(v<.005)continue;
  vec3 sun=vec3(-.049,.095,.039);
  float shade=texture(vapor,p+sun).r*.6+texture(vapor,p+sun*2.).r*.4;
- float light=clamp(.44+p.y*.73-shade*.55,0.,1.);
+ float light=clamp(.44+(.65-rain)*.35+p.y*.73-shade*.55,0.,1.);
  vec3 c=mix(vec3(.14,.21,.32),vec3(1.,.987,.96),light);
  float a=(1.-exp(-v*stepSize*13.))*(1.-sum.a);
  sum+=vec4(c*a,a);

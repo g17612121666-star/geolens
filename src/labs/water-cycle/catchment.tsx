@@ -1,3 +1,5 @@
+import { RainCloud } from "../shared/rain-cloud";
+import { Swell } from "../shared/swell";
 import { useMemo, useState, useRef } from "react";
 import { Color, type Group } from "three";
 import { Line } from "@react-three/drei";
@@ -14,9 +16,9 @@ import { settlement } from "../shared/hazard-utils";
 import { FlowWaterMaterial } from "../shared/flow-water";
 import { landscapeRandom as r, landscapeNoise as n } from "../shared/landscape-noise";
 import { ramp } from "../shared/shores";
-import { Current, Billows, type Puff } from "../shared/weather-flow";
+import { Current } from "../shared/weather-flow";
 import { RainStreaks } from "../atmosphere-layers/weather-volumes";
-import { edge, ground, center, thalweg, head, lakeRadius, storage } from "./divide";
+import { divideZ, edge, ground, center, thalweg, head, lakeRadius, storage } from "./divide";
 
 function catchment() {
   const mesh = patch(295, 184, (u, v, c) => {
@@ -32,7 +34,10 @@ function catchment() {
     );
     if (lakeRadius(x, z) < 1.05) c.set("#a67e53");
     if (Math.abs(z - center(x)) < 0.13) c.set("#b39d71");
-    c.multiplyScalar(0.66 + 0.48 * n(33 * x, z * 35) + 0.13 * f);
+    const slope = (ground(x + 0.023, z) - y) / 0.023;
+    const ridge = (ground(x, z - 0.024) - y) / 0.024;
+    const light = Math.max(0.64, Math.min(1.15, 0.91 + 0.14 * slope - 0.096 * ridge));
+    c.multiplyScalar(light * (0.74 + 0.34 * n(33 * x, z * 35) + 0.12 * f));
     return [x, y, z];
   });
   const trees: XYZ[] = [],
@@ -70,7 +75,7 @@ function catchment() {
     c.set("#083758")
       .lerp(new Color("#1fa3ad"), ramp(1 + y * 2.7))
       .lerp(new Color("#d9ffff"), ramp(1 + y * 29) * f);
-    c.multiplyScalar(0.7 + 0.53 * f);
+    c.multiplyScalar(0.86 + 0.26 * f);
     return [x, 0.008 * f, z];
   });
   return { mesh, trees, sizes, town, sea };
@@ -94,29 +99,14 @@ const aquifer = (rain: number) =>
   );
 function Storm({ rain }: { rain: number }) {
   const group = useRef<Group>(null);
-  const puffs = useMemo(
-    () =>
-      range(100).map((_, i): Puff => {
-        const x = (r(i) - 0.5) * 1.95,
-          h = r(i + 101);
-        return [
-          x,
-          0.28 * h,
-          (r(i + 411) - 0.5) * 1.21,
-          0.16 + 0.16 * r(i + 239),
-          0.106 + 0.22 * h,
-          0.25,
-          0.86 - (1 - h) * rain * 0.78,
-        ];
-      }),
-    [rain],
-  );
   useLabFrame((t) => {
     if (group.current) group.current.position.x = -1.58 + 0.36 * Math.cos(t * 2 * Math.PI);
   });
   return (
     <group ref={group} position={[-1.58, 2.23, 0.13]}>
-      <Billows puffs={puffs} />
+      <group scale={[1.2 + 0.28 * rain, 0.65 + rain * 0.18, 1.28]} position={[0, -0.63, 1.088]}>
+        <RainCloud rain={rain} />
+      </group>
       <RainStreaks
         width={1.69}
         depth={1.09}
@@ -136,18 +126,39 @@ function Valley({ rain, draw, divide }: { rain: number; draw: number; divide: bo
       patch(185, 10, (u, v, c) => {
         const x = -3.25 + u * 4.95,
           z = center(x) + (v * 2 - 1) * (0.052 + 0.042 * u + 0.023 * rain);
-        c.set("#218db4").lerp(new Color("#bce8ee"), n(x * 16, z * 18) * 0.56);
+        c.set("#10759d").lerp(new Color("#bce8ee"), n(x * 16, z * 18) * 0.56);
         return [x, Math.max(0.009, thalweg(x) + 0.029 + 0.017 * rain), z];
       }),
+    [rain],
+  );
+  const rapids = useMemo(
+    () =>
+      [-0.031, 0.021].map((offset) =>
+        range(122).map((u): XYZ => {
+          const x = -3.21 + 4.67 * u;
+          return [
+            x,
+            Math.max(0.012, thalweg(x) + 0.038 + 0.017 * rain),
+            center(x) + offset + 0.01 * Math.sin(24 * x),
+          ];
+        }),
+      ),
     [rain],
   );
   const rim = useMemo(
     () =>
       [
-        ...range(65).map((u) => [1.31 - u * 4.3, -1.49] as const),
-        ...range(40).map((u) => [-2.99, 2.92 * u - 1.49] as const),
-        ...range(65).map((u) => [-2.99 + u * 4.32, 1.43] as const),
-      ].map(([x, z]): XYZ => [x, ground(x, z) + 0.067, z]),
+        ...range(162).map((u) => {
+          const x = 1.43 - u * 4.72;
+          return [x, divideZ(x, -1)] as const;
+        }),
+        ...range(162)
+          .slice(1)
+          .map((u) => {
+            const x = -3.29 + u * 4.72;
+            return [x, divideZ(x, 1)] as const;
+          }),
+      ].map(([x, z]): XYZ => [x, ground(x, z) + 0.026, z]),
     [],
   );
   const { level, radius } = storage(draw);
@@ -160,8 +171,18 @@ function Valley({ rain, draw, divide }: { rain: number; draw: number; divide: bo
   return (
     <>
       <Skin geometry={mesh} />
-      <Skin geometry={sea} water />
+      <Swell geometry={sea} bay />
       <Skin geometry={river} water />
+      {rapids.map((path, i) => (
+        <Drift
+          key={i}
+          path={path}
+          count={12 + i * 5}
+          pace={2 + rain * 3}
+          radius={0.008 + 0.007 * rain}
+          color="#ddffff"
+        />
+      ))}
       {walls.map((g, i) => (
         <Skin key={i} geometry={g} water />
       ))}
@@ -189,7 +210,7 @@ function Valley({ rain, draw, divide }: { rain: number; draw: number; divide: bo
         </>
       )}
       {divide && (
-        <Line points={rim} dashed dashSize={0.09} gapSize={0.05} color="#ffcb44" lineWidth={3} />
+        <Line points={rim} dashed dashSize={0.09} gapSize={0.05} color="#ffcb44" lineWidth={2.2} />
       )}
       <Storm rain={rain} />
     </>
@@ -336,10 +357,10 @@ export default function WaterCycle() {
             <Current
               key={i}
               points={points}
-              size={i === focus ? 0.088 : 0.058}
+              size={i === focus ? 0.074 : 0.037}
               pace={2}
               count={i === focus ? 5 : 2}
-              opacity={i === focus ? 1 : 0.64}
+              opacity={i === focus ? 1 : 0.46}
               color={i === focus ? "#fa8f17" : paths[i].color}
             />
           ),

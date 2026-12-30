@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ground, center, thalweg, head, storage } from "../src/labs/water-cycle/divide.ts";
+import {
+  edge,
+  divideZ,
+  ground,
+  center,
+  thalweg,
+  head,
+  storage,
+} from "../src/labs/water-cycle/divide.ts";
 test("drawdown conserves water and matches the inundated shoreline at every slider stop", () => {
   for (let i = 0; i <= 20; i++) {
     const { used, left, level, radius } = storage(i / 20);
@@ -28,5 +36,18 @@ test("rain raises the inland water table while retaining a gradient toward the s
     const x = -1.58 + i * 0.01;
     assert.ok(head(x, 1) > head(x, 0));
     assert.ok(head(x, 0.5) > head(x + 0.01, 0.5));
+  }
+});
+
+test("both ridge traces enclose the channel and meet at the outlet", () => {
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 400; i++) {
+      const x = -3.05 + i * 0.01,
+        z = divideZ(x, side);
+      assert.ok((z - center(x)) * side > 0);
+      assert.ok(Math.abs(z) < edge);
+      assert.ok(ground(x, z) > ground(x, center(x)));
+    }
+    for (const x of [-3.29, 1.43]) assert.equal(divideZ(x, side), center(x));
   }
 });

@@ -1,4 +1,4 @@
-import { RainCloud } from "./cloud";
+import { RainCloud } from "../shared/rain-cloud";
 import { Swell } from "../shared/swell";
 import { useMemo, useRef } from "react";
 import { Color, type Group } from "three";
