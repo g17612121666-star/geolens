@@ -8,7 +8,7 @@
 
 对照基线 9f73684，保持每个实验的科学联动。实际检查同视角前后图、多个状态及手机交互后记录证据。全部精修完成前暂停新建。
 
-- [ ] enso
+- [x] enso — 三相位同视角复核。体积云、云影、风箭头与海面反光，西语 390 px 切换和播放通过。/workspace/polish/newenso.png、nina.png、nino.png。
 - [ ] thermohaline
 - [ ] continental-drift
 - [ ] ocean-currents

@@ -1,3 +1,5 @@
+import { RainCloud } from "./cloud";
+import { Swell } from "../shared/swell";
 import { useMemo, useRef } from "react";
 import { Color, type Group } from "three";
 import { Line } from "@react-three/drei";
@@ -10,31 +12,14 @@ import { useLang, useT } from "@/lib/i18n";
 import { patch, range, type XYZ } from "../shared/relief-geometry";
 import { Skin } from "../shared/relief";
 import { Margin } from "../shared/ocean-margin";
-import { Current, Billows, type Puff } from "../shared/weather-flow";
+import { Current } from "../shared/weather-flow";
 import { RainStreaks } from "../atmosphere-layers/weather-volumes";
-import { landscapeNoise as n, landscapeRandom as r } from "../shared/landscape-noise";
+import { landscapeNoise as n } from "../shared/landscape-noise";
 import { seaSurfaceTemperature, isothermX, sstColor, SST_GRADIENT } from "./sst";
 import { mooring } from "./pacific";
 
 function Convection({ x }: { x: number }) {
   const group = useRef<Group>(null);
-  const cloud = useMemo(
-    () =>
-      Array.from({ length: 54 }, (_, i): Puff => {
-        const a = r(i + 21) * 2 - 1,
-          y = r(i + 81) * (1 - a * a);
-        return [
-          a * 0.63,
-          0.93 + y * 0.57,
-          -0.85 + 0.67 * (r(i + 51) - 0.5),
-          0.23 + 0.09 * r(i + 254),
-          0.17 + 0.14 * y,
-          0.27,
-          0.4 + 0.49 * y,
-        ];
-      }),
-    [],
-  );
   useLabFrame((t) => {
     if (group.current) {
       group.current.position.x = x + 0.058 * Math.sin(t * 4 * Math.PI);
@@ -43,13 +28,13 @@ function Convection({ x }: { x: number }) {
   });
   return (
     <group ref={group} position={[x, 0, 0]}>
-      <Billows puffs={cloud} />
+      <RainCloud />
       <RainStreaks
         height={0.9}
-        width={1.09}
+        width={0.91}
         depth={0.51}
-        wind={-0.084}
-        count={160}
+        wind={-0.122}
+        count={245}
         position={[0, 0.9, -0.8]}
       />
     </group>
@@ -63,7 +48,7 @@ function Pacific({ phase, real }: { phase: number; real: boolean }) {
       const x = 5 * u - 2.5,
         w = n(45 * x, v * 56);
       sstColor(seaSurfaceTemperature(x, -v * 0.8, c.westTemperature, c.eastTemperature), col);
-      col.multiplyScalar(0.88 + 0.23 * w);
+      col.multiplyScalar(0.96 + 0.08 * w);
       return [x, real ? 0 : 0.019 * w * Math.sin(v * Math.PI), -2 * v];
     });
     const face = patch(196, 100, (u, v, col) => {
@@ -87,7 +72,7 @@ function Pacific({ phase, real }: { phase: number; real: boolean }) {
       return line.length > 2 ? [line] : [];
     });
     const rising = range(51).map((t): XYZ => [
-      2.28 - 0.25 * Math.cos(Math.PI * 2 * t) - 0.52 * t,
+      2.28 - 0.17 * Math.cos(Math.PI * 2 * t) - 0.47 * t,
       -(8 + 320 * (1 - t) ** 2) * f,
       0.028,
     ]);
@@ -98,7 +83,7 @@ function Pacific({ phase, real }: { phase: number; real: boolean }) {
     <>
       <Margin edge={2.5} side={-1} base={-500 * f} />
       <Margin edge={2.5} side={1} base={-500 * f} />
-      <Skin geometry={model.top} water />
+      <Swell geometry={model.top} thermal shadow={c.ascentX} />
       <Skin geometry={model.face} water />
       <Skin geometry={model.back} />
       {model.contours.map((p, i) => (
@@ -131,7 +116,7 @@ function Pacific({ phase, real }: { phase: number; real: boolean }) {
             points={model.rising}
             count={Math.round(3 + 4 * c.upwelling)}
             pace={c.upwelling * 4}
-            size={0.078}
+            size={0.047}
             color="#9efbff"
           />
         </>
@@ -142,13 +127,14 @@ function Pacific({ phase, real }: { phase: number; real: boolean }) {
           const a = t * 2 * Math.PI;
           return [
             (2.19 + c.ascentX) / 2 + ((2.19 - c.ascentX) / 2) * Math.cos(a),
-            1 - 0.82 * Math.sin(a),
+            1.02 - 0.79 * Math.sin(a),
             -0.14,
           ];
         })}
         color="#548698"
-        size={0.112}
-        count={Math.round(7 + 6 * c.tradeStrength)}
+        size={0.059}
+        opacity={0.48}
+        count={Math.round(5 + 4 * c.tradeStrength)}
         pace={2 * c.tradeStrength}
       />
     </>
