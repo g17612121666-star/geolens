@@ -15,7 +15,10 @@
 - [x] water-cycle — 云体随雨量变化，河流随径流加速，地形和可选分水岭共用弯曲山脊。800 个断面侧点、河床和水库水量验证通过，西语 390 px 实测取水、切换和播放。/workspace/polish/newwater-cycle.png、full.png、dry.png、aquifer.png、melt.png。
 - [x] groundwater — 地层边界连续，新增 1 m 井距局部放大、井筛及等水头环。25 m 示踪半径与环面积测试通过。西语 390 px 切换井距、承压、曲面和播放复位通过。/workspace/polish2/{newgroundwater,drawdown,pressure,cone,near}.png、mobile.log。
 - [x] volcanoes — 体积灰柱、弹道熔滴、冷却边缘与火口照明。西语 390 px 灰柱与流动熔岩切换、播放复位通过。/workspace/polish2/{newvolcanoes,lava,ash,dome,crack}.png、mobile.log。
-- [ ] earthquakes
+- [x] earthquakes — S 波虚线、断层标志层错断、测站到时灯和倒计时。西语 390 px 切换测站、三种波到时、播放和复位通过。/workspace/polish2/{newearthquakes,deep,shallow}.png、retry.log、mobile.log。
+
+本轮三项以 9d23bc2 为基准。/workspace/GeoLens-polish-02.html 含 12 组对照与 1 张新增近井图，390 和 1280 px 复核通过。地震浅源截图超时后独立重跑通过。软件渲染仅采样绘制开销，未测真机帧率。463 项测试及构建、65 路由通过，日志见 /workspace/polish2/。
+
 - [ ] plate-boundaries
 - [ ] folds-faults
 - [ ] wilson-cycle

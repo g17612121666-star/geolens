@@ -1,5 +1,5 @@
 import { StudyButton } from "../shared/study-button";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Color } from "three";
 import { Line } from "@react-three/drei";
 import { useLabState } from "@/lib/store/lab-controls";
@@ -46,16 +46,21 @@ function Basin({
       c.lerp(new Color("#e0ded6"), ramp((-z - 2.36) * 1.33 + f * 0.41));
       if (dist < 0.13) c.set("#c5ac78");
       if (dist < 0.086) c.set("#2488a3");
-      c.multiplyScalar(0.63 + 0.65 * n(42 * x, 42 * z));
+      const flank = ground(x + 0.026, z) - h;
+      c.multiplyScalar(
+        (0.74 + 0.41 * n(42 * x, 42 * z)) * Math.max(0.59, Math.min(1.18, 0.94 + 5 * flank)),
+      );
       return [x, h, z];
     });
     function rock(x: number, y: number, z: number, c: Color) {
       const f = n(x * 7, y * 12 + z * 3);
       const fault = x - scarp + y / Math.sqrt(3);
       const layer = y + 0.086 * Math.sin(x * 2 + z * 0.3) + (fault > 0 ? -0.103 : 0);
-      c.set("#542e33").lerp(new Color("#c78f54"), 0.36 + 0.14 * Math.sin(21 * layer) + 0.23 * f);
+      c.set("#542e33").lerp(new Color("#c78f54"), 0.31 + 0.085 * Math.sin(layer * 19) + 0.18 * f);
       c.lerp(new Color("#352c43"), ramp((-y - 0.67) * 19));
-      if (Math.abs(fault) < 0.023) c.set("#291e29");
+      c.lerp(new Color("#2a1d24"), 0.78 * (1 - ramp(Math.abs(fault) * 22)));
+      if (Math.abs(layer + 0.39) < 0.027) c.lerp(new Color("#ddb57f"), 0.69);
+      if (Math.abs(fault) < 0.012) c.set("#271922");
       c.multiplyScalar(0.66 + 0.45 * n(x * 37 + z, y * 39));
     }
     const front = patch(320, 108, (u, v, c) => {
@@ -146,7 +151,10 @@ function Front({
             return [x, ground(x, z) + 0.026, z];
           })}
           color={color}
-          lineWidth={3.6}
+          lineWidth={2.7}
+          dashed={color === colors[1]}
+          dashSize={0.103}
+          gapSize={0.051}
         />
       )}
       {[-1, 1].map((side) =>
@@ -157,7 +165,10 @@ function Front({
             <Line
               key={dir + side * 3}
               color={color}
-              lineWidth={3.6}
+              lineWidth={2.7}
+              dashed={color === colors[1]}
+              dashSize={0.103}
+              gapSize={0.051}
               points={range(110).map((u): XYZ => {
                 const a = span + (end - span) * u,
                   x = side * radius * Math.cos(a),
@@ -206,9 +217,15 @@ function Monitor({ times, t, es }: { times: number[]; t: number; es: boolean }) 
 export default function Earthquakes() {
   const tr = useT(),
     es = useLang() === "es";
-  const { t, params, trueScale, setT } = useLabState("t", "params", "trueScale", "setT");
+  const { t, params, trueScale, setT, setParam } = useLabState(
+    "t",
+    "params",
+    "trueScale",
+    "setT",
+    "setParam",
+  );
   useLabTick(1 / 45);
-  const [km, setKm] = useState(50);
+  const km = params.stationKm ?? 50;
   const seconds = 30 * t,
     depth = params.depth ?? 20,
     d = depth / 50,
@@ -247,6 +264,8 @@ export default function Earthquakes() {
           dashSize={0.039}
           gapSize={0.025}
           color="#fff2cb"
+          transparent
+          opacity={0.66}
         />
         <Line
           points={[
@@ -254,6 +273,8 @@ export default function Earthquakes() {
             [station, h, 0.04],
           ]}
           color="#f6ddbf"
+          transparent
+          opacity={0.64}
           lineWidth={1.3}
         />
         {[w.pRadius, w.sRadius, 0].map(
@@ -286,13 +307,36 @@ export default function Earthquakes() {
           <torusGeometry args={[0.088, 0.018]} />
           <meshBasicMaterial color="#ff5039" />
         </mesh>
-        <group position={[station, h, 0]}>
+        <group position={[station, h, 0.065]}>
+          <mesh position-y={0.035}>
+            <cylinderGeometry args={[0.108, 0.132, 0.067, 12]} />
+            <meshStandardMaterial color="#35404b" />
+          </mesh>
+          {times.map((time, i) => {
+            const u = (seconds - time) / 1.65;
+            return u >= 0 && u < 1 ? (
+              <mesh position-y={0.285} key={i}>
+                <ringGeometry args={[0.11 + u * 0.18, 0.135 + u * 0.18, 36]} />
+                <meshBasicMaterial
+                  color={colors[i]}
+                  transparent
+                  opacity={1 - u}
+                  depthWrite={false}
+                  side={2}
+                />
+              </mesh>
+            ) : null;
+          })}
+          <mesh position-y={0.243}>
+            <cylinderGeometry args={[0.095, 0.085, 0.045, 18]} />
+            <meshStandardMaterial color="#142337" />
+          </mesh>
           <mesh position-y={0.125}>
             <cylinderGeometry args={[0.024, 0.049, 0.26]} />
             <meshStandardMaterial color="#172a38" />
           </mesh>
-          <mesh position-y={0.265}>
-            <sphereGeometry args={[0.076]} />
+          <mesh position-y={0.31}>
+            <sphereGeometry args={[0.073, 20, 12]} />
             <meshBasicMaterial
               color={colors[times.filter((time) => seconds >= time).length - 1] ?? "#ffffff"}
             />
@@ -302,7 +346,7 @@ export default function Earthquakes() {
       <ScienceReadout>
         <div className="flex flex-wrap gap-1 mb-2">
           {[20, 35, 50].map((x) => (
-            <StudyButton key={x} aria-pressed={km === x} onClick={() => setKm(x)}>
+            <StudyButton key={x} aria-pressed={km === x} onClick={() => setParam("stationKm", x)}>
               {x} km
             </StudyButton>
           ))}
@@ -314,6 +358,21 @@ export default function Earthquakes() {
             >
               {[tr("P arrival"), tr("S arrival"), tr("Surface arrival")][i]}
             </StudyButton>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-3 justify-center items-center">
+          {times.map((time, i) => (
+            <span key={i} className="inline-flex items-center gap-1">
+              <span
+                aria-hidden
+                style={{
+                  width: 17,
+                  borderTop: "3px " + (i === 1 ? "dashed " : "solid ") + colors[i],
+                }}
+              />
+              {["P", "S", es ? "Superficie" : "Surface"][i]}{" "}
+              {seconds >= time ? "✓" : (time - seconds).toFixed(1) + " s"}
+            </span>
           ))}
         </div>
         <Monitor times={times} t={seconds} es={es} />
