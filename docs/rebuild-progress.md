@@ -1,8 +1,24 @@
 # GeoLens · 续作记录
 
-基线 7c6bf93，工作分支 labs/rebuild-remaining。保留前五批 25 项。先完成其余 37 项，再逐项检查全部 62 个实验的专业教学图与控件联动。
+基线 7c6bf93，工作分支 labs/rebuild-remaining。保留前五批 25 项。先完成本轮 11 项精修，然后继续剩余 26 项重建，再逐项检查全部 62 个实验的专业教学图与控件联动。
 
 运行 node scripts/rebuild-status.mjs 查看下一项。每项在下方标记 [x] 前记录新场景、关键参数截图路径、科学验证及遗留问题。旧版可用 git show 7c6bf93:public/labs/thumbs/实验名.webp 恢复。保留双语、比例、移动端和无障碍操作。教学图需来源、授权、署名和内容匹配，禁用自绘图代替。逐站实测参数、时间、复位、切换、移动端及图片加载。
+
+## 精修
+
+对照基线 9f73684，保持每个实验的科学联动。实际检查同视角前后图、多个状态及手机交互后记录证据。全部精修完成前暂停新建。
+
+- [ ] enso
+- [ ] thermohaline
+- [ ] continental-drift
+- [ ] ocean-currents
+- [ ] water-cycle
+- [ ] groundwater
+- [ ] volcanoes
+- [ ] earthquakes
+- [ ] plate-boundaries
+- [ ] folds-faults
+- [ ] wilson-cycle
 
 ## 全新建模
 
