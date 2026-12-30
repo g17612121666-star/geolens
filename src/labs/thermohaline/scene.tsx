@@ -1,3 +1,4 @@
+import { Swell } from "../shared/swell";
 import { memo, useMemo } from "react";
 import { Line } from "@react-three/drei";
 import { Color } from "three";
@@ -50,9 +51,9 @@ const Ocean = memo(function Ocean({ real, lines }: { real: boolean; lines: boole
     const top = patch(198, 64, (u, v, c) => {
       const x = 4 * u - 2,
         w = n(46 * x, 65 * v);
-      c.set("#0b889b")
-        .lerp(new Color("#26507a"), u)
-        .lerp(new Color("#90edfe"), w ** 5 * 0.28);
+      c.set("#047f94")
+        .lerp(new Color("#103455"), u)
+        .lerp(new Color("#90edfe"), w ** 5 * 0.055);
       const [front, , z] = arc(x, 0);
       return [
         front * (1 - v) + ((span * x) / 2) * v,
@@ -84,23 +85,35 @@ const Ocean = memo(function Ocean({ real, lines }: { real: boolean; lines: boole
     <>
       <Margin edge={span} side={-1} base={-2} />
       <Margin edge={span} side={1} ice base={-2} />
-      <Skin geometry={data.top} />
+      <Swell geometry={data.top} />
       <Skin geometry={data.back} />
       {!real &&
         data.lanes.map((points, i) => (
-          <Current key={i} points={points} color="#ffe5a1" count={6} pace={2} size={0.067} />
+          <Current
+            key={i}
+            points={points}
+            color="#ffe5a1"
+            count={6}
+            pace={2}
+            size={0.047}
+            opacity={0.43}
+          />
         ))}
       <Skin geometry={data.floor} />
       <Skin geometry={data.face} water />
-      {range(19).map((_, i) => (
+      {range(28).map((_, i) => (
         <mesh
           key={i}
-          position={[1.75 + 0.81 * r(53 + i), 0.025, -0.2 - 1.62 * r(i + 1)]}
+          position={[1.57 + 1.02 * r(53 + i), 0.008, -0.12 - 1.72 * r(i + 1)]}
           rotation={[0, i, 0]}
-          scale={[0.085 + r(i + 21) * 0.16, 0.032 + 0.1 * r(i + 89), 0.125]}
+          scale={[
+            0.044 + r(i + 21) * 0.148,
+            0.018 + 0.068 * r(i + 89) ** 3,
+            0.04 + r(i + 25) * 0.11,
+          ]}
         >
-          <dodecahedronGeometry />
-          <meshStandardMaterial color="#ddfbff" />
+          <cylinderGeometry args={[0.87, 1.09, 1.6, 5 + (i % 4)]} />
+          <meshStandardMaterial color="#dbf6ff" flatShading />
         </mesh>
       ))}
       {!real &&
@@ -116,7 +129,7 @@ const Ocean = memo(function Ocean({ real, lines }: { real: boolean; lines: boole
             lineWidth={1.25}
           />
         ))}
-      {!real && <Current points={data.path} color="#bbffff" count={18} pace={1} size={0.069} />}
+      {!real && <Current points={data.path} color="#bbffff" count={14} pace={1} size={0.054} />}
     </>
   );
 });
