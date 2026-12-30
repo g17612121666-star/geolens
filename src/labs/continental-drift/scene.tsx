@@ -1,7 +1,8 @@
 import { useEffect, useState, useMemo, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as T from "three";
-import { useLabControls, useLabState } from "@/lib/store/lab-controls";
+import { useLabState } from "@/lib/store/lab-controls";
 import { useLabTick, useLabFrame } from "../tick";
 import { useLang, useT } from "@/lib/i18n";
 import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
@@ -85,8 +86,77 @@ function Pulse({ points }: { points: T.Vector3[] }) {
   );
 }
 type Frame = NonNullable<ReturnType<typeof useEpoch>["frame"]>;
+// Use the supplied coastline mask, never infer ancient topography from
+// present-day mountains. Noise supplies fine illustrative rock and soil tones.
+function Lithosphere({ frame }: { frame: Frame }) {
+  const uniforms = useMemo(
+    () => ({ atlas: { value: frame.map }, ancient: { value: frame.index !== 0 } }),
+    [frame],
+  );
+  return (
+    <mesh rotation={[0, Math.PI / 2, 0]}>
+      <sphereGeometry args={[radius, 124, 84]} />
+      <shaderMaterial
+        uniforms={uniforms}
+        vertexShader={`
+varying vec3 normalV,eye,local;
+varying vec2 st;
+void main(){
+ st=uv;
+ local=normalize(position);
+ normalV=normalMatrix*normal;
+ vec4 pos=modelViewMatrix*vec4(position,1.);
+ eye=-pos.xyz;
+ gl_Position=projectionMatrix*pos;
+}`}
+        fragmentShader={`
+uniform sampler2D atlas;
+uniform bool ancient;
+varying vec3 normalV,eye,local;
+varying vec2 st;
+float hash3(vec3 p){
+ p=fract(p*vec3(.1031,.1030,.0973));
+ p+=dot(p,p.yxz+33.33);
+ return fract((p.x+p.y)*p.z);
+}
+float noise3d(vec3 p){
+ vec3 a=floor(p), b=fract(p);
+ b=b*b*(3.-2.*b);
+ vec3 x=vec3(1,0,0),y=x.yxz,z=x.zyx;
+ return mix(mix(mix(hash3(a),hash3(a+x),b.x),mix(hash3(a+y),hash3(a+x+y),b.x),b.y),mix(mix(hash3(a+z),hash3(a+z+x),b.x),mix(hash3(a+y+z),hash3(a+x+y+z),b.x),b.y),b.z);
+}
+void main(){
+ vec3 m=texture2D(atlas,st).rgb;
+ vec3 n=normalize(normalV),viewDir=normalize(eye);
+ float land=smoothstep(-.025,.043,m.r-m.b);
+ vec3 p=normalize(local);
+ if(ancient){
+   float h=noise3d(p*6.)*.48+noise3d(p*19.)*.28+noise3d(p*45.)*.16+noise3d(p*124.)*.08;
+   float ridges=abs(noise3d(p*56.+3.*h)-.5);
+   vec3 soil=mix(vec3(.057,.156,.071),vec3(.58,.355,.159),smoothstep(.24,.72,h));
+   soil=mix(soil,vec3(.72,.66,.5),smoothstep(.60,.82,h+ .12*ridges));
+   soil*=.73+.47*noise3d(220.*p)+.32*ridges;
+   m=mix(m*vec3(.64,.93,1.18),soil,land);
+ }else{
+   m+=vec3(.005,.026,.063)*(1.-land);
+ }
+ vec3 sun=normalize(vec3(-.54,.63,.72));
+ float diffuse=max(0.,dot(n,sun));
+ float horizon=pow(1.-max(0.,dot(n,viewDir)),3.);
+ float reflection=pow(max(0.,dot(n,normalize(viewDir+sun))),34.);
+ vec3 color=m*(.35+1.03*diffuse)+vec3(.08,.28,.56)*horizon;
+ color+=vec3(.09,.21,.26)*reflection*(1.-land);
+ gl_FragColor=vec4(color,1.);
+ #include <colorspace_fragment>
+}`}
+      />
+    </mesh>
+  );
+}
 function World({ frame, kind, show, x }: { frame: Frame; kind: number; show: boolean; x: number }) {
-  const { map, index } = frame;
+  const { index } = frame;
+  const pivot = useRef<T.Group>(null);
+  const invalidate = useThree((state) => state.invalidate);
   const { rotation, path } = useMemo(() => {
     const result = survey(index, show ? kind : 0);
     const mid = result.arc[32];
@@ -100,29 +170,29 @@ function World({ frame, kind, show, x }: { frame: Frame; kind: number; show: boo
     rotation.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), -x * 0.11));
     return { rotation, path: result.arc.map((p) => p.clone().multiplyScalar(radius + 0.025)) };
   }, [index, kind, show, x]);
+  const [initial] = useState(() => rotation.clone());
+  useFrame((_, dt) => {
+    const q = pivot.current?.quaternion;
+    if (!q || q.angleTo(rotation) < 0.0001) return;
+    q.slerp(
+      rotation,
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 1 - Math.exp(-15 * dt),
+    );
+    invalidate();
+  });
+  useEffect(() => invalidate(), [rotation, invalidate]);
   return (
-    <group position={[x, 0, 0]} quaternion={rotation}>
-      <mesh rotation={[0, Math.PI / 2, 0]}>
-        <sphereGeometry args={[radius, 156, 96]} />
-        <meshStandardMaterial
-          map={map}
-          emissiveMap={map}
-          emissive="#ffffff"
-          emissiveIntensity={0.53}
-          roughness={0.94}
-          bumpMap={map}
-          bumpScale={0.007}
-        />
-      </mesh>
-      <Atmosphere radius={radius + 0.049} />
+    <group ref={pivot} position={[x, 0, 0]} quaternion={initial}>
+      <Lithosphere frame={frame} />
+      <Atmosphere radius={radius + 0.027} />
       {show && (
         <>
           <Line
             points={path}
-            color="#fff4ac"
+            color="#ffd87c"
             lineWidth={2}
             dashed
-            dashSize={0.044}
+            dashSize={0.068}
             gapSize={0.021}
           />
           <Pulse points={path} />
@@ -141,7 +211,7 @@ function World({ frame, kind, show, x }: { frame: Frame; kind: number; show: boo
                 </mesh>
                 {active && (
                   <mesh>
-                    <torusGeometry args={[0.057, 0.011, 8, 28]} />
+                    <torusGeometry args={[0.057, 0.014, 8, 28]} />
                     <meshBasicMaterial color="#fffbdc" />
                   </mesh>
                 )}
@@ -172,6 +242,7 @@ export default function ContinentalDrift() {
   const current = left.frame?.index ?? index,
     anchor = right.frame?.index ?? reference;
   const busy = left.frame?.index !== index || right.frame?.index !== reference;
+  const speed = useLabState("speed").speed;
   const distance = survey(current, kind).km,
     base = survey(anchor, kind).km;
   useLabTick(1 / 5);
@@ -181,12 +252,9 @@ export default function ContinentalDrift() {
       pause();
       return;
     }
-    const timer = setTimeout(
-      () => setParam("ageMa", (index - 1) * 10),
-      1100 / useLabControls.getState().speed,
-    );
+    const timer = setTimeout(() => setParam("ageMa", (index - 1) * 10), 1100 / speed);
     return () => clearTimeout(timer);
-  }, [busy, index, playing, pause, setParam]);
+  }, [busy, index, playing, pause, setParam, speed]);
   const age = (i: number) => (i ? i * 10 + " Ma" : tr("Today"));
   const choose = (i: number) => {
     pause();
@@ -196,6 +264,7 @@ export default function ContinentalDrift() {
     <>
       <ScienceStudio
         slug="continental-drift"
+        fitKey={left.frame && right.frame ? "paired" : "loading"}
         camera={[0, 0, 8]}
         space
         scale={tr(
@@ -203,8 +272,22 @@ export default function ContinentalDrift() {
         )}
         trueScale={tr("Globe to scale · positions shown only at reconstructed 10 Ma steps")}
       >
-        {left.frame && <World x={-1.58} frame={left.frame} kind={kind} show={show} />}
-        {right.frame && <World x={1.58} frame={right.frame} kind={kind} show={show} />}
+        {left.frame ? (
+          <World x={-1.58} frame={left.frame} kind={kind} show={show} />
+        ) : (
+          <mesh position={[-1.58, 0, 0]}>
+            <sphereGeometry args={[radius + 0.027, 48, 32]} />
+            <meshBasicMaterial color="#122b42" />
+          </mesh>
+        )}
+        {right.frame ? (
+          <World x={1.58} frame={right.frame} kind={kind} show={show} />
+        ) : (
+          <mesh position={[1.58, 0, 0]}>
+            <sphereGeometry args={[radius + 0.027, 48, 32]} />
+            <meshBasicMaterial color="#122b42" />
+          </mesh>
+        )}
       </ScienceStudio>
       <ScienceReadout>
         <div className="grid grid-cols-2 text-center font-bold">
@@ -270,7 +353,18 @@ export default function ContinentalDrift() {
           <p>
             {tr(fossils.taxa[kind].kind)} ·{" "}
             {pairs[kind].map((i) => fossils.taxa[kind].sites[i].label).join(" ↔ ")} ·{" "}
-            {es ? "Diferencia" : "Difference"} {Math.abs(distance - base)} km
+            {distance === base
+              ? es
+                ? "Misma distancia"
+                : "Same distance"
+              : distance > base
+                ? es
+                  ? "Más separados"
+                  : "Farther apart"
+                : es
+                  ? "Más próximos"
+                  : "Closer"}{" "}
+            {distance !== base && Math.abs(distance - base) + " km"}
           </p>
         ) : (
           <p>
