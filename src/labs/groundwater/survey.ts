@@ -9,4 +9,5 @@ export function transect(q: number, h: number, confined: boolean) {
 }
 // At constant saturated thickness, equal annular pore volumes pass in equal time.
 // For a free surface this is a qualitative tracer, not a travel-time forecast.
-export const tracerRadius = (phase: number) => Math.sqrt(0.04 + (125 ** 2 - 0.04) * (1 - phase));
+export const tracerRadius = (phase: number, extent = 125) =>
+  Math.sqrt(0.04 + (extent ** 2 - 0.04) * (1 - phase));

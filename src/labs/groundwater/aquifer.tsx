@@ -12,14 +12,14 @@ import { landscapeNoise as n } from "../shared/landscape-noise";
 import { transect, tracerRadius } from "./survey";
 const land = (x: number, z: number) =>
   40 + (1.1 + Math.abs(x) * 1.7 - z * 3) * (0.75 + n(1.6 * x, z) * 0.55 + 0.2 * n(5 * x, 5 * z));
-function Orchard() {
+function Orchard({ zoom }: { zoom: number }) {
   const model = useMemo(
     () =>
       wild({
         length: 3.125,
         width: 2.35,
         cut: true,
-        height: (x, z) => land(x, z) / 10,
+        height: (x, z) => land(x / zoom, z / zoom) / 10,
         paint: (x, z, _, c) => {
           const f = z - 0.23 * Math.sin(3 * x);
           c.set(f > -0.55 ? "#97a443" : f > -0.66 ? "#e0ba7a" : "#506e30").lerp(
@@ -27,46 +27,57 @@ function Orchard() {
             0.34 * n(5 * x, 3 * z),
           );
         },
-        plant: (x, z) => (z - 0.23 * Math.sin(3 * x) < -0.7 ? 0.84 : 0.035),
+        plant: (x, z) => (z - 0.23 * Math.sin(3 * x) < -0.7 ? 0.72 : 0.012),
         size: 0.073,
-        count: 1750,
+        count: zoom > 1 ? 0 : 1750,
       }),
-    [],
+    [zoom],
   );
   return <HabitatMesh land={model} />;
 }
 type Profile = ReturnType<typeof transect>;
-function Bank({ model, confined }: { model: Profile; confined: boolean }) {
-  const mesh = useMemo(
-    () =>
-      patch(300, 112, (u, v, c) => {
+type SectionProps = { model: Profile; confined: boolean; zoom: number };
+function Bank({ model, confined, zoom }: SectionProps) {
+  // Map the vertical coordinates of the rock boundaries explicitly. Both
+  // adjoining layers meet at identical samples even at the pumping well.
+  const bands = useMemo(() => {
+    const wet = new Color("#135379"),
+      dry = new Color("#96704b");
+    return (confined ? [0, 1, 2, 3] : [0, 1, 3]).map((layer) =>
+      patch(256, [6, 48, 8, 40][layer], (u, v, c) => {
         const x = 3.125 * Math.sign(u - 0.5) * (2 * u - 1) ** 2,
-          y = v * (land(x, 0) + 2) - 2;
-        const seam = y + 0.52 * Math.sin(2 * x) + n(5 * x, y * 0.15) * 0.7;
-        const shade =
-          0.78 + 0.21 * n(x * 50, y * 7) + 0.08 * Math.sin(seam * 4) + 0.075 * n(14 * x, seam * 2);
-        const wet = y <= model.saturated(x * 40);
-        c.set(
-          y < 0
-            ? "#433732"
-            : confined && y >= 12 && y < 15
-              ? "#8d4d35"
-              : wet
-                ? "#238998"
-                : "#dfaf6b",
-        )
-          .lerp(
-            new Color(wet ? "#083859" : "#7c4b38"),
-            0.2 + 0.21 * Math.sin(seam * 0.79) + 0.32 * (1 - v),
-          )
-          .multiplyScalar(shade);
+          local = x / zoom;
+        const head = model.saturated(local * 40),
+          roof = confined ? 15 : head;
+        const bounds = [
+          [-2, 0],
+          [0, head],
+          [12, 15],
+          [roof, land(local, 0)],
+        ][layer];
+        const y = bounds[0] + v * (bounds[1] - bounds[0]);
+        const seam = y + 0.65 * Math.sin(2 * local) + 0.52 * n(5 * local, y * 0.15);
+        const grain = n(x * 92, y * 12);
+        const bedding = 0.5 + 0.5 * Math.sin(seam * 2.1 + n(x * 3, y * 0.5) * 1.7);
+        const lens = Math.pow(n(1.6 * x, y * 0.94), 2);
+        c.set(["#3a3034", "#3db6c3", "#96482c", "#e5c185"][layer]);
+        if (layer === 1 || layer === 3)
+          c.lerp(layer === 1 ? wet : dry, 0.17 + 0.29 * bedding + 0.31 * lens + 0.15 * (1 - v));
+        if (layer === 3 && land(local, 0) - y < 1.25) c.set("#68462c");
+        c.multiplyScalar(0.69 + 0.4 * grain + 0.12 * n(x * 27, y * 4) + 0.08 * Math.sin(seam * 5));
         return [x, y / 10, 0];
       }),
-    [model, confined],
+    );
+  }, [model, confined, zoom]);
+  return (
+    <>
+      {bands.map((geometry, i) => (
+        <Skin geometry={geometry} key={i} />
+      ))}
+    </>
   );
-  return <Skin geometry={mesh} />;
 }
-function Fan({ model, confined }: { model: Profile; confined: boolean }) {
+function Fan({ model, confined, zoom }: SectionProps) {
   const plane = useMemo(
     () =>
       patch(108, 68, (u, v, c) => {
@@ -74,16 +85,43 @@ function Fan({ model, confined }: { model: Profile; confined: boolean }) {
           a = v * Math.PI;
         c.set(confined ? "#fccb50" : "#49deed").lerp(
           new Color(confined ? "#b14021" : "#104186"),
-          Math.min(1, model.drop(r) * 0.19),
+          Math.min(1, model.drop(r / zoom) * 0.19),
         );
-        return [(r * Math.cos(a)) / 40, model.level(r) / 10, (r * Math.sin(a)) / 40];
+        return [(r * Math.cos(a)) / 40, model.level(r / zoom) / 10, (r * Math.sin(a)) / 40];
       }),
-    [model, confined],
+    [model, confined, zoom],
   );
-  return <Skin geometry={plane} />;
+  return (
+    <group>
+      <mesh geometry={plane}>
+        <meshStandardMaterial
+          vertexColors
+          side={2}
+          transparent
+          opacity={0.47}
+          depthWrite={false}
+          roughness={0.65}
+        />
+      </mesh>
+      {[0.1, 0.22, 0.42, 0.68, 1].map((f) => (
+        <Line
+          key={f}
+          color={confined ? "#c28832" : "#127e96"}
+          transparent
+          opacity={0.6}
+          lineWidth={1.2}
+          points={range(77).map((u): XYZ => [
+            3.125 * f * Math.cos(u * Math.PI),
+            model.level((f * 125) / zoom) / 10 + 0.005,
+            3.125 * f * Math.sin(u * Math.PI),
+          ])}
+        />
+      ))}
+    </group>
+  );
 }
-function Bore({ x, h, active }: { x: number; h: number; active?: boolean }) {
-  const y = land(x, 0) / 10 + 0.16,
+function Bore({ x, h, active, zoom }: { x: number; h: number; active?: boolean; zoom: number }) {
+  const y = land(x / zoom, 0) / 10 + 0.16,
     w = active ? 0.063 : 0.032;
   return (
     <group position={[x, 0, !active && x < 0.1 ? 0.165 : 0.044]}>
@@ -103,6 +141,12 @@ function Bore({ x, h, active }: { x: number; h: number; active?: boolean }) {
         <cylinderGeometry args={[w * 1.42, w * 1.42, 0.115, 16]} />
         <meshStandardMaterial color={active ? "#e35519" : "#ffe26f"} />
       </mesh>
+      {range(9).map((v, i) => (
+        <mesh key={i} position={[0, 0.16 + 0.087 * i, 0.006]} rotation-x={Math.PI / 2}>
+          <torusGeometry args={[w, 0.005, 5, 16]} />
+          <meshStandardMaterial color="#31424a" />
+        </mesh>
+      ))}
       {active && (
         <Line
           points={[
@@ -128,30 +172,45 @@ export default function Groundwater() {
     confined = params.confined > 0.5,
     radius = params.probeRadius ?? 10,
     fan = params.fan > 0.5;
+  const zoom = radius <= 1 && !trueScale ? 10 : 1;
   const model = useMemo(() => transect(pump * 800, H, confined), [pump, H, confined]);
   const atWell = model.level(0.2),
     reading = model.level(radius);
   const profile = range(301).map((u): XYZ => {
     const x = 3.125 * Math.sign(u - 0.5) * (2 * u - 1) ** 2;
-    return [x, model.level(x * 40) / 10, 0.017];
+    return [x, model.level((x * 40) / zoom) / 10, 0.017];
   });
   return (
     <>
       <ScienceStudio
         slug="groundwater"
         scale={
-          es
-            ? "Perfil de 250 m · vertical ×4 · pozos y trazadores esquemáticos"
-            : "250 m transect · vertical ×4 · well diameters and tracers illustrative"
+          zoom > 1
+            ? es
+              ? "Detalle de 25 m · escala horizontal ampliada ×10"
+              : "25 m detail · horizontal scale enlarged ×10"
+            : es
+              ? "Perfil de 250 m · vertical ×4 · pozos y trazadores esquemáticos"
+              : "250 m transect · vertical ×4 · well diameters and tracers illustrative"
         }
         trueScale={es ? "Escala uniforme · 40 m por unidad" : "Equal scales · 40 m per unit"}
         camera={[1.65, 2.45, 8]}
       >
         <group scale={[1, trueScale ? 0.25 : 1, 1]} position={[0, trueScale ? -0.54 : -2.15, 0]}>
-          <Orchard />
-          <Bank model={model} confined={confined} />
-          {fan && <Fan model={model} confined={confined} />}
+          <Orchard zoom={zoom} />
+          <Bank model={model} confined={confined} zoom={zoom} />
+          {fan && <Fan model={model} confined={confined} zoom={zoom} />}
           <Line points={profile} color={confined ? "#ffca38" : "#7bffff"} lineWidth={3} />
+          {pump > 0 && (
+            <Line
+              points={[
+                [(radius * zoom) / 40, reading / 10, 0.106],
+                [(radius * zoom) / 40, H / 10, 0.106],
+              ]}
+              lineWidth={3.5}
+              color="#ffad31"
+            />
+          )}
           {pump > 0 && (
             <Line
               points={[
@@ -165,16 +224,16 @@ export default function Groundwater() {
               lineWidth={1.6}
             />
           )}
-          <Bore x={0} h={atWell} active />
-          <Bore x={radius / 40} h={reading} />
+          <Bore zoom={zoom} x={0} h={atWell} active />
+          <Bore zoom={zoom} x={(radius * zoom) / 40} h={reading} />
           {pump > 0 &&
             [-1, 1].flatMap((sign) =>
               [0.21, 0.5, 0.79].map((depth, j) => (
                 <Drift
                   key={sign * 4 + j}
                   path={range(100).map((u) => {
-                    const r = tracerRadius(u);
-                    return [(sign * r) / 40, (model.saturated(r) * depth) / 10, 0.024];
+                    const r = tracerRadius(u, 125 / zoom);
+                    return [(sign * r * zoom) / 40, (model.saturated(r) * depth) / 10, 0.024];
                   })}
                   count={10 + j}
                   pace={pump * 4}
@@ -220,6 +279,11 @@ export default function Groundwater() {
               {r} m
             </StudyButton>
           ))}
+          {zoom > 1 && (
+            <strong>
+              {es ? "Detalle de 25 m" : "25 m detail"} · {es ? "horizontal ×10" : "horizontal ×10"}
+            </strong>
+          )}
           {pump === 0
             ? tr("Start the pump, then compare the water level near the well and farther away.")
             : tr("At {r} m from the well the head has fallen by {d} m.", {

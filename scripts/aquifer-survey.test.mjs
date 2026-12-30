@@ -27,3 +27,12 @@ test("Pore tracers sweep equal annuli and accelerate inward", () => {
     delta = a - b;
   }
 });
+test("The 25 m view preserves the physical well radius and swept area", () => {
+  const extent = 12.5;
+  assert.equal(tracerRadius(0, extent), extent);
+  assert.equal(tracerRadius(1, extent), 0.2);
+  for (let i = 0; i <= 100; i++) {
+    const r = tracerRadius(i / 100, extent);
+    assert.ok(Math.abs((extent ** 2 - r ** 2) / (extent ** 2 - 0.04) - i / 100) < 1e-12);
+  }
+});

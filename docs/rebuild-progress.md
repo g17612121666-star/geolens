@@ -13,7 +13,7 @@
 - [x] continental-drift — 分离古地貌与现代影像材质，视角缓动和双球占位。故意延迟古地图两秒后两球均完整入镜。西语 390 px 切换年代、物种与参考球通过。/workspace/polish/newcontinental-drift.png、pangaea.png、opening.png、gloss.png、today.png。
 - [x] ocean-currents — 沿实际路径的相对流速驱动亮纹，减小箭头并突出选中浮标。五洋盆、风带、浮标实渲及西语 390 px 切换通过。/workspace/polish/newocean-currents.png、buoy.png、winds.png。
 - [x] water-cycle — 云体随雨量变化，河流随径流加速，地形和可选分水岭共用弯曲山脊。800 个断面侧点、河床和水库水量验证通过，西语 390 px 实测取水、切换和播放。/workspace/polish/newwater-cycle.png、full.png、dry.png、aquifer.png、melt.png。
-- [ ] groundwater
+- [x] groundwater — 地层边界连续，新增 1 m 井距局部放大、井筛及等水头环。25 m 示踪半径与环面积测试通过。西语 390 px 切换井距、承压、曲面和播放复位通过。/workspace/polish2/{newgroundwater,drawdown,pressure,cone,near}.png、mobile.log。
 - [ ] volcanoes
 - [ ] earthquakes
 - [ ] plate-boundaries
