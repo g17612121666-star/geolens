@@ -1,6 +1,6 @@
 import { useStudyChoice } from "../shared/use-study-choice";
 import { StudyButton } from "../shared/study-button";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { Line } from "@react-three/drei";
 import { useLabControls, useLabState } from "@/lib/store/lab-controls";
 import { useLabTick } from "@/labs/tick";
@@ -32,7 +32,8 @@ export default function FoldsFaults() {
   const { params, explode, t } = useLabState("params", "explode", "t");
   useLabTick(1 / 40);
   const [stage, setStage] = useStudyChoice("erosionStep", 3),
-    [flank, setFlank] = useState(false);
+    [tunnel, setTunnel] = useStudyChoice("tunnel", 2, 0),
+    flank = tunnel === 1;
   const setT = useLabControls((s) => s.setT);
   const kind = params.structure ?? 0,
     amount = t,
@@ -162,10 +163,10 @@ export default function FoldsFaults() {
                     </StudyButton>
                   ),
                 )}
-                <StudyButton aria-pressed={!flank} onClick={() => setFlank(false)}>
+                <StudyButton aria-pressed={!flank} onClick={() => setTunnel(0)}>
                   {tr("Core tunnel")}
                 </StudyButton>
-                <StudyButton aria-pressed={flank} onClick={() => setFlank(true)}>
+                <StudyButton aria-pressed={flank} onClick={() => setTunnel(1)}>
                   {tr("Flank tunnel")}
                 </StudyButton>
               </>
