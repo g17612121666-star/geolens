@@ -14,7 +14,7 @@
 - [x] ocean-currents — 沿实际路径的相对流速驱动亮纹，减小箭头并突出选中浮标。五洋盆、风带、浮标实渲及西语 390 px 切换通过。/workspace/polish/newocean-currents.png、buoy.png、winds.png。
 - [x] water-cycle — 云体随雨量变化，河流随径流加速，地形和可选分水岭共用弯曲山脊。800 个断面侧点、河床和水库水量验证通过，西语 390 px 实测取水、切换和播放。/workspace/polish/newwater-cycle.png、full.png、dry.png、aquifer.png、melt.png。
 - [x] groundwater — 地层边界连续，新增 1 m 井距局部放大、井筛及等水头环。25 m 示踪半径与环面积测试通过。西语 390 px 切换井距、承压、曲面和播放复位通过。/workspace/polish2/{newgroundwater,drawdown,pressure,cone,near}.png、mobile.log。
-- [ ] volcanoes
+- [x] volcanoes — 体积灰柱、弹道熔滴、冷却边缘与火口照明。西语 390 px 灰柱与流动熔岩切换、播放复位通过。/workspace/polish2/{newvolcanoes,lava,ash,dome,crack}.png、mobile.log。
 - [ ] earthquakes
 - [ ] plate-boundaries
 - [ ] folds-faults

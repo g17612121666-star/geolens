@@ -13,6 +13,8 @@ import { landscapeRandom as rand, landscapeNoise as noise } from "../shared/land
 import { ramp } from "../shared/shores";
 import { island, channel, outlets } from "./island";
 import { meanSlope } from "./geometry";
+import { EruptionColumn, LavaFountain } from "./eruption";
+import { Swell } from "../shared/swell";
 import RealVolcanoes from "./real-volcanoes";
 
 type Terrain = ReturnType<typeof island>;
@@ -31,7 +33,17 @@ function Caldera({ land, gap, fissure }: { land: Terrain; gap: number; fissure: 
       const forest = ramp((r / e.radius + f * 0.34 - 0.76) * 3) * ramp((y - 0.02) * 10);
       c.lerp(new Color("#1b492d").lerp(new Color("#91a448"), noise(15 * x, 15 * z)), forest);
       c.lerp(new Color("#c9ac7b"), 0.72 * ramp((0.06 - y) / 0.06));
-      c.multiplyScalar(0.57 + noise(46 * x, 46 * z) * 0.65);
+      const erosion = noise(36 * a, r * 3.6);
+      c.multiplyScalar(0.63 + 0.38 * noise(46 * x, 46 * z) + 0.18 * erosion);
+      if (!fissure) {
+        for (const direction of outlets) {
+          const offset = Math.abs(2 * r * Math.sin(0.5 * (a - channel(r, direction))));
+          c.lerp(
+            new Color("#30272a"),
+            0.76 * ramp((0.19 - offset) / 0.09) * ramp((2.4 - r) / 0.34),
+          );
+        }
+      }
       return [x, Math.max(-0.115, y), z];
     });
     const sea = patch(304, 130, (u, v, c) => {
@@ -81,7 +93,7 @@ function Caldera({ land, gap, fissure }: { land: Terrain; gap: number; fissure: 
   return (
     <>
       <Skin geometry={top} />
-      <Skin geometry={sea} water />
+      <Swell geometry={sea} bay />
       <Skin geometry={wall} water />
       {gap > 0 && sections.map((g, i) => <Skin geometry={g} key={i} water />)}
     </>
@@ -101,7 +113,7 @@ function Effusion({
   const flows = useMemo(
     () =>
       outlets.map((bearing, index) =>
-        patch(135, 10, (u, v, c) => {
+        patch(154, 16, (u, v, c) => {
           const progress = ramp(0.26 + t * 1.25);
           const distance = progress * u * (dome ? 0.59 : 2.18 - index * 0.28);
           const width =
@@ -114,10 +126,16 @@ function Effusion({
             ? [(index - 1) * 0.67 + offset + 0.09 * Math.sin(distance * 4), 0, -distance]
             : point(a, r, 0);
           const y = land.ground(x, z);
-          const hot = noise(18 * v, distance * 13 - t * 12);
-          c.set("#441615")
-            .lerp(new Color("#ff3a04"), ramp(hot * 2.7))
-            .lerp(new Color("#ffd446"), ramp((hot - 0.41) * 2) * (1 - Math.abs(2 * v - 1)));
+          // Faster advection in the liquid core, dark levees at the cold margins.
+          const bank = Math.abs(2 * v - 1);
+          const downstream = distance - t * (1.24 - 0.52 * bank * bank);
+          const crust = noise(12 * v, 15 * downstream);
+          const crack = 1 - ramp(Math.abs(crust - 0.49) * 12);
+          const hot = ramp(1.22 - bank ** 2 - 0.28 * u - 0.62 * ramp((crust - 0.4) * 5));
+          c.set("#241e22")
+            .lerp(new Color("#aa2108"), hot)
+            .lerp(new Color("#ff5706"), ramp(hot * 1.72 - 0.39))
+            .lerp(new Color("#ffe976"), (1 - bank) * (0.48 * hot + 0.52 * crack));
           return [x, y + 0.012 + (0.018 + 0.017 * hot) * (1 - (2 * v - 1) ** 2), z];
         }),
       ),
@@ -146,38 +164,20 @@ function Ejecta({
   blast: boolean;
   collapse: boolean;
 }) {
+  const origins = useMemo(
+    () =>
+      Array.from({ length: fissure ? 480 : 320 }, (_, i): XYZ => {
+        const x = (rand(i + 33) - 0.5) * (fissure ? 1.55 : 0.09);
+        return [
+          x,
+          fissure ? land.ground(x, 0) + 0.035 : land.floor + 0.04,
+          0.049 * (rand(i + 92) - 0.5),
+        ];
+      }),
+    [land, fissure],
+  );
   const puffs = useMemo(() => {
     const p: Puff[] = [];
-    for (let i = 0; i < (blast ? 265 : 85); i++) {
-      const u = (rand(i + 12) + t * 2) % 1,
-        a = rand(i + 933) * Math.PI * 2;
-      if (!blast) {
-        const ballistic = 4 * u * (1 - u),
-          size = 0.012 + 0.019 * rand(i + 344);
-        p.push([
-          (fissure ? 1.5 * (rand(i + 21) - 0.5) : 0) + 0.35 * u * Math.cos(a),
-          land.floor + (0.31 + 0.74 * gas) * ballistic * rand(i + 71),
-          -0.34 * u * Math.abs(Math.sin(a)),
-          size,
-          size * 1.7,
-          size,
-          rand(i + 300),
-        ]);
-      } else {
-        const b = ramp((u - 0.62) / 0.38),
-          radius = (0.055 + 0.24 * u + b * 1.06) * Math.sqrt(rand(i + 231)),
-          size = 0.081 + u * 0.21;
-        p.push([
-          radius * Math.cos(a) + u * u * 0.51,
-          land.floor + (0.67 + 0.33 * gas) * (u * 2.46 - 0.46 * b),
-          radius * Math.sin(a),
-          size,
-          size * 0.91,
-          size,
-          0.04 + u * 0.47,
-        ]);
-      }
-    }
     if (collapse)
       for (let i = 0; i < 94; i++) {
         const u = (rand(i + 32) + t * 1.4) % 1,
@@ -195,8 +195,21 @@ function Ejecta({
         ]);
       }
     return p;
-  }, [land, t, gas, fissure, blast, collapse]);
-  return blast ? <Billows puffs={puffs} /> : <Billows puffs={puffs} embers />;
+  }, [land, t, collapse]);
+  return (
+    <>
+      {!blast && (
+        <LavaFountain
+          origins={origins}
+          height={0.39 + 0.74 * gas}
+          spread={0.49}
+          time={t * 5}
+          size={0.045}
+        />
+      )}
+      {collapse && <Billows puffs={puffs} />}
+    </>
+  );
 }
 export default function Volcanoes() {
   const real = useLabControls((s) => s.params.real > 0.5);
@@ -235,8 +248,8 @@ function Island() {
           r = e.craterRadius * w * (blast ? 0.59 : 0.99);
         const f = noise(17 * r * Math.sin(a), 21 * r * Math.cos(a) + 4 * t);
         c.set(dome ? "#422724" : "#f44100").lerp(
-          new Color("#ffba24"),
-          dome ? ramp((f - 0.71) * 7) : f,
+          new Color("#ffd164"),
+          dome ? ramp((0.06 - Math.abs(f - 0.56)) * 18) : f,
         );
         const y =
           land.floor +
@@ -271,7 +284,23 @@ function Island() {
       >
         <hemisphereLight args={["#e6f5ff", "#dea870", 1.51]} />
         <directionalLight position={[-4, 6, 2]} intensity={2.75} />
+        {blast && (
+          <EruptionColumn
+            vent={[0, k * land.floor, 0]}
+            height={k * (1.5 + gas)}
+            power={gas}
+            wind={0.53}
+            time={t * 6}
+            steps={36}
+          />
+        )}
         <group scale-y={k}>
+          <pointLight
+            position={[0, land.rim + 0.17, 0]}
+            intensity={blast ? 0.38 : 1.05 + 0.19 * Math.sin(t * Math.PI * 16)}
+            distance={1.17}
+            color="#ff5920"
+          />
           <Caldera land={land} gap={gap} fissure={fissure} />
           <Skin geometry={lake} water />
           {!blast && (!dome || fissure) && (
