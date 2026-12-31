@@ -2,7 +2,7 @@
   "title": "La atmósfera, una capa delgada",
   "hook": "Al principio, el termómetro de un globo que asciende marca temperaturas cada vez más bajas. ¿Dónde vuelve a subir la temperatura?",
   "objective": "Sigue la curva de temperatura desde el suelo. ¿Dónde empieza la siguiente capa atmosférica?",
-  "modelDescription": "Cuatro capas de colores rodean la Tierra, numeradas desde la troposfera hasta la termosfera. Puedes separarlas o ver lo delgadas que son a escala real. En la gráfica, la altura aumenta hacia arriba y la temperatura hacia la derecha. Elige una altura para marcar su temperatura en dorado.",
+  "modelDescription": "Cuatro bandas siguen la curvatura de la Tierra. La curva dorada indica la temperatura hasta 120 km. Hacia la derecha hace más calor. Elige una altura o separa las bandas. La vista global muestra hasta 500 km a escala real.",
   "steps": [
     {
       "title": "Observar",

@@ -1726,7 +1726,7 @@ export const plates: Record<string, Plate> = {
         x: 35,
         y: 86,
         trace: "M286.8 499.1 L149.8 456.7",
-        params: { lapse: 6.5 },
+        params: { lapse: 6.5, heightKm: 12 },
         explode: 0,
       },
       {
@@ -1737,7 +1737,7 @@ export const plates: Record<string, Plate> = {
         x: 55,
         y: 60,
         trace: "M149.8 424.8 L171.2 387.6 L252.5 318.6",
-        params: { lapse: 6.5 },
+        params: { lapse: 6.5, heightKm: 35 },
         explode: 0.45,
       },
       {
@@ -1748,7 +1748,7 @@ export const plates: Record<string, Plate> = {
         x: 19,
         y: 35,
         trace: "M252.5 318.6 L81.3 185.8",
-        params: { lapse: 9 },
+        params: { lapse: 9, heightKm: 85 },
         explode: 0,
       },
     ],

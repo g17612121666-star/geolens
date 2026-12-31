@@ -47,6 +47,7 @@ test("diagram stops use controls available in the corresponding model", () => {
     rivers: { bendStep: [0, 1, 2] },
     "folds-faults": { erosionStep: [0, 1, 2] },
     aeolian: { shelter: [0, 1, 2] },
+    "atmosphere-layers": { heightKm: [12, 35, 85] },
     "three-cell": { transect: [-1], focusCell: [0, 1, 2] },
   };
   for (const [slug, plate] of Object.entries(plates)) {

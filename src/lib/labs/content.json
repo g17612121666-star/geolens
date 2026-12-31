@@ -4058,7 +4058,7 @@
         "At 6.5 °C/km, a 15 °C surface gives −63 °C at 12 km.",
         "If 3D is unavailable, use the ISS limb photograph, definitions and the teacher note."
       ],
-      "modelDescription": "Four colored layers surround Earth, numbered from the troposphere up to the thermosphere. Pull them apart or switch to physical scale to see how thin they are. On the temperature graph, height increases upward and warmer air lies farther right. Select a height to mark its temperature in gold.",
+      "modelDescription": "Four colored bands follow Earth’s curvature. A gold curve shows temperature from sea level to 120 km. Right is warmer. Select an altitude or separate the bands to inspect the boundaries. The globe view shows the atmosphere to 500 km at physical scale.",
       "predict": {
         "prompt": "Do you think it gets warmer or colder as you climb a high mountain, even though you are closer to the Sun? Why?"
       },
