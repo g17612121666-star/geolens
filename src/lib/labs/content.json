@@ -4272,7 +4272,7 @@
         "Averaging 1361 W/m² over the globe gives 340.25 W/m² before reflection.",
         "With Greenhouse return on, infrared absorptivity and emissivity are both 0.78."
       ],
-      "modelDescription": "Sunlight reaches a cloudy coast. Some arrows turn back toward space at the clouds or the ground. Others carry infrared energy upward from the surface. Greenhouse gas molecules float above the coast. Turn on the return flow to see infrared radiation travel back down from the atmosphere.",
+      "modelDescription": "Sunlight reaches a globe. The returning solar branch widens as albedo increases. The surface emits infrared. A fraction escapes directly and the atmospheric layer emits both to space and toward the surface. Select a stream to read its global mean flux.",
       "predict": {
         "prompt": "If Earth's surface became more reflective, for example covered by more snow and ice, would the surface get warmer or cooler? Why?"
       },
