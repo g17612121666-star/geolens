@@ -4879,7 +4879,7 @@
         "Play a year to move the model ITCZ between 10° S and 10° N.",
         "Physical scale (T) shrinks the cells to their true 12 km depth against Earth’s 6371 km radius."
       ],
-      "modelDescription": "From the equator to either pole, air circulates in three loops called the Hadley, Ferrel and polar cells. At the surface, trade winds blow west, midlatitude winds blow east and polar winds blow west. The band of rising air near the equator shifts north and south through the year. Physical scale shows how shallow these loops are.",
+      "modelDescription": "Follow the surface winds around Earth and the circulation loops along its rim. Rising air shifts with the tropical rain belt. Choose a cell to trace both hemispheres or follow the rainfall stations across North America at 45° N.",
       "predict": {
         "prompt": "Many of the world's hot deserts lie near 30° N and 30° S. What do you think the air is doing there: rising or sinking?"
       },

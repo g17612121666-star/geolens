@@ -1,340 +1,225 @@
-import { useStudyChoice } from "../shared/use-study-choice";
-import { InstancedMesh, Object3D, Quaternion, Vector3 } from "three";
-import { Route, Transect } from "./transect";
-import { StudyButton } from "../shared/study-button";
-import { useRef, useLayoutEffect } from "react";
-import { GuideLine as Line } from "@/labs/shared/guide-line";
-import { EarthMesh, Graticule } from "@/components/globe/earth";
-import { latLonToXYZ } from "@/lib/geo";
-import { circulationCell } from "@/lib/circulation-science";
+import { useMemo, useRef } from "react";
+import * as T from "three";
+import { useLabFrame, useLabTick } from "../tick";
 import { useLabState } from "@/lib/store/lab-controls";
-import { useLabTick } from "@/labs/tick";
+import { useStudyChoice } from "../shared/use-study-choice";
+import { useLang, useT } from "@/lib/i18n";
 import { ScienceStudio, ScienceReadout } from "../shared/science-kit";
-import { Tag } from "../shared/kit";
-import { msg, useT } from "@/lib/i18n";
-function CondensationBelt({ latitude, radius }: { latitude: number; radius: number }) {
-  const ref = useRef<InstancedMesh>(null);
-  useLayoutEffect(() => {
-    if (!ref.current) return;
-    const dummy = new Object3D();
-    for (let i = 0; i < 420; i++) {
-      const lat = latitude + 2.5 * Math.sin(i * 19.37),
-        lon = (i * 2.399 * 180) / Math.PI;
-      dummy.position.set(
-        ...latLonToXYZ(lat, lon, radius + 0.014 + Math.sin(i * 7.17) ** 2 * 0.012),
-      );
-      dummy.scale.set(0.026, 0.014, 0.023);
-      dummy.rotation.set(i * 0.8, i * 0.31, 0);
-      dummy.updateMatrix();
-      ref.current.setMatrixAt(i, dummy.matrix);
+import { StudyButton } from "../shared/study-button";
+import { BluePlanet } from "../shared/blue-planet";
+import { circulationCell } from "../../lib/circulation-science";
+import { belt, convergence, surface } from "./flow";
+import { Route, Transect } from "./transect";
+const deg = Math.PI / 180,
+  R = 1.52;
+function pos(lat: number, lon: number, r: number) {
+  const d = r * Math.cos(lat * deg);
+  return new T.Vector3(d * Math.sin(lon * deg), r * Math.sin(lat * deg), d * Math.cos(lon * deg));
+}
+const up = new T.Vector3(0, 1, 0);
+const colors = ["#ffa844", "#58edff", "#c4adff"].map((c) => new T.Color(c));
+function Winds({ three, focus, real }: { three: boolean; focus: number; real: boolean }) {
+  const rods = useRef<T.InstancedMesh>(null),
+    tips = useRef<T.InstancedMesh>(null),
+    mist = useRef<T.InstancedMesh>(null);
+  const d = useMemo(() => new T.Object3D(), []);
+  useLabFrame((t) => {
+    let n = 0,
+      m = 0;
+    function stroke(a: T.Vector3, b: T.Vector3, r: number, c: T.Color, arrow = false) {
+      const mesh = arrow ? tips.current! : rods.current!,
+        i = arrow ? m++ : n++;
+      d.position.lerpVectors(a, b, 0.5);
+      d.scale.set(r, a.distanceTo(b) + (arrow ? 0 : r * 0.65), r);
+      d.quaternion.setFromUnitVectors(up, b.sub(a).normalize());
+      d.updateMatrix();
+      mesh.setMatrixAt(i, d.matrix);
+      mesh.setColorAt(i, c);
     }
-    ref.current.instanceMatrix.needsUpdate = true;
-    ref.current.computeBoundingSphere();
-  }, [latitude, radius]);
+    for (const s of [-1, 1])
+      for (let k = 0; k < (three ? 3 : 1); k++) {
+        const band = belt(k, s, t, three),
+          highlight = three && focus === k;
+        const c = colors[k].clone().multiplyScalar(three && focus >= 0 && !highlight ? 0.22 : 1);
+        const size = highlight ? 1.4 : 1;
+        for (const lon of [-90, 90]) {
+          const loop = (p: number) => {
+            const v = circulationCell(band.inner, band.outer, p, band.direct);
+            return pos(
+              v.latitude,
+              lon,
+              R + (real ? ((R * 12) / 6371) * v.heightFraction : 0.052 + 0.45 * v.heightFraction),
+            );
+          };
+          const samples = three ? 56 : 112;
+          for (let j = 0; j < samples; j++)
+            stroke(loop(j / samples), loop((j + 1) / samples), (real ? 0.004 : 0.014) * size, c);
+          if (!real)
+            for (let j = 0; j < (three ? 2 : 4); j++) {
+              const p = t * 6 + j / (three ? 2 : 4) + 0.118;
+              stroke(loop(p - 0.022), loop(p + 0.022), 0.057 * size, c, true);
+            }
+        }
+        // Short curved streaks, staggered to show the direction at rest.
+        const count = k === 2 ? 10 : 18;
+        for (let j = 0; j < count; j++) {
+          const p = (t * 9 + j * 0.38196 + k * 0.13) % 1;
+          const at = (u: number) => {
+            const v = surface(band, u, (j * 360) / count);
+            return pos(v.lat, v.lon, R + 0.029);
+          };
+          const w = Math.min(1, 9 * p, 9 * (1 - p)) * size;
+          const tip = 0.3 + p * 0.69,
+            step = three ? 0.034 : 0.013;
+          for (let l = 0; l < 6; l++)
+            stroke(at(tip - step * (l + 3)), at(tip - step * (l + 2)), (0.014 - 0.0018 * l) * w, c);
+          stroke(at(tip - step * 3), at(tip), 0.053 * w, c, true);
+        }
+      }
+    for (const mesh of [rods.current!, tips.current!]) {
+      mesh.count = mesh === rods.current ? n : m;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
+    if (!real) {
+      const mesh = mist.current!;
+      for (let i = 0; i < 288; i++) {
+        const lon = i * 1.25,
+          lat = convergence(t) + 1.55 * Math.sin(i * 0.23) + 1.4 * Math.sin(i * 4.1);
+        d.position.copy(pos(lat, lon, R + 0.028));
+        d.rotation.set(0, lon * deg, 0);
+        d.scale.set(0.056, 0.008 + 0.032 * Math.sin(i * 1.84) ** 2, 0.033);
+        d.updateMatrix();
+        mesh.setMatrixAt(i, d.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+  });
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, 420]}>
-      <sphereGeometry args={[1, 10, 6]} />
-      <meshBasicMaterial color="#d4e5e6" transparent opacity={0.43} depthWrite={false} />
-    </instancedMesh>
+    <>
+      <instancedMesh ref={rods} args={[undefined, undefined, 1300]} frustumCulled={false}>
+        <cylinderGeometry args={[1, 1, 1, 7]} />
+        <meshBasicMaterial toneMapped={false} />
+      </instancedMesh>
+      <instancedMesh ref={tips} args={[undefined, undefined, 130]} frustumCulled={false}>
+        <coneGeometry args={[1, 1, 12]} />
+        <meshBasicMaterial toneMapped={false} />
+      </instancedMesh>
+      {!real && (
+        <instancedMesh ref={mist} args={[undefined, undefined, 288]} frustumCulled={false}>
+          <sphereGeometry args={[1, 10, 7]} />
+          <meshStandardMaterial color="white" emissive="#8697ae" transparent opacity={0.66} />
+        </instancedMesh>
+      )}
+    </>
   );
 }
-/** A cone on a cell path pointing along the flow, large enough to read the direction. */
-function FlowCone({
-  at,
-  next,
-  color,
-}: {
-  at: [number, number, number];
-  next: [number, number, number];
-  color: string;
-}) {
-  const a = new Vector3(...at),
-    d = new Vector3(...next).sub(a).normalize(),
-    q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), d);
+function Latitude() {
+  const { t } = useLabState("t");
+  const lat = convergence(t);
   return (
-    <mesh position={a} quaternion={q}>
-      <coneGeometry args={[0.045, 0.12, 16]} />
-      <meshBasicMaterial color={color} />
-    </mesh>
+    <strong>
+      {useT()("ITCZ {lat}°{hemisphere}", {
+        lat: Math.abs(lat).toFixed(1),
+        hemisphere: lat < 0 ? "S" : "N",
+      })}
+    </strong>
   );
 }
-/** Unlit surface-wind arrow so its color matches the legend on the night side too. */
-function WindArrow({
-  from,
-  to,
-  color,
-}: {
-  from: [number, number, number];
-  to: [number, number, number];
-  color: string;
-}) {
-  const a = new Vector3(...from),
-    v = new Vector3(...to).sub(a),
-    length = v.length(),
-    q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), v.normalize()),
-    head = 0.13;
-  return (
-    <group position={a} quaternion={q}>
-      <mesh position={[0, (length - head) / 2, 0]}>
-        <cylinderGeometry args={[0.011, 0.011, length - head, 8]} />
-        <meshBasicMaterial color={color} />
-      </mesh>
-      <mesh position={[0, length - head / 2, 0]}>
-        <coneGeometry args={[0.04, head, 16]} />
-        <meshBasicMaterial color={color} />
-      </mesh>
-    </group>
-  );
-}
-/** Surface wind belts of the idealized three-cell model, labeled on the side facing the viewer. */
-const WIND_BELTS = [
-  {
-    lat: 15,
-    lon: 25,
-    text: msg("Trade winds"),
-    short: msg("Trades"),
-    tone: "sandstone",
-    note: msg(
-      "Air returning toward the equator in the Hadley cell is turned west by Earth's rotation, giving the steady northeast trade winds (southeast trades south of the equator).",
-    ),
-  },
-  {
-    lat: 45,
-    lon: 25,
-    text: msg("Westerlies"),
-    short: msg("Westerlies"),
-    tone: "glacier",
-    note: msg(
-      "Surface air in the midlatitudes flows poleward and is turned east by Earth's rotation. These westerlies steer most US weather systems from west to east.",
-    ),
-  },
-  {
-    lat: 68,
-    lon: 40,
-    text: msg("Polar easterlies"),
-    short: msg("Easterlies"),
-    tone: "sandstone",
-    note: msg(
-      "Cold air spreading away from the polar high is turned west by Earth's rotation. These winds are weaker and less steady than the trades.",
-    ),
-  },
-] as const;
-
-/** Pressure belts where the model cells meet the surface; the high sits over the Sahara. */
-const PRESSURE_BELTS = [
-  {
-    lat: 30,
-    lon: 0,
-    text: msg("High pressure at 30°"),
-    title: msg("Subtropical high"),
-    short: msg("H"),
-    tone: "glacier",
-    note: msg(
-      "Subtropical high: air sinking where the Hadley and Ferrel cells meet warms and dries as it descends. Many of the world's hot deserts lie near 30°, such as the Sonoran and the Sahara.",
-    ),
-  },
-  {
-    lat: 60,
-    lon: -35,
-    text: msg("Low pressure at 60°"),
-    title: msg("Subpolar low"),
-    short: msg("L"),
-    tone: "magma",
-    note: msg(
-      "Subpolar low: air rising where cold polar air meets milder midlatitude air brings clouds, storms and frequent rain near 60°.",
-    ),
-  },
-] as const;
-
 export default function ThreeCell() {
-  const tr = useT();
-  const { params, t, trueScale } = useLabState("params", "t", "trueScale");
   useLabTick(1 / 55);
-  const [index, choose] = useStudyChoice("transect", 4);
-  const three = (params.three ?? 1) > 0.5,
-    itcz = 10 * Math.sin((t - 0.218) * Math.PI * 2),
-    radius = 1.5,
-    height = trueScale ? (radius * 12000) / 6371000 : 0.34;
-  const bands = three
-    ? [
-        { name: msg("Hadley"), a: itcz, b: 30, direct: true, color: "#dbb986" },
-        { name: msg("Ferrel"), a: 30, b: 60, direct: false, color: "#94c6c5" },
-        { name: msg("Polar"), a: 60, b: 89, direct: true, color: "#d7e4e3" },
-      ]
-    : [{ name: msg("One cell"), a: itcz, b: 89, direct: true, color: "#dbb986" }];
+  const tr = useT(),
+    es = useLang() === "es";
+  const { params, trueScale, setParam } = useLabState("params", "trueScale", "setParam");
+  const [index, choose] = useStudyChoice("transect", 4),
+    [focus, select] = useStudyChoice("focusCell", 3);
+  const three = (params.three ?? 1) > 0.5;
   return (
     <>
       <ScienceStudio
         slug="three-cell"
-        camera={[0, 1, 5.5]}
+        fitKey={index >= 0 ? "land" : "wind"}
+        space
         lights={false}
-        scale={tr("The cells show average circulation. Their depth is exaggerated.")}
-        trueScale={tr("The cells are 12 km deep. Wind arrows are enlarged.")}
+        camera={[0, 0, 7]}
+        scale={
+          index >= 0
+            ? es
+              ? "Perfil esquemático · precipitación anual en mm"
+              : "Schematic profile · annual rain in mm"
+            : tr("The cells show average circulation. Their depth is exaggerated.")
+        }
+        trueScale={
+          index >= 0 ? undefined : tr("The cells are 12 km deep. Wind arrows are enlarged.")
+        }
       >
-        <group rotation={index >= 0 ? [0.59, Math.PI + 1.73, 0] : [0, Math.PI, 0]}>
-          <EarthMesh radius={radius} lighting="viewer" />
-          <Graticule radius={radius * 1.003} />
-          {index >= 0 ? (
-            <Route index={index} />
-          ) : (
-            <>
-              {!trueScale && <CondensationBelt latitude={itcz} radius={radius} />}
-              <Line
-                points={Array.from({ length: 181 }, (_, i) =>
-                  latLonToXYZ(itcz, -180 + i * 2, radius * 1.009),
-                )}
-                color="#dfab77"
-                lineWidth={3}
-              />
-              {[-1, 1].flatMap((hemisphere) =>
-                bands.map((band, k) => {
-                  const selected = three && hemisphere === 1 && params.focusCell === k;
-                  const color = selected ? "#ffcc63" : band.color;
-                  const inner = k === 0 ? itcz : band.a * hemisphere,
-                    outer = band.b * hemisphere,
-                    lon = -80;
-                  const point = (u: number) => {
-                    const c = circulationCell(inner, outer, u, band.direct);
-                    return latLonToXYZ(c.latitude, lon, radius * 1.004 + height * c.heightFraction);
-                  };
-                  return (
-                    <group key={`${hemisphere}-${band.name}`}>
-                      <Line
-                        points={Array.from({ length: 129 }, (_, i) => point(i / 128))}
-                        color={color}
-                        lineWidth={selected ? 4 : 2}
-                      />
-                      {[0, 0.25, 0.5, 0.75].map((u) => (
-                        <FlowCone key={u} at={point(u)} next={point(u + 0.01)} color={color} />
-                      ))}
-                      {[0, 0.33, 0.66].map((n) => (
-                        <mesh key={n} position={point((t * 10 + n) % 1)}>
-                          <sphereGeometry args={[0.025, 12, 8]} />
-                          <meshBasicMaterial color={color} />
-                        </mesh>
-                      ))}
-                    </group>
-                  );
-                }),
-              )}
-              {three &&
-                [5, 45].flatMap((lon0) =>
-                  [-75, -45, -15, 15, 45, 75].map((lat) => {
-                    const eastward = Math.abs(lat) > 30 && Math.abs(lat) < 60,
-                      poleward = eastward ? Math.sign(lat) : -Math.sign(lat),
-                      from = latLonToXYZ(lat, lon0, radius * 1.03),
-                      to = latLonToXYZ(
-                        lat + poleward * 7,
-                        lon0 + (eastward ? 18 : -18),
-                        radius * 1.03,
-                      );
-                    return (
-                      <WindArrow
-                        key={`${lon0}-${lat}`}
-                        from={from}
-                        to={to}
-                        color={eastward ? "#94c6c5" : "#dbb986"}
-                      />
-                    );
-                  }),
-                )}
-              {three &&
-                WIND_BELTS.map((w) => (
-                  <Tag
-                    key={w.text}
-                    pos={latLonToXYZ(w.lat, w.lon, radius * 1.07)}
-                    text={tr(w.text)}
-                    short={tr(w.short)}
-                    tone={w.tone}
-                    note={tr(w.note)}
-                    priority={1}
-                  />
-                ))}
-              {three &&
-                PRESSURE_BELTS.map((p) => (
-                  <Tag
-                    key={p.text}
-                    pos={latLonToXYZ(p.lat, p.lon, radius * 1.03)}
-                    text={tr(p.text)}
-                    title={tr(p.title)}
-                    short={tr(p.short)}
-                    tone={p.tone}
-                    note={tr(p.note)}
-                    priority={1}
-                  />
-                ))}
-              {bands.map((b, i) => {
-                const inner = i === 0 ? itcz : b.a,
-                  mid = (inner + b.b) / 2;
-                return (
-                  <Tag
-                    key={b.name}
-                    pos={latLonToXYZ(mid, -80, radius * 1.004 + height * 0.5)}
-                    text={tr(b.name)}
-                    priority={2}
-                    note={
-                      b.name === "Ferrel"
-                        ? tr(
-                            "The Ferrel cell is an average, ‘indirect’ circulation kept going mainly by heat and momentum carried by midlatitude weather systems. Real air follows those systems, not a neat permanent loop.",
-                          )
-                        : tr(
-                            "{cell}: air rises at the lower-latitude end, flows poleward aloft, sinks farther poleward and returns toward the equator near the surface. Real boundaries vary.",
-                            { cell: tr(b.name) },
-                          )
-                    }
-                    occlude={false}
-                  />
-                );
-              })}
-            </>
-          )}{" "}
-        </group>
-        {index < 0 && (
-          <Tag
-            pos={[2.1, Math.sin((itcz * Math.PI) / 180) * radius + 0.1, 0]}
-            text={tr("ITCZ {lat}°{hemisphere}", {
-              lat: Math.abs(itcz).toFixed(1),
-              hemisphere: itcz < 0 ? tr("S") : tr("N"),
-            })}
-            priority={2}
-            note={tr(
-              "Here the rain belt moves 10° north and south of the equator. In reality it travels farther over some continents than over the ocean.",
-            )}
-            occlude={false}
-          />
+        <ambientLight intensity={1.15} />
+        <directionalLight intensity={2.1} position={[-3, 4, 4]} />
+        {index >= 0 ? (
+          <group rotation-x={0.55}>
+            <Route index={index} choose={choose} />
+          </group>
+        ) : (
+          <>
+            <group rotation-y={-1.3}>
+              <BluePlanet r={R} cloud={0.21} />
+            </group>
+            <Winds three={three} focus={focus} real={trueScale} />
+          </>
         )}
       </ScienceStudio>
       <ScienceReadout>
-        <StudyButton aria-pressed={index >= 0} onClick={() => choose(index < 0 ? 0 : -1)}>
-          {index < 0 ? tr("Cross North America at 45° N") : tr("Return to wind belts")}
-        </StudyButton>{" "}
-        {index >= 0 ? (
-          <Transect index={index} choose={choose} />
-        ) : (
-          <>
-            {three
-              ? tr(
-                  "Warm air rises and cold air sinks in the Hadley and polar cells. Passing weather systems keep the Ferrel cell moving.",
-                )
-              : tr(
-                  "Without rotation, this model shows one large circulation cell in each hemisphere, with rising tropical air and sinking polar air.",
-                )}{" "}
-          </>
-        )}
-        <br />
-        {index >= 0
-          ? tr(
-              "The route follows 45° N. Each bar represents a model landscape, with land use left out.",
-            )
-          : three
-            ? tr(
-                "Follow the blue westerlies across the middle latitudes. The gold arrows show trade winds and polar easterlies.",
-              ) + " "
-            : ""}
-        {index < 0 &&
-          tr(
-            "The clouds mark the model’s tropical convergence zone. Switch to physical scale to hide them.",
+        <div className="flex flex-wrap justify-center items-center gap-1">
+          {index < 0 && (
+            <>
+              <Latitude />
+              <StudyButton
+                aria-pressed={!three}
+                onClick={() => {
+                  setParam("three", +!three);
+                  select(-1);
+                }}
+              >
+                {tr("One cell")}
+              </StudyButton>
+              {three &&
+                [tr("Hadley"), tr("Ferrel"), tr("Polar")].map((name, i) => (
+                  <StudyButton
+                    key={i}
+                    aria-pressed={focus === i}
+                    onClick={() => select(focus === i ? -1 : i)}
+                  >
+                    <span aria-hidden="true" style={{ color: "#" + colors[i].getHexString() }}>● </span>
+                    {name}
+                  </StudyButton>
+                ))}
+            </>
           )}
+          <StudyButton aria-pressed={index >= 0} onClick={() => choose(index < 0 ? 0 : -1)}>
+            {index < 0 ? tr("Cross North America at 45° N") : tr("Return to wind belts")}
+          </StudyButton>
+        </div>
+        {index >= 0 ? (
+          <Transect key={index} index={index} choose={choose} />
+        ) : !three ? (
+          tr(
+            "Without rotation, this model shows one large circulation cell in each hemisphere, with rising tropical air and sinking polar air.",
+          )
+        ) : (
+          (es
+            ? [
+                "Los alisios convergen en la franja nubosa. El aire asciende allí y desciende cerca de 30°.",
+                "En superficie, los vientos del oeste soplan hacia los polos. Las borrascas mantienen esta circulación indirecta.",
+                "El aire frío desciende en los polos y avanza hacia 60° como viento del este.",
+                "Compara los vientos de superficie con los circuitos laterales. Reproduce un año para seguir la zona de convergencia.",
+              ]
+            : [
+                "Trade winds converge at the rain belt. Air rises there and sinks near 30°.",
+                "Near the surface, westerlies blow poleward. Weather systems sustain this indirect circulation.",
+                "Cold air sinks at the poles and flows toward 60° as polar easterlies.",
+                "Compare the surface arrows with the loops at the rim. Play a year to follow the moving convergence zone.",
+              ])[focus < 0 ? 3 : focus]
+        )}
       </ScienceReadout>
     </>
   );

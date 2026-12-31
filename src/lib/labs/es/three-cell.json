@@ -2,7 +2,7 @@
   "title": "La circulación de tres celdas",
   "hook": "¿Por qué llueve tanto más en la costa del Pacífico que al este de la cordillera de las Cascadas?",
   "objective": "Sigue los cinturones de viento en el globo. Después recorre el paralelo 45° N para ver cómo las montañas cambian la distribución de la lluvia.",
-  "modelDescription": "Del ecuador a cada polo, el aire circula en tres células llamadas Hadley, Ferrel y polar. En superficie, los alisios soplan hacia el oeste. En latitudes medias el viento va hacia el este y cerca de los polos vuelve a soplar hacia el oeste. La franja de aire ascendente cercana al ecuador se desplaza al norte y al sur durante el año. A escala real se aprecia la poca altura de las células.",
+  "modelDescription": "Sigue los vientos de superficie y los circuitos a ambos lados del globo. El aire ascendente se desplaza con la franja tropical de lluvia. Elige una célula o recorre las estaciones de Norteamérica a 45° N.",
   "steps": [
     {
       "title": "Observar",

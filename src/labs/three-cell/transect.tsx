@@ -1,9 +1,8 @@
-import { latLonToXYZ } from "@/lib/geo";
+import { landscapeNoise as noise, landscapeRandom as random } from "../shared/landscape-noise";
+import * as T from "three";
 import { msg, useT } from "@/lib/i18n";
-import { GuideLine } from "../shared/guide-line";
-import { Tag } from "../shared/kit";
 import { StudyButton } from "../shared/study-button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const stops = [
   {
@@ -45,37 +44,98 @@ const stops = [
     ),
   },
 ];
-// Map symbols show the same rainfall totals as the bars below the globe.
-const rainfallBars = stops.map((s) =>
-  Array.from({ length: 13 }, (_, j) => latLonToXYZ(45 + (j * s.rain) / 2200, s.lon, 1.533)),
-);
-const route = Array.from({ length: 105 }, (_, i) => latLonToXYZ(45, -124 + i * 0.5, 1.52));
-export function Route({ index }: { index: number }) {
-  const tr = useT(),
-    stop = stops[index];
+// Idealised 45°N west–east relief. Positions spaced to separate adjacent stations.
+const locations = [-2.3, -1.38, 0.39, 2.14];
+function height(x: number, z: number) {
+  const ridge = (p: number, w: number) =>
+    Math.exp(-(((x - p + 0.16 * (noise(x * 2 + 7, z * 2) - 0.5)) / w) ** 2));
+  const rough =
+    0.48 + 0.55 * noise(x * 6, z * 5) + 0.32 * noise(x * 16, z * 13) + 0.16 * noise(x * 32, z * 32);
+  const hill =
+    (0.71 * ridge(-1.92, 0.183) +
+      0.32 * ridge(-1, 0.3) +
+      0.68 * ridge(-0.58, 0.32) +
+      0.21 * ridge(1.75, 0.24) +
+      0.14 * ridge(-2.28, 0.13)) *
+    rough;
+  const coast = Math.tanh((x + 2.5 + 0.09 * (noise(2, z * 6) - 0.5)) * 16);
+  return (
+    0.065 +
+    0.055 * coast +
+    hill +
+    0.055 * (noise(6 * x, z * 3) - 0.5) +
+    0.04 * noise(x * 14, z * 14)
+  );
+}
+function landscape() {
+  const g = new T.PlaneGeometry(6, 2.36, 240, 72).rotateX(-Math.PI / 2),
+    p = g.attributes.position,
+    c = [];
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i),
+      z = p.getZ(i),
+      y = height(x, z);
+    p.setY(i, y);
+    c.push(
+      ...new T.Color(
+        y > 0.76
+          ? "#e4eef3"
+          : y > 0.51
+            ? "#8d8278"
+            : x < -2.44
+              ? "#dab579"
+              : x < -1.82
+                ? "#286553"
+                : x < -0.7
+                  ? "#c79959"
+                  : x < 0.95 + 0.8 * noise(x * 3, z * 3)
+                    ? "#b4ac5c"
+                    : "#48764a",
+      )
+        .multiplyScalar(0.62 + 0.24 * random(i) + 0.4 * noise(x * 4, z * 5))
+        .toArray(),
+    );
+  }
+  g.setAttribute("color", new T.Float32BufferAttribute(c, 3));
+  g.computeVertexNormals();
+  return g;
+}
+export function Route({ index, choose }: { index: number; choose: (i: number) => void }) {
+  const [g] = useState(landscape);
+  useEffect(() => () => g.dispose(), [g]);
   return (
     <>
-      <GuideLine points={route} color="#ffe19a" lineWidth={3} />
-      {rainfallBars.map((points, i) => (
-        <GuideLine
-          key={i}
-          points={points}
-          color={i === index ? "#63ffe0" : "#9ddfff"}
-          lineWidth={i === index ? 5 : 3}
-        />
-      ))}
-      {stops.map((s, i) => (
-        <mesh key={s.lon} position={latLonToXYZ(45, s.lon, 1.53)}>
-          <sphereGeometry args={[index === i ? 0.033 : 0.016, 20, 12]} />
-          <meshBasicMaterial color={index === i ? "#55ffdd" : "#ffffff"} />
-        </mesh>
-      ))}
-      <Tag
-        pos={latLonToXYZ(62, stop.lon, 1.56)}
-        text={tr(stop.name) + " (" + stop.rain + " mm)"}
-        note={tr("Longer bars mean more rain. All four sites lie at 45° N.")}
-        occlude={false}
-      />
+      <mesh geometry={g}>
+        <meshStandardMaterial side={T.DoubleSide} vertexColors flatShading />
+      </mesh>
+      <mesh rotation-x={-Math.PI / 2} position-x={-2.65} position-y={0.076}>
+        <planeGeometry args={[0.7, 2.36]} />
+        <meshStandardMaterial color="#267fb1" roughness={0.28} />
+      </mesh>
+      {locations.map((x, i) => {
+        const rain = stops[i].rain / 1150;
+        return (
+          <group
+            key={i}
+            position={[x, height(x, 0.51), 0.51]}
+            onClick={(e) => {
+              if (e.delta <= 4) {
+                e.stopPropagation();
+                choose(i);
+              }
+            }}
+          >
+            <mesh position-y={rain / 2}>
+              <cylinderGeometry args={[0.082, 0.082, rain, 20]} />
+              <meshStandardMaterial color={index === i ? "#ffa43a" : "#48d3ff"} />
+            </mesh>
+            <mesh position-y={rain}>
+              <sphereGeometry args={[0.11, 20, 14]} />
+              <meshBasicMaterial color={index === i ? "#ffe093" : "#c9faff"} />
+            </mesh>
+          </group>
+        );
+      })}
     </>
   );
 }
