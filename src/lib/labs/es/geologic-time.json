@@ -2,7 +2,7 @@
   "title": "El tiempo geológico",
   "hook": "Una vida humana se perdería en la última vuelta de esta espiral. ¿Cuánto hay que ampliar la escala para encontrar nuestra especie?",
   "objective": "Busca dos sucesos en la espiral. ¿Cuántos millones de años los separan?",
-  "modelDescription": "Una cinta rodea una columna en espiral. Los colores distinguen eones y eras. El marcador avanza desde la formación de la Tierra hace unos 4540 millones de años hasta hoy. Al acercarte, puedes dedicar toda la cinta a los últimos 539 millones de años o solo a los últimos 2,58 millones.",
+  "modelDescription": "Una escala de tiempo en espiral rodea la Tierra actual. La marca dorada señala la edad elegida. Fija otra edad para compararlas. La misma longitud representa el mismo tiempo, así que la vuelta exterior abarca más tiempo.",
   "steps": [
     {
       "title": "Observar",
@@ -115,7 +115,7 @@
     },
     {
       "term": "Espiral del tiempo",
-      "def": "Una línea de tiempo enrollada en hélice para ahorrar espacio. En este laboratorio, todas las vueltas tienen el mismo radio y la misma distancia a lo largo de la espiral significa el mismo tiempo; las vueltas que quedan una junto a otra no están cerca en el tiempo."
+      "def": "Una línea de tiempo enrollada en espiral. La longitud del trayecto es proporcional a la duración de cada intervalo."
     },
     {
       "term": "Precámbrico",

@@ -9,5 +9,3 @@ export const GEOLOGIC_UNITS=[
 ];
 export const TIME_WINDOWS=[4540,538.8,2.58];
 export function timeUnit(age:number){return GEOLOGIC_UNITS.find(u=>age<=u.old&&age>=u.young)??GEOLOGIC_UNITS[0];}
-/** Constant-radius helix: equal parameter increments have equal arc length. */
-export function timeHelix(fraction:number):[number,number,number]{const a=fraction*6*Math.PI;return [1.8*Math.cos(a),-1.05+2.1*fraction,1.8*Math.sin(a)];}

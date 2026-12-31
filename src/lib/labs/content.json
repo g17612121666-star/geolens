@@ -2622,7 +2622,7 @@
         "The Phanerozoic begins at 538.8 Ma on the ICS 2026/06 chart.",
         "Evidence of life extends back at least about 3.5 billion years, while human history occupies a minute part of the full window."
       ],
-      "modelDescription": "A ribbon spirals around a column. Its colors mark eons and eras. The marker travels from Earth’s formation about 4.54 billion years ago to the present. Zoom in to spread the last 539 million years or just the last 2.58 million years across the ribbon.",
+      "modelDescription": "A spiral time scale winds outwards around a modern Earth. The gold marker shows the selected age. A second marker records an age for comparison. Equal distances along the spiral represent equal durations, so the longer outer turn covers more time.",
       "predict": {
         "prompt": "If Earth's whole history were one 24-hour day, how long ago in that day do you think humans appeared?"
       },

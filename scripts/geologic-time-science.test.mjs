@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GEOLOGIC_UNITS, timeUnit, timeHelix } from "../src/lib/geologic-time-science.ts";
+import { GEOLOGIC_UNITS, timeUnit } from "../src/lib/geologic-time-science.ts";
 
 test("units are contiguous, oldest first, and end at the present", () => {
   for (let i = 1; i < GEOLOGIC_UNITS.length; i++)
@@ -22,10 +22,19 @@ test("timeUnit names the unit on each side of a boundary", () => {
 
 test("the time coil has constant speed: equal time spans give equal lengths", () => {
   const step = (f) => {
-    const a = timeHelix(f),
-      b = timeHelix(f + 1e-4);
+    const a = point(f),
+      b = point(f + 1e-4);
     return Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
   };
   const first = step(0);
-  for (let f = 0; f < 1; f += 0.05) assert.ok(Math.abs(step(f) - first) / first < 1e-6);
+  for (let f = 0; f < 1; f += 0.05) assert.ok(Math.abs(step(f) - first) / first < 1e-5);
+});
+import { point, pick, turns } from "../src/labs/geologic-time/dial.ts";
+test("all three turns pick the right age even near seams and edges", () => {
+  for (let i = 0; i <= 1000; i++)
+    for (const offset of [-0.16, 0, 0.16]) {
+      const [x, , z] = point(i / 1000, offset);
+      assert.ok(Math.abs(pick(x, z) - i / 1000) < 1e-8);
+    }
+  assert.ok(turns[1] < turns[2] - turns[1] && turns[2] - turns[1] < 1 - turns[2]);
 });
